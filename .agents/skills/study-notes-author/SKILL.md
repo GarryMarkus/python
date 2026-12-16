@@ -67,7 +67,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
 
 1. Add the new Day's 5 checklist IDs to `scopeChecklists` in `assets/js/main.js`.
 2. Update `index.html`:
-   - Update `.announce-bar`, hero `Continue Day XX ->` CTA, `.checkpoint-widget`, and `.footer-status` to highlight the latest Day.
+   - Update the Latest Lesson title/links inside `.checkpoint-widget`, hero `Continue Day XX ->` CTA, and `.footer-status` to highlight the latest Day.
    - Add a new `.lesson-row` inside the matching Track's `<details class="module-panel">` in `#curriculum` (and update `X DAYS LIVE` count).
    - Update the `Ctrl+K` Command Palette items.
 3. On the new Day page (and previous Day pages in the same Track):
