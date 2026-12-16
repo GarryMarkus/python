@@ -356,7 +356,30 @@ img {
   text-align: center;
   max-width: 720px;
   margin: 0 auto 0.95rem;
-  padding: 0.3rem 0.5rem 0.45rem;
+  padding: 0.45rem 0.5rem 0.65rem;
+}
+
+.hub-hero::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem 0 -0.4rem;
+  background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 45%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 45%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (min-width: 768px) {
+  .hub-hero::before {
+    inset: -1.1rem -6rem -0.6rem;
+  }
+}
+
+.hub-hero > * {
+  position: relative;
+  z-index: 1;
 }
 
 .hub-hero h1 {
