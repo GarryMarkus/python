@@ -49,7 +49,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
 
 1. Create `days/day-XX-<slug>.html` using the sleek structure of `days/day-02-numbers-arithmetic-rounding.html`:
    - Proper `<meta name="theme-color" content="#fafaf9" />`, `<title>Day X: Topic — Python &amp; AI/ML Study Notes</title>`, `logo-mark.svg` + `logo-mark.png` icons, inline adaptive `<svg class="brand-logo">` (`//`) in `.brand`, `Courier Prime` (400, 700) + `JetBrains Mono` (400, 500, 600, 700) fonts, `assets/css/style.css`, and `assets/js/main.js`.
-   - Include `.site-pixel-backdrop` (outer margin 1-bit pixel cloud/compass/nodes/stars), `.lesson-header-pixel` inside `.lesson-header-card`, `.pixel-ico` section icons on Labs & Quiz, and `pixel-footer-left.svg` / `pixel-footer-right.svg` inside `<footer>`.
+   - Include `.site-pixel-backdrop` (`.panorama-clouds`, `.panorama-far`, `.panorama-near` continuous window-wide 1-bit pixel horizon) right inside `<body>`, and `.pixel-ico` section icons (`pixel-icon-lab.svg`, `pixel-icon-spark.svg`) on Labs & Quiz.
    - `#back-to-top` button and `256px` left sidebar (`DAY XX // OUTLINE`, live `CHECKPOINT` with `data-cp-scope="dayX"`, collapsible `side-track-details`) + mobile pill nav.
    - Clean, uncrowded learning flow (do NOT dump a huge source table at the top of the page!):
      - Start directly with Concept `01` so the learner enters the material without feeling overwhelmed
