@@ -29,11 +29,11 @@
   --topbar-glass: rgba(248, 250, 252, 0.9);
   --modal-scrim: rgba(9, 10, 13, 0.32);
 
-  --cp-bg: #0e1015;
-  --cp-border: #1c2027;
-  --cp-bar-track: #2c333f;
-  --cp-text: #f3f4f6;
-  --cp-muted: #9ca3af;
+  --cp-bg: #f8fafc;
+  --cp-border: #e2e8f0;
+  --cp-bar-track: #e2e8f0;
+  --cp-text: #090a0d;
+  --cp-muted: #4b5563;
 
   /* Semantic & Tactile Accents */
   --blue: #2563eb;
@@ -348,44 +348,29 @@ img {
 .hub-container {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 2rem 1rem 4.5rem;
+  padding: 0.85rem 1rem 3.5rem;
 }
 
 .hub-hero {
   position: relative;
   text-align: center;
-  max-width: 760px;
-  margin: 0 auto 2.5rem;
-  padding: 1.5rem 0.5rem;
-}
-
-.hero-badge-row {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--blue-soft);
-  color: var(--blue);
-  border: 1px solid rgba(59, 130, 246, 0.28);
-  padding: 0.28rem 0.72rem 0.28rem 0.42rem;
-  border-radius: var(--r-pill);
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 700;
-  margin-bottom: 1.15rem;
+  max-width: 720px;
+  margin: 0 auto 0.95rem;
+  padding: 0.3rem 0.5rem 0.45rem;
 }
 
 .hub-hero h1 {
   font-family: var(--font-mono);
-  font-size: clamp(1.85rem, 5vw, 3.05rem);
-  line-height: 1.14;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  margin: 0 0 0.5rem;
   color: var(--ink-900);
 }
 
 .hub-hero h1 .mapped-word {
   display: inline-block;
-  padding: 0 0.38rem;
+  padding: 0 0.36rem;
   background: var(--elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
@@ -393,17 +378,18 @@ img {
 }
 
 .hub-hero p {
-  margin: 0 auto 1.5rem;
-  max-width: 600px;
+  margin: 0 auto 0.85rem;
+  max-width: 580px;
   color: var(--fg2);
-  font-size: 1rem;
+  font-size: 0.92rem;
+  line-height: 1.48;
 }
 
 .hero-cta-row {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   flex-wrap: wrap;
 }
 
@@ -415,9 +401,9 @@ img {
   background: var(--ink-900);
   color: var(--fg-inv);
   border: 1px solid var(--ink-900);
-  padding: 0.68rem 1.25rem;
+  padding: 0.58rem 1.15rem;
   border-radius: var(--r-md);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--shadow-sm);
@@ -433,12 +419,12 @@ img {
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-mono);
-  background: var(--elevated);
+  background: var(--surface);
   color: var(--fg1);
   border: 1px solid var(--border);
-  padding: 0.66rem 1.1rem;
+  padding: 0.56rem 1.05rem;
   border-radius: var(--r-md);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
@@ -450,90 +436,147 @@ img {
   text-decoration: none;
 }
 
-/* Floating Preview Cards Row (fanout.sh signature) */
-.floating-strip {
+/* Unified Horizontal Study Loop + Checkpoint Bar */
+.hub-utility-bar {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 0.9rem;
-  margin-bottom: 2.25rem;
-}
-
-@media (min-width: 768px) {
-  .floating-strip {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  .span-2-desktop {
-    grid-column: span 2 / span 2;
-  }
-}
-
-.mini-float-card {
+  gap: 0.85rem;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 1rem;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.05rem;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
 }
 
-.mini-float-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+@media (min-width: 900px) {
+  .hub-utility-bar {
+    grid-template-columns: 1.65fr 1fr;
+    align-items: center;
+    gap: 1.25rem;
+  }
+}
+
+.utility-flow {
+  min-width: 0;
 }
 
 .mini-label {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   color: var(--fg3);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.45rem;
 }
 
-.mini-float-card h3 {
+.flow-steps-inline {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.45rem;
+}
+
+@media (min-width: 600px) {
+  .flow-steps-inline {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.flow-step-chip {
+  background: var(--sidebar);
+  border: 1px solid var(--divider);
+  border-radius: var(--r-sm);
+  padding: 0.44rem 0.58rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.flow-step-num {
   font-family: var(--font-mono);
-  margin: 0 0 0.35rem;
-  font-size: 0.98rem;
-  color: var(--fg1);
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--blue);
 }
 
-.mini-float-card p {
-  margin: 0;
-  font-size: 0.86rem;
+.flow-step-chip:nth-child(2) .flow-step-num {
+  color: var(--red);
+}
+
+.flow-step-chip:nth-child(3) .flow-step-num {
+  color: var(--green);
+}
+
+.flow-step-chip:nth-child(4) .flow-step-num {
   color: var(--fg2);
 }
 
-/* Checkpoint widget inside dark card */
+.flow-step-name {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--fg1);
+  line-height: 1.25;
+}
+
 .checkpoint-widget {
   background: var(--cp-bg);
   color: var(--cp-text);
   border: 1px solid var(--cp-border);
-  border-radius: var(--r-lg);
-  padding: 1rem;
+  border-radius: var(--r-md);
+  padding: 0.7rem 0.9rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 0.7rem;
-  box-shadow: var(--shadow-md);
+  gap: 0.5rem;
+}
+
+.cp-head-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cp-head-row .mini-label {
+  margin-bottom: 0;
+  color: var(--cp-muted);
+}
+
+.cp-count-text {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--cp-text);
 }
 
 .checkpoint-bars {
   display: flex;
-  gap: 4px;
+  gap: 5px;
   align-items: center;
 }
 
 .cp-bar {
-  height: 14px;
+  height: 10px;
   flex: 1;
   border-radius: 3px;
   background: var(--cp-bar-track);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
 }
 
 .cp-bar.done {
   background: var(--green-dot);
+  border-color: var(--green);
+}
+
+.cp-link {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--blue);
+  align-self: flex-start;
 }
 
 /* Search Bar */
@@ -563,7 +606,7 @@ img {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 1rem;
+  margin-bottom: 0.68rem;
   gap: 0.5rem;
 }
 
@@ -1758,35 +1801,24 @@ summary {
   font-weight: 700;
 }
 
-/* Floating Status Pill (fanout.sh bottom-right pill) */
-.status-pill {
-  position: fixed;
-  right: 1rem;
-  bottom: 1rem;
-  z-index: 40;
-  display: none;
+/* Docked Footer Status Tag (replaces floating bottom-right pill) */
+.footer-status {
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  background: var(--elevated);
-  border: 1px solid var(--border);
+  gap: 0.4rem;
+  margin-left: 0.35rem;
+  padding: 0.18rem 0.55rem;
   border-radius: var(--r-pill);
-  padding: 0.36rem 0.8rem;
-  font-family: var(--font-mono);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--fg2);
   font-size: 0.74rem;
   font-weight: 700;
-  color: var(--fg1);
-  box-shadow: var(--shadow-md);
-}
-
-@media (min-width: 768px) {
-  .status-pill {
-    display: inline-flex;
-  }
 }
 
 .status-dot {
-  width: 8px;
-  height: 8px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--green-dot);
 }
@@ -1821,11 +1853,11 @@ summary {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 0.95rem;
+  padding: 0.8rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.55rem;
   cursor: pointer;
   text-align: left;
   color: var(--fg1);
@@ -1846,6 +1878,8 @@ summary {
 
 .roadmap-cover img {
   width: 100%;
+  max-height: 175px;
+  object-fit: cover;
   display: block;
 }
 
@@ -2164,8 +2198,8 @@ details.sleek-drawer summary:hover {
 /* --- Back to Top Floating Pill --- */
 .back-top-btn {
   position: fixed;
-  right: 1rem;
-  bottom: 3.4rem;
+  right: 1.2rem;
+  bottom: 1.2rem;
   z-index: 40;
   display: none;
   align-items: center;
