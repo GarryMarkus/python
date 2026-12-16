@@ -53,7 +53,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
      - Start directly with Concept `01` so the learner enters the material without feeling overwhelmed
      - Write clear, beginner-friendly explanations right inside each section—distilling mental models and citing exact chapters/pages from `resources/` books in a `BOOK INSIGHT` callout
      - Place 1–4 topic-specific video, article/docs, and practice links directly at the bottom of THAT topic section (using `.res-compact-list`)
-     - Hands-on Labs with starter code tucked inside `details.sleek-drawer` (so users try coding first!)
+     - Hands-on Labs (`.lab-card`) that clearly state the problem, inputs, rules, and expected example output FIRST, with the reference code hidden inside a collapsed `Reveal Reference Solution` drawer (`SOLUTION`) below!
      - 1-at-a-time `.quiz-stepper` (with dot indicators & live score) + persistent checklist + collapsible `Quick Revision Summary` bullet recap drawer
    - `Cmd+K` / `Ctrl+K` Command Palette modal + monoline SVG icons (`.ico`).
    - **Zero `<em>` or `<i>` tags** anywhere in HTML.
