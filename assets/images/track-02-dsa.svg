@@ -1,38 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 200" role="img" aria-labelledby="t2-title t2-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 176" role="img" aria-labelledby="t2-title t2-desc">
   <title id="t2-title">Track 02 DSA Cover Art</title>
   <desc id="t2-desc">Minimalist monoline binary search tree and Big O curve diagram for Data Structures and Algorithms.</desc>
-  <rect width="460" height="200" fill="#eef8fe"/>
-  <rect x="20" y="18" width="420" height="164" rx="8" fill="#ffffff" stroke="#cde4f8" stroke-width="1.25"/>
+  <rect width="520" height="176" fill="#eef8fe"/>
+  <rect x="10" y="10" width="500" height="156" rx="7" fill="#ffffff" stroke="#cde4f8" stroke-width="1.25"/>
 
-  <!-- Binary Tree (left half: x=36..200) -->
-  <line x1="120" y1="54" x2="78" y2="100" stroke="#2e80d9" stroke-width="1.5"/>
-  <line x1="120" y1="54" x2="162" y2="100" stroke="#2e80d9" stroke-width="1.5"/>
-  <line x1="78" y1="100" x2="54" y2="144" stroke="#dedee2" stroke-width="1.25"/>
-  <line x1="78" y1="100" x2="102" y2="144" stroke="#dedee2" stroke-width="1.25"/>
-  <line x1="162" y1="100" x2="138" y2="144" stroke="#dedee2" stroke-width="1.25"/>
-  <line x1="162" y1="100" x2="186" y2="144" stroke="#dedee2" stroke-width="1.25"/>
+  <!-- Binary Tree (left half) -->
+  <line x1="130" y1="42" x2="78" y2="88" stroke="#2e80d9" stroke-width="1.5"/>
+  <line x1="130" y1="42" x2="182" y2="88" stroke="#2e80d9" stroke-width="1.5"/>
+  <line x1="78" y1="88" x2="50" y2="132" stroke="#dedee2" stroke-width="1.25"/>
+  <line x1="78" y1="88" x2="106" y2="132" stroke="#dedee2" stroke-width="1.25"/>
+  <line x1="182" y1="88" x2="154" y2="132" stroke="#dedee2" stroke-width="1.25"/>
+  <line x1="182" y1="88" x2="210" y2="132" stroke="#dedee2" stroke-width="1.25"/>
 
-  <circle cx="120" cy="54" r="15" fill="#e4ecfd" stroke="#1062fe" stroke-width="1.5"/>
-  <text x="120" y="58" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#1062fe">42</text>
+  <circle cx="130" cy="42" r="15" fill="#e4ecfd" stroke="#1062fe" stroke-width="1.5"/>
+  <text x="130" y="46" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#1062fe">42</text>
 
-  <circle cx="78" cy="100" r="13" fill="#ffffff" stroke="#2e80d9" stroke-width="1.25"/>
-  <text x="78" y="104" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">19</text>
+  <circle cx="78" cy="88" r="13" fill="#ffffff" stroke="#2e80d9" stroke-width="1.25"/>
+  <text x="78" y="92" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">19</text>
 
-  <circle cx="162" cy="100" r="13" fill="#ffffff" stroke="#2e80d9" stroke-width="1.25"/>
-  <text x="162" y="104" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">68</text>
+  <circle cx="182" cy="88" r="13" fill="#ffffff" stroke="#2e80d9" stroke-width="1.25"/>
+  <text x="182" y="92" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">68</text>
 
-  <circle cx="54" cy="144" r="9" fill="#f7f7f8" stroke="#dedee2"/>
-  <circle cx="102" cy="144" r="9" fill="#f7f7f8" stroke="#dedee2"/>
-  <circle cx="138" cy="144" r="9" fill="#f7f7f8" stroke="#dedee2"/>
-  <circle cx="186" cy="144" r="9" fill="#f7f7f8" stroke="#dedee2"/>
+  <circle cx="50" cy="132" r="9" fill="#f7f7f8" stroke="#dedee2"/>
+  <circle cx="106" cy="132" r="9" fill="#f7f7f8" stroke="#dedee2"/>
+  <circle cx="154" cy="132" r="9" fill="#f7f7f8" stroke="#dedee2"/>
+  <circle cx="210" cy="132" r="9" fill="#f7f7f8" stroke="#dedee2"/>
 
-  <!-- Big O Complexity Chart (right half: x=226..420) -->
-  <rect x="226" y="34" width="194" height="132" rx="6" fill="#fafafa" stroke="#e8e8ea"/>
-  <text x="240" y="53" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#6d6d6d">COMPLEXITY</text>
-  <line x1="244" y1="146" x2="402" y2="146" stroke="#929292" stroke-width="1.25"/>
-  <line x1="244" y1="146" x2="244" y2="66" stroke="#929292" stroke-width="1.25"/>
-  <path d="M 244 144 Q 290 136 392 70" fill="none" stroke="#e4402c" stroke-width="1.75"/>
-  <path d="M 244 144 Q 292 104 396 100" fill="none" stroke="#0f9d58" stroke-width="1.75"/>
-  <text x="344" y="76" font-family="'Consolas', 'Courier Prime', monospace" font-size="10" font-weight="700" fill="#e4402c">O(N^2)</text>
-  <text x="336" y="122" font-family="'Consolas', 'Courier Prime', monospace" font-size="10" font-weight="700" fill="#0f9d58">O(log N)</text>
+  <!-- Big O Complexity Chart (right half) -->
+  <rect x="252" y="22" width="244" height="132" rx="6" fill="#fafafa" stroke="#e8e8ea"/>
+  <text x="268" y="41" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#6d6d6d">COMPLEXITY</text>
+  <line x1="272" y1="134" x2="474" y2="134" stroke="#929292" stroke-width="1.25"/>
+  <line x1="272" y1="134" x2="272" y2="54" stroke="#929292" stroke-width="1.25"/>
+  <path d="M 272 132 Q 332 124 464 58" fill="none" stroke="#e4402c" stroke-width="1.75"/>
+  <path d="M 272 132 Q 336 92 468 88" fill="none" stroke="#0f9d58" stroke-width="1.75"/>
+  <text x="404" y="64" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#e4402c">O(N^2)</text>
+  <text x="394" y="110" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#0f9d58">O(log N)</text>
 </svg>
