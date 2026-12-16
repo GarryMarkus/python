@@ -54,7 +54,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
      - Write clear, beginner-friendly explanations right inside each section—distilling mental models and citing exact chapters/pages from `resources/` books in a `BOOK INSIGHT` callout
      - Place 1–4 topic-specific video, article/docs, and practice links directly at the bottom of THAT topic section (using `.res-compact-list`)
      - Hands-on Labs with starter code tucked inside `details.sleek-drawer` (so users try coding first!)
-     - 1-at-a-time `.quiz-stepper` (with dot indicators & live score) + persistent checklist + copyable Markdown drawer
+     - 1-at-a-time `.quiz-stepper` (with dot indicators & live score) + persistent checklist + collapsible `Quick Revision Summary` bullet recap drawer
    - `Cmd+K` / `Ctrl+K` Command Palette modal + monoline SVG icons (`.ico`).
    - **Zero `<em>` or `<i>` tags** anywhere in HTML.
 2. Create runnable starter scripts in `projects/day-XX/` and test them with `python`.
