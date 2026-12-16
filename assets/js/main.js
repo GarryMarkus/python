@@ -20,7 +20,7 @@
     }
   }
 
-  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  applyTheme(savedTheme || "dark");
 
   document.addEventListener("DOMContentLoaded", function () {
     // 1. Theme toggle

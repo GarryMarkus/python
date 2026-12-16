@@ -1,63 +1,64 @@
 /* =========================================================
-   Python & AI/ML Study Hub — fanout.sh Inspired Design System
-   Typography: Courier Prime + Consolas · Strictly NO Italics
+   Python & AI/ML Study Hub — garrymarkus.xyz Parent UI Theme
+   Typography: Courier Prime + Consolas + JetBrains Mono · Strictly NO Italics
    ========================================================= */
 
 :root {
-  --font-sans: "Courier Prime", "Consolas", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-mono: "Consolas", "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: "Courier Prime", "Consolas", "JetBrains Mono", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: "Consolas", "JetBrains Mono", "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-code: "JetBrains Mono", "Consolas", "Courier Prime", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* fanout.sh Light Mode Tokens */
-  --bg: #f7f7f8;
+  /* Light Mode Tokens (harmonized with garrymarkus.xyz accents) */
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --sidebar: #fafafa;
-  --hover: #f0f0f2;
-  --chip: #f4f4f5;
-  --divider: #e8e8ea;
-  --border: #dedee2;
-  --border-strong: #c9c9cf;
+  --sidebar: #f1f5f9;
+  --hover: #eef2f6;
+  --chip: #f1f5f9;
+  --divider: #e2e8f0;
+  --border: #cbd5e1;
+  --border-strong: #94a3b8;
 
-  --fg1: #272727;
-  --fg2: #6d6d6d;
-  --fg3: #929292;
-  --ink-900: #1d1d1d;
+  --fg1: #090a0d;
+  --fg2: #4b5563;
+  --fg3: #6b7280;
+  --ink-900: #090a0d;
   --fg-inv: #ffffff;
 
-  --topbar-glass: rgba(247, 247, 248, 0.9);
-  --modal-scrim: rgba(0, 0, 0, 0.25);
+  --topbar-glass: rgba(248, 250, 252, 0.9);
+  --modal-scrim: rgba(9, 10, 13, 0.32);
 
-  /* Semantic & Tactile Accents (fanout.sh) */
-  --blue: #1062fe;
-  --blue-soft: #e4ecfd;
-  --math-blue: #2e80d9;
-  --math-soft: #eef8fe;
-  --green: #0f9d58;
-  --green-dot: #2ab673;
-  --green-soft: #e9f7ef;
-  --red: #e4402c;
-  --red-soft: #fdecea;
-  --orange: #e8822a;
-  --orange-soft: #fef2e6;
-  --purple: #6e56cf;
-  --purple-soft: #f2effd;
+  /* Semantic & Tactile Accents */
+  --blue: #2563eb;
+  --blue-soft: rgba(37, 99, 235, 0.1);
+  --math-blue: #2563eb;
+  --math-soft: rgba(37, 99, 235, 0.08);
+  --green: #059669;
+  --green-dot: #10b981;
+  --green-soft: rgba(16, 185, 129, 0.12);
+  --red: #e11d48;
+  --red-soft: rgba(225, 29, 72, 0.1);
+  --orange: #d97706;
+  --orange-soft: rgba(245, 158, 11, 0.12);
+  --purple: #4f46e5;
+  --purple-soft: rgba(79, 70, 229, 0.1);
 
   /* Tactile Card Pastels */
-  --card-rose: #f6eaec;
-  --card-rose-border: #e5ced2;
-  --card-sage: #ebf1e8;
-  --card-sage-border: #cfdcc9;
-  --card-kraft: #f3ede2;
-  --card-kraft-border: #dfd3be;
+  --card-rose: #fdf2f4;
+  --card-rose-border: #f5d0d8;
+  --card-sage: #eef7f3;
+  --card-sage-border: #c6e4d6;
+  --card-kraft: #fef9ec;
+  --card-kraft-border: #f3e0b5;
 
-  --code-bg: #151617;
-  --code-header: #1d1f22;
-  --code-text: #f2f4f7;
-  --inline-code-bg: #f0f0f2;
-  --inline-code-text: #1d1d1d;
+  --code-bg: #07080a;
+  --code-header: #0e1015;
+  --code-text: #f3f4f6;
+  --inline-code-bg: #eef2f6;
+  --inline-code-text: #090a0d;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.12);
+  --shadow-sm: 0 1px 2px rgba(9, 10, 13, 0.05);
+  --shadow-md: 0 4px 14px rgba(9, 10, 13, 0.07);
+  --shadow-lg: 0 16px 40px rgba(9, 10, 13, 0.14);
 
   --r-sm: 6px;
   --r-md: 10px;
@@ -66,55 +67,55 @@
 }
 
 [data-theme="dark"] {
-  /* fanout.sh Dark Mode Tokens */
-  --bg: #111213;
-  --surface: #191a1c;
-  --sidebar: #151617;
-  --hover: #242527;
-  --chip: #202123;
-  --divider: #2a2b2e;
-  --border: #36373b;
-  --border-strong: #4c4e54;
+  /* garrymarkus.xyz Parent Dark Palette */
+  --bg: #090a0d;
+  --surface: #14171d;
+  --sidebar: #0e1015;
+  --hover: #1a1e26;
+  --chip: #1a1e26;
+  --divider: #1c2027;
+  --border: #2c333f;
+  --border-strong: #3f495a;
 
-  --fg1: #f2f4f7;
-  --fg2: #a9b0ba;
-  --fg3: #747d89;
-  --ink-900: #f2f4f7;
-  --fg-inv: #111315;
+  --fg1: #f3f4f6;
+  --fg2: #9ca3af;
+  --fg3: #5e6676;
+  --ink-900: #ffffff;
+  --fg-inv: #090a0d;
 
-  --topbar-glass: rgba(17, 18, 19, 0.9);
-  --modal-scrim: rgba(0, 0, 0, 0.58);
+  --topbar-glass: rgba(9, 10, 13, 0.88);
+  --modal-scrim: rgba(0, 0, 0, 0.65);
 
-  --blue: #7fa9ff;
-  --blue-soft: rgba(16, 98, 254, 0.18);
-  --math-blue: #7cb6f2;
-  --math-soft: rgba(46, 128, 217, 0.16);
-  --green: #4ed08a;
-  --green-dot: #2ab673;
-  --green-soft: rgba(15, 157, 88, 0.16);
-  --red: #f87171;
-  --red-soft: rgba(228, 64, 44, 0.16);
-  --orange: #f59e0b;
-  --orange-soft: rgba(232, 130, 42, 0.16);
-  --purple: #a78bfa;
-  --purple-soft: rgba(110, 86, 207, 0.18);
+  --blue: #60a5fa;
+  --blue-soft: rgba(37, 99, 235, 0.16);
+  --math-blue: #60a5fa;
+  --math-soft: rgba(37, 99, 235, 0.13);
+  --green: #34d399;
+  --green-dot: #34d399;
+  --green-soft: rgba(52, 211, 153, 0.14);
+  --red: #fb7185;
+  --red-soft: rgba(251, 113, 133, 0.14);
+  --orange: #fbbf24;
+  --orange-soft: rgba(245, 158, 11, 0.15);
+  --purple: #818cf8;
+  --purple-soft: rgba(129, 140, 248, 0.16);
 
-  --card-rose: #241c1e;
-  --card-rose-border: #3d2c30;
-  --card-sage: #1c221b;
-  --card-sage-border: #2e3a2c;
-  --card-kraft: #23201b;
-  --card-kraft-border: #3b342a;
+  --card-rose: #18131a;
+  --card-rose-border: #35232c;
+  --card-sage: #111917;
+  --card-sage-border: #23372f;
+  --card-kraft: #191611;
+  --card-kraft-border: #362f23;
 
-  --code-bg: #0c0d0e;
-  --code-header: #151617;
-  --code-text: #f2f4f7;
-  --inline-code-bg: #242527;
-  --inline-code-text: #7fa9ff;
+  --code-bg: #07080a;
+  --code-header: #0e1015;
+  --code-text: #f3f4f6;
+  --inline-code-bg: #0e1015;
+  --inline-code-text: #60a5fa;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
-  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
-  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.65);
 }
 
 /* Strictly NO Italics anywhere */
@@ -146,6 +147,16 @@ body {
   background-color: var(--bg);
   color: var(--fg1);
   transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+[data-theme="dark"] body {
+  background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(22, 36, 86, 0.22), transparent 70%);
+  background-repeat: no-repeat;
+}
+
+::selection {
+  background: #2563eb;
+  color: #ffffff;
 }
 
 a {
@@ -526,11 +537,11 @@ img {
   color: var(--fg2);
 }
 
-/* Checkpoint widget inside dark card (fanout.sh hero corner widget) */
+/* Checkpoint widget inside dark card */
 .checkpoint-widget {
-  background: #151617;
-  color: #f2f4f7;
-  border: 1px solid #2a2b2e;
+  background: #0e1015;
+  color: #f3f4f6;
+  border: 1px solid #1c2027;
   border-radius: var(--r-lg);
   padding: 1rem;
   display: flex;
@@ -549,7 +560,7 @@ img {
   height: 14px;
   flex: 1;
   border-radius: 2px;
-  background: #2a2b2e;
+  background: #2c333f;
 }
 
 .cp-bar.done {
@@ -1252,8 +1263,8 @@ details.module-panel {
 
 /* Inline Code & Code Blocks */
 code {
-  font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-family: var(--font-code);
+  font-size: 0.86em;
   font-weight: 700;
   background: var(--inline-code-bg);
   color: var(--inline-code-text);
@@ -1276,18 +1287,18 @@ code {
   align-items: center;
   padding: 0.48rem 0.85rem;
   background: var(--code-header);
-  color: #a9b0ba;
+  color: #9ca3af;
   font-family: var(--font-mono);
   font-size: 0.74rem;
   font-weight: 700;
-  border-bottom: 1px solid #2a2b2e;
+  border-bottom: 1px solid #1c2027;
 }
 
 .copy-btn {
   font-family: var(--font-mono);
-  background: #242527;
-  color: #f2f4f7;
-  border: 1px solid #36373b;
+  background: #1a1e26;
+  color: #f3f4f6;
+  border: 1px solid #2c333f;
   border-radius: 4px;
   padding: 0.18rem 0.55rem;
   font-size: 0.72rem;
@@ -1296,16 +1307,16 @@ code {
 }
 
 .copy-btn:hover {
-  background: #36373b;
+  background: #2c333f;
 }
 
 .code-block pre {
   margin: 0;
   padding: 0.95rem 1rem;
   overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.58;
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  line-height: 1.62;
   color: var(--code-text);
 }
 
