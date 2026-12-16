@@ -3,38 +3,8 @@
    ========================================================= */
 
 (function () {
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem("studyhub-theme");
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    const btn = document.getElementById("theme-toggle");
-    if (btn) {
-      const sun =
-        '<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>';
-      const moon =
-        '<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z"/></svg>';
-      btn.innerHTML = theme === "dark" ? sun + "<span>Light</span>" : moon + "<span>Dark</span>";
-      btn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
-    }
-  }
-
-  applyTheme(savedTheme || "dark");
-
   document.addEventListener("DOMContentLoaded", function () {
-    // 1. Theme toggle
-    const themeBtn = document.getElementById("theme-toggle");
-    if (themeBtn) {
-      applyTheme(root.getAttribute("data-theme"));
-      themeBtn.addEventListener("click", function () {
-        const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        localStorage.setItem("studyhub-theme", next);
-        applyTheme(next);
-      });
-    }
-
-    // 2. Back-to-Top button
+    // 1. Back-to-Top button
     const backTopBtn = document.getElementById("back-to-top");
     function updateScrollUI() {
       const scrollTop = window.scrollY || document.documentElement.scrollTop;
