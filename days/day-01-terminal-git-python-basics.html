@@ -493,22 +493,53 @@ print(f"Welcome, {name}! Have fun learning {topic}.")</code></pre>
           Build 2 Scripts From Scratch
         </h2>
         <p>
-          Try writing both scripts yourself inside empty files in <code>projects/day-01/</code> first—then expand the starter solutions below to compare your approach.
+          Create both files from scratch in your own editor and test them in the terminal. Read the requirements and expected output first—only open the reference solution if you get stuck or want to compare.
         </p>
 
-        <details class="sleek-drawer">
-          <summary>
-            <span>Script 1: Name &amp; Bio Formatter (bio_formatter.py)</span>
-            <span class="drawer-pill">STARTER CODE</span>
-          </summary>
-          <div class="drawer-body">
-            <p>Cleans full name, role, city, and bio with <code>.strip()</code> and <code>.title()</code>, builds a lowercase <code>@handle</code>, and counts words with <code>.split()</code>.</p>
-            <div class="code-block" style="margin-bottom:0;">
-              <div class="code-header">
-                <span>projects/day-01/bio_formatter.py</span>
-                <button class="copy-btn" type="button">Copy</button>
-              </div>
-              <pre><code>print("=== Name &amp; Bio Formatter ===")
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Lab 01: Name &amp; Bio Formatter</h3>
+            <span class="meta-chip">bio_formatter.py</span>
+          </div>
+          <p>Build a script that cleans messy user profile input and prints a neat summary card.</p>
+          <ul>
+            <li><strong>Ask 4 inputs:</strong> full name, what they are learning/doing, city, and a short one-line bio.</li>
+            <li><strong>Clean text:</strong> remove extra outer spaces with <code>.strip()</code> and fix capitalization with <code>.title()</code> on name, role, and city.</li>
+            <li><strong>Extract details:</strong> split the cleaned name with <code>.split()</code> to grab the first name, build a lowercase handle like <code>@alice_smith</code>, and count how many words are in the bio.</li>
+            <li><strong>Display:</strong> print the formatted profile card using f-strings.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Example Run · Expected Output</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>Enter your full name:   aLiCe   sMiTh
+What are you learning or doing (e.g. python beginner):  python beginner
+Enter your city:  pune
+Write a short one-line bio:  Learning Python and AI every day!
+
+----------------------------------------
+Name       : Alice  Smith
+First Name : Alice
+Handle     : @alice_smith
+Role       : Python Beginner
+Location   : Pune
+Bio        : Learning Python and AI every day!
+Bio Words  : 6
+----------------------------------------</code></pre>
+          </div>
+          <details class="sleek-drawer">
+            <summary>
+              <span>Reveal Reference Solution (Try Coding First!)</span>
+              <span class="drawer-pill">SOLUTION</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>projects/day-01/bio_formatter.py</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre><code>print("=== Name &amp; Bio Formatter ===")
 
 raw_name = input("Enter your full name: ")
 raw_role = input("What are you learning or doing (e.g. python beginner): ")
@@ -534,23 +565,49 @@ print(f"Location   : {clean_city}")
 print(f"Bio        : {clean_bio}")
 print(f"Bio Words  : {bio_word_count}")
 print("-" * 40)</code></pre>
-            </div>
-          </div>
-        </details>
-
-        <details class="sleek-drawer">
-          <summary>
-            <span>Script 2: CLI Greeting Generator (greeting_generator.py)</span>
-            <span class="drawer-pill">STARTER CODE</span>
-          </summary>
-          <div class="drawer-body">
-            <p>Normalizes name and time of day (<code>.lower()</code>) and outputs a personalized CLI study banner.</p>
-            <div class="code-block" style="margin-bottom:0;">
-              <div class="code-header">
-                <span>projects/day-01/greeting_generator.py</span>
-                <button class="copy-btn" type="button">Copy</button>
               </div>
-              <pre><code>print("=== CLI Greeting Generator ===")
+            </div>
+          </details>
+        </article>
+
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Lab 02: CLI Greeting Generator</h3>
+            <span class="meta-chip">greeting_generator.py</span>
+          </div>
+          <p>Build a friendly CLI welcome banner that adapts to the time of day even if the user types uppercase or extra spaces.</p>
+          <ul>
+            <li><strong>Ask 3 inputs:</strong> user's name, time of day (<code>morning</code> / <code>afternoon</code> / <code>evening</code>), and one thing they are studying today.</li>
+            <li><strong>Normalize input:</strong> clean outer spaces with <code>.strip()</code>, title-case the name with <code>.title()</code> (and grab the first name via <code>.split()</code>), and lowercase the time of day with <code>.lower()</code> so <code>"  MORNING  "</code> still matches.</li>
+            <li><strong>Display:</strong> print a personalized greeting banner using f-strings (fall back to <code>"Hello"</code> if the time of day is unrecognized).</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Example Run · Expected Output</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>What is your name?   rohan verma
+Time of day (morning / afternoon / evening):   MORNING
+What is one thing you are studying today?   Git and Python strings
+
+============================================
+Good morning, Rohan!
+Today's focus : Git and Python strings
+Quick tip     : Keep going, Rohan Verma — small steps daily!
+============================================</code></pre>
+          </div>
+          <details class="sleek-drawer">
+            <summary>
+              <span>Reveal Reference Solution (Try Coding First!)</span>
+              <span class="drawer-pill">SOLUTION</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>projects/day-01/greeting_generator.py</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre><code>print("=== CLI Greeting Generator ===")
 
 name_input = input("What is your name? ")
 period_input = input("Time of day (morning / afternoon / evening): ")
@@ -575,9 +632,10 @@ print(f"{greeting}, {first_name}!")
 print(f"Today's focus : {clean_goal}")
 print(f"Quick tip     : Keep going, {clean_name} — small steps daily!")
 print("=" * 44)</code></pre>
+              </div>
             </div>
-          </div>
-        </details>
+          </details>
+        </article>
       </section>
 
       <!-- 07 Quiz Stepper & Checklist -->
