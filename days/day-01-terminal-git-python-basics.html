@@ -657,28 +657,22 @@ print("=" * 44)</code></pre>
           <li><input type="checkbox" id="d1-venv" /><label for="d1-venv">Create and activate <code>python -m venv .venv</code></label></li>
           <li><input type="checkbox" id="d1-cs50p" /><label for="d1-cs50p">Watch CS50P Lecture 0 &amp; review string methods</label></li>
           <li><input type="checkbox" id="d1-scripts" /><label for="d1-scripts">Build &amp; run <code>bio_formatter.py</code> and <code>greeting_generator.py</code></label></li>
-          <li><input type="checkbox" id="d1-push" /><label for="d1-push">Write Day 1 Study Note &amp; push to GitHub</label></li>
+          <li><input type="checkbox" id="d1-push" /><label for="d1-push">Review summary &amp; push Day 1 scripts to GitHub</label></li>
         </ul>
 
         <details class="sleek-drawer">
           <summary>
-            <span>Copy-Ready Markdown Study Note (Resources/Python &amp; Backend/)</span>
-            <span class="drawer-pill">MARKDOWN</span>
+            <span>Quick Revision Summary</span>
+            <span class="drawer-pill">RECAP</span>
           </summary>
           <div class="drawer-body">
-            <div class="code-block" style="margin:0;">
-              <div class="code-header">
-                <span>Day-01-Notes.md</span>
-                <button class="copy-btn" type="button">Copy</button>
-              </div>
-              <pre><code># Day 1 — Terminal, Git, venv &amp; Python String Basics
-
-- **Terminal**: `pwd`, `ls`/`dir`, `cd`, `mkdir`
-- **Git Flow**: `git init` -&gt; `git add .` -&gt; `git commit -m "..."` -&gt; `git push`
-- **`.gitignore`**: Exclude `.venv/`, `__pycache__/`, `.env`
-- **`python -m venv .venv`**: Isolated packages per project
-- **Strings**: `input()` returns `str`; chain `.strip()`, `.lower()`, `.title()`, `.split()`; format with `f"..."`</code></pre>
-            </div>
+            <ul style="margin-bottom:0;">
+              <li><strong>Terminal:</strong> Use <code>pwd</code>, <code>ls</code>/<code>dir</code>, <code>cd</code>, and <code>mkdir</code> to confirm where you are before running scripts.</li>
+              <li><strong>Git &amp; GitHub:</strong> Run <code>git init</code> once, then repeat <code>git add .</code> -&gt; <code>git commit -m "..."</code> -&gt; <code>git push</code>.</li>
+              <li><strong><code>.gitignore</code>:</strong> Add <code>.venv/</code>, <code>__pycache__/</code>, and <code>.env</code> before staging so heavy or secret files stay local.</li>
+              <li><strong>Virtual Environments:</strong> Run <code>python -m venv .venv</code> and activate it so every project has its own clean packages.</li>
+              <li><strong>I/O &amp; Strings:</strong> <code>input()</code> always returns <code>str</code>; chain <code>.strip()</code>, <code>.lower()</code>, <code>.title()</code>, and <code>.split()</code>, and format cleanly with f-strings.</li>
+            </ul>
           </div>
         </details>
       </section>
