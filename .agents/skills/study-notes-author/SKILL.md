@@ -48,7 +48,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
 ## Step 4: Build the Day HTML Page & Starter Scripts
 
 1. Create `days/day-XX-<slug>.html` using the sleek structure of `days/day-02-numbers-arithmetic-rounding.html`:
-   - Proper `<meta name="theme-color" content="#090a0d" />`, `<title>Day X: Topic — Python &amp; AI/ML Study Notes</title>`, `logo-mark.svg` + `logo-mark.png` icons, inline adaptive `<svg class="brand-logo">` (`//`) in `.brand`, `Courier Prime` (400, 700) + `JetBrains Mono` (400, 500, 600, 700) fonts, `assets/css/style.css`, and `assets/js/main.js`.
+   - Proper `<meta name="theme-color" content="#f8fafc" />`, `<title>Day X: Topic — Python &amp; AI/ML Study Notes</title>`, `logo-mark.svg` + `logo-mark.png` icons, inline adaptive `<svg class="brand-logo">` (`//`) in `.brand`, `Courier Prime` (400, 700) + `JetBrains Mono` (400, 500, 600, 700) fonts, `assets/css/style.css`, and `assets/js/main.js`.
    - `#back-to-top` button and `256px` left sidebar (`DAY XX // OUTLINE`, live `CHECKPOINT` with `data-cp-scope="dayX"`, collapsible `side-track-details`) + mobile pill nav.
    - Clean, uncrowded learning flow (do NOT dump a huge source table at the top of the page!):
      - Start directly with Concept `01` so the learner enters the material without feeling overwhelmed
