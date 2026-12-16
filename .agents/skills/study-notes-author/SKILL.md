@@ -47,7 +47,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
 ## Step 4: Build the Day HTML Page & Starter Scripts
 
 1. Create `days/day-XX-<slug>.html` using the sleek structure of `days/day-02-numbers-arithmetic-rounding.html`:
-   - `Courier Prime` (weights `400`, `700` only) + `assets/css/style.css` + `assets/js/main.js`.
+   - Proper `<title>Day X: Topic — Python &amp; AI/ML Study Notes</title>` + `<link rel="icon" type="image/svg+xml" href="../assets/images/logo-mark.svg" />` + `Courier Prime` (weights `400`, `700` only) + `assets/css/style.css` + `assets/js/main.js`.
    - `#back-to-top` button and `256px` left sidebar (`DAY XX // OUTLINE`, live `CHECKPOINT` with `data-cp-scope="dayX"`, collapsible `side-track-details`) + mobile pill nav.
    - Clean progressive disclosure so pages stay uncluttered and smooth to read:
      - `00` Tabbed Resource Hub (`.res-tabs` + `.res-compact-list`) filtering `Videos`, `Docs & Notes`, and `Practice`
