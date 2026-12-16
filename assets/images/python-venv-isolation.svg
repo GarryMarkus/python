@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 404" role="img" aria-labelledby="venv-title venv-desc">
+  <title id="venv-title">Python Virtual Environment Isolation Diagram</title>
+  <desc id="venv-desc">Comparison showing global Python package conflicts without venv versus clean isolated .venv folders per project.</desc>
+  <rect width="860" height="404" rx="10" fill="#f7f7f8" stroke="#e8e8ea" stroke-width="1.25"/>
+
+  <rect x="24" y="18" width="812" height="36" rx="6" fill="#ffffff" stroke="#dedee2" stroke-width="1"/>
+  <text x="430" y="40" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#272727">FIG 03 // VIRTUAL ENVIRONMENTS: WHY python -m venv .venv MATTERS</text>
+
+  <!-- Left Card -->
+  <rect x="24" y="70" width="394" height="272" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
+  <rect x="40" y="84" width="224" height="24" rx="4" fill="#fdecea"/>
+  <text x="152" y="100" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" font-weight="700" fill="#e4402c">WITHOUT VENV // SHARED GLOBAL</text>
+
+  <rect x="40" y="122" width="362" height="202" rx="8" fill="#fafafa" stroke="#e8e8ea" stroke-width="1.25" stroke-dasharray="5 4"/>
+  <text x="221" y="148" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12.5" font-weight="700" fill="#6d6d6d">ONE SHARED PYTHON FOLDER</text>
+
+  <rect x="60" y="166" width="144" height="72" rx="6" fill="#ffffff" stroke="#dedee2"/>
+  <text x="132" y="194" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">Project A</text>
+  <text x="132" y="218" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12" fill="#6d6d6d">needs lib v1</text>
+
+  <rect x="238" y="166" width="144" height="72" rx="6" fill="#ffffff" stroke="#dedee2"/>
+  <text x="310" y="194" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">Project B</text>
+  <text x="310" y="218" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12" fill="#6d6d6d">needs lib v2</text>
+
+  <rect x="60" y="256" width="322" height="46" rx="6" fill="#e4402c"/>
+  <text x="221" y="284" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#ffffff">VERSION CLASH: A BREAKS B</text>
+
+  <!-- Right Card -->
+  <rect x="442" y="70" width="394" height="272" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
+  <rect x="458" y="84" width="224" height="24" rx="4" fill="#e9f7ef"/>
+  <text x="570" y="100" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" font-weight="700" fill="#0f9d58">WITH .VENV // ISOLATED BOXES</text>
+
+  <rect x="462" y="124" width="166" height="168" rx="8" fill="#e9f7ef" stroke="#c3e6d1" stroke-width="1.25"/>
+  <text x="545" y="152" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">Project A</text>
+  <rect x="480" y="168" width="130" height="40" rx="6" fill="#0f9d58"/>
+  <text x="545" y="193" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#ffffff">.venv/</text>
+  <rect x="480" y="220" width="130" height="48" rx="6" fill="#ffffff" stroke="#c3e6d1"/>
+  <text x="545" y="249" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12.5" font-weight="700" fill="#1d1d1d">lib v1.0</text>
+
+  <rect x="650" y="124" width="166" height="168" rx="8" fill="#e4ecfd" stroke="#c5d7fb" stroke-width="1.25"/>
+  <text x="733" y="152" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">Project B</text>
+  <rect x="668" y="168" width="130" height="40" rx="6" fill="#1062fe"/>
+  <text x="733" y="193" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#ffffff">.venv/</text>
+  <rect x="668" y="220" width="130" height="48" rx="6" fill="#ffffff" stroke="#c5d7fb"/>
+  <text x="733" y="249" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12.5" font-weight="700" fill="#1d1d1d">lib v2.0</text>
+
+  <text x="639" y="320" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="12.5" font-weight="700" fill="#0f9d58">Zero conflicts · Global Python stays clean</text>
+
+  <!-- Footer -->
+  <rect x="130" y="356" width="600" height="32" rx="6" fill="#151617"/>
+  <text x="430" y="377" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12.5" font-weight="700" fill="#f2f4f7">python -m venv .venv  --&gt;  creates a private Python folder</text>
+</svg>
