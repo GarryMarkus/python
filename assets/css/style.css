@@ -352,32 +352,43 @@ img {
   padding: 0.85rem 1rem 0.95rem;
 }
 
-.hero-contour-bl,
-.hero-contour-tr {
+.hero-pixel {
   position: absolute;
   height: auto;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.45;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0.48;
   transition: opacity 0.2s ease, width 0.2s ease;
 }
 
-.hero-contour-bl {
+.hero-pixel-bl {
   left: 0;
   bottom: 0;
-  width: clamp(135px, 24vw, 360px);
+  width: clamp(120px, 23vw, 330px);
 }
 
-.hero-contour-tr {
-  top: 0;
+.hero-pixel-br {
   right: 0;
-  width: clamp(130px, 22vw, 340px);
+  bottom: 0;
+  width: clamp(120px, 23vw, 330px);
+}
+
+.hero-pixel-cloud {
+  display: none;
 }
 
 @media (min-width: 768px) {
-  .hero-contour-bl,
-  .hero-contour-tr {
-    opacity: 0.9;
+  .hero-pixel {
+    opacity: 0.92;
+  }
+
+  .hero-pixel-cloud {
+    display: block;
+    top: 10px;
+    right: clamp(12px, 3vw, 44px);
+    width: clamp(92px, 11.5vw, 170px);
   }
 }
 
