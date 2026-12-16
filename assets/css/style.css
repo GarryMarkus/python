@@ -877,9 +877,21 @@ img {
 
 .lesson-row-left {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   gap: 0.75rem;
   flex-wrap: wrap;
+  flex: 1;
+  min-width: 0;
+}
+
+@media (min-width: 560px) {
+  .lesson-row-left {
+    flex-wrap: nowrap;
+  }
+}
+
+.lesson-row-left > div {
+  min-width: 0;
 }
 
 .lesson-day-code {
@@ -1818,8 +1830,20 @@ summary {
 .res-row-left {
   display: flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.75rem;
+  flex: 1;
   min-width: 0;
+}
+
+.res-row-left > div {
+  min-width: 0;
+}
+
+.res-row-left .badge {
+  align-self: center;
+  flex-shrink: 0;
+  min-width: 68px;
+  text-align: center;
 }
 
 .res-row-title {
@@ -1827,11 +1851,13 @@ summary {
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--fg1);
+  overflow-wrap: anywhere;
 }
 
 .res-row-meta {
   font-size: 0.78rem;
   color: var(--fg2);
+  overflow-wrap: anywhere;
 }
 
 /* --- Sleek Progressive Disclosure Drawers --- */
