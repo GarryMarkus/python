@@ -299,8 +299,8 @@ print(type(people), type(bill))     # &lt;class 'int'&gt; &lt;class 'float'&gt;<
         </ul>
 
         <figure class="figure-card">
-          <img src="../assets/images/python-rounding-guide.svg" alt="Comparison of int(), round(), and f-string :.2f" />
-          <figcaption>FIG 03 // int() chops decimals, round() rounds mathematically, and :.2f locks 2 digits for display.</figcaption>
+          <img src="../assets/images/ref-float-range-precision-bits.png" alt="Floating-point bit layout showing sign, range, and precision bits across FP32, FP16, BF16, and TF32" />
+          <figcaption>FIG 03 // Floats store numbers using fixed sign, range, and precision bits—explaining tiny decimal rounding limits and why round() or :.2f locks clean display digits.</figcaption>
         </figure>
 
         <div class="code-block">
