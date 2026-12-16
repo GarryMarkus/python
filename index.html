@@ -50,10 +50,6 @@
 
   <main class="hub-container">
     <section class="hub-hero">
-      <div class="hero-badge-row">
-        <span class="live-pill">LIVE</span>
-        <span>Python, DSA, SQL &amp; AI Engineering</span>
-      </div>
       <h1>Everything a Python &amp; AI/ML beginner needs. <span class="mapped-word">Mapped.</span></h1>
       <p>
         Structured visual study notes — pairing diagrams, deep mental models, curated lectures, and hands-on Python scripts.
@@ -70,20 +66,34 @@
       </div>
     </section>
 
-    <!-- Visual Daily Study Loop + Live Checkpoint -->
-    <section class="floating-strip" aria-label="Study Highlights">
-      <article class="mini-float-card span-2-desktop">
+    <!-- Streamlined Horizontal Study Loop + Light Checkpoint Bar -->
+    <section class="hub-utility-bar" aria-label="Study Workflow and Checkpoint">
+      <div class="utility-flow">
         <div class="mini-label">HOW EACH DAY WORKS</div>
-        <img src="assets/images/study-flow-banner.svg" alt="4-step study flow: Visual Notes, Videos and Books, Build Scripts, Quiz and Push" style="border-radius:6px;" />
-      </article>
+        <div class="flow-steps-inline">
+          <div class="flow-step-chip">
+            <span class="flow-step-num">01 · READ</span>
+            <span class="flow-step-name">Visual Notes</span>
+          </div>
+          <div class="flow-step-chip">
+            <span class="flow-step-num">02 · WATCH</span>
+            <span class="flow-step-name">Videos &amp; Docs</span>
+          </div>
+          <div class="flow-step-chip">
+            <span class="flow-step-num">03 · CODE</span>
+            <span class="flow-step-name">Build Scripts</span>
+          </div>
+          <div class="flow-step-chip">
+            <span class="flow-step-num">04 · VERIFY</span>
+            <span class="flow-step-name">Quiz &amp; Push</span>
+          </div>
+        </div>
+      </div>
 
       <article class="checkpoint-widget" data-cp-scope="day4">
-        <div>
-          <div class="mini-label" style="color:#a9b0ba;">DAY 04 CHECKPOINT</div>
-          <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.9rem;font-weight:700;">
-            <span>Today's Progress</span>
-            <span data-cp-count>0 / 5 done</span>
-          </div>
+        <div class="cp-head-row">
+          <span class="mini-label">DAY 04 CHECKPOINT</span>
+          <span class="cp-count-text" data-cp-count>0 / 5 done</span>
         </div>
         <div class="checkpoint-bars">
           <span class="cp-bar"></span>
@@ -92,7 +102,7 @@
           <span class="cp-bar"></span>
           <span class="cp-bar"></span>
         </div>
-        <a href="days/day-04-scope-docstrings-typing-pep8.html#practice" style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:#60a5fa;">Open checklist -&gt;</a>
+        <a class="cp-link" href="days/day-04-scope-docstrings-typing-pep8.html#practice">Open checklist -&gt;</a>
       </article>
     </section>
 
@@ -310,7 +320,8 @@
     </div>
 
     <footer class="footer">
-      Python &amp; AI/ML Study Hub · <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GarryMarkus/python-and-AIML-learning</a>
+      <span>Python &amp; AI/ML Study Hub · <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GarryMarkus/python-and-AIML-learning</a></span>
+      <span class="footer-status"><span class="status-dot"></span>Track 01 · Day 04 live</span>
     </footer>
   </main>
 
@@ -318,11 +329,6 @@
     <svg class="ico" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
     <span>Top</span>
   </button>
-
-  <div class="status-pill">
-    <span class="status-dot"></span>
-    <span>Track 01 · Day 04 live</span>
-  </div>
 
   <!-- Cmd + K Command Palette -->
   <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
