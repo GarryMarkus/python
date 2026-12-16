@@ -48,42 +48,47 @@
     </div>
   </header>
 
-  <main class="hub-container">
-    <section class="hub-hero">
-      <svg class="hero-contours" viewBox="0 0 1120 224" fill="none" aria-hidden="true">
-        <!-- Bottom-Left Topographic / Loss Contour Lines (outer gutter only) -->
+  <main>
+    <section class="hero-stage">
+      <svg class="hero-contour-bl" viewBox="0 0 280 180" fill="none" aria-hidden="true">
         <g stroke="#d4d4d0" stroke-width="1.1">
-          <path d="M -10 92 C 58 96, 126 118, 174 156 C 208 182, 224 206, 232 232" opacity="0.55"/>
-          <path d="M -10 114 C 46 118, 102 136, 144 166 C 174 188, 190 208, 198 232" opacity="0.62"/>
-          <path d="M -10 138 C 36 142, 82 156, 114 180 C 138 198, 152 214, 158 232" opacity="0.68"/>
-          <path d="M 8 194 C 24 166, 68 164, 96 184 C 118 200, 114 226, 78 230 C 44 234, 4 216, 8 194 Z" stroke-dasharray="3 3" opacity="0.72"/>
-          <circle cx="64" cy="196" r="2.2" fill="#9f9f98" stroke="none" opacity="0.65"/>
-        </g>
-
-        <!-- Top-Right Topographic Ridge Lines (outer gutter only) -->
-        <g stroke="#d4d4d0" stroke-width="1.1">
-          <path d="M 896 -8 C 912 34, 942 74, 992 104 C 1036 130, 1084 142, 1130 144" opacity="0.55"/>
-          <path d="M 932 -8 C 946 28, 972 60, 1016 84 C 1054 104, 1094 114, 1130 116" opacity="0.62"/>
-          <path d="M 968 -8 C 980 22, 1002 48, 1040 66 C 1072 82, 1102 88, 1130 90" opacity="0.68"/>
-          <path d="M 1008 -6 C 1022 18, 1044 36, 1076 46 C 1098 52, 1114 54, 1128 52" opacity="0.75"/>
-          <path d="M 1068 24 h 8 M 1072 20 v 8" stroke="#9f9f98" stroke-width="1.1" opacity="0.65"/>
+          <path d="M -8 24 C 68 30, 144 58, 198 104 C 234 134, 252 162, 260 188" opacity="0.58"/>
+          <path d="M -8 52 C 56 58, 120 82, 166 118 C 200 144, 218 168, 226 188" opacity="0.64"/>
+          <path d="M -8 82 C 44 86, 98 106, 136 134 C 164 156, 180 174, 188 188" opacity="0.72"/>
+          <path d="M 12 142 C 28 112, 78 110, 110 132 C 134 148, 130 176, 90 182 C 52 186, 6 168, 12 142 Z" stroke-dasharray="3 3" opacity="0.76"/>
+          <circle cx="72" cy="146" r="2.3" fill="#9f9f98" stroke="none" opacity="0.65"/>
         </g>
       </svg>
-      <h1>Everything a Python &amp; AI/ML beginner needs. <span class="mapped-word">Mapped.</span></h1>
-      <p>
-        Structured visual study notes — pairing diagrams, deep mental models, curated lectures, and hands-on Python scripts.
-      </p>
-      <div class="hero-cta-row">
-        <a class="btn-primary-dark" href="days/day-04-scope-docstrings-typing-pep8.html">
-          <span>Continue Day 04</span>
-          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
-        </a>
-        <a class="btn-secondary" href="#curriculum">
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
-          <span>Browse Curriculum</span>
-        </a>
+
+      <svg class="hero-contour-tr" viewBox="0 0 280 180" fill="none" aria-hidden="true">
+        <g stroke="#d4d4d0" stroke-width="1.1">
+          <path d="M 18 -8 C 36 40, 72 86, 128 120 C 178 150, 232 164, 288 166" opacity="0.58"/>
+          <path d="M 56 -8 C 72 34, 102 72, 152 100 C 196 124, 240 134, 288 136" opacity="0.64"/>
+          <path d="M 96 -8 C 110 26, 136 56, 180 78 C 216 96, 250 104, 288 106" opacity="0.72"/>
+          <path d="M 142 -6 C 158 20, 184 40, 220 52 C 246 60, 268 62, 286 58" opacity="0.78"/>
+          <path d="M 218 28 h 8 M 222 24 v 8" stroke="#9f9f98" stroke-width="1.1" opacity="0.68"/>
+        </g>
+      </svg>
+
+      <div class="hub-hero">
+        <h1>Everything a Python &amp; AI/ML beginner needs. <span class="mapped-word">Mapped.</span></h1>
+        <p>
+          Structured visual study notes — pairing diagrams, deep mental models, curated lectures, and hands-on Python scripts.
+        </p>
+        <div class="hero-cta-row">
+          <a class="btn-primary-dark" href="days/day-04-scope-docstrings-typing-pep8.html">
+            <span>Continue Day 04</span>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </a>
+          <a class="btn-secondary" href="#curriculum">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <span>Browse Curriculum</span>
+          </a>
+        </div>
       </div>
     </section>
+
+    <div class="hub-container">
 
     <!-- Streamlined Horizontal Study Loop + Light Checkpoint Bar -->
     <section class="hub-utility-bar" aria-label="Study Workflow and Checkpoint">
@@ -342,6 +347,7 @@
       <span>Python &amp; AI/ML Study Hub · <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GarryMarkus/python-and-AIML-learning</a></span>
       <span class="footer-status"><span class="status-dot"></span>Track 01 · Day 04 live</span>
     </footer>
+    </div>
   </main>
 
   <button id="back-to-top" class="back-top-btn" type="button" aria-label="Back to top">
