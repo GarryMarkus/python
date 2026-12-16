@@ -1,0 +1,623 @@
+# Local Books Catalog (`resources/`)
+
+Auto-generated index of local textbooks in `resources/`. Use `scripts/search_books.py` to pull exact page excerpts before authoring notes.
+
+## A Common-Sense Guide to Data Structures and Algorithms in Python, Volume 1 Level Up Your Core Programming Skills (Jay Wengrow).pdf
+- **Pages**: 806
+- **Top-Level Chapters / Sections**:
+  - p.17: Preface
+    - p.19: Who Is This Book For?
+    - p.20: The Python Edition
+    - p.21: A Note About the Code
+    - p.23: What’s in This Book?
+    - p.26: How to Read This Book
+    - p.28: Online Resources
+    - p.29: Connecting
+  - p.30: Acknowledgments
+  - p.33: 1. Why Data Structures Matter
+    - p.35: Data Structures
+    - p.37: The Array: The Foundational Data Structure
+    - p.40: Measuring Speed
+    - p.42: Reading
+    - p.48: Searching
+    - p.52: Insertion
+    - p.56: Deletion
+    - p.58: Sets: How a Single Rule Can Affect Efficiency
+    - p.64: Wrapping Up
+    - p.65: Exercises
+  - p.66: 2. Why Algorithms Matter
+    - p.68: Ordered Arrays
+    - p.72: Searching an Ordered Array
+    - p.75: Binary Search
+    - p.82: Binary Search vs. Linear Search
+    - p.87: Wrapping Up
+    - p.88: Exercises
+  - p.89: 3. O Yes! Big O Notation
+    - p.91: Big O: How Many Steps Relative to N Elements?
+    - p.94: The Soul of Big O
+    - p.99: An Algorithm of the Third Kind
+    - p.101: Logarithms
+    - p.103: O(log N) Explained
+    - p.105: Practical Examples
+    - p.108: Wrapping Up
+    - p.109: Exercises
+  - p.112: 4. Speeding Up Your Code with Big O
+    - p.113: Bubble Sort
+    - p.115: Bubble Sort in Action
+    - p.122: The Efficiency of Bubble Sort
+    - p.126: A Quadratic Problem
+    - p.129: A Linear Solution
+    - p.133: Wrapping Up
+    - p.134: Exercises
+  - p.136: 5. Optimizing Code With and Without Big O
+    - p.137: Selection Sort
+    - p.139: Selection Sort in Action
+    - p.148: The Efficiency of Selection Sort
+    - p.150: Ignoring Constants
+    - p.152: Big O Categories
+    - p.158: Wrapping Up
+    - p.159: Exercises
+  - p.161: 6. Optimizing for Optimistic Scenarios
+    - p.162: Insertion Sort
+    - p.164: Insertion Sort in Action
+    - p.172: The Efficiency of Insertion Sort
+    - p.176: The Average Case
+    - p.180: A Practical Example
+    - p.184: Wrapping Up
+    - p.185: Exercises
+  - p.187: 7. Big O in Everyday Code
+    - p.189: Mean Average of Even Numbers
+    - p.191: Word Builder
+    - p.194: Array Sample
+    - p.195: Average Celsius Reading
+    - p.197: Clothing Labels
+    - p.199: Count the Ones
+    - p.201: Palindrome Checker
+    - p.203: Get All the Products
+    - p.208: Password Cracker
+    - p.212: Wrapping Up
+    - p.213: Exercises
+  - p.218: 8. Blazing Fast Lookup with Hash Tables
+    - p.220: Hash Tables
+    - p.222: Hashing with Hash Functions
+    - p.225: Building a Thesaurus for Fun and Profit, but Mainly Profit
+    - p.228: Hash Table Lookups
+    - p.231: Dealing with Collisions
+    - p.236: Making an Efficient Hash Table
+    - p.240: Hash Tables for Organization
+    - p.243: Hash Tables for Speed
+    - p.251: Wrapping Up
+    - p.252: Exercises
+  - p.254: 9. Crafting Elegant Code with Stacks and Queues
+    - p.256: Stacks
+    - p.260: Abstract Data Types
+    - p.263: Stacks in Action
+    - p.271: The Importance of Constrained Data Structures
+    - p.273: Queues
+    - p.276: Queues in Action
+    - p.278: Wrapping Up
+    - p.279: Exercises
+  - p.280: 10. Recursively Recurse with Recursion
+    - p.281: Recurse Instead of Loop
+    - p.283: The Base Case
+    - p.285: Reading Recursive Code
+    - p.289: Recursion in the Eyes of the Computer
+    - p.294: Filesystem Traversal
+    - p.298: Wrapping Up
+    - p.299: Exercises
+  - p.301: 11. Learning to Write in Recursive
+    - p.302: Recursive Category: Repeatedly Execute
+    - p.308: Recursive Category: Calculations
+    - p.312: Top-Down Recursion: A New Way of Thinking
+    - p.321: The Staircase Problem
+    - p.328: Anagram Generation
+    - p.334: Wrapping Up
+    - p.335: Exercises
+  - p.338: 12. Dynamic Programming
+    - p.339: Unnecessary Recursive Calls
+    - p.345: The Little Fix for Big O
+    - p.346: The Efficiency of Recursion
+    - p.348: Overlapping Subproblems
+    - p.351: Dynamic Programming Through Memoization
+    - p.357: Dynamic Programming Through Going Bottom-Up
+    - p.360: Wrapping Up
+    - p.361: Exercises
+  - p.363: 13. Recursive Algorithms for Speed
+    - p.365: Partitioning
+    - p.373: Quicksort
+    - p.382: The Efficiency of Quicksort
+    - p.390: Quicksort in the Worst-Case Scenario
+    - p.394: Quickselect
+    - p.399: Sorting as a Key to Other Algorithms
+    - p.402: Wrapping Up
+    - p.403: Exercises
+  - p.405: 14. Node-Based Data Structures
+    - p.406: Linked Lists
+    - p.409: Implementing a Linked List
+    - p.412: Reading
+    - p.415: Searching
+    - p.417: Insertion
+    - p.423: Deletion
+    - p.427: Efficiency of Linked List Operations
+    - p.428: Linked Lists in Action
+    - p.430: Doubly Linked Lists
+    - p.434: Queues as Doubly Linked Lists
+    - p.437: Wrapping Up
+    - p.438: Exercises
+  - p.440: 15. Speeding Up All the Things with Binary Search Trees
+    - p.442: Trees
+    - p.445: Binary Search Trees
+    - p.448: Searching
+    - p.456: Insertion
+    - p.462: Deletion
+    - p.477: Binary Search Trees in Action
+    - p.479: Binary Search Tree Traversal
+    - p.485: Wrapping Up
+    - p.486: Exercises
+  - p.488: 16. Keeping Your Priorities Straight with Heaps
+    - p.489: Priority Queues
+    - p.492: Heaps
+    - p.497: Heap Properties
+    - p.499: Heap Insertion
+    - p.502: Looking for the Last Node
+    - p.504: Heap Deletion
+    - p.510: Heaps vs. Ordered Arrays
+    - p.512: The Problem of the Last Node…Again
+    - p.516: Arrays as Heaps
+    - p.526: Heaps as Priority Queues
+    - p.527: Wrapping Up
+    - p.528: Exercises
+  - p.529: 17. It Doesn’t Hurt to Trie
+    - p.531: Tries
+    - p.534: Storing Words
+    - p.539: Trie Search
+    - p.545: The Efficiency of Trie Search
+    - p.547: Trie Insertion
+    - p.553: Building Autocomplete
+    - p.562: Completing Autocomplete
+    - p.564: Tries with Values: A Better Autocomplete
+    - p.566: Wrapping Up
+    - p.567: Exercises
+  - p.569: 18. Connecting Everything with Graphs
+    - p.571: Graphs
+    - p.575: Directed Graphs
+    - p.576: Object-Oriented Graph Implementation
+    - p.579: Graph Search
+    - p.583: Depth-First Search
+    - p.597: Breadth-First Search
+    - p.618: The Efficiency of Graph Search
+    - p.624: Weighted Graphs
+    - p.629: Dijkstra’s Algorithm
+    - p.655: Wrapping Up
+    - p.656: Exercises
+  - p.661: 19. Dealing with Space Constraints
+    - p.662: Big O of Space Complexity
+    - p.667: Trade-Offs Between Time and Space
+    - p.672: The Hidden Cost of Recursion
+    - p.676: Wrapping Up
+    - p.677: Exercises
+  - p.679: 20. Techniques for Code Optimization
+    - p.680: Prerequisite: Determine Your Current Big O
+    - p.681: Start Here: The Best-Imaginable Big O
+    - p.685: Magical Lookups
+    - p.695: Recognizing Patterns
+    - p.708: Greedy Algorithms
+    - p.726: Change the Data Structure
+    - p.735: Wrapping Up
+    - p.736: Parting Thoughts
+    - p.738: Exercises
+  - p.743: A1. Exercise Solutions
+    - p.744: Chapter 1
+    - p.746: Chapter 2
+    - p.748: Chapter 3
+    - p.749: Chapter 4
+    - p.751: Chapter 5
+    - p.752: Chapter 6
+    - p.754: Chapter 7
+    - p.756: Chapter 8
+    - p.759: Chapter 9
+    - p.761: Chapter 10
+    - p.763: Chapter 11
+    - p.767: Chapter 12
+    - p.769: Chapter 13
+    - p.772: Chapter 14
+    - p.777: Chapter 15
+    - p.779: Chapter 16
+    - p.781: Chapter 17
+    - p.783: Chapter 18
+    - p.787: Chapter 19
+    - p.789: Chapter 20
+
+## A Common-Sense Guide to Data Structures and Algorithms in Python, Volume 2 (Jay Wengrow).pdf
+- **Pages**: 493
+- **Top-Level Chapters / Sections**:
+  - p.1: Cover
+  - p.9: Table of Contents
+  - p.14: Acknowledgments
+  - p.16: Preface
+    - p.17: Who Is This Book For?
+    - p.18: What’s in This Book?
+    - p.19: How to Read This Book
+    - p.19: A Note About the Code
+    - p.20: Online Resources
+    - p.21: Connecting
+  - p.22: 1. Getting Things in Order with Mergesort
+    - p.22: Merging Arrays
+    - p.24: Merging in Action
+    - p.26: The Efficiency of Merging
+    - p.31: Mergesort
+    - p.32: Mergesort in Action
+    - p.39: The Efficiency of Mergesort
+    - p.44: Comparing Mergesort and Quicksort: Lessons Learned
+    - p.48: Wrapping Up
+    - p.49: Exercises
+  - p.51: 2. Benchmarking Code
+    - p.51: Benchmarking
+    - p.52: Using the timeit Module
+    - p.55: Benchmarking Gotchas
+    - p.59: Benchmarking Sorting Algorithms
+    - p.61: Mergesort vs. Insertion Sort
+    - p.66: Mergesort vs. Quicksort
+    - p.68: Using Python’s Built-In Sorting Algorithm
+    - p.68: Quicksorting a Sorted Array
+    - p.70: Wrapping Up
+    - p.70: Exercises
+  - p.74: 3. How Random Is That?
+    - p.74: Randomized Quicksort
+    - p.76: Randomized Algorithms
+    - p.77: Generating Random Numbers
+    - p.86: TRNGs vs. PRNGs
+    - p.87: The Fisher-Yates Shuffle
+    - p.88: The Fisher-Yates Shuffle in Action
+    - p.90: The Efficiency of the Fisher-Yates Shuffle
+    - p.91: Shuffling the Wrong Way
+    - p.93: Binary Search Tree Randomization
+    - p.94: Randomization for Distribution
+    - p.96: Load Balancing
+    - p.101: Wrapping Up
+    - p.101: Exercises
+  - p.103: 4. Cache Is King
+    - p.103: Caching
+    - p.106: Eviction Policies
+    - p.110: LRU Cache
+    - p.114: The LRU Cache Data Structure
+    - p.126: Fixing the LRU Worst-Case Scenario with Randomization
+    - p.130: The Memory Hierarchy
+    - p.134: Writing Cache-Friendly Code
+    - p.137: Spatial Locality
+    - p.138: Wrapping Up
+    - p.139: Exercises
+  - p.141: 5. The Great Balancing Act of Red-Black Trees
+    - p.141: Online Algorithms and Self-Balancing Trees
+    - p.144: Red-Black Trees
+    - p.148: The Red-Black Rules
+    - p.162: Red-Black Tree Insertion
+    - p.187: The Efficiency of Red-Black Trees
+    - p.187: Red-Black Tree Deletion
+    - p.188: Wrapping Up
+    - p.188: Exercises
+  - p.190: 6. Randomized Treaps: Haphazardly Achieving Equilibrium
+    - p.190: Treaps
+    - p.193: Treap Insertion
+    - p.196: Self-Balancing Treaps in Action
+    - p.198: The Power of Random Priorities
+    - p.203: Treap Deletion
+    - p.209: Wrapping Up
+    - p.210: Exercises
+  - p.211: 7. To B-Tree or Not to B-Tree: External-Memory Algorithms
+    - p.212: External Memory
+    - p.216: Count I/Os, Not Steps
+    - p.219: External Binary Search
+    - p.221: Optimizing External-Memory Algorithms
+    - p.226: Binary Search Trees in External Memory
+    - p.231: B-Trees
+    - p.237: Implementing B-Trees
+    - p.242: B-Tree Insertion
+    - p.256: B-Tree Deletion
+    - p.257: The Balance of B-Trees
+    - p.258: B-Trees as Database Indexes
+    - p.261: Wrapping Up
+    - p.261: Exercises
+  - p.263: 8. Wrangling Big Data with M/B-Way Mergesort
+    - p.263: External-Memory Sorting
+    - p.267: A First Attempt: Two-Way External Mergesort
+    - p.273: M = Main Memory Size
+    - p.273: A Second Attempt at External Mergesort
+    - p.280: Merging K Sorted Lists
+    - p.291: M/B-Way Mergesort
+    - p.299: Wrapping Up
+    - p.300: Exercises
+  - p.301: 9. Counting on Monte Carlo Algorithms
+    - p.301: Monte Carlo Algorithms
+    - p.304: Monte Carlo Algorithms vs. Las Vegas Algorithms
+    - p.305: Obtaining Averages Through Random Sampling
+    - p.308: Primality Testing
+    - p.311: Monte Carlo Primality Testing
+    - p.312: Fermat’s Little Theorem
+    - p.314: Fermat’s Primality Test
+    - p.319: Wrapping Up
+    - p.319: Exercises
+  - p.320: 10. Designing Great Hash Tables with Randomization
+    - p.320: Hash Functions: A Quick Review
+    - p.322: Scalable Hash Functions
+    - p.323: The Division Method
+    - p.326: Randomized Hashing
+    - p.336: Wrapping Up
+    - p.336: Exercises
+  - p.338: 11. Keeping Your Text Search Sharp with a Little Rabin-Karp
+    - p.338: Substring Search
+    - p.339: Brute-Force Substring Search
+    - p.343: The Sliding Window Technique
+    - p.346: Rabin-Karp Substring Search
+    - p.356: Covering All Our Bases
+    - p.360: Perfecting Rabin-Karp with Base 26
+    - p.367: Handling Long Needles
+    - p.370: Monte-Carlo Rabin-Karp
+    - p.371: Converting Monte Carlo to Las Vegas
+    - p.378: Wrapping Up
+    - p.379: Exercises
+  - p.381: 12. Saving Space: Every Bit Helps
+    - p.381: Sets
+    - p.385: Boolean Arrays
+    - p.388: Bit Vectors
+    - p.393: Bit Manipulation
+    - p.407: Bit Masks: The Key to Zeroing in on a Bit
+    - p.419: Benchmarking Space
+    - p.421: The Space Complexity of Sets
+    - p.421: Classic Set Operations
+    - p.423: Wrapping Up
+    - p.424: Exercises
+  - p.426: 13. Cultivating Efficiency with Bloom Filters
+    - p.426: Finding Duplicates Revisited
+    - p.427: Bloom Filters
+    - p.432: Use Multiple Hash Functions
+    - p.442: Using Bloom Filters for Detecting Duplicates
+    - p.443: Bloom Filters in the Wild
+    - p.446: Wrapping Up
+    - p.447: Parting Thoughts
+    - p.447: Exercises
+  - p.449: A1. Solutions
+    - p.449: Chapter 1
+    - p.451: Chapter 2
+    - p.453: Chapter 3
+    - p.458: Chapter 4
+    - p.461: Chapter 5
+    - p.463: Chapter 6
+    - p.465: Chapter 7
+    - p.465: Chapter 8
+    - p.466: Chapter 9
+    - p.467: Chapter 10
+    - p.468: Chapter 11
+    - p.471: Chapter 12
+    - p.476: Chapter 13
+  - p.478: Index
+    - p.478: – SYMBOLS –
+    - p.478: – A –
+    - p.478: – B –
+    - p.480: – C –
+    - p.480: – D –
+    - p.480: – E –
+    - p.481: – F –
+    - p.481: – G –
+    - p.481: – H –
+    - p.482: – I –
+    - p.482: – J –
+    - p.482: – K –
+    - p.482: – L –
+    - p.482: – M –
+    - p.483: – N –
+    - p.484: – O –
+    - p.484: – P –
+    - p.485: – Q –
+    - p.485: – R –
+    - p.486: – S –
+    - p.487: – T –
+    - p.487: – U –
+    - p.487: – W –
+    - p.487: – X –
+    - p.487: – Y –
+
+## AI Engineering (Chip Huyen).pdf
+- **Pages**: 991
+- **Top-Level Chapters / Sections**:
+  - p.9: Preface
+    - p.11: What This Book Is About
+    - p.15: What This Book Is Not
+    - p.17: Who This Book Is For
+    - p.19: Navigating This Book
+    - p.23: Conventions Used in This Book
+    - p.24: Using Code Examples
+    - p.25: O’Reilly Online Learning
+    - p.26: How to Contact Us
+    - p.27: Acknowledgments
+  - p.32: 1. Introduction to Building AI Applications with Foundation Models
+    - p.34: The Rise of AI Engineering
+    - p.57: Foundation Model Use Cases
+    - p.78: Planning AI Applications
+    - p.91: The AI Engineering Stack
+    - p.113: Summary
+  - p.119: 2. Understanding Foundation Models
+    - p.121: Training Data
+    - p.135: Modeling
+    - p.169: Post-Training
+    - p.187: Sampling
+    - p.225: Summary
+  - p.232: 3. Evaluation Methodology
+    - p.234: Challenges of Evaluating Foundation Models
+    - p.240: Understanding Language Modeling Metrics
+    - p.252: Exact Evaluation
+    - p.271: AI as a Judge
+    - p.295: Ranking Models with Comparative Evaluation
+    - p.309: Summary
+  - p.315: 4. Evaluate AI Systems
+    - p.316: Evaluation Criteria
+    - p.355: Model Selection
+    - p.393: Design Your Evaluation Pipeline
+    - p.409: Summary
+  - p.416: 5. Prompt Engineering
+    - p.417: Introduction to Prompting
+    - p.431: Prompt Engineering Best Practices
+    - p.462: Defensive Prompt Engineering
+    - p.490: Summary
+  - p.494: 6. RAG and Agents
+    - p.495: RAG
+    - p.535: Agents
+    - p.581: Memory
+    - p.589: Summary
+  - p.594: 7. Finetuning
+    - p.596: Finetuning Overview
+    - p.601: When to Finetune
+    - p.618: Memory Bottlenecks
+    - p.638: Finetuning Techniques
+    - p.687: Summary
+  - p.694: 8. Dataset Engineering
+    - p.697: Data Curation
+    - p.726: Data Augmentation and Synthesis
+    - p.755: Data Processing
+    - p.768: Summary
+  - p.773: 9. Inference Optimization
+    - p.775: Understanding Inference Optimization
+    - p.808: Inference Optimization
+    - p.845: Summary
+  - p.852: 10. AI Engineering Architecture and User Feedback
+    - p.853: AI Engineering Architecture
+    - p.894: User Feedback
+    - p.925: Summary
+  - p.930: Epilogue
+  - p.932: Index
+  - p.989: About the Author
+
+## Designing Data-Intensive Applications (Martin Kleppmann).pdf
+- **Pages**: 613
+- **Top-Level Chapters / Sections**:
+  - p.4: Copyright
+  - p.9: Table of Contents
+  - p.15: Preface
+    - p.16: Who Should Read This Book?
+    - p.17: Scope of This Book
+    - p.18: Outline of This Book
+    - p.19: References and Further Reading
+    - p.19: O’Reilly Safari
+    - p.20: How to Contact Us
+    - p.20: Acknowledgments
+  - p.23: Part I. Foundations of Data Systems
+    - p.25: Chapter 1. Reliable, Scalable, and Maintainable Applications
+    - p.49: Chapter 2. Data Models and Query Languages
+    - p.91: Chapter 3. Storage and Retrieval
+    - p.133: Chapter 4. Encoding and Evolution
+  - p.167: Part II. Distributed Data
+    - p.173: Chapter 5. Replication
+    - p.221: Chapter 6. Partitioning
+    - p.243: Chapter 7. Transactions
+    - p.295: Chapter 8. The Trouble with Distributed Systems
+    - p.343: Chapter 9. Consistency and Consensus
+  - p.407: Part III. Derived Data
+    - p.411: Chapter 10. Batch Processing
+    - p.461: Chapter 11. Stream Processing
+    - p.511: Chapter 12. The Future of Data Systems
+  - p.575: Glossary
+  - p.581: Index
+  - p.613: About the Author
+  - p.613: Colophon
+
+## Fluent Python Clear, Concise, and Effective Programming, 2nd Edition (Luciano Ramalho).pdf
+- **Pages**: 1011
+- **Top-Level Chapters / Sections**:
+  - p.1: Cover
+  - p.4: Copyright
+  - p.7: Table of Contents
+  - p.21: Preface
+    - p.22: Who This Book Is For
+    - p.22: Who This Book Is Not For
+    - p.22: Five Books in One
+    - p.24: Hands-On Approach
+    - p.25: Soapbox: My Personal Perspective
+    - p.25: Companion Website: fluentpython.com
+    - p.25: Conventions Used in This Book
+    - p.26: Using Code Examples
+    - p.27: O’Reilly Online Learning
+    - p.27: How to Contact Us
+    - p.27: Acknowledgments
+  - p.31: Part I. Data Structures
+    - p.33: Chapter 1. The Python Data Model
+    - p.51: Chapter 2. An Array of Sequences
+    - p.107: Chapter 3. Dictionaries and Sets
+    - p.147: Chapter 4. Unicode Text Versus Bytes
+    - p.193: Chapter 5. Data Class Builders
+    - p.231: Chapter 6. Object References, Mutability, and Recycling
+  - p.259: Part II. Functions as Objects
+    - p.261: Chapter 7. Functions as First-Class Objects
+    - p.283: Chapter 8. Type Hints in Functions
+    - p.333: Chapter 9. Decorators and Closures
+    - p.371: Chapter 10. Design Patterns with First-Class Functions
+  - p.391: Part III. Classes and Protocols
+    - p.393: Chapter 11. A Pythonic Object
+    - p.427: Chapter 12. Special Methods for Sequences
+    - p.461: Chapter 13. Interfaces, Protocols, and ABCs
+    - p.517: Chapter 14. Inheritance: For Better or for Worse
+    - p.549: Chapter 15. More About Type Hints
+    - p.591: Chapter 16. Operator Overloading
+  - p.621: Part IV. Control Flow
+    - p.623: Chapter 17. Iterators, Generators, and Classic Coroutines
+    - p.687: Chapter 18. with, match, and else Blocks
+    - p.725: Chapter 19. Concurrency Models in Python
+    - p.773: Chapter 20. Concurrent Executors
+    - p.805: Chapter 21. Asynchronous Programming
+  - p.863: Part V. Metaprogramming
+    - p.865: Chapter 22. Dynamic Attributes and Properties
+    - p.909: Chapter 23. Attribute Descriptors
+    - p.937: Chapter 24. Class Metaprogramming
+  - p.989: Afterword
+    - p.990: Further Reading
+  - p.993: Index
+  - p.1010: About the Author
+  - p.1010: Colophon
+
+## SQL Performance Explained (Markus Winand).pdf
+- **Pages**: 207
+- **Top-Level Chapters / Sections**:
+  - p.3: SQL Performance Explained
+  - p.6: Contents
+  - p.8: Preface Developers Need to Index
+  - p.11: Chapter 1 Anatomy of an Index
+    - p.12: The Index Leaf Nodes
+    - p.14: The Search Tree (B-Tree)
+    - p.16: Slow Indexes, Part I
+  - p.19: Chapter 2 The Where Clause
+    - p.19: The Equality Operator
+    - p.34: Functions
+    - p.42: Parameterized Queries
+    - p.49: Searching for Ranges
+    - p.61: Partial Indexes
+    - p.63: NULL in the Oracle Database
+    - p.72: Obfuscated Conditions
+  - p.89: Chapter 3 Performance and Scalability
+    - p.90: Performance Impacts of Data Volume
+    - p.95: Performance Impacts of System Load
+    - p.97: Response Time and Throughput
+  - p.101: Chapter 4 The Join Operation
+    - p.102: Nested Loops
+    - p.111: Hash Join
+    - p.119: Sort Merge
+  - p.121: Chapter 5 Clustering Data
+    - p.122: Index Filter Predicates Used Intentionally
+    - p.126: Index-Only Scan
+    - p.132: Index-Organized Tables
+  - p.139: Chapter 6 Sorting and Grouping
+    - p.140: Indexing Order By
+    - p.144: Indexing ASC, DESC and NULLS FIRST/LAST
+    - p.149: Indexing Group By
+  - p.153: Chapter 7 Partial Results
+    - p.153: Querying Top-N Rows
+    - p.157: Paging Through Results
+    - p.166: Using Window Functions for Pagination
+  - p.169: Chapter 8 Modifying Data
+    - p.169: Insert
+    - p.172: Delete
+    - p.173: Update
+  - p.175: Appendix A Execution Plans
+    - p.176: Oracle Database
+    - p.182: PostgreSQL
+    - p.190: SQL Server
+    - p.198: MySQL
+  - p.203: Index
