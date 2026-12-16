@@ -139,12 +139,28 @@ if __name__ == "__main__":
     main()</code></pre>
         </div>
 
+        <figure class="figure-card">
+          <img src="../assets/images/ref-enclosing-scope-closure.png" alt="Diagram showing enclosing scope variables captured inside a nested inner function" />
+          <figcaption>ENCLOSING SCOPE (E) // An inner function can read variables from its enclosing outer function (E in LEGB) without making them global.</figcaption>
+        </figure>
+
         <div class="callout-box amber">
-          <div class="callout-head">BOOK INSIGHT · FLUENT PYTHON (CH. 9, PDF PP. 338–341 / PP. 308–311)</div>
+          <div class="callout-head">WATCH OUT · THE <code>UnboundLocalError</code> COMPILE-TIME TRAP</div>
           <p>
-            <strong>The <code>UnboundLocalError</code> trap:</strong> When Python compiles a function body, any variable assigned inside that function anywhere (even after a <code>print(x)</code> line!) is marked <strong>local</strong> across the entire function. If a global <code>x = 6</code> exists outside, running <code>print(x); x = 9</code> raises <code>UnboundLocalError</code> instead of printing <code>6</code>. Avoid mutating globals altogether—pass arguments in and <code>return</code> new values out.
+            When Python compiles a function body, any variable assigned anywhere inside that function (even after a <code>print(x)</code> line!) is marked <strong>local</strong> across the entire function. If a global <code>x = 6</code> exists outside, running <code>print(x); x = 9</code> raises <code>UnboundLocalError</code> instead of printing <code>6</code>. Avoid mutating globals altogether—pass arguments in and <code>return</code> new values out.
           </p>
         </div>
+
+        <details class="sleek-drawer" style="margin-bottom:1.1rem;">
+          <summary>
+            <span>Quick Practice: Debug the Scope Error</span>
+            <span class="drawer-pill">PRACTICE</span>
+          </summary>
+          <div class="drawer-body">
+            <p>Try predicting what happens when <code>total = 100</code> is at the top of a file and you run <code>def add_fee(fee: float) -&gt; float: total += fee; return total</code>.</p>
+            <p style="margin-bottom:0;"><strong>Answer &amp; Fix:</strong> <code>total += fee</code> means <code>total = total + fee</code>, which makes <code>total</code> local and raises <code>UnboundLocalError</code>! Fix it cleanly by passing both inputs as parameters: <code>def add_fee(total: float, fee: float) -&gt; float: return total + fee</code>.</p>
+          </div>
+        </details>
 
         <p><strong>Deepen this topic:</strong></p>
         <div class="res-compact-list">
@@ -196,9 +212,9 @@ def show_banner(title: str, repeat: int = 1) -&gt; None:
         </div>
 
         <div class="callout-box blue">
-          <div class="callout-head">BOOK INSIGHT · FLUENT PYTHON (CH. 8, PDF PP. 283–285 / PP. 253–255)</div>
+          <div class="callout-head">HOW GRADUAL TYPING WORKS IN PYTHON</div>
           <p>
-            <strong>Gradual typing in Python:</strong> Type hints are <strong>optional</strong> and exist for humans, IDEs, and static analyzers (like <code>mypy</code> or Pylance)—Python itself remains dynamically typed. Annotations do <strong>not</strong> enforce type errors at runtime (passing <code>"abc"</code> to <code>width: float</code> won't trigger a type-hint check before running) and do <strong>not</strong> speed up standard CPython bytecode.
+            Type hints are <strong>optional</strong> and exist for humans, IDEs, and static analyzers (like <code>mypy</code> or Pylance)—Python itself remains dynamically typed. Annotations do <strong>not</strong> enforce type errors at runtime (passing <code>"abc"</code> to <code>width: float</code> won't trigger a type-hint check before running) and do <strong>not</strong> speed up standard CPython bytecode.
           </p>
         </div>
 
@@ -546,7 +562,7 @@ if __name__ == "__main__":
             <div class="quiz-feedback"></div>
           </div>
 
-          <div class="quiz-item" data-explanation="Fluent Python Ch. 9: Assigning count = count + 1 inside a function makes count local across the entire function body, so Python raises UnboundLocalError.">
+          <div class="quiz-item" data-explanation="Assigning count = count + 1 inside a function makes count local across the entire function body, so reading count first raises UnboundLocalError.">
             <p class="quiz-question">2. Suppose <code>count = 0</code> is global. A function runs <code>print(count)</code> and then <code>count = 1</code> on the next line. What happens?</p>
             <div class="quiz-options">
               <button class="quiz-opt" type="button" data-correct="false">It prints <code>0</code> cleanly, then updates local <code>count</code></button>
@@ -556,7 +572,7 @@ if __name__ == "__main__":
             <div class="quiz-feedback"></div>
           </div>
 
-          <div class="quiz-item" data-explanation="Fluent Python Ch. 8: Type hints are optional annotations for IDEs and static checkers like mypy—Python does not block runtime calls with mismatched types.">
+          <div class="quiz-item" data-explanation="Type hints are optional annotations for IDEs and static checkers like mypy—Python does not block runtime calls with mismatched types.">
             <p class="quiz-question">3. If you write <code>def f(n: int) -&gt; int: return n</code>, what happens at runtime if you call <code>f("hi")</code>?</p>
             <div class="quiz-options">
               <button class="quiz-opt" type="button" data-correct="false">Python immediately raises a <code>TypeError</code> because of <code>n: int</code></button>

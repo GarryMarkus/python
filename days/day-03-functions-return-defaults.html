@@ -132,9 +132,14 @@ print(greet("  alice "))   # Hello, Alice!
 print(greet("ROHAN"))      # Hello, Rohan!</code></pre>
         </div>
 
+        <figure class="figure-card">
+          <img src="../assets/images/ref-docstring-help-terminal.png" alt="Terminal help() output reading a function's triple-quoted __doc__ docstring" />
+          <figcaption>LIVE METADATA // Running help(fn) in Python reads the triple-quoted docstring straight from fn.__doc__.</figcaption>
+        </figure>
+
         <div class="callout">
-          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 7, pp. 232-233)</strong>
-          In Python, functions are real objects (<code>type(greet)</code> is <code>&lt;class 'function'&gt;</code>). That triple-quoted docstring you write on line 2 is automatically stored on <code>greet.__doc__</code>, which is how Python's built-in <code>help(greet)</code> generates documentation for your code!
+          <strong>UNDER THE HOOD · Functions Are First-Class Objects</strong>
+          In Python, every function is a real runtime object (<code>type(greet)</code> is <code>&lt;class 'function'&gt;</code>). That triple-quoted docstring you write on line 2 is automatically stored in <code>greet.__doc__</code>—which is how Python's built-in <code>help(greet)</code> generates instant interactive documentation. You can even assign a function object to another name (<code>say_hi = greet</code>) or pass it into another function!
         </div>
 
         <h3>Study Resources for Defining Functions</h3>
@@ -267,9 +272,20 @@ print(usd_to_inr(10, rate=84)) # 840.0  (overrides rate by keyword name)</code><
         </div>
 
         <div class="callout warn">
-          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 6, pp. 213-214) &amp; Python Docs</strong>
+          <strong>WATCH OUT · Never Use Mutable Default Values (<code>[]</code> or <code>{}</code>)</strong>
           Python evaluates default values <strong>only once</strong>—when the <code>def</code> statement first runs, not each time you call the function. That is completely safe for immutable numbers, strings, or <code>None</code>, but <strong>never use a mutable list or dict as a default</strong> (like <code>def add(x, items=[]):</code>), because every call would accidentally share and mutate the exact same list! Use <code>items=None</code> and create <code>[]</code> inside the function instead.
         </div>
+
+        <details class="sleek-drawer" style="margin-bottom:1.1rem;">
+          <summary>
+            <span>Quick Practice: Spot &amp; Fix the Shared Default Bug</span>
+            <span class="drawer-pill">PRACTICE</span>
+          </summary>
+          <div class="drawer-body">
+            <p>Suppose you write <code>def add_item(item, cart=[]): cart.append(item); return cart</code>. Calling <code>add_item("pen")</code> returns <code>["pen"]</code>—what happens when a second user runs <code>add_item("book")</code>?</p>
+            <p style="margin-bottom:0;"><strong>Answer &amp; Fix:</strong> It returns <code>["pen", "book"]</code> because both calls share one list created at <code>def</code> time! Fix it with <code>def add_item(item, cart=None):</code> and inside the body write <code>if cart is None: cart = []</code>.</p>
+          </div>
+        </details>
 
         <h3>Study Resources for Default Arguments</h3>
         <div class="res-compact-list">

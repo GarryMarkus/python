@@ -359,10 +359,26 @@ deactivate</code></pre>
           <li><strong>f-strings (<code>f"..."</code>)</strong> — Putting an <code>f</code> right before the opening quote lets you drop variables straight inside <code>{curly_braces}</code> instead of awkwardly gluing pieces with <code>+</code>.</li>
         </ul>
 
+        <figure class="figure-card">
+          <img src="../assets/images/ref-variables-labels-not-boxes.png" alt="Diagram showing variables are sticky-note labels attached to objects rather than separate storage boxes" />
+          <figcaption>MENTAL MODEL // Variables are sticky-note labels stuck onto objects in memory—assigning b = a attaches a second label to the same value.</figcaption>
+        </figure>
+
         <div class="callout">
-          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 6, pp. 202-204 &amp; Preface)</strong>
-          Author Luciano Ramalho explains a vital mental model: <strong>variables in Python are labels (like sticky notes), not boxes</strong>. When Python runs <code>name = input(...)</code>, it creates the text object on the right side first, then sticks the label <code>name</code> onto it. And f-strings (introduced in Python 3.6) replaced older <code>%</code> and <code>.format()</code> styles because seeing variable names directly inside the text makes code far easier to read (Preface, p. xxxv).
+          <strong>MENTAL MODEL · Variables Are Labels, Not Boxes</strong>
+          When Python runs <code>name = input(...)</code>, it creates the text object on the right side first, then sticks the label <code>name</code> onto it (so assignment always means "bind label to object"). That is also why f-strings work so naturally: putting variables directly inside <code>{name}</code> makes code far cleaner than older string-formatting styles.
         </div>
+
+        <details class="sleek-drawer" style="margin-bottom:1.1rem;">
+          <summary>
+            <span>Quick Practice: Sticky-Notes Binding Check</span>
+            <span class="drawer-pill">PRACTICE</span>
+          </summary>
+          <div class="drawer-body">
+            <p>Trace <code>a = "hello"; b = a; a = "world"</code> in your head. What does <code>print(b)</code> output and why?</p>
+            <p style="margin-bottom:0;"><strong>Answer:</strong> It prints <code>hello</code>. Strings are immutable—<code>a = "world"</code> simply moves sticky note <code>a</code> onto the new <code>"world"</code> object while <code>b</code> stays stuck on <code>"hello"</code>.</p>
+          </div>
+        </details>
 
         <div class="code-block">
           <div class="code-header">
@@ -446,8 +462,8 @@ print(f"Welcome, {name}! Have fun learning {topic}.")</code></pre>
         </div>
 
         <div class="callout">
-          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 1, p. 17 &amp; Ch. 4, pp. 118-119)</strong>
-          Every Python 3 <code>str</code> stores Unicode characters natively—not raw bytes—so international names, accents (<code>'café'</code>), and emojis work out of the box (Ch. 4). And when you count characters or split words with <code>len(words)</code>, <code>len()</code> is a built-in function rather than a <code>.len()</code> method because CPython reads the length straight from the object's internal C struct for speed (Ch. 1).
+          <strong>UNDER THE HOOD · Native Unicode &amp; <code>len()</code></strong>
+          Every Python 3 <code>str</code> stores Unicode characters natively—not raw bytes—so international names, accents (<code>'café'</code>), and emojis work out of the box. And when you count characters or split words with <code>len(words)</code>, <code>len()</code> is a built-in function rather than a <code>.len()</code> method because Python reads the stored length straight from the object's internal C header for speed.
         </div>
 
         <h3>Study &amp; Practice for String Methods</h3>

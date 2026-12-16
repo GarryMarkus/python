@@ -133,10 +133,26 @@ bill   = float(input("Bill ($): ")) # decimal price (float)
 print(type(people), type(bill))     # &lt;class 'int'&gt; &lt;class 'float'&gt;</code></pre>
         </div>
 
+        <figure class="figure-card">
+          <img src="../assets/images/ref-aliasing-identity-labels.png" alt="Diagram showing two labels bound to the same object versus a separate object with equal value" />
+          <figcaption>OBJECT IDENTITY // Two variable labels can point to the exact same object (== and is), while another object can hold equal values at a different memory address (== only).</figcaption>
+        </figure>
+
         <div class="callout">
-          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 2, p. 23 &amp; Ch. 6, pp. 202-204)</strong>
-          Every number in Python is a real object in memory (not just a raw machine value): a <code>float</code> object carries metadata like a reference count and type pointer alongside its C double value (Ch. 2, p. 23). And just like strings, numbers are immutable—when you write <code>x = int(x)</code>, Python creates a new integer object and moves your variable label <code>x</code> to it (Ch. 6).
+          <strong>UNDER THE HOOD · Numbers Are Immutable Objects</strong>
+          Every number in Python is a real object in memory (not just a raw C value): a <code>float</code> object carries metadata like a reference count and type tag alongside its numeric value. Because numbers are immutable, running <code>x = int(x)</code> or <code>x = x + 1</code> creates a new numeric object and moves your variable label <code>x</code> to it without modifying the original value.
         </div>
+
+        <details class="sleek-drawer" style="margin-bottom:1.1rem;">
+          <summary>
+            <span>Quick Practice: Compare <code>==</code> vs <code>is</code> in Python REPL</span>
+            <span class="drawer-pill">PRACTICE</span>
+          </summary>
+          <div class="drawer-body">
+            <p>Open Python in your terminal and run: <code>a = 1000.5; b = a; c = 1000.5</code>. Check <code>b == c</code> vs <code>b is c</code> and <code>id(a)</code> vs <code>id(b)</code>.</p>
+            <p style="margin-bottom:0;"><strong>Takeaway:</strong> <code>==</code> checks whether two objects have the same <strong>value</strong>, while <code>is</code> checks whether both labels point to the <strong>exact same object</strong> in memory.</p>
+          </div>
+        </details>
 
         <div class="callout warn">
           <strong>WATCH OUT · <code>int("3.5")</code> raises a <code>ValueError</code></strong>
@@ -218,8 +234,8 @@ print(type(people), type(bill))     # &lt;class 'int'&gt; &lt;class 'float'&gt;<
         </div>
 
         <div class="callout">
-          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 1, Table 1-2, p. 16)</strong>
-          Under the hood, Python maps every math symbol to a special method on numbers (and any custom class you build later): <code>+</code> calls <code>__add__</code>, <code>/</code> calls <code>__truediv__</code>, <code>//</code> calls <code>__floordiv__</code>, <code>%</code> calls <code>__mod__</code>, and <code>**</code> calls <code>__pow__</code>. Python also follows standard PEMDAS order (<code>(...)</code> -&gt; <code>**</code> -&gt; <code>* / // %</code> -&gt; <code>+ -</code>), so use parentheses whenever you want math order to be unmistakable.
+          <strong>UNDER THE HOOD · Special Methods Behind Operators</strong>
+          Python maps every math symbol to an internal dunder method on numbers (and any custom class you build later): <code>+</code> calls <code>__add__</code>, <code>/</code> calls <code>__truediv__</code>, <code>//</code> calls <code>__floordiv__</code>, <code>%</code> calls <code>__mod__</code>, and <code>**</code> calls <code>__pow__</code>. Python also follows standard PEMDAS order (<code>(...)</code> -&gt; <code>**</code> -&gt; <code>* / // %</code> -&gt; <code>+ -</code>), so use parentheses whenever you want math order to be unmistakable.
         </div>
 
         <h3>Study &amp; Practice for Arithmetic</h3>
@@ -296,7 +312,7 @@ print(round(2.5), round(3.5))  # 2 4</code></pre>
 
         <div class="callout">
           <strong>NOTE · Why <code>round(2.5)</code> Is <code>2</code> (Round-to-Even)</strong>
-          When a number sits exactly halfway (<code>.5</code>), Python rounds to the nearest <strong>even</strong> number (banker's rounding)—so <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code> is <code>4</code>. Under the hood, <code>round()</code> calls the object's <code>__round__</code> method (<strong>Fluent Python</strong>, Ch. 1, p. 16).
+          When a number sits exactly halfway (<code>.5</code>), Python rounds to the nearest <strong>even</strong> number (banker's rounding)—so <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code> is <code>4</code>. Under the hood, <code>round()</code> calls the object's <code>__round__</code> method.
         </div>
 
         <h3>Study &amp; Practice for Rounding &amp; Formatting</h3>
