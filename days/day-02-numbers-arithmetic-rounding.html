@@ -503,36 +503,21 @@ else:
           <li><input type="checkbox" id="d2-ops" /><label for="d2-ops">Practice <code>+ - * / // % **</code></label></li>
           <li><input type="checkbox" id="d2-round" /><label for="d2-round">Test <code>round()</code> and <code>:.2f</code> formatting</label></li>
           <li><input type="checkbox" id="d2-scripts" /><label for="d2-scripts">Build &amp; run <code>calculator.py</code> and <code>split_tip_calculator.py</code></label></li>
-          <li><input type="checkbox" id="d2-commit" /><label for="d2-commit">Write Day 2 Study Note &amp; commit cleanly to GitHub</label></li>
+          <li><input type="checkbox" id="d2-commit" /><label for="d2-commit">Review summary &amp; commit Day 2 scripts cleanly to GitHub</label></li>
         </ul>
 
         <details class="sleek-drawer">
           <summary>
-            <span>Copy-Ready Markdown Study Note &amp; Git Commands</span>
-            <span class="drawer-pill">MARKDOWN + GIT</span>
+            <span>Quick Revision Summary</span>
+            <span class="drawer-pill">RECAP</span>
           </summary>
           <div class="drawer-body">
-            <div class="code-block">
-              <div class="code-header">
-                <span>Day-02-Notes.md</span>
-                <button class="copy-btn" type="button">Copy</button>
-              </div>
-              <pre><code># Day 2 — Numeric Types, Arithmetic, Casting &amp; round()
-
-- **`int` vs `float`**: whole numbers (`42`) vs decimals (`3.14`)
-- **Casting**: wrap `input()` in `int(...)` or `float(...)`
-- **Operators**: `+`, `-`, `*`, `/` (always `float`), `//` (floor), `%` (remainder), `**` (power)
-- **`round()` vs `:.2f`**: `round(val, 2)` rounds numerically; `f"{val:.2f}"` formats 2 digits</code></pre>
-            </div>
-            <div class="code-block" style="margin-bottom:0;">
-              <div class="code-header">
-                <span>Terminal · Commit Day 2</span>
-                <button class="copy-btn" type="button">Copy</button>
-              </div>
-              <pre><code>git add .
-git commit -m "add day 2 notes and calculator scripts"
-git push</code></pre>
-            </div>
+            <ul style="margin-bottom:0;">
+              <li><strong><code>int</code> vs <code>float</code>:</strong> Whole numbers (<code>42</code>) vs decimal numbers (<code>3.14</code>).</li>
+              <li><strong>Type Casting:</strong> Wrap <code>input()</code> in <code>int(...)</code> or <code>float(...)</code> before doing math, since <code>input()</code> returns text.</li>
+              <li><strong>Operators:</strong> <code>+</code>, <code>-</code>, <code>*</code>, <code>/</code> (always returns <code>float</code>), <code>//</code> (whole quotient), <code>%</code> (remainder), and <code>**</code> (power).</li>
+              <li><strong><code>round()</code> vs <code>:.2f</code>:</strong> Use <code>round(val, 2)</code> for math rounding (banker's round-to-even on <code>.5</code>) and <code>f"${val:.2f}"</code> to always print 2 decimal digits.</li>
+            </ul>
           </div>
         </details>
       </section>
