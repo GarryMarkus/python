@@ -49,9 +49,10 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
 1. Create `days/day-XX-<slug>.html` using the sleek structure of `days/day-02-numbers-arithmetic-rounding.html`:
    - Proper `<title>Day X: Topic — Python &amp; AI/ML Study Notes</title>` + `<link rel="icon" type="image/svg+xml" href="../assets/images/logo-mark.svg" />` + `Courier Prime` (weights `400`, `700` only) + `assets/css/style.css` + `assets/js/main.js`.
    - `#back-to-top` button and `256px` left sidebar (`DAY XX // OUTLINE`, live `CHECKPOINT` with `data-cp-scope="dayX"`, collapsible `side-track-details`) + mobile pill nav.
-   - Clean progressive disclosure so pages stay uncluttered and smooth to read:
-     - `00` Tabbed Resource Hub (`.res-tabs` + `.res-compact-list`) filtering `Videos`, `Docs & Notes`, and `Practice`
-     - Concept sections leading with short plain-English explanations + SVG diagrams, tucking reference tables & **"From Your Book (`resources/`)"** notes inside `details.sleek-drawer`
+   - Clean, uncrowded learning flow (do NOT dump a huge source table at the top of the page!):
+     - Start directly with Concept `01` so the learner enters the material without feeling overwhelmed
+     - Write clear, beginner-friendly explanations right inside each section—distilling mental models and citing exact chapters/pages from `resources/` books in a `BOOK INSIGHT` callout
+     - Place 1–4 topic-specific video, article/docs, and practice links directly at the bottom of THAT topic section (using `.res-compact-list`)
      - Hands-on Labs with starter code tucked inside `details.sleek-drawer` (so users try coding first!)
      - 1-at-a-time `.quiz-stepper` (with dot indicators & live score) + persistent checklist + copyable Markdown drawer
    - `Cmd+K` / `Ctrl+K` Command Palette modal + monoline SVG icons (`.ico`).
