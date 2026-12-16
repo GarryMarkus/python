@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 02: Numbers, Arithmetic, Casting &amp; round() // py-aiml</title>
+  <meta name="description" content="Beginner-friendly Day 2 study notes: int vs float, arithmetic operators (+, -, *, /, //, %, **), int() and float() type casting, round(), and 2 calculator scripts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../assets/images/logo-mark.svg" alt="Study Hub Logo" />
+        <span>py-aiml</span>
+        <span class="beta-pill">TRACK 01 · D02</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Course">
+        <a href="../index.html#curriculum">Curriculum</a>
+        <a href="#projects">Labs</a>
+        <a href="#practice">Quiz</a>
+        <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cmd-open" class="btn-icon" type="button" aria-label="Open command palette">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Jump</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="lesson-sidebar" aria-label="Lesson Outline">
+      <div class="side-group-title">DAY 02 // OUTLINE</div>
+      <ul class="side-nav">
+        <li><a href="#study-plan">00 · Study Hub &amp; Videos</a></li>
+        <li><a href="#types">01 · int vs float &amp; Casting</a></li>
+        <li><a href="#arithmetic">02 · Arithmetic Operators</a></li>
+        <li><a href="#rounding">03 · round() &amp; :.2f</a></li>
+        <li><a href="#projects">04 · 2 Calculator Scripts</a></li>
+        <li><a href="#practice">05 · Quiz &amp; Checklist</a></li>
+      </ul>
+
+      <div class="side-group-title">CHECKPOINT</div>
+      <div class="side-progress-box" data-cp-scope="day2">
+        <div class="side-progress-title">
+          <span>Today's Tasks</span>
+          <span data-cp-count>0 / 5 done</span>
+        </div>
+        <div class="checkpoint-bars">
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+        </div>
+      </div>
+
+      <details class="side-track-details" open>
+        <summary>TRACK 01 · PYTHON CORE</summary>
+        <ul class="side-track-list">
+          <li><a href="day-01-terminal-git-python-basics.html">01 · Git, venv &amp; Strings</a></li>
+          <li><a class="current" href="day-02-numbers-arithmetic-rounding.html">02 · Numbers &amp; round()</a></li>
+        </ul>
+      </details>
+    </aside>
+
+    <main class="lesson-main">
+      <nav class="pill-nav" aria-label="Jump to section">
+        <a href="#study-plan">00 Hub</a>
+        <a href="#types">01 Types</a>
+        <a href="#arithmetic">02 Math</a>
+        <a href="#rounding">03 round()</a>
+        <a href="#projects">04 Scripts</a>
+        <a href="#practice">05 Quiz</a>
+      </nav>
+
+      <section class="lesson-header-card">
+        <div class="meta-row">
+          <span class="meta-chip blue">DAY 02 // PYTHON MATH</span>
+          <span class="meta-chip">BEGINNER</span>
+          <span class="meta-chip">3 DIAGRAMS · 2 SCRIPTS</span>
+        </div>
+        <h1>Numbers (<code>int</code> vs <code>float</code>), Arithmetic, Casting &amp; <code>round()</code></h1>
+        <p>
+          Convert text input into real numbers, master all 7 arithmetic operators, round and format decimals cleanly, and build 2 calculators from scratch.
+        </p>
+      </section>
+
+      <div class="wavy-divider">STEP 00 · WHERE TO STUDY</div>
+
+      <!-- Compact Tabbed Resource Hub -->
+      <section id="study-plan" class="note-section" data-res-group>
+        <h2>
+          <span class="sec-num">00</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          Study Sources (Videos, Docs &amp; Practice)
+        </h2>
+        <p>Filter by format—watch the lectures, skim the official math docs, then build both calculators.</p>
+
+        <div class="res-tabs" role="tablist" aria-label="Filter Day 2 resources">
+          <button class="res-tab active" type="button" data-kind="all">All (7)</button>
+          <button class="res-tab" type="button" data-kind="video">Videos (2)</button>
+          <button class="res-tab" type="button" data-kind="article">Docs &amp; Notes (4)</button>
+          <button class="res-tab" type="button" data-kind="practice">Practice (1)</button>
+        </div>
+
+        <div class="res-compact-list">
+          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">CS50P Lecture 0: int, float &amp; round()</div>
+                <div class="res-row-meta">Calculator, division, float precision, and rounding</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=khKv-8q7YmY" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Integers &amp; Floats (Deep Dive)</div>
+                <div class="res-row-meta">All operators (+ - * / // % **), abs(), round(), and casting</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <a class="res-row" data-kind="article" href="https://cs50.harvard.edu/python/2022/weeks/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Notes</span>
+              <div>
+                <div class="res-row-title">CS50P Week 0 Official Notes</div>
+                <div class="res-row-meta">Written summary of int(), float(), and round()</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <a class="res-row" data-kind="article" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python 3 Intro: Using Python as a Calculator</div>
+                <div class="res-row-meta">Section 3.1.1 covering /, //, %, and **</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <a class="res-row" data-kind="article" href="https://docs.python.org/3/library/functions.html#round" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python Built-in Docs: round(), int(), float()</div>
+                <div class="res-row-meta">Round-to-even ties and casting rules</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <a class="res-row" data-kind="article" href="https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python Tutorial: f-string Format Specifiers</div>
+                <div class="res-row-meta">Locking 2 decimal places with :.2f</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+
+          <a class="res-row" data-kind="practice" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">PSet 0</span>
+              <div>
+                <div class="res-row-title">CS50P Problem Set 0: Einstein &amp; Tip Calculator</div>
+                <div class="res-row-meta">Apply **, int(), float(), and :.2f on real problems</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <div class="wavy-divider">CORE CONCEPTS · 01 TO 03</div>
+
+      <!-- 01 Types & Casting -->
+      <section id="types" class="note-section">
+        <h2>
+          <span class="sec-num">01</span>
+          <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+          Numeric Types (<code>int</code> vs <code>float</code>) &amp; Casting
+        </h2>
+        <p>
+          <strong><code>int</code></strong> stores whole numbers (<code>42</code>); <strong><code>float</code></strong> stores decimals (<code>19.99</code>). Because <code>input()</code> returns text (<code>str</code>), wrap it in <code>int(...)</code> or <code>float(...)</code> before doing math.
+        </p>
+
+        <figure class="figure-card">
+          <img src="../assets/images/python-int-vs-float.svg" alt="Type casting diagram from input() str to int() and float()" />
+          <figcaption>FIG 01 // Cast user text into numbers right at input().</figcaption>
+        </figure>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Python · Type Casting</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>people = int(input("People: "))        # whole count
+bill   = float(input("Bill ($): "))    # decimal price</code></pre>
+        </div>
+
+        <div class="callout warn">
+          <strong>WATCH OUT · <code>int("3.5")</code> raises <code>ValueError</code></strong>
+          Convert decimal strings with <code>float("3.5")</code> first—<code>int()</code> only parses whole-number strings.
+        </div>
+      </section>
+
+      <!-- 02 Arithmetic -->
+      <section id="arithmetic" class="note-section">
+        <h2>
+          <span class="sec-num">02</span>
+          <svg class="ico" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Arithmetic Operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>)
+        </h2>
+        <p>
+          Alongside basic <code>+ - * /</code>, Python gives you <strong><code>//</code></strong> (whole-number floor division), <strong><code>%</code></strong> (remainder), and <strong><code>**</code></strong> (exponent power).
+        </p>
+
+        <figure class="figure-card">
+          <img src="../assets/images/python-division-operators.svg" alt="Comparison of /, //, %, and ** operators" />
+          <figcaption>FIG 02 // 17 / 5 = 3.4, 17 // 5 = 3 (whole part), 17 % 5 = 2 (remainder).</figcaption>
+        </figure>
+
+        <details class="sleek-drawer">
+          <summary>
+            <span>All 7 Operators Table &amp; Book Insight (Fluent Python Ch. 1 &amp; 2)</span>
+            <span class="drawer-pill">REFERENCE</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="table-wrap" style="margin-top:0;">
+              <table>
+                <thead>
+                  <tr><th>Op</th><th>Name</th><th>Example</th><th>Result</th><th>Note</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><code>+</code></td><td>Add</td><td><code>8 + 2</code></td><td><code>10</code></td><td>Sum</td></tr>
+                  <tr><td><code>-</code></td><td>Subtract</td><td><code>8 - 2</code></td><td><code>6</code></td><td>Difference</td></tr>
+                  <tr><td><code>*</code></td><td>Multiply</td><td><code>8 * 2</code></td><td><code>16</code></td><td>Product</td></tr>
+                  <tr><td><code>/</code></td><td>True Div</td><td><code>10 / 2</code></td><td><code>5.0</code></td><td>Always <code>float</code></td></tr>
+                  <tr><td><code>//</code></td><td>Floor Div</td><td><code>17 // 5</code></td><td><code>3</code></td><td>Drops decimal</td></tr>
+                  <tr><td><code>%</code></td><td>Modulo</td><td><code>17 % 5</code></td><td><code>2</code></td><td>Remainder</td></tr>
+                  <tr><td><code>**</code></td><td>Power</td><td><code>2 ** 3</code></td><td><code>8</code></td><td>Not <code>^</code></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="callout" style="margin-bottom:0;">
+              <strong>FROM YOUR BOOK (resources/) · Fluent Python, 2nd Ed.</strong>
+              Python maps every operator to a dunder method: <code>__truediv__</code> (<code>/</code>), <code>__floordiv__</code> (<code>//</code>), <code>__mod__</code> (<code>%</code>), <code>__pow__</code> (<code>**</code>), and <code>__round__</code> (Ch. 1, Table 1-2, p. 16). Each <code>float</code> stores a C double with metadata (Ch. 2, p. 23).
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 03 round() -->
+      <section id="rounding" class="note-section">
+        <h2>
+          <span class="sec-num">03</span>
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 12h6"/></svg>
+          <code>round()</code> vs Money Formatting (<code>:.2f</code>)
+        </h2>
+        <p>
+          Use <code>round(value, 2)</code> to round a number in memory (ties at <code>.5</code> go to the nearest <strong>even</strong> integer), and use <code>f"${value:.2f}"</code> whenever printing currency so trailing zeros stay visible.
+        </p>
+
+        <figure class="figure-card">
+          <img src="../assets/images/python-rounding-guide.svg" alt="Comparison of int(), round(), and f-string :.2f" />
+          <figcaption>FIG 03 // int() chops; round() rounds numerically; :.2f formats 2 digits for display.</figcaption>
+        </figure>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Python · round() &amp; :.2f</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>each = 100 / 3
+print(round(each, 2))        # 33.33
+print(f"Pay: ${12.5:.2f}")   # Pay: $12.50</code></pre>
+        </div>
+      </section>
+
+      <div class="wavy-divider">BUILD &amp; CHECK · 04 TO 05</div>
+
+      <!-- 04 2 Scripts -->
+      <section id="projects" class="note-section">
+        <h2>
+          <span class="sec-num">04</span>
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 3 3-3 3m5 0h3"/></svg>
+          Build 2 Scripts From Scratch
+        </h2>
+        <p>
+          Code both calculators inside <code>projects/day-02/</code> first, then expand the starter code drawers below to verify your solution.
+        </p>
+
+        <details class="sleek-drawer">
+          <summary>
+            <span>Script 1: Interactive Calculator (calculator.py)</span>
+            <span class="drawer-pill">STARTER CODE</span>
+          </summary>
+          <div class="drawer-body">
+            <p>Takes two <code>float()</code> numbers and an operator (<code>+ - * / // % **</code>), checks for division by zero, and prints <code>round(result, 4)</code>.</p>
+            <div class="code-block" style="margin-bottom:0;">
+              <div class="code-header">
+                <span>projects/day-02/calculator.py</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>print("=== Interactive Calculator ===")
+
+num1 = float(input("Enter first number: "))
+op = input("Choose operator (+, -, *, /, //, %, **): ").strip()
+num2 = float(input("Enter second number: "))
+
+if op == "+":
+    result = num1 + num2
+elif op == "-":
+    result = num1 - num2
+elif op == "*":
+    result = num1 * num2
+elif op == "/":
+    result = "Error: cannot divide by 0" if num2 == 0 else num1 / num2
+elif op == "//":
+    result = "Error: cannot divide by 0" if num2 == 0 else num1 // num2
+elif op == "%":
+    result = "Error: cannot modulo by 0" if num2 == 0 else num1 % num2
+elif op == "**":
+    result = num1 ** num2
+else:
+    result = f"Unknown operator: {op}"
+
+print("\n" + "-" * 36)
+if isinstance(result, str):
+    print(result)
+else:
+    print(f"{num1} {op} {num2} = {round(result, 4)}")
+print("-" * 36)</code></pre>
+            </div>
+          </div>
+        </details>
+
+        <details class="sleek-drawer">
+          <summary>
+            <span>Script 2: Split &amp; Tip Calculator (split_tip_calculator.py)</span>
+            <span class="drawer-pill">STARTER CODE</span>
+          </summary>
+          <div class="drawer-body">
+            <p>Takes bill (<code>float</code>), tip % (<code>float</code>), and people (<code>int</code>), then prints subtotal, tip, total, and per-person share formatted with <code>:.2f</code>.</p>
+            <div class="code-block" style="margin-bottom:0;">
+              <div class="code-header">
+                <span>projects/day-02/split_tip_calculator.py</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>print("=== Split &amp; Tip Calculator ===")
+
+bill = float(input("Total bill amount ($): ").strip().replace("$", ""))
+tip_percent = float(input("Tip percentage (e.g. 15): ").strip().replace("%", ""))
+people = int(input("How many people are splitting? "))
+
+if people &lt;= 0:
+    print("Number of people must be at least 1.")
+else:
+    tip_amount = bill * (tip_percent / 100)
+    total_bill = bill + tip_amount
+    per_person = round(total_bill / people, 2)
+
+    print("\n" + "=" * 38)
+    print(f"Subtotal      : ${bill:.2f}")
+    print(f"Tip ({tip_percent:g}%)     : ${tip_amount:.2f}")
+    print(f"Total Bill    : ${total_bill:.2f}")
+    print(f"Each Person   : ${per_person:.2f} (split by {people})")
+    print("=" * 38)</code></pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- 05 Quiz Stepper & Checklist -->
+      <section id="practice" class="note-section">
+        <h2>
+          <span class="sec-num">05</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Quick Quiz &amp; Day 2 Checklist
+        </h2>
+
+        <div class="quiz-stepper">
+          <div class="quiz-stepper-head">
+            <span data-quiz-counter>Question 1 of 5</span>
+            <div class="quiz-dots"></div>
+            <span data-quiz-score>Score: 0 / 5</span>
+          </div>
+
+          <div class="quiz-item" data-explanation="True division (/) always returns a float, even when numbers divide evenly.">
+            <p class="quiz-question">1. What does <code>12 / 3</code> evaluate to in Python 3?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>4</code> (an <code>int</code>)</button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>4.0</code> (a <code>float</code>)</button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>"4.0"</code> (a <code>str</code>)</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="19 // 4 is floor division (4), and 19 % 4 is the remainder (3).">
+            <p class="quiz-question">2. What are <code>19 // 4</code> and <code>19 % 4</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="true"><code>4</code> and <code>3</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>4.75</code> and <code>3</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>3</code> and <code>4</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="int() truncates toward zero without rounding.">
+            <p class="quiz-question">3. What does <code>int(7.95)</code> return?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>8</code></button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>7</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>7.9</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="** is Python's exponentiation operator; 3 ** 2 equals 9.">
+            <p class="quiz-question">4. Which expression computes 3 squared in Python?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>3 ^ 2</code></button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>3 ** 2</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>3 // 2</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="f'{12.5:.2f}' forces 2 decimal digits for currency output.">
+            <p class="quiz-question">5. How do you display <code>12.5</code> as <code>$12.50</code> using an f-string?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>f"${round(12.5, 2)}"</code></button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>f"${12.5:.2f}"</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>f"${int(12.5)}"</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-stepper-foot">
+            <button class="btn-secondary" type="button" data-quiz-prev>&lt;- Prev</button>
+            <button class="btn-primary-dark" type="button" data-quiz-next>Next -&gt;</button>
+          </div>
+        </div>
+
+        <h3>Today's To-Do Checklist</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d2-types" /><label for="d2-types">Study <code>int</code> vs <code>float</code> and casting (<code>int()</code>, <code>float()</code>)</label></li>
+          <li><input type="checkbox" id="d2-ops" /><label for="d2-ops">Practice <code>+ - * / // % **</code></label></li>
+          <li><input type="checkbox" id="d2-round" /><label for="d2-round">Test <code>round()</code> and <code>:.2f</code> formatting</label></li>
+          <li><input type="checkbox" id="d2-scripts" /><label for="d2-scripts">Build &amp; run <code>calculator.py</code> and <code>split_tip_calculator.py</code></label></li>
+          <li><input type="checkbox" id="d2-commit" /><label for="d2-commit">Write Day 2 Study Note &amp; commit cleanly to GitHub</label></li>
+        </ul>
+
+        <details class="sleek-drawer">
+          <summary>
+            <span>Copy-Ready Markdown Study Note &amp; Git Commands</span>
+            <span class="drawer-pill">MARKDOWN + GIT</span>
+          </summary>
+          <div class="drawer-body">
+            <div class="code-block">
+              <div class="code-header">
+                <span>Day-02-Notes.md</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code># Day 2 — Numeric Types, Arithmetic, Casting &amp; round()
+
+- **`int` vs `float`**: whole numbers (`42`) vs decimals (`3.14`)
+- **Casting**: wrap `input()` in `int(...)` or `float(...)`
+- **Operators**: `+`, `-`, `*`, `/` (always `float`), `//` (floor), `%` (remainder), `**` (power)
+- **`round()` vs `:.2f`**: `round(val, 2)` rounds numerically; `f"{val:.2f}"` formats 2 digits</code></pre>
+            </div>
+            <div class="code-block" style="margin-bottom:0;">
+              <div class="code-header">
+                <span>Terminal · Commit Day 2</span>
+                <button class="copy-btn" type="button">Copy</button>
+              </div>
+              <pre><code>git add .
+git commit -m "Add Day 2 notes, diagrams, and calculator scripts"
+git push</code></pre>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <nav class="lesson-pager" aria-label="Lesson navigation">
+        <a class="pager-card" href="day-01-terminal-git-python-basics.html">
+          <span class="pager-dir">&lt;- Previous</span>
+          <span class="pager-title">Day 01: Git, venv &amp; Strings</span>
+        </a>
+        <a class="pager-card" href="../index.html#curriculum" style="justify-content:center;text-align:center;">
+          <span class="pager-dir">Index</span>
+          <span class="pager-title">All Tracks</span>
+        </a>
+        <div class="pager-card right disabled">
+          <span class="pager-dir">Next</span>
+          <span class="pager-title">Drop Day 03 topics anytime</span>
+        </div>
+      </nav>
+
+      <footer class="footer">
+        <a href="../index.html">&lt;- Study Hub</a> · Track 01 · Hosted on GitHub Pages
+      </footer>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-top-btn" type="button" aria-label="Back to top">
+    <svg class="ico" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+    <span>Top</span>
+  </button>
+
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section (types, modulo, round, calculator, quiz...)" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results">
+        <a class="cmd-item" href="../index.html"><span class="cmd-item-tag">Hub</span><span class="cmd-item-title">Back to Study Hub</span></a>
+        <a class="cmd-item" href="#study-plan"><span class="cmd-item-tag">00 · Hub</span><span class="cmd-item-title">Videos, Docs &amp; Practice</span></a>
+        <a class="cmd-item" href="#types"><span class="cmd-item-tag">01 · Types</span><span class="cmd-item-title">int vs float &amp; Casting</span></a>
+        <a class="cmd-item" href="#arithmetic"><span class="cmd-item-tag">02 · Math</span><span class="cmd-item-title">Arithmetic (+ - * / // % **)</span></a>
+        <a class="cmd-item" href="#rounding"><span class="cmd-item-tag">03 · Format</span><span class="cmd-item-title">round() &amp; :.2f</span></a>
+        <a class="cmd-item" href="#projects"><span class="cmd-item-tag">04 · Labs</span><span class="cmd-item-title">2 Calculator Scripts</span></a>
+        <a class="cmd-item" href="#practice"><span class="cmd-item-tag">05 · Check</span><span class="cmd-item-title">Quiz &amp; Checklist</span></a>
+        <a class="cmd-item" href="day-01-terminal-git-python-basics.html"><span class="cmd-item-tag">Previous</span><span class="cmd-item-title">Day 01: Git &amp; Strings</span></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
