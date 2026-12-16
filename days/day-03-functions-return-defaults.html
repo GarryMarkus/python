@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Day 3: Functions (def), Parameters, return &amp; Defaults — Python &amp; AI/ML Study Notes</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-mark.svg" />
+  <meta name="description" content="Beginner-friendly Day 3 study notes: Python def functions, parameters, return values vs print side effects, default arguments, and 2 modular scripts." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <img class="brand-logo" src="../assets/images/logo-mark.svg" alt="Study Hub Logo" />
+        <span>py-aiml</span>
+        <span class="beta-pill">TRACK 01 · D03</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Course">
+        <a href="../index.html#curriculum">Curriculum</a>
+        <a href="#projects">Labs</a>
+        <a href="#practice">Quiz</a>
+        <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cmd-open" class="btn-icon" type="button" aria-label="Open command palette">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Jump</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="lesson-shell">
+    <aside class="lesson-sidebar" aria-label="Lesson Outline">
+      <div class="side-group-title">DAY 03 // OUTLINE</div>
+      <ul class="side-nav">
+        <li><a href="#functions">01 · def &amp; Parameters</a></li>
+        <li><a href="#return-vs-print">02 · return vs print()</a></li>
+        <li><a href="#defaults">03 · Default Arguments</a></li>
+        <li><a href="#projects">04 · 2 Modular Scripts</a></li>
+        <li><a href="#practice">05 · Quiz &amp; Checklist</a></li>
+      </ul>
+
+      <div class="side-group-title">CHECKPOINT</div>
+      <div class="side-progress-box" data-cp-scope="day3">
+        <div class="side-progress-title">
+          <span>Today's Tasks</span>
+          <span data-cp-count>0 / 5 done</span>
+        </div>
+        <div class="checkpoint-bars">
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+        </div>
+      </div>
+
+      <details class="side-track-details" open>
+        <summary>TRACK 01 · PYTHON CORE</summary>
+        <ul class="side-track-list">
+          <li><a href="day-01-terminal-git-python-basics.html">01 · Git, venv &amp; Strings</a></li>
+          <li><a href="day-02-numbers-arithmetic-rounding.html">02 · Numbers &amp; round()</a></li>
+          <li><a class="current" href="day-03-functions-return-defaults.html">03 · Functions &amp; return</a></li>
+        </ul>
+      </details>
+    </aside>
+
+    <main class="lesson-main">
+      <nav class="pill-nav" aria-label="Jump to section">
+        <a href="#functions">01 def</a>
+        <a href="#return-vs-print">02 return</a>
+        <a href="#defaults">03 Defaults</a>
+        <a href="#projects">04 Scripts</a>
+        <a href="#practice">05 Quiz</a>
+      </nav>
+
+      <section class="lesson-header-card">
+        <div class="meta-row">
+          <span class="meta-chip blue">DAY 03 // MODULAR PYTHON</span>
+          <span class="meta-chip">BEGINNER</span>
+          <span class="meta-chip">2 DIAGRAMS · 2 SCRIPTS</span>
+        </div>
+        <h1>Custom Functions (<code>def</code>), Parameters, <code>return</code> &amp; Default Arguments</h1>
+        <p>
+          Stop repeating the same lines of code over and over. Learn how to bundle reusable logic into clean <code>def</code> functions, understand why <code>return</code> beats <code>print()</code> inside helpers, use default arguments safely, and build 2 modular scripts.
+        </p>
+      </section>
+
+      <div class="wavy-divider">CORE CONCEPTS · 01 TO 03</div>
+
+      <!-- 01 def & Parameters -->
+      <section id="functions" class="note-section">
+        <h2>
+          <span class="sec-num">01</span>
+          <svg class="ico" viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          Defining Custom Functions (<code>def</code>) &amp; Parameters
+        </h2>
+        <p>
+          You have already used Python's built-in functions like <code>print()</code>, <code>input()</code>, and <code>round()</code>. With the <strong><code>def</code></strong> keyword, you can invent your own functions—giving a named block of code a clear job you can call anywhere in your script.
+        </p>
+        <p>
+          Inside the parentheses <code>(...)</code>, you list <strong>parameters</strong>—placeholder names for the inputs your function expects. When you actually call the function (like <code>usd_to_inr(25)</code>), the value you pass in (<code>25</code>) is called an <strong>argument</strong>. Adding a triple-quoted string right under the <code>def</code> line creates a <strong>docstring</strong> explaining what the function does.
+        </p>
+
+        <figure class="figure-card">
+          <img src="../assets/images/python-function-anatomy.svg" alt="Anatomy of a Python function: def, parameter, default argument, docstring, and return" />
+          <figcaption>FIG 01 // Every clean function has a clear name, inputs (parameters), docstring, and return value.</figcaption>
+        </figure>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Python · Defining and Calling a Function</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>def greet(name):
+    """Build a friendly greeting string for name."""
+    clean = name.strip().title()
+    return f"Hello, {clean}!"
+
+# Call the function multiple times with different arguments:
+print(greet("  alice "))   # Hello, Alice!
+print(greet("ROHAN"))      # Hello, Rohan!</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 7, pp. 232-233)</strong>
+          In Python, functions are real objects (<code>type(greet)</code> is <code>&lt;class 'function'&gt;</code>). That triple-quoted docstring you write on line 2 is automatically stored on <code>greet.__doc__</code>, which is how Python's built-in <code>help(greet)</code> generates documentation for your code!
+        </div>
+
+        <h3>Study Resources for Defining Functions</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">CS50P Lecture 0: Defining Functions (def)</div>
+                <div class="res-row-meta">Watch David Malan introduce def, main(), parameters, and scope</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/weeks/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Notes</span>
+              <div>
+                <div class="res-row-title">CS50P Week 0 Official Notes</div>
+                <div class="res-row-meta">Written walkthrough of def, parameters, and return values</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/tutorial/controlflow.html#defining-functions" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python 3 Tutorial: Defining Functions</div>
+                <div class="res-row-meta">Official guide to def syntax, local variables, and docstrings</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 02 return vs print() -->
+      <section id="return-vs-print" class="note-section">
+        <h2>
+          <span class="sec-num">02</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/></svg>
+          <code>return</code> Values vs Side Effects (<code>print()</code>)
+        </h2>
+        <p>
+          One of the most important habits in clean Python is knowing the difference between <strong>returning a value</strong> and <strong>printing to the screen</strong>:
+        </p>
+        <ul>
+          <li><strong><code>print(...)</code> is a side effect:</strong> it writes text to your terminal window and sends back <strong><code>None</code></strong> (nothing) to the rest of your program. You cannot multiply or reuse what a function only prints.</li>
+          <li><strong><code>return ...</code> hands a real value back:</strong> it exits the function immediately and gives the computed result to whatever line called it—so you can save it in a variable, do more math, pass it to another function, or print it later inside <code>main()</code>.</li>
+        </ul>
+
+        <figure class="figure-card">
+          <img src="../assets/images/python-return-vs-print.svg" alt="Comparison between print() side effect returning None and return giving a reusable value" />
+          <figcaption>FIG 02 // Keep calculation helpers pure with return; let main() handle input() and print().</figcaption>
+        </figure>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Python · Modular Pattern: Helpers return, main() prints</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>def c_to_f(celsius):
+    return round((celsius * 9 / 5) + 32, 2)
+
+def main():
+    temp_c = float(input("Temp in C: "))
+    temp_f = c_to_f(temp_c)              # capture returned value
+    print(f"{temp_c} C = {temp_f} F")    # main() decides how to show it
+
+if __name__ == "__main__":
+    main()</code></pre>
+        </div>
+
+        <div class="callout tip">
+          <strong>RULE · One Function, One Job</strong>
+          If a helper function computes a number or cleans a string, use <code>return</code>—not <code>print()</code>. That makes the function easy to test and reuse in other scripts.
+        </div>
+
+        <h3>Study &amp; Practice for <code>return</code> Values</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=9Os0o3wzS_I" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Python Functions (Deep Dive)</div>
+                <div class="res-row-meta">Clear explanation of DRY code, return values, and positional vs keyword args</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">Practice</span>
+              <div>
+                <div class="res-row-title">CS50P Problem Set 0: Making Faces &amp; Tip Calculator</div>
+                <div class="res-row-meta">Practice writing main() alongside helper functions that return values</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <!-- 03 Default Arguments -->
+      <section id="defaults" class="note-section">
+        <h2>
+          <span class="sec-num">03</span>
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Default Arguments (<code>rate=83.5</code>)
+        </h2>
+        <p>
+          Sometimes a function parameter has a common everyday value—like an exchange rate, <code>pi=3.14159</code>, or a greeting word. By writing <code>param=default_value</code> in the <code>def</code> line, that argument becomes <strong>optional</strong>: callers can skip it to use the default, or pass their own value to override it.
+        </p>
+        <p>
+          One strict Python syntax rule: <strong>all parameters with defaults must come AFTER parameters without defaults</strong> (for example, <code>def box_volume(length, width, height=1.0):</code> works, while putting <code>height=1.0</code> first fails with a <code>SyntaxError</code>).
+        </p>
+
+        <div class="code-block">
+          <div class="code-header">
+            <span>Python · Calling Functions With Default Arguments</span>
+            <button class="copy-btn" type="button">Copy</button>
+          </div>
+          <pre><code>def usd_to_inr(amount, rate=83.5):
+    return round(amount * rate, 2)
+
+print(usd_to_inr(10))          # 835.0  (uses default rate=83.5)
+print(usd_to_inr(10, 85.0))    # 850.0  (overrides rate positionally)
+print(usd_to_inr(10, rate=84)) # 840.0  (overrides rate by keyword name)</code></pre>
+        </div>
+
+        <div class="callout warn">
+          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 6, pp. 213-214) &amp; Python Docs</strong>
+          Python evaluates default values <strong>only once</strong>—when the <code>def</code> statement first runs, not each time you call the function. That is completely safe for immutable numbers, strings, or <code>None</code>, but <strong>never use a mutable list or dict as a default</strong> (like <code>def add(x, items=[]):</code>), because every call would accidentally share and mutate the exact same list! Use <code>items=None</code> and create <code>[]</code> inside the function instead.
+        </div>
+
+        <h3>Study Resources for Default Arguments</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://docs.python.org/3/tutorial/controlflow.html#default-argument-values" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python 3 Tutorial: Default Argument Values (4.9.1)</div>
+                <div class="res-row-meta">Official examples and the mutable default warning</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
+      </section>
+
+      <div class="wavy-divider">BUILD &amp; CHECK · 04 TO 05</div>
+
+      <!-- 04 Problem-First Labs -->
+      <section id="projects" class="note-section">
+        <h2>
+          <span class="sec-num">04</span>
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m8 10 3 3-3 3m5 0h3"/></svg>
+          Build 2 Modular Scripts From Scratch
+        </h2>
+        <p>
+          Build both scripts using pure helper functions (<code>def</code> + <code>return</code>) called from a <code>main()</code> function. Read the specs and expected output first—only reveal the reference solution after trying it yourself.
+        </p>
+
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Lab 01: Unit &amp; Currency Converter</h3>
+            <span class="meta-chip">unit_currency_converter.py</span>
+          </div>
+          <p>Build a converter with three reusable helper functions that return rounded values, plus a <code>main()</code> menu.</p>
+          <ul>
+            <li><strong>Define 3 helpers:</strong>
+              <code>km_to_miles(km, factor=0.621371)</code>, <code>celsius_to_fahrenheit(c)</code>, and <code>usd_to_inr(amount, rate=83.5)</code>—each must <code>return</code> a number rounded to 2 decimal places (no <code>print()</code> inside helpers).</li>
+            <li><strong>Build <code>main()</code>:</strong> ask the user to choose <code>1</code>, <code>2</code>, or <code>3</code>; ask for the numeric value; for option <code>3</code>, let the user press Enter to use the default <code>83.5</code> rate or type a custom rate; then print the formatted result.</li>
+            <li><strong>Entry guard:</strong> run <code>main()</code> inside <code>if __name__ == "__main__":</code>.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Example Run · Expected Output</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>Choose (1) km-&gt;mi, (2) C-&gt;F, (3) USD-&gt;INR: 3
+Enter USD amount: 25
+Exchange rate (press Enter for default 83.5):
+$25.00 USD = INR 2087.50</code></pre>
+          </div>
+          <details class="sleek-drawer">
+            <summary>
+              <span>Reveal Reference Solution (Try Coding First!)</span>
+              <span class="drawer-pill">SOLUTION</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>projects/day-03/unit_currency_converter.py</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre><code>def km_to_miles(km, factor=0.621371):
+    """Convert kilometers to miles using the default conversion factor."""
+    return round(km * factor, 2)
+
+
+def celsius_to_fahrenheit(c):
+    """Convert Celsius temperature to Fahrenheit."""
+    return round((c * 9 / 5) + 32, 2)
+
+
+def usd_to_inr(amount, rate=83.5):
+    """Convert USD to INR using an optional exchange rate."""
+    return round(amount * rate, 2)
+
+
+def main():
+    print("=== Unit &amp; Currency Converter ===")
+    choice = input("Choose (1) km-&gt;mi, (2) C-&gt;F, (3) USD-&gt;INR: ").strip()
+
+    if choice == "1":
+        km = float(input("Enter kilometers: "))
+        print(f"{km} km = {km_to_miles(km)} miles")
+    elif choice == "2":
+        c = float(input("Enter Celsius: "))
+        print(f"{c} C = {celsius_to_fahrenheit(c)} F")
+    elif choice == "3":
+        usd = float(input("Enter USD amount: "))
+        rate_text = input("Exchange rate (press Enter for default 83.5): ").strip()
+        inr = usd_to_inr(usd) if rate_text == "" else usd_to_inr(usd, float(rate_text))
+        print(f"${usd:.2f} USD = INR {inr:.2f}")
+    else:
+        print("Invalid choice. Please enter 1, 2, or 3.")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+              </div>
+            </div>
+          </details>
+        </article>
+
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Lab 02: Geometry Helper</h3>
+            <span class="meta-chip">geometry_helper.py</span>
+          </div>
+          <p>Build a shape calculator where every geometry formula lives in its own clean function.</p>
+          <ul>
+            <li><strong>Define 4 helpers:</strong>
+              <code>rectangle_area(width, height)</code>, <code>circle_area(radius, pi=3.14159)</code>, <code>triangle_area(base, height=1.0)</code>, and <code>box_volume(length, width, height=1.0)</code>—each returning the result rounded to 2 decimal places.</li>
+            <li><strong>Build <code>main()</code>:</strong> ask for the shape name (<code>rectangle</code>, <code>circle</code>, <code>triangle</code>, or <code>box</code>, normalized with <code>.strip().lower()</code>), collect dimensions, and for <code>box</code> allow pressing Enter to use the default <code>height=1.0</code>.</li>
+            <li><strong>Verify environment &amp; Git:</strong> run both scripts inside your active <code>.venv</code> and push your clean commits to GitHub.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Example Run · Expected Output</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>Shape (rectangle / circle / triangle / box): circle
+Radius: 5
+Circle area = 78.54</code></pre>
+          </div>
+          <details class="sleek-drawer">
+            <summary>
+              <span>Reveal Reference Solution (Try Coding First!)</span>
+              <span class="drawer-pill">SOLUTION</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>projects/day-03/geometry_helper.py</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre><code>def rectangle_area(width, height):
+    """Return the area of a rectangle."""
+    return round(width * height, 2)
+
+
+def circle_area(radius, pi=3.14159):
+    """Return the area of a circle using pi."""
+    return round(pi * (radius ** 2), 2)
+
+
+def triangle_area(base, height=1.0):
+    """Return the area of a triangle (defaults to height 1.0)."""
+    return round(0.5 * base * height, 2)
+
+
+def box_volume(length, width, height=1.0):
+    """Return the volume of a 3D box (defaults to height 1.0)."""
+    return round(length * width * height, 2)
+
+
+def main():
+    print("=== Geometry Helper ===")
+    shape = input("Shape (rectangle / circle / triangle / box): ").strip().lower()
+
+    if shape == "rectangle":
+        w = float(input("Width: "))
+        h = float(input("Height: "))
+        print(f"Rectangle area = {rectangle_area(w, h)}")
+    elif shape == "circle":
+        r = float(input("Radius: "))
+        print(f"Circle area = {circle_area(r)}")
+    elif shape == "triangle":
+        b = float(input("Base: "))
+        h = float(input("Height: "))
+        print(f"Triangle area = {triangle_area(b, h)}")
+    elif shape == "box":
+        l = float(input("Length: "))
+        w = float(input("Width: "))
+        h_text = input("Height (press Enter for default 1.0): ").strip()
+        vol = box_volume(l, w) if h_text == "" else box_volume(l, w, float(h_text))
+        print(f"Box volume = {vol}")
+    else:
+        print("Unknown shape. Choose rectangle, circle, triangle, or box.")
+
+
+if __name__ == "__main__":
+    main()</code></pre>
+              </div>
+            </div>
+          </details>
+        </article>
+      </section>
+
+      <!-- 05 Quiz Stepper & Checklist -->
+      <section id="practice" class="note-section">
+        <h2>
+          <span class="sec-num">05</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Quick Quiz &amp; Day 3 Checklist
+        </h2>
+
+        <div class="quiz-stepper">
+          <div class="quiz-stepper-head">
+            <span data-quiz-counter>Question 1 of 5</span>
+            <div class="quiz-dots"></div>
+            <span data-quiz-score>Score: 0 / 5</span>
+          </div>
+
+          <div class="quiz-item" data-explanation="A function without a return statement returns None by default.">
+            <p class="quiz-question">1. If a function uses <code>print(a + b)</code> without <code>return</code>, what does <code>x = add(2, 3)</code> store in <code>x</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>5</code></button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>None</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>"5"</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="Parameters with default values must come after parameters without defaults.">
+            <p class="quiz-question">2. Which function signature is valid in Python?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>def calc(rate=1.5, price):</code></button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>def calc(price, rate=1.5):</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>function calc(price, rate=1.5):</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="Calling area(4) uses the default height=1.0, giving 4 * 1.0 = 4.0.">
+            <p class="quiz-question">3. Given <code>def area(w, h=1.0): return w * h</code>, what does <code>area(4)</code> return?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false"><code>TypeError</code></button>
+              <button class="quiz-opt" type="button" data-correct="true"><code>4.0</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>5.0</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="Default values are evaluated once at def time, so a default [] list is shared across calls. Use None instead.">
+            <p class="quiz-question">4. Why should you avoid <code>def add_item(x, items=[]):</code>?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="false">Python does not allow lists inside functions</button>
+              <button class="quiz-opt" type="button" data-correct="true">The same default list is shared and keeps growing across function calls</button>
+              <button class="quiz-opt" type="button" data-correct="false">It converts the list into a tuple</button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-item" data-explanation="Triple-quoted docstrings placed right inside def are stored on fn.__doc__ and shown by help(fn).">
+            <p class="quiz-question">5. Where does Python store a function's triple-quoted docstring?</p>
+            <div class="quiz-options">
+              <button class="quiz-opt" type="button" data-correct="true"><code>fn.__doc__</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>fn.__return__</code></button>
+              <button class="quiz-opt" type="button" data-correct="false"><code>fn.__print__</code></button>
+            </div>
+            <div class="quiz-feedback"></div>
+          </div>
+
+          <div class="quiz-stepper-foot">
+            <button class="btn-secondary" type="button" data-quiz-prev>&lt;- Prev</button>
+            <button class="btn-primary-dark" type="button" data-quiz-next>Next -&gt;</button>
+          </div>
+        </div>
+
+        <h3>Today's To-Do Checklist</h3>
+        <ul class="checklist">
+          <li><input type="checkbox" id="d3-def" /><label for="d3-def">Write custom functions with <code>def</code>, parameters, and docstrings</label></li>
+          <li><input type="checkbox" id="d3-return" /><label for="d3-return">Practice returning values with <code>return</code> instead of <code>print()</code> inside helpers</label></li>
+          <li><input type="checkbox" id="d3-defaults" /><label for="d3-defaults">Use default arguments safely (and avoid mutable <code>[]</code> defaults)</label></li>
+          <li><input type="checkbox" id="d3-scripts" /><label for="d3-scripts">Build &amp; run <code>unit_currency_converter.py</code> and <code>geometry_helper.py</code></label></li>
+          <li><input type="checkbox" id="d3-venv-git" /><label for="d3-venv-git">Verify active <code>.venv</code> and push Day 3 scripts &amp; notes to GitHub</label></li>
+        </ul>
+
+        <details class="sleek-drawer">
+          <summary>
+            <span>Quick Revision Summary</span>
+            <span class="drawer-pill">RECAP</span>
+          </summary>
+          <div class="drawer-body">
+            <ul style="margin-bottom:0;">
+              <li><strong><code>def</code> &amp; Parameters:</strong> Bundle reusable logic under a clear function name; document it with a <code>"""docstring"""</code>.</li>
+              <li><strong><code>return</code> vs <code>print()</code>:</strong> <code>print()</code> displays text and returns <code>None</code>; <code>return</code> hands a usable value back to the caller.</li>
+              <li><strong>Default Arguments:</strong> Place optional defaults (like <code>rate=83.5</code>) after required parameters, and never use mutable lists/dicts as defaults.</li>
+              <li><strong>Modular Layout + Live Check:</strong> Keep helpers pure (<code>return</code>) and handle <code>input()</code>/<code>print()</code> inside <code>main()</code>; verify <code>.venv</code> is active and push to <code>origin main</code>.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <nav class="lesson-pager" aria-label="Lesson navigation">
+        <a class="pager-card" href="day-02-numbers-arithmetic-rounding.html">
+          <span class="pager-dir">&lt;- Previous</span>
+          <span class="pager-title">Day 02: Numbers &amp; round()</span>
+        </a>
+        <a class="pager-card" href="../index.html#curriculum" style="justify-content:center;text-align:center;">
+          <span class="pager-dir">Index</span>
+          <span class="pager-title">All Tracks</span>
+        </a>
+        <div class="pager-card right disabled">
+          <span class="pager-dir">Next</span>
+          <span class="pager-title">Next lesson coming soon</span>
+        </div>
+      </nav>
+
+      <footer class="footer">
+        <a href="../index.html">&lt;- Study Hub</a> · Track 01 · Python Foundations
+      </footer>
+    </main>
+  </div>
+
+  <button id="back-to-top" class="back-top-btn" type="button" aria-label="Back to top">
+    <svg class="ico" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+    <span>Top</span>
+  </button>
+
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to section (def, return, defaults, converter, geometry, quiz...)" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results">
+        <a class="cmd-item" href="../index.html"><span class="cmd-item-tag">Hub</span><span class="cmd-item-title">Back to Study Hub</span></a>
+        <a class="cmd-item" href="#functions"><span class="cmd-item-tag">01 · Functions</span><span class="cmd-item-title">def &amp; Parameters</span></a>
+        <a class="cmd-item" href="#return-vs-print"><span class="cmd-item-tag">02 · Return</span><span class="cmd-item-title">return vs print()</span></a>
+        <a class="cmd-item" href="#defaults"><span class="cmd-item-tag">03 · Defaults</span><span class="cmd-item-title">Default Arguments</span></a>
+        <a class="cmd-item" href="#projects"><span class="cmd-item-tag">04 · Labs</span><span class="cmd-item-title">Converter &amp; Geometry Scripts</span></a>
+        <a class="cmd-item" href="#practice"><span class="cmd-item-tag">05 · Check</span><span class="cmd-item-title">Quiz &amp; Checklist</span></a>
+        <a class="cmd-item" href="day-02-numbers-arithmetic-rounding.html"><span class="cmd-item-tag">Previous</span><span class="cmd-item-title">Day 02: Numbers &amp; Math</span></a>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/js/main.js"></script>
+</body>
+</html>
