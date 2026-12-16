@@ -26,22 +26,20 @@
   --topbar-glass: rgba(247, 247, 248, 0.9);
   --modal-scrim: rgba(0, 0, 0, 0.25);
 
-  /* Semantic Solid Accents (Vibrant Light Mode · No Gradients) */
+  /* Semantic & Tactile Accents (fanout.sh) */
   --blue: #1062fe;
-  --blue-soft: #e0ebff;
-  --teal: #0d9488;
-  --teal-soft: #ccfbf1;
-  --math-blue: #0284c7;
-  --math-soft: #e0f2fe;
-  --green: #059669;
-  --green-dot: #10b981;
-  --green-soft: #dcfce7;
-  --red: #e11d48;
-  --red-soft: #ffe4e6;
-  --orange: #d97706;
-  --orange-soft: #fef3c7;
-  --purple: #6d28d9;
-  --purple-soft: #ede9fe;
+  --blue-soft: #e4ecfd;
+  --math-blue: #2e80d9;
+  --math-soft: #eef8fe;
+  --green: #0f9d58;
+  --green-dot: #2ab673;
+  --green-soft: #e9f7ef;
+  --red: #e4402c;
+  --red-soft: #fdecea;
+  --orange: #e8822a;
+  --orange-soft: #fef2e6;
+  --purple: #6e56cf;
+  --purple-soft: #f2effd;
 
   /* Tactile Card Pastels */
   --card-rose: #f6eaec;
@@ -87,21 +85,19 @@
   --topbar-glass: rgba(17, 18, 19, 0.9);
   --modal-scrim: rgba(0, 0, 0, 0.58);
 
-  --blue: #3b82f6;
-  --blue-soft: rgba(59, 130, 246, 0.22);
-  --teal: #2dd4bf;
-  --teal-soft: rgba(45, 212, 191, 0.18);
-  --math-blue: #38bdf8;
-  --math-soft: rgba(56, 189, 248, 0.18);
-  --green: #10b981;
-  --green-dot: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.2);
-  --red: #fb7185;
-  --red-soft: rgba(244, 63, 94, 0.2);
+  --blue: #7fa9ff;
+  --blue-soft: rgba(16, 98, 254, 0.18);
+  --math-blue: #7cb6f2;
+  --math-soft: rgba(46, 128, 217, 0.16);
+  --green: #4ed08a;
+  --green-dot: #2ab673;
+  --green-soft: rgba(15, 157, 88, 0.16);
+  --red: #f87171;
+  --red-soft: rgba(228, 64, 44, 0.16);
   --orange: #f59e0b;
-  --orange-soft: rgba(245, 158, 11, 0.2);
+  --orange-soft: rgba(232, 130, 42, 0.16);
   --purple: #a78bfa;
-  --purple-soft: rgba(168, 85, 247, 0.2);
+  --purple-soft: rgba(110, 86, 207, 0.18);
 
   --card-rose: #241c1e;
   --card-rose-border: #3d2c30;
@@ -207,7 +203,7 @@ img {
 }
 
 .announce-link {
-  color: var(--blue);
+  color: var(--fg1);
   font-weight: 700;
 }
 
@@ -256,8 +252,8 @@ img {
 }
 
 .beta-pill {
-  background: var(--teal);
-  color: #ffffff;
+  background: var(--ink-900);
+  color: var(--fg-inv);
   font-family: var(--font-mono);
   font-size: 0.65rem;
   font-weight: 700;
@@ -369,10 +365,9 @@ img {
 
 .hub-hero h1 .mapped-word {
   display: inline-block;
-  padding: 0 0.42rem;
-  background: var(--green-soft);
-  color: var(--green);
-  border: 1.5px solid var(--green);
+  padding: 0 0.35rem;
+  background: var(--chip);
+  border: 1px solid var(--border);
   border-radius: var(--r-sm);
 }
 
@@ -396,21 +391,19 @@ img {
   align-items: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  background: var(--blue);
-  color: #ffffff;
-  border: 1px solid var(--blue);
+  background: var(--ink-900);
+  color: var(--fg-inv);
+  border: 1px solid var(--ink-900);
   padding: 0.68rem 1.25rem;
   border-radius: var(--r-md);
   font-size: 0.9rem;
   font-weight: 700;
   text-decoration: none;
   box-shadow: var(--shadow-sm);
-  transition: transform 0.14s ease, opacity 0.14s ease;
 }
 
 .btn-primary-dark:hover {
-  transform: translateY(-1px);
-  opacity: 0.92;
+  opacity: 0.9;
   text-decoration: none;
 }
 
@@ -431,9 +424,7 @@ img {
 }
 
 .btn-secondary:hover {
-  background: var(--blue-soft);
-  border-color: var(--blue);
-  color: var(--blue);
+  background: var(--hover);
   text-decoration: none;
 }
 
@@ -493,16 +484,15 @@ img {
 
 /* Checkpoint widget inside dark card (fanout.sh hero corner widget) */
 .checkpoint-widget {
-  background: #16181d;
+  background: #151617;
   color: #f2f4f7;
-  border: 1px solid #2b303a;
+  border: 1px solid #2a2b2e;
   border-radius: var(--r-lg);
   padding: 1rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.7rem;
-  box-shadow: var(--shadow-sm);
 }
 
 .checkpoint-bars {
@@ -772,9 +762,9 @@ img {
 }
 
 .filter-tab.active {
-  background: var(--blue);
-  color: #ffffff;
-  border-color: var(--blue);
+  background: var(--ink-900);
+  color: var(--fg-inv);
+  border-color: var(--ink-900);
 }
 
 .curriculum-stack {
@@ -1088,24 +1078,12 @@ details.module-panel {
 
 /* Lesson Header Card */
 .lesson-header-card {
-  position: relative;
-  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 1.6rem 1.35rem 1.45rem;
+  padding: 1.5rem 1.35rem;
   box-shadow: var(--shadow-sm);
   margin-bottom: 1.25rem;
-}
-
-.lesson-header-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--blue);
 }
 
 .meta-row {
@@ -1298,7 +1276,7 @@ code {
 /* Callouts */
 .callout {
   border: 1px solid var(--divider);
-  background: var(--teal-soft);
+  background: var(--math-soft);
   padding: 0.85rem 1rem;
   border-radius: var(--r-md);
   margin: 0.95rem 0;
@@ -1317,7 +1295,7 @@ code {
   font-family: var(--font-mono);
   display: block;
   margin-bottom: 0.22rem;
-  color: var(--teal);
+  color: var(--math-blue);
 }
 
 .callout.tip strong {
@@ -1793,9 +1771,9 @@ summary {
 }
 
 .res-tab.active {
-  background: var(--blue);
-  color: #ffffff;
-  border-color: var(--blue);
+  background: var(--ink-900);
+  color: var(--fg-inv);
+  border-color: var(--ink-900);
 }
 
 .res-compact-list {
@@ -2014,93 +1992,6 @@ details.sleek-drawer summary:hover {
 
 .back-top-btn:hover {
   background: var(--hover);
-}
-
-/* Semantic Hierarchy Colors (Light & Dark · Solid Colors Only) */
-.roadmap-card[data-roadmap-track="python"]:hover {
-  border-color: var(--red);
-}
-.roadmap-card[data-roadmap-track="python"] .tag {
-  background: var(--red-soft);
-  color: var(--red);
-  border-color: transparent;
-}
-
-.roadmap-card[data-roadmap-track="dsa"]:hover {
-  border-color: var(--math-blue);
-}
-.roadmap-card[data-roadmap-track="dsa"] .tag {
-  background: var(--math-soft);
-  color: var(--math-blue);
-  border-color: transparent;
-}
-
-.roadmap-card[data-roadmap-track="systems"]:hover {
-  border-color: var(--green);
-}
-.roadmap-card[data-roadmap-track="systems"] .tag {
-  background: var(--green-soft);
-  color: var(--green);
-  border-color: transparent;
-}
-
-.roadmap-card[data-roadmap-track="ai"]:hover {
-  border-color: var(--orange);
-}
-.roadmap-card[data-roadmap-track="ai"] .tag {
-  background: var(--orange-soft);
-  color: var(--orange);
-  border-color: transparent;
-}
-
-.module-panel[data-track="python"] .module-num {
-  background: var(--red-soft);
-  color: var(--red);
-}
-.module-panel[data-track="dsa"] .module-num.muted {
-  background: var(--math-soft);
-  color: var(--math-blue);
-}
-.module-panel[data-track="systems"] .module-num.muted {
-  background: var(--green-soft);
-  color: var(--green);
-}
-.module-panel[data-track="ai"] .module-num.muted {
-  background: var(--orange-soft);
-  color: var(--orange);
-}
-
-/* Semantic section badge hierarchy: 00 Neutral, Concepts Blue, Labs Amber, Practice Green */
-#study-plan .sec-num {
-  background: var(--teal-soft);
-  color: var(--teal);
-  border-color: transparent;
-}
-#terminal .sec-num,
-#git .sec-num,
-#venv .sec-num,
-#python-basics .sec-num,
-#string-methods .sec-num,
-#types .sec-num,
-#arithmetic .sec-num,
-#rounding .sec-num {
-  background: var(--blue-soft);
-  color: var(--blue);
-  border-color: transparent;
-}
-#projects .sec-num {
-  background: var(--orange-soft);
-  color: var(--orange);
-  border-color: transparent;
-}
-#practice .sec-num {
-  background: var(--green-soft);
-  color: var(--green);
-  border-color: transparent;
-}
-
-.q-dot.active {
-  background: var(--blue);
 }
 
 .footer {
