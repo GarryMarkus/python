@@ -1671,6 +1671,7 @@ code {
 .figure-card img {
   border-radius: var(--r-md);
   width: 100%;
+  background: var(--surface);
   border: 1px solid var(--divider);
 }
 
@@ -2060,6 +2061,7 @@ summary {
 .roadmap-cover {
   border-radius: var(--r-md);
   overflow: hidden;
+  background: var(--surface);
   border: 1px solid var(--divider);
   width: 100%;
 }
