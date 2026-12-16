@@ -69,13 +69,14 @@
     // 4. Persistent checklist + live checkpoint meter per scope
     const scopeChecklists = {
       day1: ["d1-git", "d1-venv", "d1-cs50p", "d1-scripts", "d1-push"],
-      day2: ["d2-types", "d2-ops", "d2-round", "d2-scripts", "d2-commit"]
+      day2: ["d2-types", "d2-ops", "d2-round", "d2-scripts", "d2-commit"],
+      day3: ["d3-def", "d3-return", "d3-defaults", "d3-scripts", "d3-venv-git"]
     };
 
     function refreshCheckpoint() {
       document.querySelectorAll("[data-cp-scope]").forEach(function (container) {
         const scope = container.getAttribute("data-cp-scope");
-        const ids = scopeChecklists[scope] || scopeChecklists.day2;
+        const ids = scopeChecklists[scope] || scopeChecklists.day3;
         const doneCount = ids.filter(function (id) {
           return localStorage.getItem("studyhub-check-" + id) === "true";
         }).length;
