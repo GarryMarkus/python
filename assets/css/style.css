@@ -389,7 +389,7 @@ img {
 .hero-stage {
   position: relative;
   width: 100%;
-  padding: 0.95rem 1rem 1rem;
+  padding: 1.6rem 1rem 1.35rem;
 }
 
 .pixel-ico {
@@ -412,23 +412,33 @@ img {
   position: relative;
   z-index: 1;
   text-align: center;
-  max-width: 720px;
+  max-width: 760px;
   margin: 0 auto;
-  padding: 0.4rem 0.5rem 0.55rem;
+  padding: 0;
 }
 
 .hub-hero h1 {
   font-family: var(--font-mono);
-  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
-  line-height: 1.12;
+  font-size: clamp(1.38rem, 3.05vw, 2.05rem);
+  line-height: 1.28;
   letter-spacing: -0.025em;
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.75rem;
   color: var(--ink-900);
+}
+
+.hero-break {
+  display: none;
+}
+
+@media (min-width: 600px) {
+  .hero-break {
+    display: inline;
+  }
 }
 
 .hub-hero h1 .mapped-word {
   display: inline-block;
-  padding: 0 0.36rem;
+  padding: 0.02rem 0.42rem;
   background: var(--elevated);
   border: 1px solid var(--border-strong);
   border-radius: var(--r-sm);
@@ -436,11 +446,11 @@ img {
 }
 
 .hub-hero p {
-  margin: 0 auto 0.85rem;
+  margin: 0 auto 1.15rem;
   max-width: 580px;
   color: var(--fg2);
-  font-size: 0.92rem;
-  line-height: 1.48;
+  font-size: 0.94rem;
+  line-height: 1.55;
 }
 
 .hero-cta-row {
