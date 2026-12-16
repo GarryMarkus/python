@@ -342,22 +342,45 @@ print(round(2.5), round(3.5))  # 2 4</code></pre>
           Build 2 Scripts From Scratch
         </h2>
         <p>
-          Try writing both calculators yourself inside <code>projects/day-02/</code> first, then expand the starter solutions below to compare.
+          Build both calculators from scratch and test them with numbers, decimals, and edge cases like dividing by zero. Only reveal the reference solution after you try coding it yourself.
         </p>
 
-        <details class="sleek-drawer">
-          <summary>
-            <span>Script 1: Interactive Calculator (calculator.py)</span>
-            <span class="drawer-pill">STARTER CODE</span>
-          </summary>
-          <div class="drawer-body">
-            <p>Takes two <code>float()</code> numbers and an operator (<code>+ - * / // % **</code>), checks for division by zero, and prints <code>round(result, 4)</code>.</p>
-            <div class="code-block" style="margin-bottom:0;">
-              <div class="code-header">
-                <span>projects/day-02/calculator.py</span>
-                <button class="copy-btn" type="button">Copy</button>
-              </div>
-              <pre><code>print("=== Interactive Calculator ===")
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Lab 01: Interactive Calculator</h3>
+            <span class="meta-chip">calculator.py</span>
+          </div>
+          <p>Create a command-line calculator that handles all 7 Python arithmetic operators safely.</p>
+          <ul>
+            <li><strong>Ask 3 inputs:</strong> first number (convert with <code>float()</code>), operator symbol (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>, cleaned with <code>.strip()</code>), and second number (<code>float()</code>).</li>
+            <li><strong>Guard edge cases:</strong> if the operator is <code>/</code>, <code>//</code>, or <code>%</code> and the second number is <code>0</code>, print a clear error instead of crashing with <code>ZeroDivisionError</code>. Also handle unknown operators cleanly.</li>
+            <li><strong>Format output:</strong> round numeric results to 4 decimal places using <code>round(result, 4)</code>.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Example Run · Expected Output</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>Enter first number: 17
+Choose operator (+, -, *, /, //, %, **): //
+Enter second number: 5
+
+------------------------------------
+17.0 // 5.0 = 3.0
+------------------------------------</code></pre>
+          </div>
+          <details class="sleek-drawer">
+            <summary>
+              <span>Reveal Reference Solution (Try Coding First!)</span>
+              <span class="drawer-pill">SOLUTION</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>projects/day-02/calculator.py</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre><code>print("=== Interactive Calculator ===")
 
 num1 = float(input("Enter first number: "))
 op = input("Choose operator (+, -, *, /, //, %, **): ").strip()
@@ -386,23 +409,50 @@ if isinstance(result, str):
 else:
     print(f"{num1} {op} {num2} = {round(result, 4)}")
 print("-" * 36)</code></pre>
-            </div>
-          </div>
-        </details>
-
-        <details class="sleek-drawer">
-          <summary>
-            <span>Script 2: Split &amp; Tip Calculator (split_tip_calculator.py)</span>
-            <span class="drawer-pill">STARTER CODE</span>
-          </summary>
-          <div class="drawer-body">
-            <p>Takes bill (<code>float</code>), tip % (<code>float</code>), and people (<code>int</code>), then prints subtotal, tip, total, and per-person share formatted with <code>:.2f</code>.</p>
-            <div class="code-block" style="margin-bottom:0;">
-              <div class="code-header">
-                <span>projects/day-02/split_tip_calculator.py</span>
-                <button class="copy-btn" type="button">Copy</button>
               </div>
-              <pre><code>print("=== Split &amp; Tip Calculator ===")
+            </div>
+          </details>
+        </article>
+
+        <article class="lab-card">
+          <div class="lab-head">
+            <h3>Lab 02: Split &amp; Tip Calculator</h3>
+            <span class="meta-chip">split_tip_calculator.py</span>
+          </div>
+          <p>Build a bill splitter that calculates the tip, total bill, and each person's share formatted like real currency.</p>
+          <ul>
+            <li><strong>Ask 3 inputs:</strong> total bill (strip any <code>$</code> sign and cast to <code>float()</code>), tip percentage (strip any <code>%</code> sign and cast to <code>float()</code>), and number of people (cast to <code>int()</code>).</li>
+            <li><strong>Validate:</strong> make sure <code>people</code> is at least <code>1</code> before dividing.</li>
+            <li><strong>Compute &amp; format:</strong> calculate <code>tip_amount = bill * (tip_percent / 100)</code>, <code>total_bill = bill + tip_amount</code>, and <code>per_person = round(total_bill / people, 2)</code>. Print all dollar amounts with <code>:.2f</code>.</li>
+          </ul>
+          <div class="code-block">
+            <div class="code-header">
+              <span>Example Run · Expected Output</span>
+              <button class="copy-btn" type="button">Copy</button>
+            </div>
+            <pre><code>Total bill amount ($): $84.50
+Tip percentage (e.g. 15): 15%
+How many people are splitting? 3
+
+======================================
+Subtotal      : $84.50
+Tip (15%)     : $12.67
+Total Bill    : $97.17
+Each Person   : $32.39 (split by 3)
+======================================</code></pre>
+          </div>
+          <details class="sleek-drawer">
+            <summary>
+              <span>Reveal Reference Solution (Try Coding First!)</span>
+              <span class="drawer-pill">SOLUTION</span>
+            </summary>
+            <div class="drawer-body">
+              <div class="code-block" style="margin:0;">
+                <div class="code-header">
+                  <span>projects/day-02/split_tip_calculator.py</span>
+                  <button class="copy-btn" type="button">Copy</button>
+                </div>
+                <pre><code>print("=== Split &amp; Tip Calculator ===")
 
 bill = float(input("Total bill amount ($): ").strip().replace("$", ""))
 tip_percent = float(input("Tip percentage (e.g. 15): ").strip().replace("%", ""))
@@ -421,9 +471,10 @@ else:
     print(f"Total Bill    : ${total_bill:.2f}")
     print(f"Each Person   : ${per_person:.2f} (split by {people})")
     print("=" * 38)</code></pre>
+              </div>
             </div>
-          </div>
-        </details>
+          </details>
+        </article>
       </section>
 
       <!-- 05 Quiz Stepper & Checklist -->
