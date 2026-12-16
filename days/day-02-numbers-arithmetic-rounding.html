@@ -42,7 +42,6 @@
     <aside class="lesson-sidebar" aria-label="Lesson Outline">
       <div class="side-group-title">DAY 02 // OUTLINE</div>
       <ul class="side-nav">
-        <li><a href="#study-plan">00 · Study Hub &amp; Videos</a></li>
         <li><a href="#types">01 · int vs float &amp; Casting</a></li>
         <li><a href="#arithmetic">02 · Arithmetic Operators</a></li>
         <li><a href="#rounding">03 · round() &amp; :.2f</a></li>
@@ -76,7 +75,6 @@
 
     <main class="lesson-main">
       <nav class="pill-nav" aria-label="Jump to section">
-        <a href="#study-plan">00 Hub</a>
         <a href="#types">01 Types</a>
         <a href="#arithmetic">02 Math</a>
         <a href="#rounding">03 round()</a>
@@ -92,106 +90,8 @@
         </div>
         <h1>Numbers (<code>int</code> vs <code>float</code>), Arithmetic, Casting &amp; <code>round()</code></h1>
         <p>
-          Convert text input into real numbers, master all 7 arithmetic operators, round and format decimals cleanly, and build 2 calculators from scratch.
+          Learn how Python treats whole numbers and decimals, why <code>input()</code> text must be converted before doing math, how all 7 operators work, and how to build 2 real calculators. Each section includes focused video and doc links right below the concept.
         </p>
-      </section>
-
-      <div class="wavy-divider">STEP 00 · WHERE TO STUDY</div>
-
-      <!-- Compact Tabbed Resource Hub -->
-      <section id="study-plan" class="note-section" data-res-group>
-        <h2>
-          <span class="sec-num">00</span>
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          Study Sources (Videos, Docs &amp; Practice)
-        </h2>
-        <p>Filter by format—watch the lectures, skim the official math docs, then build both calculators.</p>
-
-        <div class="res-tabs" role="tablist" aria-label="Filter Day 2 resources">
-          <button class="res-tab active" type="button" data-kind="all">All (7)</button>
-          <button class="res-tab" type="button" data-kind="video">Videos (2)</button>
-          <button class="res-tab" type="button" data-kind="article">Docs &amp; Notes (4)</button>
-          <button class="res-tab" type="button" data-kind="practice">Practice (1)</button>
-        </div>
-
-        <div class="res-compact-list">
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">CS50P Lecture 0: int, float &amp; round()</div>
-                <div class="res-row-meta">Calculator, division, float precision, and rounding</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=khKv-8q7YmY" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">Corey Schafer: Integers &amp; Floats (Deep Dive)</div>
-                <div class="res-row-meta">All operators (+ - * / // % **), abs(), round(), and casting</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://cs50.harvard.edu/python/2022/weeks/0/" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Notes</span>
-              <div>
-                <div class="res-row-title">CS50P Week 0 Official Notes</div>
-                <div class="res-row-meta">Written summary of int(), float(), and round()</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">Python 3 Intro: Using Python as a Calculator</div>
-                <div class="res-row-meta">Section 3.1.1 covering /, //, %, and **</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.python.org/3/library/functions.html#round" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">Python Built-in Docs: round(), int(), float()</div>
-                <div class="res-row-meta">Round-to-even ties and casting rules</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">Python Tutorial: f-string Format Specifiers</div>
-                <div class="res-row-meta">Locking 2 decimal places with :.2f</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="practice" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-practice">PSet 0</span>
-              <div>
-                <div class="res-row-title">CS50P Problem Set 0: Einstein &amp; Tip Calculator</div>
-                <div class="res-row-meta">Apply **, int(), float(), and :.2f on real problems</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-        </div>
       </section>
 
       <div class="wavy-divider">CORE CONCEPTS · 01 TO 03</div>
@@ -201,29 +101,78 @@
         <h2>
           <span class="sec-num">01</span>
           <svg class="ico" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
-          Numeric Types (<code>int</code> vs <code>float</code>) &amp; Casting
+          Numeric Types (<code>int</code> vs <code>float</code>) &amp; Type Casting
         </h2>
         <p>
-          <strong><code>int</code></strong> stores whole numbers (<code>42</code>); <strong><code>float</code></strong> stores decimals (<code>19.99</code>). Because <code>input()</code> returns text (<code>str</code>), wrap it in <code>int(...)</code> or <code>float(...)</code> before doing math.
+          Python separates numbers into two everyday types: <strong><code>int</code></strong> (integers—whole numbers without a decimal point, like <code>-5</code>, <code>0</code>, or <code>42</code>) and <strong><code>float</code></strong> (floating-point numbers with a decimal point, like <code>19.99</code>, <code>3.14</code>, or <code>5.0</code>).
+        </p>
+        <p>
+          The biggest beginner trap is mixing text with numbers. Because <code>input()</code> <strong>always gives back a string (<code>str</code>)</strong>, typing <code>10</code> and <code>5</code> produces <code>"10" + "5" == "105"</code> instead of <code>15</code>! To do real math, convert the text first using <strong>type casting</strong>: <code>int(...)</code> for whole counts, or <code>float(...)</code> for prices and measurements.
         </p>
 
         <figure class="figure-card">
           <img src="../assets/images/python-int-vs-float.svg" alt="Type casting diagram from input() str to int() and float()" />
-          <figcaption>FIG 01 // Cast user text into numbers right at input().</figcaption>
+          <figcaption>FIG 01 // Cast user text into int() or float() right when reading input().</figcaption>
         </figure>
 
         <div class="code-block">
           <div class="code-header">
-            <span>Python · Type Casting</span>
+            <span>Python · Type Casting Safely</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <pre><code>people = int(input("People: "))        # whole count
-bill   = float(input("Bill ($): "))    # decimal price</code></pre>
+          <pre><code># Without casting, + glues two strings together:
+raw_a = input("First number: ")     # "10" (str)
+raw_b = input("Second number: ")    # "5"  (str)
+print(raw_a + raw_b)                # "105"
+
+# Cast immediately so Python treats them as numbers:
+people = int(input("People: "))     # whole count (int)
+bill   = float(input("Bill ($): ")) # decimal price (float)
+print(type(people), type(bill))     # &lt;class 'int'&gt; &lt;class 'float'&gt;</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 2, p. 23 &amp; Ch. 6, pp. 202-204)</strong>
+          Every number in Python is a real object in memory (not just a raw machine value): a <code>float</code> object carries metadata like a reference count and type pointer alongside its C double value (Ch. 2, p. 23). And just like strings, numbers are immutable—when you write <code>x = int(x)</code>, Python creates a new integer object and moves your variable label <code>x</code> to it (Ch. 6).
         </div>
 
         <div class="callout warn">
-          <strong>WATCH OUT · <code>int("3.5")</code> raises <code>ValueError</code></strong>
-          Convert decimal strings with <code>float("3.5")</code> first—<code>int()</code> only parses whole-number strings.
+          <strong>WATCH OUT · <code>int("3.5")</code> raises a <code>ValueError</code></strong>
+          <code>int()</code> only parses whole-number text (like <code>"42"</code>). If the user might type a decimal like <code>"3.5"</code>, convert with <code>float("3.5")</code> first—and remember <code>int(3.9)</code> chops off the <code>.9</code> to give <code>3</code> without rounding up.
+        </div>
+
+        <h3>Study Resources for Types &amp; Casting</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">CS50P Lecture 0: int, float &amp; Calculator</div>
+                <div class="res-row-meta">Watch the int(), calculator, and float() walkthrough in Lecture 0</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/weeks/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Notes</span>
+              <div>
+                <div class="res-row-title">CS50P Week 0 Official Notes</div>
+                <div class="res-row-meta">Written examples for int(), float(), and casting input()</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/library/functions.html#int" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python Built-in Docs: int() &amp; float()</div>
+                <div class="res-row-meta">Official rules for converting strings and numbers</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
         </div>
       </section>
 
@@ -235,42 +184,75 @@ bill   = float(input("Bill ($): "))    # decimal price</code></pre>
           Arithmetic Operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>)
         </h2>
         <p>
-          Alongside basic <code>+ - * /</code>, Python gives you <strong><code>//</code></strong> (whole-number floor division), <strong><code>%</code></strong> (remainder), and <strong><code>**</code></strong> (exponent power).
+          Python supports 7 core arithmetic operators. Basic <code>+</code>, <code>-</code>, and <code>*</code> behave like a normal calculator, while division and powers have a few smart rules worth knowing up front:
         </p>
+        <ul>
+          <li><strong><code>/</code> (True Division)</strong> always returns a <code>float</code>, even when numbers divide evenly (so <code>10 / 2</code> gives <code>5.0</code>, not <code>5</code>).</li>
+          <li><strong><code>//</code> (Floor Division)</strong> gives only the whole-number quotient (<code>17 // 5 == 3</code>—how many full groups of 5 fit into 17).</li>
+          <li><strong><code>%</code> (Modulo)</strong> gives the <strong>remainder</strong> left over after division (<code>17 % 5 == 2</code>). It is super useful for checking even/odd numbers (<code>n % 2 == 0</code>) or wrapping clocks/lists.</li>
+          <li><strong><code>**</code> (Exponent / Power)</strong> raises a number to a power (<code>2 ** 3 == 8</code>). Note: do not use <code>^</code> for powers in Python—<code>^</code> means bitwise XOR!</li>
+        </ul>
 
         <figure class="figure-card">
           <img src="../assets/images/python-division-operators.svg" alt="Comparison of /, //, %, and ** operators" />
-          <figcaption>FIG 02 // 17 / 5 = 3.4, 17 // 5 = 3 (whole part), 17 % 5 = 2 (remainder).</figcaption>
+          <figcaption>FIG 02 // 17 / 5 = 3.4, 17 // 5 = 3 (whole groups), and 17 % 5 = 2 (remainder).</figcaption>
         </figure>
 
-        <details class="sleek-drawer">
-          <summary>
-            <span>All 7 Operators Table &amp; Book Insight (Fluent Python Ch. 1 &amp; 2)</span>
-            <span class="drawer-pill">REFERENCE</span>
-          </summary>
-          <div class="drawer-body">
-            <div class="table-wrap" style="margin-top:0;">
-              <table>
-                <thead>
-                  <tr><th>Op</th><th>Name</th><th>Example</th><th>Result</th><th>Note</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>+</code></td><td>Add</td><td><code>8 + 2</code></td><td><code>10</code></td><td>Sum</td></tr>
-                  <tr><td><code>-</code></td><td>Subtract</td><td><code>8 - 2</code></td><td><code>6</code></td><td>Difference</td></tr>
-                  <tr><td><code>*</code></td><td>Multiply</td><td><code>8 * 2</code></td><td><code>16</code></td><td>Product</td></tr>
-                  <tr><td><code>/</code></td><td>True Div</td><td><code>10 / 2</code></td><td><code>5.0</code></td><td>Always <code>float</code></td></tr>
-                  <tr><td><code>//</code></td><td>Floor Div</td><td><code>17 // 5</code></td><td><code>3</code></td><td>Drops decimal</td></tr>
-                  <tr><td><code>%</code></td><td>Modulo</td><td><code>17 % 5</code></td><td><code>2</code></td><td>Remainder</td></tr>
-                  <tr><td><code>**</code></td><td>Power</td><td><code>2 ** 3</code></td><td><code>8</code></td><td>Not <code>^</code></td></tr>
-                </tbody>
-              </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Op</th><th>Name</th><th>Example</th><th>Result</th><th>Everyday Use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>+</code></td><td>Addition</td><td><code>8 + 2</code></td><td><code>10</code></td><td>Totals and sums</td></tr>
+              <tr><td><code>-</code></td><td>Subtraction</td><td><code>8 - 2</code></td><td><code>6</code></td><td>Differences</td></tr>
+              <tr><td><code>*</code></td><td>Multiplication</td><td><code>8 * 2</code></td><td><code>16</code></td><td>Scaling (also repeats strings like <code>"-" * 10</code>)</td></tr>
+              <tr><td><code>/</code></td><td>True Division</td><td><code>10 / 2</code></td><td><code>5.0</code></td><td>Exact decimal division (always <code>float</code>)</td></tr>
+              <tr><td><code>//</code></td><td>Floor Division</td><td><code>17 // 5</code></td><td><code>3</code></td><td>Whole items per person / group</td></tr>
+              <tr><td><code>%</code></td><td>Modulo</td><td><code>17 % 5</code></td><td><code>2</code></td><td>Leftover items / even-odd checks</td></tr>
+              <tr><td><code>**</code></td><td>Power</td><td><code>2 ** 3</code></td><td><code>8</code></td><td>Squares, cubes, compound growth</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 1, Table 1-2, p. 16)</strong>
+          Under the hood, Python maps every math symbol to a special method on numbers (and any custom class you build later): <code>+</code> calls <code>__add__</code>, <code>/</code> calls <code>__truediv__</code>, <code>//</code> calls <code>__floordiv__</code>, <code>%</code> calls <code>__mod__</code>, and <code>**</code> calls <code>__pow__</code>. Python also follows standard PEMDAS order (<code>(...)</code> -&gt; <code>**</code> -&gt; <code>* / // %</code> -&gt; <code>+ -</code>), so use parentheses whenever you want math order to be unmistakable.
+        </div>
+
+        <h3>Study &amp; Practice for Arithmetic</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=khKv-8q7YmY" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Integers &amp; Floats (Deep Dive)</div>
+                <div class="res-row-meta">Step-by-step guide to +, -, *, /, //, %, **, PEMDAS, and +=</div>
+              </div>
             </div>
-            <div class="callout" style="margin-bottom:0;">
-              <strong>FROM YOUR BOOK (resources/) · Fluent Python, 2nd Ed.</strong>
-              Python maps every operator to a dunder method: <code>__truediv__</code> (<code>/</code>), <code>__floordiv__</code> (<code>//</code>), <code>__mod__</code> (<code>%</code>), <code>__pow__</code> (<code>**</code>), and <code>__round__</code> (Ch. 1, Table 1-2, p. 16). Each <code>float</code> stores a C double with metadata (Ch. 2, p. 23).
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/tutorial/introduction.html" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python 3 Intro: Using Python as a Calculator</div>
+                <div class="res-row-meta">Official tutorial Section 3.1.1 on numeric operators</div>
+              </div>
             </div>
-          </div>
-        </details>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">Practice</span>
+              <div>
+                <div class="res-row-title">CS50P Problem Set 0: Einstein (E = mc^2)</div>
+                <div class="res-row-meta">Practice int() and ** exponentiation on a classic physics formula</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </section>
 
       <!-- 03 round() -->
@@ -281,22 +263,72 @@ bill   = float(input("Bill ($): "))    # decimal price</code></pre>
           <code>round()</code> vs Money Formatting (<code>:.2f</code>)
         </h2>
         <p>
-          Use <code>round(value, 2)</code> to round a number in memory (ties at <code>.5</code> go to the nearest <strong>even</strong> integer), and use <code>f"${value:.2f}"</code> whenever printing currency so trailing zeros stay visible.
+          Dividing numbers often produces long trailing decimals like <code>100 / 3 = 33.333333333333336</code>. Python gives you two clean tools depending on whether you want to <strong>calculate</strong> a rounded number or <strong>display</strong> a formatted price:
         </p>
+        <ul>
+          <li><strong><code>round(number, ndigits)</code></strong> rounds the actual numeric value. Leave out <code>ndigits</code> to round to the nearest integer (<code>round(3.7) == 4</code>), or pass <code>2</code> for two decimal places (<code>round(3.678, 2) == 3.68</code>).</li>
+          <li><strong><code>f"{value:.2f}"</code></strong> keeps a fixed number of digits when printing text. Why does this matter? <code>round(12.50, 2)</code> still prints as <code>12.5</code>, whereas <code>f"${12.50:.2f}"</code> always prints <code>$12.50</code>!</li>
+        </ul>
 
         <figure class="figure-card">
           <img src="../assets/images/python-rounding-guide.svg" alt="Comparison of int(), round(), and f-string :.2f" />
-          <figcaption>FIG 03 // int() chops; round() rounds numerically; :.2f formats 2 digits for display.</figcaption>
+          <figcaption>FIG 03 // int() chops decimals, round() rounds mathematically, and :.2f locks 2 digits for display.</figcaption>
         </figure>
 
         <div class="code-block">
           <div class="code-header">
-            <span>Python · round() &amp; :.2f</span>
+            <span>Python · round() &amp; :.2f Precision</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <pre><code>each = 100 / 3
+          <pre><code>each = 100 / 3               # 33.333333333333336
+print(round(each))           # 33
 print(round(each, 2))        # 33.33
-print(f"Pay: ${12.5:.2f}")   # Pay: $12.50</code></pre>
+
+# For receipts &amp; currency, :.2f keeps trailing zeros:
+price = 12.5
+print(f"Pay: ${price:.2f}")  # Pay: $12.50
+
+# Halfway ties (.5) use round-to-even:
+print(round(2.5), round(3.5))  # 2 4</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>NOTE · Why <code>round(2.5)</code> Is <code>2</code> (Round-to-Even)</strong>
+          When a number sits exactly halfway (<code>.5</code>), Python rounds to the nearest <strong>even</strong> number (banker's rounding)—so <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code> is <code>4</code>. Under the hood, <code>round()</code> calls the object's <code>__round__</code> method (<strong>Fluent Python</strong>, Ch. 1, p. 16).
+        </div>
+
+        <h3>Study &amp; Practice for Rounding &amp; Formatting</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://docs.python.org/3/library/functions.html#round" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python Built-in Docs: round(number, ndigits)</div>
+                <div class="res-row-meta">Official details on round-to-even ties and binary float behavior</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python Tutorial: f-string Format Specifiers</div>
+                <div class="res-row-meta">How :.2f, :.3f, and column widths format numeric output</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">Practice</span>
+              <div>
+                <div class="res-row-title">CS50P Problem Set 0: Tip Calculator</div>
+                <div class="res-row-meta">Convert $ and % strings into floats and print a formatted tip</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
         </div>
       </section>
 
@@ -310,7 +342,7 @@ print(f"Pay: ${12.5:.2f}")   # Pay: $12.50</code></pre>
           Build 2 Scripts From Scratch
         </h2>
         <p>
-          Code both calculators inside <code>projects/day-02/</code> first, then expand the starter code drawers below to verify your solution.
+          Try writing both calculators yourself inside <code>projects/day-02/</code> first, then expand the starter solutions below to compare.
         </p>
 
         <details class="sleek-drawer">
@@ -498,7 +530,7 @@ else:
                 <button class="copy-btn" type="button">Copy</button>
               </div>
               <pre><code>git add .
-git commit -m "Add Day 2 notes, diagrams, and calculator scripts"
+git commit -m "add day 2 notes and calculator scripts"
 git push</code></pre>
             </div>
           </div>
@@ -540,7 +572,6 @@ git push</code></pre>
       </div>
       <div class="cmd-results">
         <a class="cmd-item" href="../index.html"><span class="cmd-item-tag">Hub</span><span class="cmd-item-title">Back to Study Hub</span></a>
-        <a class="cmd-item" href="#study-plan"><span class="cmd-item-tag">00 · Hub</span><span class="cmd-item-title">Videos, Docs &amp; Practice</span></a>
         <a class="cmd-item" href="#types"><span class="cmd-item-tag">01 · Types</span><span class="cmd-item-title">int vs float &amp; Casting</span></a>
         <a class="cmd-item" href="#arithmetic"><span class="cmd-item-tag">02 · Math</span><span class="cmd-item-title">Arithmetic (+ - * / // % **)</span></a>
         <a class="cmd-item" href="#rounding"><span class="cmd-item-tag">03 · Format</span><span class="cmd-item-title">round() &amp; :.2f</span></a>
