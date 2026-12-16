@@ -14,6 +14,16 @@
   <link rel="stylesheet" href="../assets/css/style.css" />
 </head>
 <body>
+  <div class="site-pixel-backdrop" aria-hidden="true">
+    <img class="gutter-art gutter-cloud-left" src="../assets/images/hero-pixel-cloud.svg" alt="" />
+    <img class="gutter-art gutter-compass" src="../assets/images/pixel-gutter-compass.svg" alt="" />
+    <img class="gutter-art gutter-nodes" src="../assets/images/pixel-gutter-nodes.svg" alt="" />
+    <span class="pixel-star s1"></span>
+    <span class="pixel-star s2"></span>
+    <span class="pixel-star s3"></span>
+    <span class="pixel-star s4"></span>
+  </div>
+
   <header class="topbar">
     <div class="topbar-inner">
       <a class="brand" href="../index.html">
@@ -89,6 +99,7 @@
       </nav>
 
       <section class="lesson-header-card">
+        <img class="lesson-header-pixel" src="../assets/images/pixel-header-corner.svg" alt="" aria-hidden="true" />
         <div class="meta-row">
           <span class="meta-chip blue">DAY 04 // CLEAN PYTHON</span>
           <span class="meta-chip">BEGINNER</span>
@@ -300,7 +311,7 @@ def show_banner(title: str, repeat: int = 1) -&gt; None:
       <section id="projects" class="note-section">
         <h2>
           <span class="sec-num">04</span>
-          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><polyline points="7 15 10 12 7 9"/><line x1="12" y1="15" x2="17" y2="15"/></svg>
+          <img class="pixel-ico" src="../assets/images/pixel-icon-lab.svg" alt="" aria-hidden="true" />
           Refactor Labs (<code>projects/day-04/</code>)
         </h2>
         <p>
@@ -545,7 +556,7 @@ if __name__ == "__main__":
       <section id="practice" class="note-section">
         <h2>
           <span class="sec-num">05</span>
-          <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <img class="pixel-ico" src="../assets/images/pixel-icon-spark.svg" alt="" aria-hidden="true" />
           Quick Quiz &amp; Day 4 Checklist
         </h2>
 
@@ -653,7 +664,9 @@ if __name__ == "__main__":
       </nav>
 
       <footer class="footer">
-        <a href="../index.html">&lt;- Study Hub</a> · Track 01 · Python Foundations
+        <img class="hero-pixel footer-pixel-bl" src="../assets/images/pixel-footer-left.svg" alt="" aria-hidden="true" />
+        <img class="hero-pixel footer-pixel-br" src="../assets/images/pixel-footer-right.svg" alt="" aria-hidden="true" />
+        <span><a href="../index.html">&lt;- Study Hub</a> · Track 01 · Python Foundations</span>
       </footer>
     </main>
   </div>
