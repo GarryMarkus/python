@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>py-aiml // Study Notes Mapped</title>
+  <meta name="description" content="Beginner-friendly, mobile-ready study notes for Python, DSA, SQL, Backend, and AI/ML." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+  <div class="announce-bar">
+    <span class="live-pill">LATEST</span>
+    <span>Day 02: Numbers, Arithmetic, Type Casting &amp; round()</span>
+    <a class="announce-link" href="days/day-02-numbers-arithmetic-rounding.html">Continue learning -&gt;</a>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <img class="brand-logo" src="assets/images/logo-mark.svg" alt="Study Hub Logo" />
+        <span>py-aiml</span>
+        <span class="beta-pill">NOTES</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Main">
+        <a href="#tracks">Tracks</a>
+        <a href="#curriculum">Curriculum</a>
+        <a href="days/day-02-numbers-arithmetic-rounding.html">Latest</a>
+        <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cmd-open" class="btn-icon" type="button" aria-label="Open command palette">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span>Search</span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+        <button id="theme-toggle" class="btn-icon" type="button">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="hub-container">
+    <section class="hub-hero">
+      <div class="hero-badge-row">
+        <span class="live-pill">LIVE</span>
+        <span>Python, DSA, Backend &amp; AI/ML · Mobile Ready</span>
+      </div>
+      <h1>Everything a Python &amp; AI/ML beginner needs. <span class="mapped-word">Mapped.</span></h1>
+      <p>
+        Clear visual notes built for reading on the go — pairing diagrams, textbook insights, deep-dive YouTube lectures, and runnable scripts.
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn-primary-dark" href="days/day-02-numbers-arithmetic-rounding.html">
+          <span>Continue Day 02</span>
+          <svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn-secondary" href="#curriculum">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+          <span>Browse Curriculum</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Visual Daily Study Loop + Live Checkpoint -->
+    <section class="floating-strip" aria-label="Study Highlights">
+      <article class="mini-float-card span-2-desktop">
+        <div class="mini-label">HOW EACH DAY WORKS</div>
+        <img src="assets/images/study-flow-banner.svg" alt="4-step study flow: Visual Notes, Videos and Books, Build Scripts, Quiz and Push" style="border-radius:6px;" />
+      </article>
+
+      <article class="checkpoint-widget" data-cp-scope="day2">
+        <div>
+          <div class="mini-label" style="color:#a9b0ba;">DAY 02 CHECKPOINT</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-family:var(--font-mono);font-size:0.9rem;font-weight:700;">
+            <span>Today's Progress</span>
+            <span data-cp-count>0 / 5 done</span>
+          </div>
+        </div>
+        <div class="checkpoint-bars">
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+          <span class="cp-bar"></span>
+        </div>
+        <a href="days/day-02-numbers-arithmetic-rounding.html#practice" style="font-family:var(--font-mono);font-size:0.78rem;font-weight:700;color:#7fa9ff;">Open checklist -&gt;</a>
+      </article>
+    </section>
+
+    <!-- 4-Track Visual Roadmap -->
+    <div id="tracks" class="section-head">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        Learning tracks
+      </h2>
+      <span>CLICK A TRACK TO FILTER</span>
+    </div>
+
+    <section class="roadmap-grid" aria-label="Learning Tracks">
+      <button class="roadmap-card" type="button" data-roadmap-track="python">
+        <div class="roadmap-cover">
+          <img src="assets/images/track-day02-folder.svg" alt="Track 01 Python Foundations cover" />
+        </div>
+        <div class="roadmap-foot">
+          <div>
+            <h3 class="roadmap-title">01 · Python Foundations</h3>
+            <p class="roadmap-sub">Terminal, Git, venv, strings, numbers · 2 Days Live</p>
+          </div>
+          <span class="tag">LIVE</span>
+        </div>
+      </button>
+
+      <button class="roadmap-card" type="button" data-roadmap-track="dsa">
+        <div class="roadmap-cover">
+          <img src="assets/images/track-02-dsa.svg" alt="Track 02 Data Structures and Algorithms cover" />
+        </div>
+        <div class="roadmap-foot">
+          <div>
+            <h3 class="roadmap-title">02 · Data Structures &amp; Algos</h3>
+            <p class="roadmap-sub">Big O, hash tables, trees, graphs · Wengrow Vol 1-2</p>
+          </div>
+          <span class="tag">NEXT</span>
+        </div>
+      </button>
+
+      <button class="roadmap-card" type="button" data-roadmap-track="systems">
+        <div class="roadmap-cover">
+          <img src="assets/images/track-03-systems.svg" alt="Track 03 SQL and Systems cover" />
+        </div>
+        <div class="roadmap-foot">
+          <div>
+            <h3 class="roadmap-title">03 · SQL &amp; Data Systems</h3>
+            <p class="roadmap-sub">B-trees, joins, replication · Winand &amp; Kleppmann</p>
+          </div>
+          <span class="tag">QUEUED</span>
+        </div>
+      </button>
+
+      <button class="roadmap-card" type="button" data-roadmap-track="ai">
+        <div class="roadmap-cover">
+          <img src="assets/images/track-04-ai.svg" alt="Track 04 AI Engineering cover" />
+        </div>
+        <div class="roadmap-foot">
+          <div>
+            <h3 class="roadmap-title">04 · AI Engineering</h3>
+            <p class="roadmap-sub">Prompting, evals, RAG, agents · Chip Huyen</p>
+          </div>
+          <span class="tag">QUEUED</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Curriculum Index -->
+    <div id="curriculum" class="section-head" style="margin-top:2.4rem;">
+      <h2>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        Course curriculum
+      </h2>
+      <span>EXPAND ANY TRACK</span>
+    </div>
+
+    <div class="track-filter-row" role="tablist" aria-label="Filter by track">
+      <button class="filter-tab active" type="button" data-track-filter="all">All Tracks</button>
+      <button class="filter-tab" type="button" data-track-filter="python">01 Python</button>
+      <button class="filter-tab" type="button" data-track-filter="dsa">02 DSA</button>
+      <button class="filter-tab" type="button" data-track-filter="systems">03 SQL &amp; Systems</button>
+      <button class="filter-tab" type="button" data-track-filter="ai">04 AI Engineering</button>
+    </div>
+
+    <div class="search-wrap" style="margin-bottom:1rem;">
+      <input
+        id="day-search"
+        class="search-input"
+        type="search"
+        placeholder="Filter days or concepts (e.g. git, venv, modulo, round, calculator)..."
+        aria-label="Search curriculum"
+      />
+    </div>
+
+    <div class="curriculum-stack">
+      <details class="module-panel" data-track="python" open>
+        <summary>
+          <span class="module-head-left">
+            <span class="module-num">TRACK 01</span>
+            <span class="module-title">Python &amp; Developer Foundations</span>
+          </span>
+          <span class="module-meta">2 DAYS LIVE</span>
+        </summary>
+        <div class="module-lessons">
+          <a class="lesson-row" href="days/day-01-terminal-git-python-basics.html">
+            <div class="lesson-row-left">
+              <span class="lesson-day-code">DAY 01</span>
+              <div>
+                <div class="lesson-row-title">Terminal, Git, .venv &amp; String Basics</div>
+                <div class="lesson-row-sub">Git workflow, .gitignore, venv, print(), input(), f-strings, .strip/.title/.split</div>
+              </div>
+            </div>
+            <span class="lesson-row-action">Open -&gt;</span>
+          </a>
+
+          <a class="lesson-row" href="days/day-02-numbers-arithmetic-rounding.html">
+            <div class="lesson-row-left">
+              <span class="lesson-day-code">DAY 02</span>
+              <div>
+                <div class="lesson-row-title">Numbers (int vs float), Arithmetic, Casting &amp; round()</div>
+                <div class="lesson-row-sub">+ - * / // % **, int(), float(), round() vs :.2f, 2 Calculator Scripts</div>
+              </div>
+            </div>
+            <span class="lesson-row-action">Open -&gt;</span>
+          </a>
+        </div>
+      </details>
+
+      <details class="module-panel" data-track="dsa">
+        <summary>
+          <span class="module-head-left">
+            <span class="module-num muted">TRACK 02</span>
+            <span class="module-title">Data Structures &amp; Algorithms in Python</span>
+          </span>
+          <span class="module-meta">WENGROW VOL 1-2</span>
+        </summary>
+        <div class="module-lessons">
+          <div class="lesson-row planned">
+            <div class="lesson-row-left">
+              <span class="lesson-day-code">QUEUED</span>
+              <div>
+                <div class="lesson-row-title">Arrays, Binary Search, Big O, Hash Tables, Trees &amp; Graphs</div>
+                <div class="lesson-row-sub">Ready when you share your daily DSA topics.</div>
+              </div>
+            </div>
+            <span class="lesson-row-action">Upcoming</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-panel" data-track="systems">
+        <summary>
+          <span class="module-head-left">
+            <span class="module-num muted">TRACK 03</span>
+            <span class="module-title">SQL Performance &amp; Data-Intensive Systems</span>
+          </span>
+          <span class="module-meta">WINAND &amp; KLEPPMANN</span>
+        </summary>
+        <div class="module-lessons">
+          <div class="lesson-row planned">
+            <div class="lesson-row-left">
+              <span class="lesson-day-code">QUEUED</span>
+              <div>
+                <div class="lesson-row-title">B-Tree Indexes, Joins, Replication, Partitioning &amp; Streams</div>
+                <div class="lesson-row-sub">Ready when you share your SQL or backend topics.</div>
+              </div>
+            </div>
+            <span class="lesson-row-action">Upcoming</span>
+          </div>
+        </div>
+      </details>
+
+      <details class="module-panel" data-track="ai">
+        <summary>
+          <span class="module-head-left">
+            <span class="module-num muted">TRACK 04</span>
+            <span class="module-title">AI Engineering &amp; Foundation Models</span>
+          </span>
+          <span class="module-meta">CHIP HUYEN</span>
+        </summary>
+        <div class="module-lessons">
+          <div class="lesson-row planned">
+            <div class="lesson-row-left">
+              <span class="lesson-day-code">QUEUED</span>
+              <div>
+                <div class="lesson-row-title">Prompting, Evaluation, RAG, Agents, Fine-Tuning &amp; Inference</div>
+                <div class="lesson-row-sub">Ready when you share your AI/ML topics.</div>
+              </div>
+            </div>
+            <span class="lesson-row-action">Upcoming</span>
+          </div>
+        </div>
+      </details>
+    </div>
+
+    <footer class="footer">
+      Crafted in Consolas &amp; Courier Prime · Hosted on GitHub Pages · <a href="https://github.com/GarryMarkus/python-and-AIML-learning" target="_blank" rel="noopener noreferrer">GarryMarkus/python-and-AIML-learning</a>
+    </footer>
+  </main>
+
+  <button id="back-to-top" class="back-top-btn" type="button" aria-label="Back to top">
+    <svg class="ico" viewBox="0 0 24 24"><path d="m18 15-6-6-6 6"/></svg>
+    <span>Top</span>
+  </button>
+
+  <div class="status-pill">
+    <span class="status-dot"></span>
+    <span>Track 01 · Day 02 live</span>
+  </div>
+
+  <!-- Cmd + K Command Palette -->
+  <div id="cmd-backdrop" class="cmd-backdrop" role="dialog" aria-modal="true" aria-label="Quick navigation">
+    <div class="cmd-modal">
+      <div class="cmd-input-row">
+        <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="cmd-input" class="cmd-input" type="text" placeholder="Jump to any track, day, or topic (git, venv, round, modulo...)" />
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmd-results">
+        <a class="cmd-item" href="days/day-02-numbers-arithmetic-rounding.html">
+          <span class="cmd-item-tag">Track 01 · Day 02</span>
+          <span class="cmd-item-title">Numbers, Arithmetic &amp; round()</span>
+        </a>
+        <a class="cmd-item" href="days/day-02-numbers-arithmetic-rounding.html#arithmetic">
+          <span class="cmd-item-tag">Day 02 · Math</span>
+          <span class="cmd-item-title">Operators (+ - * / // % **)</span>
+        </a>
+        <a class="cmd-item" href="days/day-02-numbers-arithmetic-rounding.html#projects">
+          <span class="cmd-item-tag">Day 02 · Labs</span>
+          <span class="cmd-item-title">Calculator &amp; Split Tip Scripts</span>
+        </a>
+        <a class="cmd-item" href="days/day-01-terminal-git-python-basics.html">
+          <span class="cmd-item-tag">Track 01 · Day 01</span>
+          <span class="cmd-item-title">Terminal, Git, venv &amp; Strings</span>
+        </a>
+        <a class="cmd-item" href="days/day-01-terminal-git-python-basics.html#git">
+          <span class="cmd-item-tag">Day 01 · Git</span>
+          <span class="cmd-item-title">Git Flow &amp; .gitignore</span>
+        </a>
+        <a class="cmd-item" href="days/day-01-terminal-git-python-basics.html#projects">
+          <span class="cmd-item-tag">Day 01 · Labs</span>
+          <span class="cmd-item-title">Bio Formatter &amp; Greeting CLI</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
