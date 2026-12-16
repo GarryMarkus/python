@@ -42,11 +42,10 @@
     <aside class="lesson-sidebar" aria-label="Lesson Outline">
       <div class="side-group-title">DAY 01 // OUTLINE</div>
       <ul class="side-nav">
-        <li><a href="#study-plan">00 · Study Hub &amp; Videos</a></li>
         <li><a href="#terminal">01 · Terminal Basics</a></li>
         <li><a href="#git">02 · Git &amp; GitHub</a></li>
         <li><a href="#venv">03 · Virtual Envs</a></li>
-        <li><a href="#python-basics">04 · print &amp; f-strings</a></li>
+        <li><a href="#python-basics">04 · print, Variables &amp; f-strings</a></li>
         <li><a href="#string-methods">05 · String Methods</a></li>
         <li><a href="#projects">06 · 2 CLI Scripts</a></li>
         <li><a href="#practice">07 · Quiz &amp; Checklist</a></li>
@@ -78,7 +77,6 @@
 
     <main class="lesson-main">
       <nav class="pill-nav" aria-label="Jump to section">
-        <a href="#study-plan">00 Hub</a>
         <a href="#terminal">01 Terminal</a>
         <a href="#git">02 Git</a>
         <a href="#venv">03 venv</a>
@@ -96,197 +94,11 @@
         </div>
         <h1>Terminal, Git, <code>venv</code> &amp; Python Basics</h1>
         <p>
-          Talk to your folders in the terminal, back up code with Git, isolate packages with <code>.venv</code>, clean user text with string methods, and build 2 CLI scripts.
+          Take it one topic at a time: learn to move around in the terminal, save your code with Git, isolate projects with <code>.venv</code>, clean text with Python strings, and build 2 small CLI scripts. Each section below includes its own focused video, guide, and practice links right where you need them.
         </p>
       </section>
 
-      <div class="wavy-divider">STEP 00 · WHERE TO STUDY</div>
-
-      <!-- Compact Tabbed Resource Hub (no wall of boxes) -->
-      <section id="study-plan" class="note-section" data-res-group>
-        <h2>
-          <span class="sec-num">00</span>
-          <svg class="ico" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
-          Study Sources (Videos, Docs &amp; Practice)
-        </h2>
-        <p>Filter by format below—watch the deep-dive lectures first, skim the docs, then practice.</p>
-
-        <div class="res-tabs" role="tablist" aria-label="Filter Day 1 resources">
-          <button class="res-tab active" type="button" data-kind="all">All (15)</button>
-          <button class="res-tab" type="button" data-kind="video">Videos (6)</button>
-          <button class="res-tab" type="button" data-kind="article">Docs &amp; Notes (6)</button>
-          <button class="res-tab" type="button" data-kind="practice">Practice (3)</button>
-        </div>
-
-        <div class="res-compact-list">
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">freeCodeCamp: Git &amp; GitHub for Beginners</div>
-                <div class="res-row-meta">Overview of init, add, commit, push, and GitHub repos</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=HVjjoMvutj4" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">Corey Schafer: Git Tutorial (Deep Dive)</div>
-                <div class="res-row-meta">Step-by-step CLI mechanics, staging, and pushing</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=APOPm01BVrk" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">Corey Schafer: Python VENV (Windows)</div>
-                <div class="res-row-meta">Create, activate, and isolate packages on Windows</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=Kg1Yvry_Ydk" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">Corey Schafer: Python VENV (Mac &amp; Linux)</div>
-                <div class="res-row-meta">Create, activate, and manage virtual environments on Unix</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">CS50P Lecture 0: Functions &amp; Variables</div>
-                <div class="res-row-meta">Full lecture on print(), input(), f-strings, and string methods</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="video" href="https://www.youtube.com/watch?v=k9TUPpGqYTo" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-video">Video</span>
-              <div>
-                <div class="res-row-title">Corey Schafer: Python Strings (Deep Dive)</div>
-                <div class="res-row-meta">Quotes, slicing, string methods, and f-strings in depth</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://cs50.harvard.edu/python/2022/weeks/0/" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Notes</span>
-              <div>
-                <div class="res-row-title">CS50P Week 0 Official Notes</div>
-                <div class="res-row-meta">Written companion to Lecture 0</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.python.org/3/tutorial/interpreter.html" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">Python 3 Tutorial: Using the Interpreter</div>
-                <div class="res-row-meta">How to invoke and run Python from your terminal</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.python.org/3/tutorial/venv.html" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">Python 3 Tutorial: Virtual Environments (venv)</div>
-                <div class="res-row-meta">Official guide to isolating packages per project</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.python.org/3/library/stdtypes.html#string-methods" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">Python Built-in Docs: String Methods</div>
-                <div class="res-row-meta">Reference for .strip(), .lower(), .title(), and .split()</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Guide</span>
-              <div>
-                <div class="res-row-title">MDN: Command Line Crash Course</div>
-                <div class="res-row-meta">Friendly introduction to terminal navigation</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="article" href="https://docs.github.com/en/get-started/git-basics/ignoring-files" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-article">Docs</span>
-              <div>
-                <div class="res-row-title">GitHub Docs: Ignoring Files (.gitignore)</div>
-                <div class="res-row-meta">Keep .venv and secrets out of Git</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="practice" href="https://pcottle.github.io/learnGitBranching/" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-practice">Lab</span>
-              <div>
-                <div class="res-row-title">Learn Git Branching</div>
-                <div class="res-row-meta">Interactive visual Git puzzle game in your browser</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="practice" href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-practice">Lab</span>
-              <div>
-                <div class="res-row-title">GitHub Skills</div>
-                <div class="res-row-meta">Hands-on Git &amp; GitHub courses inside real repositories</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-
-          <a class="res-row" data-kind="practice" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
-            <div class="res-row-left">
-              <span class="badge badge-practice">PSet 0</span>
-              <div>
-                <div class="res-row-title">CS50P Problem Set 0</div>
-                <div class="res-row-meta">Practice .lower() and .replace() with Indoor &amp; Playback</div>
-              </div>
-            </div>
-            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
-          </a>
-        </div>
-      </section>
-
-      <div class="wavy-divider">CORE CONCEPTS · 01 TO 05</div>
+      <div class="wavy-divider">FOUNDATIONS · 01 TO 05</div>
 
       <!-- 01 Terminal -->
       <section id="terminal" class="note-section">
@@ -296,37 +108,51 @@
           Terminal Basics
         </h2>
         <p>
-          The <strong>terminal</strong> lets you move between folders and launch Python or Git using short text commands. Always check which folder your prompt is sitting in before running a script.
+          When you open a <strong>terminal</strong> (PowerShell on Windows, Terminal on Mac/Linux), you are looking at one specific folder on your computer—just like opening a folder in File Explorer, except you type short commands instead of clicking.
+        </p>
+        <p>
+          Every command has two parts: the <strong>program</strong> you want to run (like <code>cd</code> or <code>python</code>) and the <strong>target</strong> you want it to act on (like a folder name or a <code>.py</code> file). Before running any Python or Git command, glance at your prompt path to make sure you are inside the right project folder.
         </p>
 
         <figure class="figure-card">
           <img src="../assets/images/terminal-anatomy.svg" alt="Anatomy of a terminal command" />
-          <figcaption>FIG 01 // Prompt anatomy: active .venv, folder path, tool command, and target file.</figcaption>
+          <figcaption>FIG 01 // Always verify your active (.venv) and current folder path before running a command.</figcaption>
         </figure>
 
-        <details class="sleek-drawer">
-          <summary>
-            <span>Terminal Command Cheatsheet (Windows vs Mac/Linux)</span>
-            <span class="drawer-pill">6 COMMANDS</span>
-          </summary>
-          <div class="drawer-body">
-            <div class="table-wrap" style="margin:0;">
-              <table>
-                <thead>
-                  <tr><th>Action</th><th>Windows (PowerShell)</th><th>Mac / Linux</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Where am I?</td><td><code>pwd</code></td><td><code>pwd</code></td></tr>
-                  <tr><td>List files</td><td><code>dir</code> or <code>ls</code></td><td><code>ls</code></td></tr>
-                  <tr><td>New folder</td><td><code>mkdir my-app</code></td><td><code>mkdir my-app</code></td></tr>
-                  <tr><td>Enter folder</td><td><code>cd my-app</code></td><td><code>cd my-app</code></td></tr>
-                  <tr><td>Go up one level</td><td><code>cd ..</code></td><td><code>cd ..</code></td></tr>
-                  <tr><td>Clear screen</td><td><code>cls</code></td><td><code>clear</code></td></tr>
-                </tbody>
-              </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Action</th><th>Windows (PowerShell)</th><th>Mac / Linux</th><th>What it actually means</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Where am I?</td><td><code>pwd</code></td><td><code>pwd</code></td><td>Print Working Directory (current folder path)</td></tr>
+              <tr><td>See files here</td><td><code>dir</code> or <code>ls</code></td><td><code>ls</code></td><td>List everything inside the current folder</td></tr>
+              <tr><td>Create folder</td><td><code>mkdir my-app</code></td><td><code>mkdir my-app</code></td><td>Make Directory named <code>my-app</code></td></tr>
+              <tr><td>Enter folder</td><td><code>cd my-app</code></td><td><code>cd my-app</code></td><td>Change Directory into <code>my-app</code></td></tr>
+              <tr><td>Go back up</td><td><code>cd ..</code></td><td><code>cd ..</code></td><td>Move up one parent folder</td></tr>
+              <tr><td>Clear screen</td><td><code>cls</code></td><td><code>clear</code></td><td>Wipe old output so the window stays clean</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip">
+          <strong>TIP · Use Tab Autocomplete</strong>
+          Start typing the first two letters of any folder or filename and press <code>Tab</code>. The terminal fills in the rest automatically, preventing spelling mistakes.
+        </div>
+
+        <h3>Study &amp; Practice for Terminal</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Guide</span>
+              <div>
+                <div class="res-row-title">MDN: Command Line Crash Course</div>
+                <div class="res-row-meta">Short, beginner-friendly walkthrough of navigating folders and running tools</div>
+              </div>
             </div>
-          </div>
-        </details>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </section>
 
       <!-- 02 Git & GitHub -->
@@ -334,15 +160,18 @@
         <h2>
           <span class="sec-num">02</span>
           <svg class="ico" viewBox="0 0 24 24"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg>
-          Git &amp; GitHub
+          Git &amp; GitHub (<code>init</code>, <code>add</code>, <code>commit</code>, <code>push</code>, <code>.gitignore</code>)
         </h2>
         <p>
-          <strong>Git</strong> saves local checkpoints of your code; <strong>GitHub</strong> stores those checkpoints online. Add a <code>.gitignore</code> file first so <code>.venv/</code> and secrets never get uploaded.
+          Think of <strong>Git</strong> as a save-game system for your code on your laptop, and <strong>GitHub</strong> as the online cloud drive where you back up those save points. Instead of naming files <code>final_v2_fixed.py</code>, Git lets you record clean snapshots with short messages explaining what changed.
+        </p>
+        <p>
+          Saving happens in two deliberate steps: <code>git add .</code> packs your edited files into a temporary <strong>Staging Area</strong> (like putting items in a shipping box), and <code>git commit -m "..."</code> seals the box into permanent history. Running <code>git push</code> uploads those sealed commits to GitHub.
         </p>
 
         <figure class="figure-card">
           <img src="../assets/images/git-workflow-diagram.svg" alt="Git 4-stage workflow diagram" />
-          <figcaption>FIG 02 // Edit -&gt; Stage (git add .) -&gt; Snapshot (git commit) -&gt; Upload (git push).</figcaption>
+          <figcaption>FIG 02 // Edit -&gt; Stage (git add .) -&gt; Save Snapshot (git commit) -&gt; Upload (git push).</figcaption>
         </figure>
 
         <div class="code-block">
@@ -350,16 +179,20 @@
             <span>Terminal · Everyday Git Flow</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <pre><code>git init                     # once per new project folder
-git status                   # check changed files anytime
-git add .                    # pack changes into staging box
-git commit -m "Day 1 notes"  # save permanent local snapshot
-git push                     # upload snapshots to GitHub</code></pre>
+          <pre><code>git init                     # turn a normal folder into a Git repo (once per project)
+git status                   # check which files changed or are staged (run often!)
+git add .                    # stage all modified files for the next snapshot
+git commit -m "add day 1"    # save a permanent snapshot in local history
+git push                     # upload committed snapshots to GitHub</code></pre>
         </div>
+
+        <p>
+          Before your very first <code>git add .</code>, always create a plain file named <code>.gitignore</code>. Any folder or file listed inside it (like <code>.venv/</code>, Python cache <code>__pycache__/</code>, or secret API keys in <code>.env</code>) is skipped by Git so your repository stays clean and lightweight.
+        </p>
 
         <details class="sleek-drawer">
           <summary>
-            <span>Essential .gitignore Template for Python</span>
+            <span>Essential Python .gitignore Template</span>
             <span class="drawer-pill">.GITIGNORE</span>
           </summary>
           <div class="drawer-body">
@@ -376,6 +209,60 @@ __pycache__/
             </div>
           </div>
         </details>
+
+        <h3>Study &amp; Practice for Git &amp; GitHub</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=RGOj5yH7evk" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">freeCodeCamp: Git &amp; GitHub for Beginners</div>
+                <div class="res-row-meta">Visual walkthrough of init, add, commit, push, and GitHub repos</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://www.youtube.com/watch?v=HVjjoMvutj4" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Git Tutorial (Deep Dive)</div>
+                <div class="res-row-meta">Thorough command-line fundamentals and fixing common mistakes</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.github.com/en/get-started/git-basics/ignoring-files" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">GitHub Docs: Ignoring Files (.gitignore)</div>
+                <div class="res-row-meta">Patterns for keeping .venv, logs, and secrets out of Git</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://pcottle.github.io/learnGitBranching/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">Practice</span>
+              <div>
+                <div class="res-row-title">Learn Git Branching (Interactive Game)</div>
+                <div class="res-row-meta">Practice Git commands in your browser with live commit trees</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://skills.github.com/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">Practice</span>
+              <div>
+                <div class="res-row-title">GitHub Skills</div>
+                <div class="res-row-meta">Hands-on beginner courses inside real GitHub repositories</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </section>
 
       <!-- 03 venv -->
@@ -386,23 +273,70 @@ __pycache__/
           Virtual Environments (<code>python -m venv .venv</code>)
         </h2>
         <p>
-          A <strong>virtual environment</strong> gives each project its own private Python folder so library versions in Project A never clash with Project B.
+          As you build more projects, you will install third-party Python packages. If every project shares your computer's single global Python folder, upgrading a package for Project B can accidentally break Project A.
+        </p>
+        <p>
+          A <strong>virtual environment</strong> solves this by creating a private, self-contained <code>.venv</code> folder right inside your project. When you activate it, <code>python</code> and <code>pip</code> use only that project's isolated copy—keeping everything clean and reproducible.
         </p>
 
         <figure class="figure-card">
           <img src="../assets/images/python-venv-isolation.svg" alt="Global Python conflict vs isolated .venv boxes" />
-          <figcaption>FIG 03 // Isolate every project inside its own .venv folder.</figcaption>
+          <figcaption>FIG 03 // Each project keeps its own packages inside .venv so versions never clash.</figcaption>
         </figure>
 
         <div class="code-block">
           <div class="code-header">
-            <span>Terminal · Create &amp; Activate .venv</span>
+            <span>Terminal · Create, Activate &amp; Exit .venv</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <pre><code>python -m venv .venv          # create private box
+          <pre><code>python -m venv .venv          # create a private .venv folder (once per project)
+
+# Activate it (pick the command for your OS):
 .venv\Scripts\Activate.ps1    # Windows PowerShell
+.venv\Scripts\activate.bat    # Windows Command Prompt
 source .venv/bin/activate     # Mac / Linux
-deactivate                    # exit when done</code></pre>
+
+# Your prompt now starts with (.venv). To turn it off later:
+deactivate</code></pre>
+        </div>
+
+        <div class="callout">
+          <strong>NOTE · If PowerShell Blocks Activate.ps1</strong>
+          Windows PowerShell sometimes restricts local scripts by default. You can either use Command Prompt (<code>.venv\Scripts\activate.bat</code>) or allow local user scripts once with: <code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code>.
+        </div>
+
+        <h3>Study Resources for Virtual Environments</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=APOPm01BVrk" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Python VENV (Windows)</div>
+                <div class="res-row-meta">Step-by-step setup and package management on Windows</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://www.youtube.com/watch?v=Kg1Yvry_Ydk" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Python VENV (Mac &amp; Linux)</div>
+                <div class="res-row-meta">Full Unix terminal workflow for virtual environments</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/tutorial/venv.html" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python 3 Tutorial: Virtual Environments &amp; Packages</div>
+                <div class="res-row-meta">Official reference on venv, pip install, and requirements.txt</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
         </div>
       </section>
 
@@ -414,17 +348,65 @@ deactivate                    # exit when done</code></pre>
           <code>print()</code>, Variables, <code>input()</code> &amp; f-strings
         </h2>
         <p>
-          Ask questions with <code>input()</code> (which always returns text <code>str</code>), store answers in variables, and display them cleanly using an f-string (<code>f"Hi, {name}"</code>).
+          These four core pieces let a Python script interact with a person:
         </p>
+        <ul>
+          <li><strong><code>print(...)</code></strong> — Shows text on the screen. Everything inside quotes (<code>"hello"</code> or <code>'hello'</code>) is a <strong>string</strong> (<code>str</code>).</li>
+          <li><strong><code>input("prompt")</code></strong> — Prints a question, pauses the script until the user presses Enter, and hands back what they typed <strong>as text (<code>str</code>)</strong>.</li>
+          <li><strong>Variables</strong> — Names you attach to values so you can reuse them later (use lowercase words separated by underscores, like <code>first_name</code>).</li>
+          <li><strong>f-strings (<code>f"..."</code>)</strong> — Putting an <code>f</code> right before the opening quote lets you drop variables straight inside <code>{curly_braces}</code> instead of awkwardly gluing pieces with <code>+</code>.</li>
+        </ul>
+
+        <div class="callout">
+          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 6, pp. 202-204 &amp; Preface)</strong>
+          Author Luciano Ramalho explains a vital mental model: <strong>variables in Python are labels (like sticky notes), not boxes</strong>. When Python runs <code>name = input(...)</code>, it creates the text object on the right side first, then sticks the label <code>name</code> onto it. And f-strings (introduced in Python 3.6) replaced older <code>%</code> and <code>.format()</code> styles because seeing variable names directly inside the text makes code far easier to read (Preface, p. xxxv).
+        </div>
 
         <div class="code-block">
           <div class="code-header">
-            <span>Python · Input &amp; f-string Output</span>
+            <span>Python · Input, Variables &amp; f-string Output</span>
             <button class="copy-btn" type="button">Copy</button>
           </div>
-          <pre><code>name = input("What is your name? ")
+          <pre><code># 1. input() asks the user and binds their answer to a variable label
+name = input("What is your name? ")
 topic = input("Today's topic: ")
+
+# 2. f-string drops variables directly inside {braces}
 print(f"Welcome, {name}! Have fun learning {topic}.")</code></pre>
+        </div>
+
+        <h3>Study Resources for Python I/O &amp; f-strings</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=nLRL_NcnK-4" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">CS50P Lecture 0: Functions &amp; Variables</div>
+                <div class="res-row-meta">Clear introduction to print(), input(), variables, and f-strings</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/weeks/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Notes</span>
+              <div>
+                <div class="res-row-title">CS50P Week 0 Official Notes</div>
+                <div class="res-row-meta">Concise written summary of Lecture 0 with runnable examples</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/tutorial/interpreter.html" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python 3 Tutorial: Using the Interpreter</div>
+                <div class="res-row-meta">How to launch and run Python interactively in your terminal</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
         </div>
       </section>
 
@@ -436,39 +418,69 @@ print(f"Welcome, {name}! Have fun learning {topic}.")</code></pre>
           String Methods (<code>.strip()</code>, <code>.lower()</code>, <code>.title()</code>, <code>.split()</code>)
         </h2>
         <p>
-          Users type messy spacing and mixed CAPS. Chain string methods left-to-right to return a clean copy—strings never mutate in place, so save the result back into a variable.
+          Real people rarely type cleanly—they accidentally add extra spaces at the start or end, type in ALL CAPS, or forget capitals. Python gives every string built-in helper tools called <strong>methods</strong>, accessed with a dot (<code>.</code>) right after the text.
+        </p>
+        <p>
+          Because strings in Python are <strong>immutable</strong> (cannot be edited in place), every string method returns a <strong>brand-new cleaned string</strong>. You can even chain methods left-to-right on one line, and attach your variable label to the final result: <code>clean = raw.strip().title()</code>.
         </p>
 
         <figure class="figure-card">
           <img src="../assets/images/python-string-pipeline.svg" alt="String cleaning pipeline diagram" />
-          <figcaption>FIG 04 // Chain .strip().title().split() to turn messy text into clean variables.</figcaption>
+          <figcaption>FIG 04 // Chain .strip().title().split() to turn messy user typing into structured words.</figcaption>
         </figure>
 
-        <details class="sleek-drawer">
-          <summary>
-            <span>String Methods Table &amp; Book Insight (Fluent Python Ch. 1 &amp; 4)</span>
-            <span class="drawer-pill">REFERENCE</span>
-          </summary>
-          <div class="drawer-body">
-            <div class="table-wrap" style="margin-top:0;">
-              <table>
-                <thead>
-                  <tr><th>Method</th><th>Effect</th><th>Example -&gt; Result</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td><code>.strip()</code></td><td>Trims outer spaces</td><td><code>" hi ".strip()</code> -&gt; <code>"hi"</code></td></tr>
-                  <tr><td><code>.lower()</code></td><td>All lowercase</td><td><code>"HI".lower()</code> -&gt; <code>"hi"</code></td></tr>
-                  <tr><td><code>.title()</code></td><td>Capitalizes each word</td><td><code>"ada love".title()</code> -&gt; <code>"Ada Love"</code></td></tr>
-                  <tr><td><code>.split()</code></td><td>Splits into word list</td><td><code>"a b".split()</code> -&gt; <code>["a", "b"]</code></td></tr>
-                </tbody>
-              </table>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Method</th><th>What it does</th><th>Example</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>.strip()</code></td><td>Removes spaces at the start and end only</td><td><code>"  hi there  ".strip()</code></td><td><code>"hi there"</code></td></tr>
+              <tr><td><code>.lower()</code></td><td>Converts every letter to lowercase (great for comparing user input)</td><td><code>"MoRnInG".lower()</code></td><td><code>"morning"</code></td></tr>
+              <tr><td><code>.title()</code></td><td>Capitalizes the first letter of every word</td><td><code>"ada lovelace".title()</code></td><td><code>"Ada Lovelace"</code></td></tr>
+              <tr><td><code>.split()</code></td><td>Splits text by whitespace into a list of individual words</td><td><code>"Ada Lovelace".split()</code></td><td><code>["Ada", "Lovelace"]</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout">
+          <strong>BOOK INSIGHT · Fluent Python, 2nd Ed. (Ch. 1, p. 17 &amp; Ch. 4, pp. 118-119)</strong>
+          Every Python 3 <code>str</code> stores Unicode characters natively—not raw bytes—so international names, accents (<code>'café'</code>), and emojis work out of the box (Ch. 4). And when you count characters or split words with <code>len(words)</code>, <code>len()</code> is a built-in function rather than a <code>.len()</code> method because CPython reads the length straight from the object's internal C struct for speed (Ch. 1).
+        </div>
+
+        <h3>Study &amp; Practice for String Methods</h3>
+        <div class="res-compact-list">
+          <a class="res-row" href="https://www.youtube.com/watch?v=k9TUPpGqYTo" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-video">Video</span>
+              <div>
+                <div class="res-row-title">Corey Schafer: Python Strings (Deep Dive)</div>
+                <div class="res-row-meta">Full guide to indexing, slicing, string methods, and dir()/help()</div>
+              </div>
             </div>
-            <div class="callout" style="margin-bottom:0;">
-              <strong>FROM YOUR BOOK (resources/) · Fluent Python, 2nd Ed.</strong>
-              In Python 3, every <code>str</code> holds Unicode characters (Ch. 4, pp. 118-119), and <code>len(text)</code> is a fast built-in function rather than a method because CPython reads length directly from the object struct (Ch. 1, p. 17).
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://docs.python.org/3/library/stdtypes.html#string-methods" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-article">Docs</span>
+              <div>
+                <div class="res-row-title">Python Built-in Docs: String Methods</div>
+                <div class="res-row-meta">Official reference for .strip(), .lower(), .title(), .split(), and .replace()</div>
+              </div>
             </div>
-          </div>
-        </details>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+          <a class="res-row" href="https://cs50.harvard.edu/python/2022/psets/0/" target="_blank" rel="noopener noreferrer">
+            <div class="res-row-left">
+              <span class="badge badge-practice">Practice</span>
+              <div>
+                <div class="res-row-title">CS50P Problem Set 0: Indoor Voice &amp; Playback Speed</div>
+                <div class="res-row-meta">Hands-on string transformation challenges using .lower() and .replace()</div>
+              </div>
+            </div>
+            <svg class="ico" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg>
+          </a>
+        </div>
       </section>
 
       <div class="wavy-divider">BUILD &amp; CHECK · 06 TO 07</div>
@@ -481,7 +493,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")</code></pre>
           Build 2 Scripts From Scratch
         </h2>
         <p>
-          Try coding both in empty files inside <code>projects/day-01/</code> first, then expand the starter solutions below to compare.
+          Try writing both scripts yourself inside empty files in <code>projects/day-01/</code> first—then expand the starter solutions below to compare your approach.
         </p>
 
         <details class="sleek-drawer">
@@ -706,10 +718,10 @@ print("=" * 44)</code></pre>
       </div>
       <div class="cmd-results">
         <a class="cmd-item" href="../index.html"><span class="cmd-item-tag">Hub</span><span class="cmd-item-title">Back to Study Hub</span></a>
-        <a class="cmd-item" href="#study-plan"><span class="cmd-item-tag">00 · Hub</span><span class="cmd-item-title">Videos, Docs &amp; Practice</span></a>
         <a class="cmd-item" href="#terminal"><span class="cmd-item-tag">01 · Terminal</span><span class="cmd-item-title">Terminal Commands</span></a>
         <a class="cmd-item" href="#git"><span class="cmd-item-tag">02 · Git</span><span class="cmd-item-title">Git, GitHub &amp; .gitignore</span></a>
         <a class="cmd-item" href="#venv"><span class="cmd-item-tag">03 · venv</span><span class="cmd-item-title">python -m venv .venv</span></a>
+        <a class="cmd-item" href="#python-basics"><span class="cmd-item-tag">04 · Python</span><span class="cmd-item-title">print(), input(), f-strings</span></a>
         <a class="cmd-item" href="#string-methods"><span class="cmd-item-tag">05 · Strings</span><span class="cmd-item-title">.strip() .lower() .title() .split()</span></a>
         <a class="cmd-item" href="#projects"><span class="cmd-item-tag">06 · Labs</span><span class="cmd-item-title">2 CLI Scripts</span></a>
         <a class="cmd-item" href="day-02-numbers-arithmetic-rounding.html"><span class="cmd-item-tag">Next</span><span class="cmd-item-title">Day 02: Numbers &amp; Math</span></a>
