@@ -1298,21 +1298,18 @@ code {
 /* Callouts */
 .callout {
   border: 1px solid var(--divider);
-  border-left: 3px solid var(--blue);
-  background: var(--math-soft);
+  background: var(--teal-soft);
   padding: 0.85rem 1rem;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-md);
   margin: 0.95rem 0;
   font-size: 0.93rem;
 }
 
 .callout.tip {
-  border-left-color: var(--green);
   background: var(--green-soft);
 }
 
 .callout.warn {
-  border-left-color: var(--orange);
   background: var(--orange-soft);
 }
 
@@ -1320,6 +1317,15 @@ code {
   font-family: var(--font-mono);
   display: block;
   margin-bottom: 0.22rem;
+  color: var(--teal);
+}
+
+.callout.tip strong {
+  color: var(--green);
+}
+
+.callout.warn strong {
+  color: var(--orange);
 }
 
 /* Figures */
@@ -2091,11 +2097,6 @@ details.sleek-drawer summary:hover {
   background: var(--green-soft);
   color: var(--green);
   border-color: transparent;
-}
-
-.callout {
-  border-left-color: var(--teal);
-  background: var(--teal-soft);
 }
 
 .q-dot.active {
