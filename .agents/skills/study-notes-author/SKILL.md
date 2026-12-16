@@ -25,7 +25,8 @@ Turn the user's daily topics into self-contained, deeply explained web pages so 
    python .agents/skills/study-notes-author/scripts/search_books.py "keyword1" "keyword2" --max-hits 5
    python .agents/skills/study-notes-author/scripts/search_books.py --book "Book Name" --pages 45-50
    ```
-3. Distill the book concepts into **simple, beginner-friendly English**, while keeping a **"From Your Books (`resources/`)"** callout/section citing the exact book title, chapter, and page number for deeper reading.
+3. Distill the book concepts into **simple, beginner-friendly English**, and turn useful exercises, code examples, and quiz questions from the books directly into lesson sections and practice tasks—**without** mentioning the book titles, authors, chapters, or page numbers in the visible course content.
+4. Where a PDF page contains a clear diagram, memory model, or visual aid, crop/screenshot the clean diagram rectangle from the PDF using `pymupdf` into `assets/images/` (without book titles, headers, or page footers) and embed it alongside your SVGs.
 
 ## Step 2: Gather Verified In-Depth Video & Practice References
 
@@ -51,7 +52,7 @@ For every new Day page, create crisp `.svg` assets in `assets/images/`:
    - `#back-to-top` button and `256px` left sidebar (`DAY XX // OUTLINE`, live `CHECKPOINT` with `data-cp-scope="dayX"`, collapsible `side-track-details`) + mobile pill nav.
    - Clean, uncrowded learning flow (do NOT dump a huge source table at the top of the page!):
      - Start directly with Concept `01` so the learner enters the material without feeling overwhelmed
-     - Write clear, beginner-friendly explanations right inside each section—distilling mental models and citing exact chapters/pages from `resources/` books in a `BOOK INSIGHT` callout
+     - Write clear, beginner-friendly explanations right inside each section—integrating mental models, concrete examples, and clean PDF screenshots from the reference books directly into the prose (without naming books, chapters, or page numbers on the page)
      - Place 1–4 topic-specific video, article/docs, and practice links directly at the bottom of THAT topic section (using `.res-compact-list`)
      - Hands-on Labs (`.lab-card`) that clearly state the problem, inputs, rules, and expected example output FIRST, with the reference code hidden inside a collapsed `Reveal Reference Solution` drawer (`SOLUTION`) below!
      - 1-at-a-time `.quiz-stepper` (with dot indicators & live score) + persistent checklist + collapsible `Quick Revision Summary` bullet recap drawer
