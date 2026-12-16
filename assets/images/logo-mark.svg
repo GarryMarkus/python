@@ -1,13 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="GarryMarkus Study Notes Logo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="GarryMarkus Study Notes Logo">
   <style>
-    .logo-rect { fill: #090a0d; stroke: #2c333f; }
     .logo-bar { stroke: #ffffff; }
     @media (prefers-color-scheme: light) {
-      .logo-rect { fill: #ffffff; stroke: #cbd5e1; }
       .logo-bar { stroke: #090a0d; }
     }
   </style>
-  <rect class="logo-rect" x="1" y="1" width="34" height="34" rx="8" stroke-width="1.2"/>
-  <line class="logo-bar" x1="19.2" y1="7.5" x2="9.8" y2="28.5" stroke-width="3.6" stroke-linecap="round"/>
-  <line class="logo-bar" x1="27.8" y1="7.5" x2="18.4" y2="28.5" stroke-width="3.6" stroke-linecap="round"/>
+  <line class="logo-bar" x1="15" y1="5.5" x2="7" y2="26.5" stroke-width="4.2" stroke-linecap="round"/>
+  <line class="logo-bar" x1="25" y1="5.5" x2="17" y2="26.5" stroke-width="4.2" stroke-linecap="round"/>
 </svg>
