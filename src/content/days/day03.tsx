@@ -287,12 +287,10 @@ print(usd_to_inr(10, rate=84)) # 840.0  (overrides rate by keyword name)`}
       <section id="projects" className="note-section">
         <h2>
           <span className="sec-num">04</span>
-          <img
-            className="pixel-ico"
-            src={assetUrl("/images/pixel-icon-lab.svg")}
-            alt=""
-            aria-hidden="true"
-          />
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="m8 10 3 3-3 3m5 0h3" />
+          </svg>
           Build 2 Modular Scripts From Scratch
         </h2>
         <p>

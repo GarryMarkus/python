@@ -332,12 +332,11 @@ def show_banner(title: str, repeat: int = 1) -> None:
       <section id="projects" className="note-section">
         <h2>
           <span className="sec-num">04</span>
-          <img
-            className="pixel-ico"
-            src={assetUrl("/images/pixel-icon-lab.svg")}
-            alt=""
-            aria-hidden="true"
-          />
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <polyline points="7 15 10 12 7 9" />
+            <line x1="12" y1="15" x2="17" y2="15" />
+          </svg>
           Refactor Labs (<code>projects/day-04/</code>)
         </h2>
         <p>

@@ -574,12 +574,10 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
       <section id="projects" className="note-section">
         <h2>
           <span className="sec-num">06</span>
-          <img
-            className="pixel-ico"
-            src={assetUrl("/images/pixel-icon-lab.svg")}
-            alt=""
-            aria-hidden="true"
-          />
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2" />
+            <path d="m8 10 3 3-3 3m5 0h3" />
+          </svg>
           Build 2 Scripts From Scratch
         </h2>
         <p>

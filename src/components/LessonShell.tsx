@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { assetUrl } from "@/lib/assets";
 import { DAYS, GITHUB_REPO_URL, type DayMeta } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { Topbar } from "@/components/Topbar";
@@ -102,12 +101,10 @@ export function LessonShell({
           <section id="practice" className="note-section">
             <h2>
               <span className="sec-num">{day.quizSectionNum}</span>
-              <img
-                className="pixel-ico"
-                src={assetUrl("/images/pixel-icon-spark.svg")}
-                alt=""
-                aria-hidden="true"
-              />
+              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M9 11l3 3L22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
               {day.quizTitle}
             </h2>
 

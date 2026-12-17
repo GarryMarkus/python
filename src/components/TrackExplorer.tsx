@@ -55,13 +55,10 @@ export function HomeInteractiveHub() {
 
       <div id="tracks" className="section-head">
         <h2>
-          <img
-            className="pixel-ico"
-            src={assetUrl("/images/pixel-icon-map.svg")}
-            alt=""
-            aria-hidden="true"
-          />
-          Learning tracks
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+          </svg>
+          <span>Learning tracks</span>
         </h2>
         <span>CLICK A TRACK TO FILTER</span>
       </div>
@@ -91,13 +88,10 @@ export function HomeInteractiveHub() {
 
       <div id="curriculum" className="section-head" style={{ marginTop: "2.4rem" }}>
         <h2>
-          <img
-            className="pixel-ico"
-            src={assetUrl("/images/pixel-icon-book.svg")}
-            alt=""
-            aria-hidden="true"
-          />
-          Course curriculum
+          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+          </svg>
+          <span>Course curriculum</span>
         </h2>
         <span>EXPAND ANY TRACK</span>
       </div>

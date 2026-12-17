@@ -473,16 +473,6 @@ img {
   z-index: 0;
 }
 
-.pixel-ico {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  display: inline-block;
-  vertical-align: -3px;
-}
-
 .hub-container {
   max-width: 1120px;
   margin: 0 auto;
@@ -798,13 +788,16 @@ img {
 }
 
 .section-head h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
   font-family: var(--font-mono);
   font-size: 1.15rem;
   color: var(--ink-900);
   margin: 0;
 }
 
-.section-head span {
+.section-head > span {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--fg3);
