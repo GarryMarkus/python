@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 176" role="img" aria-labelledby="t3-title t3-desc">
+  <title id="t3-title">Track 03 SQL and Systems Cover Art</title>
+  <desc id="t3-desc">Minimalist monoline database cylinders, B-tree index, and distributed node replication illustration.</desc>
+  <rect width="520" height="176" fill="#ebf1e8"/>
+  <rect x="10" y="10" width="500" height="156" rx="7" fill="#ffffff" stroke="#cfdcc9" stroke-width="1.25"/>
+
+  <!-- Primary DB cylinder -->
+  <path d="M 62 54 L 62 122 A 48 13 0 0 0 158 122 L 158 54" fill="#ffffff" stroke="#0f9d58" stroke-width="1.5"/>
+  <ellipse cx="110" cy="54" rx="48" ry="13" fill="#e9f7ef" stroke="#0f9d58" stroke-width="1.5"/>
+  <path d="M 62 86 A 48 13 0 0 0 158 86" fill="none" stroke="#c3e6d1" stroke-width="1.25"/>
+  <text x="110" y="112" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#0f9d58">LEADER</text>
+
+  <!-- Replication lines -->
+  <line x1="168" y1="80" x2="250" y2="54" stroke="#272727" stroke-width="1.25" stroke-dasharray="4 3"/>
+  <line x1="168" y1="96" x2="250" y2="122" stroke="#272727" stroke-width="1.25" stroke-dasharray="4 3"/>
+
+  <!-- Replica 1 -->
+  <rect x="258" y="28" width="238" height="52" rx="6" fill="#fafafa" stroke="#dedee2" stroke-width="1.25"/>
+  <circle cx="278" cy="54" r="4.5" fill="#2ab673"/>
+  <text x="294" y="50" font-family="'Consolas', 'Courier Prime', monospace" font-size="12" font-weight="700" fill="#1d1d1d">B-Tree Index</text>
+  <text x="294" y="67" font-family="'Courier Prime', 'Consolas', monospace" font-size="11" fill="#6d6d6d">O(log N) lookup</text>
+
+  <!-- Replica 2 -->
+  <rect x="258" y="96" width="238" height="52" rx="6" fill="#fafafa" stroke="#dedee2" stroke-width="1.25"/>
+  <circle cx="278" cy="122" r="4.5" fill="#1062fe"/>
+  <text x="294" y="118" font-family="'Consolas', 'Courier Prime', monospace" font-size="12" font-weight="700" fill="#1d1d1d">Read Replica</text>
+  <text x="294" y="135" font-family="'Courier Prime', 'Consolas', monospace" font-size="11" fill="#6d6d6d">Partitioned logs</text>
+</svg>
