@@ -1,0 +1,176 @@
+import type { ReactNode } from "react";
+import { assetUrl } from "@/lib/assets";
+import { DAYS, GITHUB_REPO_URL, type DayMeta } from "@/data/curriculum";
+import { SiteLink as Link } from "@/components/SiteLink";
+import { Topbar } from "@/components/Topbar";
+import { SidebarCheckpoint } from "@/components/CheckpointMeter";
+import { InlineText } from "@/components/InlineText";
+import { QuizStepper } from "@/components/QuizStepper";
+import { LessonChecklist } from "@/components/LessonChecklist";
+import { SleekDrawer } from "@/components/LessonPrimitives";
+
+export function LessonShell({
+  day,
+  children,
+}: {
+  day: DayMeta;
+  children: ReactNode;
+}) {
+  const sameTrackDays = DAYS.filter((d) => d.track === day.track);
+
+  return (
+    <>
+      <Topbar
+        pillText={day.pillCode}
+        brandHref="/"
+        navAriaLabel="Course"
+        navItems={[
+          { label: "Curriculum", href: "/#curriculum" },
+          { label: "Labs", href: "#projects" },
+          { label: "Quiz", href: "#practice" },
+          { label: "GitHub", href: GITHUB_REPO_URL, external: true },
+        ]}
+        searchLabel="Jump"
+        searchAriaLabel="Open command palette"
+        cmdPlaceholder={day.cmdPlaceholder}
+        cmdItems={day.cmdItems}
+      />
+
+      <div className="lesson-shell">
+        <aside className="lesson-sidebar" aria-label="Lesson Outline">
+          <div className="side-group-title">{day.dayCode} // OUTLINE</div>
+          <ul className="side-nav">
+            {day.outline.map((item) => (
+              <li key={item.href}>
+                <a href={item.href}>{item.sideLabel}</a>
+              </li>
+            ))}
+          </ul>
+
+          <div className="side-group-title">CHECKPOINT</div>
+          <SidebarCheckpoint scopeKey={day.scopeKey} />
+
+          <details className="side-track-details" open>
+            <summary>TRACK 01 · PYTHON CORE</summary>
+            <ul className="side-track-list">
+              {sameTrackDays.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/days/${item.slug}/`}
+                    className={item.slug === day.slug ? "current" : undefined}
+                  >
+                    {item.shortNavLabel}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </details>
+        </aside>
+
+        <main className="lesson-main">
+          <nav className="pill-nav" aria-label="Jump to section">
+            {day.outline.map((item) => (
+              <a key={item.href} href={item.href}>
+                {item.pillLabel}
+              </a>
+            ))}
+          </nav>
+
+          <section className="lesson-header-card">
+            <div className="meta-row">
+              {day.metaChips.map((chip) => (
+                <span
+                  key={chip.label}
+                  className={`meta-chip${chip.tone ? ` ${chip.tone}` : ""}`}
+                >
+                  {chip.label}
+                </span>
+              ))}
+            </div>
+            <h1>
+              <InlineText parts={day.heroHeading} />
+            </h1>
+            <p>
+              <InlineText parts={day.heroLead} />
+            </p>
+          </section>
+
+          <div className="wavy-divider">{day.dividerLabel}</div>
+
+          {children}
+
+          <section id="practice" className="note-section">
+            <h2>
+              <span className="sec-num">{day.quizSectionNum}</span>
+              <img
+                className="pixel-ico"
+                src={assetUrl("/images/pixel-icon-spark.svg")}
+                alt=""
+                aria-hidden="true"
+              />
+              {day.quizTitle}
+            </h2>
+
+            <QuizStepper questions={day.quizQuestions} />
+
+            <h3>Today&apos;s To-Do Checklist</h3>
+            <LessonChecklist items={day.checklistItems} />
+
+            <SleekDrawer title="Quick Revision Summary" pill="RECAP">
+              <ul style={{ marginBottom: 0 }}>
+                {day.recapBullets.map((item, idx) => (
+                  <li key={idx}>
+                    <InlineText parts={item.lead} />{" "}
+                    <InlineText parts={item.body} />
+                  </li>
+                ))}
+              </ul>
+            </SleekDrawer>
+          </section>
+
+          <nav className="lesson-pager" aria-label="Lesson navigation">
+            {day.pagerPrev ? (
+              <Link className="pager-card" href={day.pagerPrev.href}>
+                <span className="pager-dir">{day.pagerPrev.dir}</span>
+                <span className="pager-title">{day.pagerPrev.title}</span>
+              </Link>
+            ) : (
+              <div className="pager-card disabled">
+                <span className="pager-dir">Previous</span>
+                <span className="pager-title">Start of Track 01</span>
+              </div>
+            )}
+
+            <Link
+              className="pager-card"
+              href="/#curriculum"
+              style={{ justifyContent: "center", textAlign: "center" }}
+            >
+              <span className="pager-dir">Index</span>
+              <span className="pager-title">All Tracks</span>
+            </Link>
+
+            {day.pagerNext ? (
+              <Link className="pager-card right" href={day.pagerNext.href}>
+                <span className="pager-dir">{day.pagerNext.dir}</span>
+                <span className="pager-title">{day.pagerNext.title}</span>
+              </Link>
+            ) : (
+              <div className="pager-card right disabled">
+                <span className="pager-dir">Next</span>
+                <span className="pager-title">Next lesson coming soon</span>
+              </div>
+            )}
+          </nav>
+
+          <footer className="footer">
+            <span>
+              <Link href="/">&lt;- Study Hub</Link> · Track 01 · Python
+              Foundations
+            </span>
+          </footer>
+        </main>
+      </div>
+    </>
+  );
+}
