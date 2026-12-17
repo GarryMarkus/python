@@ -1,6 +1,14 @@
 # Local textbook resources folder (keep out of git history and github)
 resources/
 
+# Next.js & Node
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+npm-debug.log*
+
 # Python virtual environments
 .venv/
 venv/
