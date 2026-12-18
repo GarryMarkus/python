@@ -1,4 +1,3 @@
-import { assetUrl, getImageDimensions } from "@/lib/assets";
 import {
   GITHUB_REPO_URL,
   HUB_CMD_ITEMS,
@@ -10,14 +9,11 @@ import {
   CommandPaletteProvider,
   CommandPaletteTrigger,
 } from "@/components/CommandPalette";
+import { HomeWorkbench } from "@/components/HomeWorkbench";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
-
-const HERO_DIAGRAM = "/images/hero-system-sketch.webp";
 
 export default function HomePage() {
   const latestHref = `/days/${LATEST_DAY.slug}/`;
-  const latestDayLabel = LATEST_DAY.dayCode.replace("DAY ", "Day ");
-  const heroDims = getImageDimensions(HERO_DIAGRAM);
 
   return (
     <CommandPaletteProvider
@@ -25,52 +21,43 @@ export default function HomePage() {
       cmdItems={HUB_CMD_ITEMS}
     >
       <main>
-        <section className="hero-stage">
-          <div className="minimal-hero">
-            <div className="minimal-hero-copy">
-              <BrandMark />
-              <h1>
-                See how real
-                <br />
-                software fits
-                <br />
-                together.
-              </h1>
-              <p>
-                Notes, textbook diagrams, and scripts covering the Python,
-                algorithms, databases, and AI layers behind modern apps.
-              </p>
-              <div className="minimal-hero-actions">
-                <Link className="btn-primary-dark" href={latestHref}>
-                  <span>Continue {latestDayLabel}</span>
-                  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                  </svg>
-                </Link>
-                <CommandPaletteTrigger
-                  label="Search"
-                  className="btn-icon hero-search-btn"
-                />
-              </div>
-            </div>
-
-            <figure className="hero-plate">
-              <div className="hero-plate-canvas">
-                <img
-                  src={assetUrl(HERO_DIAGRAM)}
-                  alt="Architecture diagram showing how client API requests flow through application code, an in-memory cache, a primary database, a full-text search index, and a message queue"
-                  width={heroDims?.width}
-                  height={heroDims?.height}
-                  fetchPriority="high"
-                />
-              </div>
-              <figcaption>
-                The core layers behind a real system — application code, cache,
-                database, search, and queues — mapped across the four tracks
-                below.
-              </figcaption>
-            </figure>
+        <section className="wb-hero">
+          <div className="wb-top-row">
+            <BrandMark />
+            <CommandPaletteTrigger label="Search" className="wb-search-btn" />
           </div>
+
+          <h1 className="wb-display-row">
+            <span className="wb-word-left">LEARN DEEPER.</span>
+            <span className="wb-word-right">BUILD SHARPER.</span>
+          </h1>
+
+          <div className="wb-rule" aria-hidden="true" />
+
+          <div className="wb-sub-row">
+            <p className="wb-subtitle">
+              Structured Python, DSA, SQL &amp; AI/ML tracks, real textbook
+              diagrams, and hands-on coding labs built day by day.
+            </p>
+            <div className="wb-cta-pair">
+              <Link className="btn-primary-dark" href={latestHref}>
+                <span>Continue Learning</span>
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
+              <a className="btn-secondary" href="#tracks">
+                <span>Explore Tracks</span>
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14m-6-6 6 6 6-6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div className="wb-rule" aria-hidden="true" />
+
+          <HomeWorkbench />
         </section>
 
         <div className="hub-container">
