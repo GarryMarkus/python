@@ -113,7 +113,43 @@ main,
   z-index: 1;
 }
 
-/* --- Subtle Bottom-Edge 1-Bit Pixel Horizon Accent --- */
+/* --- Continuous Window-Wide 1-Bit Panorama Background --- */
+@keyframes panorama-scroll-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-1280px, 0, 0);
+  }
+}
+
+@keyframes panorama-train-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(1280px, 0, 0);
+  }
+}
+
+@keyframes pixel-beacon-pulse {
+  0%, 100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panorama-clouds,
+  .panorama-far,
+  .panorama-near::before,
+  .panorama-near::after {
+    animation: none !important;
+  }
+}
+
 .site-pixel-backdrop {
   position: fixed;
   inset: 0;
@@ -133,21 +169,74 @@ main,
   image-rendering: crisp-edges;
 }
 
+.panorama-clouds {
+  top: 24px;
+  width: calc(100% + 1280px);
+  height: 212px;
+  background-image: var(--panorama-clouds, url("/images/pixel-panorama-clouds.svg"));
+  background-position: 0 top;
+  background-size: 1280px 212px;
+  opacity: 0.78;
+  will-change: transform;
+  animation: panorama-scroll-x 95s linear infinite;
+}
+
+.panorama-far {
+  bottom: 48px;
+  width: calc(100% + 1280px);
+  height: 380px;
+  background-image: var(--panorama-far, url("/images/pixel-panorama-far.svg"));
+  background-position: 0 bottom;
+  background-size: 1280px 380px;
+  opacity: 0.72;
+  will-change: transform;
+  animation: panorama-scroll-x 200s linear infinite;
+}
+
 .panorama-near {
   bottom: 0;
-  height: 132px;
+  height: 224px;
   background-image: var(--panorama-near, url("/images/pixel-panorama-near.svg"));
   background-position: center bottom;
-  background-size: 1280px 192px;
-  opacity: 0.16;
-  -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
-  mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, transparent 100%);
+  background-size: 1280px 224px;
+  opacity: 0.88;
+}
+
+.panorama-near::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--panorama-beacons, url("/images/pixel-panorama-beacons.svg"));
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: 1280px 224px;
+  animation: pixel-beacon-pulse 3.2s steps(2, end) infinite;
+}
+
+.panorama-near::after {
+  content: "";
+  position: absolute;
+  left: -1280px;
+  width: calc(100% + 1280px);
+  bottom: 64px;
+  height: 48px;
+  background-image: var(--panorama-train, url("/images/pixel-panorama-train.svg"));
+  background-repeat: repeat-x;
+  background-position: 0 bottom;
+  background-size: 1280px 48px;
+  will-change: transform;
+  animation: panorama-train-x 30s linear infinite;
 }
 
 @media (max-width: 767px) {
+  .panorama-clouds {
+    opacity: 0.5;
+  }
+  .panorama-far {
+    opacity: 0.48;
+  }
   .panorama-near {
-    height: 96px;
-    opacity: 0.11;
+    opacity: 0.65;
   }
 }
 
