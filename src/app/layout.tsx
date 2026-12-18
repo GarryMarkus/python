@@ -25,8 +25,8 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Python & AI/ML Study Notes",
-    template: "%s — Python & AI/ML Study Notes",
+    default: "python-garrymarkus",
+    template: "%s — python-garrymarkus",
   },
   description:
     "Structured visual study notes for Python, DSA, SQL, Backend, and AI/ML.",
