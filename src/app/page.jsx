@@ -9,7 +9,6 @@ import {
   CommandPaletteProvider,
   CommandPaletteTrigger,
 } from "@/components/CommandPalette";
-import { HomeProgressIndicator } from "@/components/HomeProgressIndicator";
 import { HomeWorkbench } from "@/components/HomeWorkbench";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
 
@@ -22,33 +21,44 @@ export default function HomePage() {
       cmdItems={HUB_CMD_ITEMS}
     >
       <main>
-        <section className="dash-shell" aria-label="Study hub hero">
-          <div className="dash-frame">
-            <header className="wb-top-row">
-              <BrandMark />
-              <nav className="wb-top-actions" aria-label="Primary navigation">
-                <a className="wb-nav-link" href="#tracks">
-                  Explore Tracks
-                </a>
-                <CommandPaletteTrigger label="Search" className="wb-search-btn" />
-              </nav>
-            </header>
-
-            <HomeWorkbench
-              headerSlot={
-                <>
-                  <h1 className="dash-title">Python &amp; AI/ML Study Hub</h1>
-                  <HomeProgressIndicator />
-                  <Link className="dash-cta" href={latestHref}>
-                    <span>Continue Learning</span>
-                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M5 12h14m-6-6 6 6-6 6" />
-                    </svg>
-                  </Link>
-                </>
-              }
-            />
+        <section className="wb-hero">
+          <div className="wb-top-row">
+            <BrandMark />
+            <CommandPaletteTrigger label="Search" className="wb-search-btn" />
           </div>
+
+          <h1 className="wb-display-row">
+            <span className="wb-word-left">LEARN DEEPER.</span>
+            <span className="wb-word-right">BUILD SHARPER.</span>
+          </h1>
+
+          <div className="wb-rule" aria-hidden="true" />
+
+          <div className="wb-sub-row">
+            <p className="wb-subtitle">
+              Structured Python, DSA, SQL &amp; AI/ML tracks,
+              <br className="wb-sub-break" /> real textbook diagrams, and
+              hands-on coding labs built day by day.
+            </p>
+            <div className="wb-cta-pair">
+              <Link className="btn-primary-dark" href={latestHref}>
+                <span>Continue Learning</span>
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
+              <a className="btn-secondary" href="#tracks">
+                <span>Explore Tracks</span>
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 5v14m-6-6 6 6 6-6" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div className="wb-rule" aria-hidden="true" />
+
+          <HomeWorkbench />
         </section>
 
         <div className="hub-container">
