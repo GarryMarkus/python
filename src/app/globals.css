@@ -386,19 +386,6 @@ img {
   flex-shrink: 0;
 }
 
-.hero-masthead {
-  position: relative;
-  z-index: 1;
-  max-width: 1088px;
-  margin: 0 auto 1.45rem;
-  padding-bottom: 0.85rem;
-  border-bottom: 1px solid var(--divider);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
 .page-masthead {
   display: flex;
   flex-wrap: wrap;
@@ -481,11 +468,17 @@ img {
   color: var(--fg2);
 }
 
-/* --- Hub Layout (Homepage Hero + Workspace) --- */
+/* --- Hub Layout (Homepage Editorial Hero + Tracks) --- */
 .hero-stage {
   position: relative;
   width: 100%;
-  padding: 1.05rem 1rem 1.45rem;
+  padding: 2.15rem 1rem 1.85rem;
+}
+
+@media (max-width: 767px) {
+  .hero-stage {
+    padding: 1.45rem 1rem 1.35rem;
+  }
 }
 
 .hero-stage::before {
@@ -493,7 +486,7 @@ img {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 68% 82% at 50% 45%, rgba(250, 250, 249, 0.92) 42%, rgba(250, 250, 249, 0) 100%);
+  background: radial-gradient(ellipse 72% 84% at 45% 48%, rgba(250, 250, 249, 0.94) 44%, rgba(250, 250, 249, 0) 100%);
   z-index: 0;
 }
 
@@ -503,38 +496,40 @@ img {
   padding: 0 1rem 3.5rem;
 }
 
-.hub-hero {
+.hub-hero-grid {
   position: relative;
   z-index: 1;
-  text-align: center;
-  max-width: 780px;
+  max-width: 1088px;
   margin: 0 auto;
-  padding: 0.2rem 0 0;
-}
-
-.hero-eyebrow {
-  display: inline-flex;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.35rem;
   align-items: center;
-  gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--fg2);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-pill);
-  padding: 0.24rem 0.72rem;
-  margin-bottom: 0.95rem;
-  box-shadow: var(--shadow-sm);
 }
 
-.hub-hero h1 {
+@media (min-width: 880px) {
+  .hub-hero-grid {
+    grid-template-columns: 1.28fr 0.82fr;
+    gap: 2.25rem;
+  }
+}
+
+.hero-copy {
+  text-align: left;
+  min-width: 0;
+}
+
+.hero-brand-line {
+  margin-bottom: 1.1rem;
+}
+
+.hero-copy h1 {
   font-family: var(--font-mono);
-  font-size: clamp(1.48rem, 3.35vw, 2.24rem);
-  line-height: 1.24;
-  letter-spacing: -0.025em;
-  margin: 0 0 0.85rem;
+  font-size: clamp(1.7rem, 3.65vw, 2.52rem);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  margin: 0 0 0.95rem;
   color: var(--ink-900);
 }
 
@@ -548,7 +543,7 @@ img {
   }
 }
 
-.hub-hero h1 .mapped-word {
+.hero-copy h1 .mapped-word {
   display: inline-block;
   padding: 0.02rem 0.44rem;
   background: var(--surface);
@@ -557,37 +552,26 @@ img {
   box-shadow: var(--shadow-sm);
 }
 
-.hub-hero p {
-  margin: 0 auto 1.25rem;
-  max-width: 600px;
+.hero-copy p {
+  margin: 0 0 1.4rem;
+  max-width: 540px;
   color: var(--fg2);
-  font-size: 0.95rem;
-  line-height: 1.58;
+  font-size: 0.96rem;
+  line-height: 1.62;
 }
 
 .hero-cta-row {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
   gap: 0.65rem;
   flex-wrap: wrap;
 }
 
-.hero-meta-strip {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-top: 1.05rem;
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  color: var(--fg3);
-}
-
-.hero-meta-dot {
-  color: var(--border-strong);
+.hero-search-btn {
+  padding: 0.56rem 0.86rem;
+  font-size: 0.82rem;
+  border-radius: var(--r-md);
 }
 
 .btn-primary-dark {
@@ -633,28 +617,13 @@ img {
   text-decoration: none;
 }
 
-/* Unified Horizontal Study Loop + Checkpoint Bar */
-.hub-utility-bar {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 0.85rem;
+/* Right-Side Study Index Panel in Hero */
+.hero-panel {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 0.7rem 1rem;
-  margin-bottom: 1.05rem;
+  padding: 1.05rem 1.15rem;
   box-shadow: var(--shadow-sm);
-}
-
-@media (min-width: 900px) {
-  .hub-utility-bar {
-    grid-template-columns: 1.65fr 1fr;
-    align-items: center;
-    gap: 1.25rem;
-  }
-}
-
-.utility-flow {
   min-width: 0;
 }
 
@@ -665,65 +634,70 @@ img {
   color: var(--fg3);
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.55rem;
 }
 
-.flow-steps-inline {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.45rem;
-}
-
-@media (min-width: 600px) {
-  .flow-steps-inline {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-.flow-step-chip {
-  background: var(--sidebar);
-  border: 1px solid var(--divider);
-  border-radius: var(--r-sm);
-  padding: 0.44rem 0.58rem;
+.hero-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.42rem;
 }
 
-.flow-step-num {
+.hero-step-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0.62rem;
+  border-radius: var(--r-sm);
+  background: var(--sidebar);
+  border: 1px solid var(--divider);
+}
+
+.hero-step-num {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.05em;
+}
+
+.hero-step-num.s1 {
   color: var(--blue);
 }
 
-.flow-step-chip:nth-child(2) .flow-step-num {
+.hero-step-num.s2 {
   color: var(--red);
 }
 
-.flow-step-chip:nth-child(3) .flow-step-num {
+.hero-step-num.s3 {
   color: var(--green);
 }
 
-.flow-step-chip:nth-child(4) .flow-step-num {
+.hero-step-num.s4 {
   color: var(--fg2);
 }
 
-.flow-step-name {
+.hero-step-name {
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 700;
   color: var(--fg1);
-  line-height: 1.25;
+}
+
+.hero-panel-divider {
+  height: 1px;
+  background: var(--divider);
+  margin: 0.9rem 0;
 }
 
 .checkpoint-widget {
-  background: var(--cp-bg);
+  background: transparent;
   color: var(--cp-text);
-  border: 1px solid var(--cp-border);
-  border-radius: var(--r-md);
-  padding: 0.68rem 0.88rem;
+  border: none;
+  padding: 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
