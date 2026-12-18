@@ -222,7 +222,7 @@ export const DAYS = [
     ],
     scopeKey: "day1",
     metaChips: [
-      { label: "DAY 01 · FOUNDATIONS", tone: "blue" },
+      { label: "DAY 01 // FOUNDATIONS", tone: "blue" },
       { label: "BEGINNER" },
       { label: "4 DIAGRAMS · 2 SCRIPTS" },
     ],
@@ -494,7 +494,7 @@ export const DAYS = [
     ],
     scopeKey: "day2",
     metaChips: [
-      { label: "DAY 02 · PYTHON CORE", tone: "blue" },
+      { label: "DAY 02 // PYTHON CORE", tone: "blue" },
       { label: "BEGINNER" },
       { label: "3 DIAGRAMS · 2 SCRIPTS" },
     ],
@@ -749,7 +749,7 @@ export const DAYS = [
     ],
     scopeKey: "day3",
     metaChips: [
-      { label: "DAY 03 · PYTHON CORE", tone: "blue" },
+      { label: "DAY 03 // PYTHON CORE", tone: "blue" },
       { label: "BEGINNER" },
       { label: "2 DIAGRAMS · 2 SCRIPTS" },
     ],
@@ -1013,7 +1013,7 @@ export const DAYS = [
     latestTitle: "Scope, Docstrings, Type Hints & PEP 8",
     scopeKey: "day4",
     metaChips: [
-      { label: "DAY 04 · CLEAN PYTHON", tone: "blue" },
+      { label: "DAY 04 // CLEAN PYTHON", tone: "blue" },
       { label: "BEGINNER" },
       { label: "2 DIAGRAMS · 2 REFACTORS" },
     ],
