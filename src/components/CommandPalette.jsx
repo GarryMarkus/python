@@ -11,6 +11,26 @@ const CommandPaletteContext = createContext({
 export function BrandMark({ href = "/", pill }) {
   return (
     <Link className="brand" href={href}>
+      <svg className="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
+        <line
+          className="brand-logo-bar"
+          x1="15"
+          y1="5.5"
+          x2="7"
+          y2="26.5"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+        />
+        <line
+          className="brand-logo-bar"
+          x1="25"
+          y1="5.5"
+          x2="17"
+          y2="26.5"
+          strokeWidth="4.2"
+          strokeLinecap="round"
+        />
+      </svg>
       <span>python</span>
       {pill ? <span className="beta-pill">{pill}</span> : null}
     </Link>
