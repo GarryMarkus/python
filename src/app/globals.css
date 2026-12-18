@@ -169,9 +169,6 @@ main,
   pointer-events: none;
   z-index: 0;
   overflow: hidden;
-  background-image: radial-gradient(#dcdcd3 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: 0 12px;
 }
 
 .panorama-layer {
@@ -254,9 +251,6 @@ main,
 }
 
 @media (max-width: 767px) {
-  .site-pixel-backdrop {
-    background-size: 28px 28px;
-  }
   .panorama-clouds {
     opacity: 0.52;
   }
