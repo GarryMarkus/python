@@ -538,8 +538,11 @@ img {
 }
 
 .wb-word-right {
-  color: #c2640a;
-  text-shadow: 0 0 22px rgba(245, 158, 11, 0.2);
+  background: linear-gradient(135deg, #1e40af 0%, #2563eb 52%, #60a5fa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.28));
 }
 
 .wb-rule {
@@ -711,8 +714,8 @@ img {
 }
 
 .wb-lesson-item.active {
-  background: rgba(217, 119, 6, 0.09);
-  border-color: rgba(180, 83, 9, 0.3);
+  background: var(--blue-soft);
+  border-color: rgba(29, 78, 216, 0.25);
   color: var(--ink-900);
 }
 
@@ -725,7 +728,7 @@ img {
 }
 
 .wb-lesson-item.active .wb-lesson-num {
-  color: #92400e;
+  color: var(--blue);
 }
 
 .wb-lesson-copy {
@@ -752,7 +755,7 @@ img {
 .wb-chevron {
   width: 14px;
   height: 14px;
-  stroke: #b45309;
+  stroke: var(--blue);
   fill: none;
   stroke-width: 2;
   stroke-linecap: round;
@@ -863,8 +866,8 @@ img {
 }
 
 .wb-answer-box.revealed {
-  border-color: rgba(180, 83, 9, 0.35);
-  background: rgba(217, 119, 6, 0.09);
+  border-color: rgba(29, 78, 216, 0.35);
+  background: var(--blue-soft);
   color: var(--ink-900);
 }
 
@@ -877,7 +880,7 @@ img {
 }
 
 .wb-answer-box.revealed .wb-answer-tag {
-  color: #92400e;
+  color: var(--blue);
 }
 
 .wb-answer-val {
@@ -933,16 +936,15 @@ img {
   font-weight: 700;
   padding: 0.62rem 1rem;
   border-radius: var(--r-md);
-  border: 1px solid rgba(180, 83, 9, 0.45);
-  background: rgba(217, 119, 6, 0.1);
-  color: #92400e;
+  border: 1px solid var(--blue);
+  background: var(--blue-soft);
+  color: var(--blue);
   text-decoration: none;
 }
 
 .wb-btn-open:hover {
-  background: #b45309;
-  border-color: #b45309;
-  color: #ffffff;
+  background: var(--blue);
+  color: var(--fg-inv);
   text-decoration: none;
 }
 
