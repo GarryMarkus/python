@@ -15,13 +15,6 @@ export default function HomePage() {
       <Topbar
         pillText="NOTES"
         brandHref="/"
-        navAriaLabel="Main"
-        navItems={[
-          { label: "Tracks", href: "#tracks" },
-          { label: "Track 01", href: "/tracks/python/" },
-          { label: "Latest", href: latestHref },
-          { label: "GitHub", href: GITHUB_REPO_URL, external: true },
-        ]}
         searchLabel="Search"
         searchAriaLabel="Open command palette"
         cmdPlaceholder="Jump to any track, day, or topic (git, venv, round, modulo...)"

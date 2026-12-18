@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { DAYS, GITHUB_REPO_URL, type DayMeta } from "@/data/curriculum";
+import { DAYS, type DayMeta } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { Topbar } from "@/components/Topbar";
 import { SidebarCheckpoint } from "@/components/CheckpointMeter";
@@ -24,10 +24,9 @@ export function LessonShell({
         brandHref="/"
         navAriaLabel="Course"
         navItems={[
-          { label: "Track Roadmap", href: `/tracks/${day.track}/` },
+          { label: "Track 01", href: `/tracks/${day.track}/` },
           { label: "Labs", href: "#projects" },
           { label: "Quiz", href: "#practice" },
-          { label: "GitHub", href: GITHUB_REPO_URL, external: true },
         ]}
         searchLabel="Jump"
         searchAriaLabel="Open command palette"

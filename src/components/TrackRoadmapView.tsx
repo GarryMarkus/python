@@ -50,12 +50,7 @@ export function TrackRoadmapView({
   return (
     <>
       <div className="track-subnav">
-        <Link className="track-back-link" href="/#tracks">
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 12H5m6 6-6-6 6-6" />
-          </svg>
-          <span>All Learning Tracks</span>
-        </Link>
+        <span className="track-subnav-label">SWITCH TRACK</span>
 
         <nav className="track-switcher" aria-label="Switch learning track">
           {TRACKS.map((item) => (

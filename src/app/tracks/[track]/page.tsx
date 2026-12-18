@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
   DAYS,
-  GITHUB_REPO_URL,
-  LATEST_DAY,
   TRACKS,
   getTrackById,
   type CommandItem,
@@ -45,7 +43,6 @@ export default async function TrackPage({
   }
 
   const trackDays = DAYS.filter((day) => day.track === track.id);
-  const latestHref = `/days/${LATEST_DAY.slug}/`;
 
   const cmdItems: CommandItem[] = [
     { href: "/", tag: "Hub", title: "Back to Study Hub" },
@@ -67,12 +64,7 @@ export default async function TrackPage({
         pillText={track.numLabel}
         brandHref="/"
         navAriaLabel="Track Navigation"
-        navItems={[
-          { label: "All Tracks", href: "/#tracks" },
-          { label: "Roadmap", href: "#roadmap" },
-          { label: "Latest", href: latestHref },
-          { label: "GitHub", href: GITHUB_REPO_URL, external: true },
-        ]}
+        navItems={[{ label: "All Tracks", href: "/#tracks" }]}
         searchLabel="Jump"
         searchAriaLabel="Open command palette"
         cmdPlaceholder="Jump to any lesson or switch tracks..."
