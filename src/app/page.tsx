@@ -9,11 +9,12 @@ import {
   CommandPaletteProvider,
   CommandPaletteTrigger,
 } from "@/components/CommandPalette";
-import { HomeLatestCheckpoint } from "@/components/CheckpointMeter";
+import { HeroCheckpointCell } from "@/components/CheckpointMeter";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
 
 export default function HomePage() {
   const latestHref = `/days/${LATEST_DAY.slug}/`;
+  const latestDayLabel = LATEST_DAY.dayCode.replace("DAY ", "Day ");
 
   return (
     <CommandPaletteProvider
@@ -22,71 +23,126 @@ export default function HomePage() {
     >
       <main>
         <section className="hero-stage">
-          <div className="hub-hero-grid">
-            <div className="hero-copy">
-              <div className="hero-brand-line">
+          <div className="spec-sheet">
+            <div className="spec-meta-row">
+              <div className="spec-meta-brand">
                 <BrandMark />
               </div>
+              <div className="spec-meta-mid">
+                FIELD MANUAL · PYTHON · DSA · SQL · AI/ML
+              </div>
+              <CommandPaletteTrigger
+                label="Search"
+                className="spec-search-cell"
+              />
+            </div>
 
-              <h1>
-                Python, DSA, SQL
-                <br className="hero-break" /> &amp; AI/ML.{" "}
-                <span className="mapped-word">Mapped.</span>
-              </h1>
+            <div className="spec-main-grid">
+              <div className="spec-title-cell">
+                <span className="spec-index-label">00 // STUDY INDEX</span>
+                <h1>
+                  Python, DSA,
+                  <br />
+                  SQL &amp; AI/ML.{" "}
+                  <span className="mapped-word">Mapped.</span>
+                </h1>
+                <p>
+                  Clear notes, textbook diagrams, full video lectures, and
+                  hands-on scripts organized into step-by-step track roadmaps.
+                </p>
+                <div className="spec-action-row">
+                  <Link className="btn-primary-dark" href={latestHref}>
+                    <span>Continue {latestDayLabel}</span>
+                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </Link>
+                  <a className="btn-secondary" href="#tracks">
+                    <span>Explore Tracks</span>
+                  </a>
+                </div>
+              </div>
 
-              <p>
-                Beginner-friendly notes, textbook diagrams, full video lectures,
-                and hands-on coding scripts — built day by day into clean track
-                roadmaps.
-              </p>
-
-              <div className="hero-cta-row">
-                <Link className="btn-primary-dark" href={latestHref}>
-                  <span>
-                    Continue {LATEST_DAY.dayCode.replace("DAY ", "Day ")}
-                  </span>
-                  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                  </svg>
-                </Link>
-                <a className="btn-secondary" href="#tracks">
-                  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                  </svg>
-                  <span>Explore Tracks</span>
-                </a>
-                <CommandPaletteTrigger
-                  label="Search"
-                  className="btn-icon hero-search-btn"
-                />
+              <div className="spec-terminal-cell" aria-label="Study Hub overview code">
+                <div className="spec-terminal-head">
+                  <span>study_hub.py</span>
+                  <span>PYTHON 3</span>
+                </div>
+                <pre className="spec-terminal-code">
+                  <code>
+                    <span className="syn-var">TRACKS</span> = [
+                    <span className="syn-str">&quot;python&quot;</span>,{" "}
+                    <span className="syn-str">&quot;dsa&quot;</span>,{" "}
+                    <span className="syn-str">&quot;sql&quot;</span>,{" "}
+                    <span className="syn-str">&quot;ai&quot;</span>]{"\n"}
+                    <span className="syn-var">LOOP</span> = ({"\n"}
+                    {"  "}
+                    <span className="syn-str">&quot;read&quot;</span>,{" "}
+                    <span className="syn-str">&quot;watch&quot;</span>,{" "}
+                    <span className="syn-str">&quot;code&quot;</span>,{" "}
+                    <span className="syn-str">&quot;verify&quot;</span>
+                    {"\n"}){"\n\n"}
+                    <span className="syn-key">current</span> = {"{"}{"\n"}
+                    {"  "}
+                    <span className="syn-str">&quot;day&quot;</span>:{" "}
+                    <span className="syn-num">
+                      {LATEST_DAY.dayNumber}
+                    </span>,{"\n"}
+                    {"  "}
+                    <span className="syn-str">&quot;topic&quot;</span>:{" "}
+                    <span className="syn-str">&quot;scope, hints, pep8&quot;</span>
+                    {"\n"}
+                    {"}"}
+                  </code>
+                </pre>
+                <div className="spec-terminal-out">
+                  <Link className="spec-term-link" href={latestHref}>
+                    <span className="spec-term-prompt">&gt;</span>
+                    <span>
+                      open({LATEST_DAY.dayCode.toLowerCase().replace(" ", "_")})
+                    </span>
+                    <span className="spec-term-arrow">-&gt;</span>
+                  </Link>
+                  <Link className="spec-term-link" href="/tracks/python/">
+                    <span className="spec-term-prompt">&gt;</span>
+                    <span>open(track_01_roadmap)</span>
+                    <span className="spec-term-arrow">-&gt;</span>
+                  </Link>
+                </div>
               </div>
             </div>
 
-            <aside className="hero-panel" aria-label="Study loop and checkpoint">
-              <div className="mini-label">HOW EACH DAY WORKS</div>
-              <ol className="hero-steps-list">
-                <li className="hero-step-row">
-                  <span className="hero-step-num s1">01 · READ</span>
-                  <span className="hero-step-name">Visual Notes</span>
-                </li>
-                <li className="hero-step-row">
-                  <span className="hero-step-num s2">02 · WATCH</span>
-                  <span className="hero-step-name">Videos &amp; Docs</span>
-                </li>
-                <li className="hero-step-row">
-                  <span className="hero-step-num s3">03 · CODE</span>
-                  <span className="hero-step-name">Build Scripts</span>
-                </li>
-                <li className="hero-step-row">
-                  <span className="hero-step-num s4">04 · VERIFY</span>
-                  <span className="hero-step-name">Quiz &amp; Push</span>
-                </li>
-              </ol>
-
-              <div className="hero-panel-divider" />
-
-              <HomeLatestCheckpoint />
-            </aside>
+            <div className="spec-ledger-row">
+              <div className="spec-step-cell">
+                <span className="spec-step-num s1">01</span>
+                <div>
+                  <div className="spec-step-title">Read</div>
+                  <div className="spec-step-sub">Visual notes</div>
+                </div>
+              </div>
+              <div className="spec-step-cell">
+                <span className="spec-step-num s2">02</span>
+                <div>
+                  <div className="spec-step-title">Watch</div>
+                  <div className="spec-step-sub">Full lectures</div>
+                </div>
+              </div>
+              <div className="spec-step-cell">
+                <span className="spec-step-num s3">03</span>
+                <div>
+                  <div className="spec-step-title">Code</div>
+                  <div className="spec-step-sub">Build scripts</div>
+                </div>
+              </div>
+              <div className="spec-step-cell">
+                <span className="spec-step-num s4">04</span>
+                <div>
+                  <div className="spec-step-title">Verify</div>
+                  <div className="spec-step-sub">Quiz &amp; push</div>
+                </div>
+              </div>
+              <HeroCheckpointCell />
+            </div>
           </div>
         </section>
 
