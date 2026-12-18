@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CommandItem } from "@/data/curriculum";
+import { GITHUB_REPO_URL, type CommandItem } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 export interface TopbarNavItem {
@@ -13,8 +13,8 @@ export interface TopbarNavItem {
 interface TopbarProps {
   pillText: string;
   brandHref?: string;
-  navAriaLabel: string;
-  navItems: TopbarNavItem[];
+  navAriaLabel?: string;
+  navItems?: TopbarNavItem[];
   searchLabel: string;
   searchAriaLabel: string;
   cmdPlaceholder: string;
@@ -24,8 +24,8 @@ interface TopbarProps {
 export function Topbar({
   pillText,
   brandHref = "/",
-  navAriaLabel,
-  navItems,
+  navAriaLabel = "Navigation",
+  navItems = [],
   searchLabel,
   searchAriaLabel,
   cmdPlaceholder,
@@ -100,26 +100,41 @@ export function Topbar({
             <span className="beta-pill">{pillText}</span>
           </Link>
 
-          <nav className="topbar-nav" aria-label={navAriaLabel}>
-            {navItems.map((item) =>
-              item.external ? (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {item.label}
-                </a>
-              ) : (
-                <Link key={item.label} href={item.href}>
-                  {item.label}
-                </Link>
-              )
-            )}
-          </nav>
+          {navItems.length > 0 && (
+            <nav className="topbar-nav" aria-label={navAriaLabel}>
+              {navItems.map((item) =>
+                item.external ? (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {item.label}
+                  </a>
+                ) : (
+                  <Link key={item.label} href={item.href}>
+                    {item.label}
+                  </Link>
+                )
+              )}
+            </nav>
+          )}
 
           <div className="topbar-actions">
+            <a
+              className="btn-icon-only"
+              href={GITHUB_REPO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub repository"
+              title="GitHub repository"
+            >
+              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              </svg>
+            </a>
             <button
               id="cmd-open"
               className="btn-icon"
