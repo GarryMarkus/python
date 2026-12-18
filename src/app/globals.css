@@ -21,8 +21,8 @@
 
   --fg1: #090a0d;
   --fg-body: #1f2937;
-  --fg2: #4b5563;
-  --fg3: #6b7280;
+  --fg2: #374151;
+  --fg3: #525866;
   --ink-900: #090a0d;
   --fg-inv: #ffffff;
 
@@ -35,20 +35,20 @@
   --cp-text: #090a0d;
   --cp-muted: #4b5563;
 
-  /* Semantic & Tactile Accents */
-  --blue: #2563eb;
-  --blue-soft: rgba(37, 99, 235, 0.1);
-  --math-blue: #2563eb;
-  --math-soft: rgba(37, 99, 235, 0.08);
-  --green: #059669;
+  /* Semantic & Tactile Accents (WCAG AA >= 4.5:1) */
+  --blue: #1d4ed8;
+  --blue-soft: rgba(29, 78, 216, 0.09);
+  --math-blue: #1d4ed8;
+  --math-soft: rgba(29, 78, 216, 0.08);
+  --green: #047857;
   --green-dot: #10b981;
-  --green-soft: rgba(16, 185, 129, 0.12);
-  --red: #e11d48;
-  --red-soft: rgba(225, 29, 72, 0.1);
-  --orange: #d97706;
-  --orange-soft: rgba(245, 158, 11, 0.12);
-  --purple: #4f46e5;
-  --purple-soft: rgba(79, 70, 229, 0.1);
+  --green-soft: rgba(4, 120, 87, 0.09);
+  --red: #be123c;
+  --red-soft: rgba(190, 18, 60, 0.09);
+  --orange: #9a3412;
+  --orange-soft: rgba(154, 52, 18, 0.09);
+  --purple: #4338ca;
+  --purple-soft: rgba(67, 56, 202, 0.09);
 
   /* Tactile Card Pastels */
   --card-rose: #fdf2f4;
@@ -112,22 +112,22 @@ main,
   z-index: 1;
 }
 
-/* --- Retro 1-Bit Continuous Panorama Animations --- */
+/* --- Retro 1-Bit Continuous Panorama Animations (GPU Composited) --- */
 @keyframes panorama-scroll-x {
   from {
-    background-position-x: 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position-x: -1280px;
+    transform: translate3d(-1280px, 0, 0);
   }
 }
 
 @keyframes panorama-train-x {
   from {
-    background-position-x: 0;
+    transform: translate3d(0, 0, 0);
   }
   to {
-    background-position-x: 1280px;
+    transform: translate3d(1280px, 0, 0);
   }
 }
 
@@ -184,11 +184,13 @@ main,
 
 .panorama-clouds {
   top: 60px;
+  width: calc(100% + 1280px);
   height: 212px;
   background-image: var(--panorama-clouds, url("/images/pixel-panorama-clouds.svg"));
   background-position: 0 top;
   background-size: 1280px 212px;
   opacity: 0.86;
+  will-change: transform;
   animation: panorama-scroll-x 95s linear infinite;
 }
 
@@ -205,11 +207,13 @@ main,
 
 .panorama-far {
   bottom: 48px;
+  width: calc(100% + 1280px);
   height: 380px;
   background-image: var(--panorama-far, url("/images/pixel-panorama-far.svg"));
   background-position: 0 bottom;
   background-size: 1280px 380px;
   opacity: 0.84;
+  will-change: transform;
   animation: panorama-scroll-x 200s linear infinite;
 }
 
@@ -236,14 +240,15 @@ main,
 .panorama-near::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
+  left: -1280px;
+  width: calc(100% + 1280px);
   bottom: 64px;
   height: 48px;
   background-image: var(--panorama-train, url("/images/pixel-panorama-train.svg"));
   background-repeat: repeat-x;
   background-position: 0 bottom;
   background-size: 1280px 48px;
+  will-change: transform;
   animation: panorama-train-x 30s linear infinite;
 }
 
@@ -2057,11 +2062,13 @@ summary {
   background: var(--surface);
   border: 1px solid var(--divider);
   width: 100%;
+  aspect-ratio: 1014 / 420;
 }
 
 .roadmap-cover img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
 }
 
