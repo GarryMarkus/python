@@ -1,0 +1,10 @@
+# Python & AI/ML Study Hub
+
+Structured beginner-friendly study notes, technical diagrams, lecture references, and hands-on coding labs for Python, DSA, SQL, Backend, and AI/ML.
+
+## Live Pages
+- [Home & Curriculum Hub](https://python.garrymarkus.xyz/)
+- [Day 01: Terminal, Git, venv & Python Basics](https://python.garrymarkus.xyz/days/day-01-terminal-git-python-basics/)
+- [Day 02: Numeric Types, Arithmetic, Type Casting & round()](https://python.garrymarkus.xyz/days/day-02-numbers-arithmetic-rounding/)
+- [Day 03: Functions, return vs print, and Default Arguments](https://python.garrymarkus.xyz/days/day-03-functions-return-defaults/)
+- [Day 04: Scope, Docstrings, Type Hints & PEP 8](https://python.garrymarkus.xyz/days/day-04-scope-docstrings-typing-pep8/)
