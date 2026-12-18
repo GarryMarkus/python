@@ -43,27 +43,26 @@ For every new Day page, add clean concept diagrams or cropped book figures to `p
 
 ## Step 4: Build the Next.js Day Component & Starter Scripts
 
-1. Register the Day metadata in `src/data/curriculum.ts` (`DAYS` array):
+1. Register the Day metadata in `src/data/curriculum.js` (`DAYS` array):
    - Set `slug` (`day-XX-<slug>`), `dayNumber`, `dayCode`, `pillCode`, `track`, `pageTitle`, `shortNavLabel`, `hubTitle`, `hubSummary`, `keywords`, `latestTitle`, `scopeKey`, `metaChips`, `heroHeading`, `heroLead`, `outline`, `quizQuestions`, `checklistIds`, `checklistItems`, `recapBullets`, `cmdItems`, `pagerPrev`, `pagerNext`.
    - Update the previous Day's `pagerNext` entry and Track `roadmapSub` / `moduleMeta` count (`X Days Live` / `X DAYS LIVE`).
-   - Update `HUB_CMD_ITEMS` in `src/data/curriculum.ts` so `Ctrl+K` jumps straight to the latest Day.
-2. Create `src/content/days/dayXX.tsx` using reusable components from `src/components/`, register it in `src/content/days/index.ts`, and create `src/app/days/day-XX-<slug>/page.tsx` delegating to `getDayMetadata` and `renderDayPage` in `src/lib/dayPage.tsx`:
+   - Update `HUB_CMD_ITEMS` in `src/data/curriculum.js` so `Ctrl+K` jumps straight to the latest Day.
+2. Create `src/content/days/dayXX.jsx` using reusable components from `src/components/`, register it in `src/content/days/index.js`, and create `src/app/days/day-XX-<slug>/page.jsx` delegating to `getDayMetadata` and `renderDayPage` in `src/lib/dayPage.jsx`:
    - `<SectionFigure />`, `<CodeBlock />`, `<SleekDrawer />`, `<ResourceRowsList />`, `<CompactDeepenList />`.
-   - Keep `LessonShell` (`src/components/LessonShell.tsx`) handling `<Topbar />`, left sidebar outline + live `<SidebarCheckpoint />`, mobile pill nav, `<QuizStepper />`, `<LessonChecklist />`, Quick Revision Summary drawer, bottom `<nav className="lesson-pager">`, footer, and `Ctrl+K` Command Palette automatically.
+   - Keep `LessonShell` (`src/components/LessonShell.jsx`) handling `<Topbar />`, left sidebar outline + live `<SidebarCheckpoint />`, mobile pill nav, `<QuizStepper />`, `<LessonChecklist />`, Quick Revision Summary drawer, bottom `<nav className="lesson-pager">`, footer, and `Ctrl+K` Command Palette automatically.
 3. Create runnable starter scripts in `projects/day-XX/` and test them with `python`.
-4. **Zero `<em>` or `<i>` tags** anywhere in TSX/CSS/SVG.
+4. **Zero `<em>` or `<i>` tags** anywhere in JSX/CSS/SVG.
 
 ## Step 5: Verify Before Finishing
 
 1. Run all new Python scripts in `projects/day-XX/` with sample input and verify clean output.
-2. Run TypeScript & Next.js static export checks:
+2. Run Next.js static export check:
    ```powershell
-   npm run typecheck
    npm run build
    ```
 3. Verify zero italics across `src/` and `public/images/*.svg`:
    ```powershell
-   $files = Get-ChildItem -Path src,public\images -Recurse -File -Include *.ts,*.tsx,*.css,*.svg
+   $files = Get-ChildItem -Path src,public\images -Recurse -File -Include *.js,*.jsx,*.css,*.svg
    Select-String -Path $files.FullName -Pattern '<em\b|<i\b|font-style\s*[:=]\s*["\x27]?italic' -CaseSensitive:$false
    ```
 4. Confirm `resources/`, `node_modules/`, `.next/`, `out/`, and `*.tsbuildinfo` remain ignored by `.gitignore` (`git status` stays clean of them), then commit each logical change with a single-line lowercase English message (uppercase only for exact file/folder names, no conventional prefixes or multi-line footers).
