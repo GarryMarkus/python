@@ -11,7 +11,6 @@ interface WorkbenchLesson {
   panelTitle: string;
   sub: string;
   slug: string;
-  figLabel: string;
   imageSrc: string;
   imageAlt: string;
   prompt: string;
@@ -28,7 +27,6 @@ const WORKBENCH_LESSONS: WorkbenchLesson[] = [
     panelTitle: "Day 04: Typing & Scope",
     sub: "TRACK 01 · PYTHON",
     slug: "day-04-scope-docstrings-typing-pep8",
-    figLabel: "fig-04",
     imageSrc: "/images/ref-python-typing-map.png",
     imageAlt:
       "Quadrant diagram comparing duck typing, goose typing, static duck typing, and static typing in Python",
@@ -44,7 +42,6 @@ const WORKBENCH_LESSONS: WorkbenchLesson[] = [
     panelTitle: "Day 03: Docstrings",
     sub: "TRACK 01 · PYTHON",
     slug: "day-03-functions-return-defaults",
-    figLabel: "fig-03",
     imageSrc: "/images/ref-docstring-help-terminal.png",
     imageAlt:
       "Terminal output showing Python help() displaying a function docstring",
@@ -60,7 +57,6 @@ const WORKBENCH_LESSONS: WorkbenchLesson[] = [
     panelTitle: "Day 02: Float Bits",
     sub: "TRACK 01 · PYTHON",
     slug: "day-02-numbers-arithmetic-rounding",
-    figLabel: "fig-02",
     imageSrc: "/images/ref-float-range-precision-bits.png",
     imageAlt:
       "Bit-level diagram illustrating floating-point range and precision limits",
@@ -76,7 +72,6 @@ const WORKBENCH_LESSONS: WorkbenchLesson[] = [
     panelTitle: "Day 01: Variables",
     sub: "TRACK 01 · PYTHON",
     slug: "day-01-terminal-git-python-basics",
-    figLabel: "fig-01",
     imageSrc: "/images/ref-variables-labels-not-boxes.png",
     imageAlt:
       "Diagram showing Python variables as reference labels attached to objects rather than boxes",
@@ -147,11 +142,6 @@ export function HomeWorkbench() {
       </aside>
 
       <div className="wb-center">
-        <div className="wb-coord-row" aria-hidden="true">
-          <span>{active.figLabel}</span>
-          <span>track-01</span>
-        </div>
-
         <div className="wb-stage">
           <div className="wb-stage-inner">
             <img
@@ -162,11 +152,6 @@ export function HomeWorkbench() {
               fetchPriority="high"
             />
           </div>
-        </div>
-
-        <div className="wb-coord-row" aria-hidden="true">
-          <span>{active.dayCode.toLowerCase()}</span>
-          <span>python 3</span>
         </div>
       </div>
 

@@ -643,7 +643,7 @@ img {
 
 @media (min-width: 960px) {
   .wb-grid {
-    grid-template-columns: 0.86fr 1.48fr 0.92fr;
+    grid-template-columns: 0.92fr 1.48fr 0.92fr;
     gap: 1.25rem;
   }
 }
@@ -773,29 +773,16 @@ img {
 .wb-center {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.42rem;
   min-width: 0;
-}
-
-.wb-coord-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 0 0.2rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  color: var(--fg3);
+  height: 100%;
 }
 
 .wb-stage {
   flex: 1;
-  background: var(--sidebar);
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 0.72rem;
+  padding: 1.15rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: stretch;
