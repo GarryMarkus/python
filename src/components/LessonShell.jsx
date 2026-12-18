@@ -35,7 +35,7 @@ export function LessonShell({ day, children }) {
             </div>
           </div>
 
-          <div className="side-group-title">{day.dayCode} // OUTLINE</div>
+          <div className="side-group-title">{day.dayCode} · OUTLINE</div>
           <ul className="side-nav">
             {day.outline.map((item) => (
               <li key={item.href}>
