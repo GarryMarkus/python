@@ -10,7 +10,7 @@ const WORKBENCH_LESSONS = [
     dayCode: "DAY 01",
     shortTitle: "Git, venv & Strings",
     panelTitle: "Day 01: Variables",
-    sub: "TRACK 01 · PYTHON",
+    sub: "Track 01 · Python",
     slug: "day-01-terminal-git-python-basics",
     imageSrc: "/images/ref-variables-labels-not-boxes.png",
     imageAlt:
@@ -25,7 +25,7 @@ const WORKBENCH_LESSONS = [
     dayCode: "DAY 02",
     shortTitle: "Numbers & round()",
     panelTitle: "Day 02: Float Bits",
-    sub: "TRACK 01 · PYTHON",
+    sub: "Track 01 · Python",
     slug: "day-02-numbers-arithmetic-rounding",
     imageSrc: "/images/ref-float-range-precision-bits.png",
     imageAlt:
@@ -40,7 +40,7 @@ const WORKBENCH_LESSONS = [
     dayCode: "DAY 03",
     shortTitle: "Functions & return",
     panelTitle: "Day 03: Docstrings",
-    sub: "TRACK 01 · PYTHON",
+    sub: "Track 01 · Python",
     slug: "day-03-functions-return-defaults",
     imageSrc: "/images/ref-docstring-help-terminal.png",
     imageAlt:
@@ -55,7 +55,7 @@ const WORKBENCH_LESSONS = [
     dayCode: "DAY 04",
     shortTitle: "Scope, Hints & PEP 8",
     panelTitle: "Day 04: Typing & Scope",
-    sub: "TRACK 01 · PYTHON",
+    sub: "Track 01 · Python",
     slug: "day-04-scope-docstrings-typing-pep8",
     imageSrc: "/images/ref-python-typing-map.png",
     imageAlt:
@@ -67,7 +67,7 @@ const WORKBENCH_LESSONS = [
   },
 ];
 
-export function HomeWorkbench() {
+export function HomeWorkbench({ headerSlot }) {
   const [selectedSlug, setSelectedSlug] = useState(WORKBENCH_LESSONS[0].slug);
   const [mode, setMode] = useState("idle");
 
@@ -82,47 +82,51 @@ export function HomeWorkbench() {
   }
 
   return (
-    <section className="wb-grid" aria-label="Interactive lesson preview">
-      <aside className="wb-panel wb-sidebar">
-        <div className="wb-panel-head">
-          <span className="wb-panel-num">01</span>
-          <span className="wb-panel-label">Lessons</span>
-        </div>
+    <div className="dash-grid" aria-label="Study dashboard workspace">
+      <aside className="dash-left">
+        {headerSlot ? <div className="dash-identity">{headerSlot}</div> : null}
 
-        <div className="wb-lesson-list" role="tablist" aria-label="Preview lessons">
-          {WORKBENCH_LESSONS.map((lesson) => {
-            const isActive = lesson.slug === active.slug;
-            return (
-              <button
-                key={lesson.slug}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`wb-lesson-item${isActive ? " active" : ""}`}
-                onClick={() => handleSelect(lesson.slug)}
-              >
-                <span className="wb-lesson-num">{lesson.num}</span>
-                <span className="wb-lesson-copy">
-                  <span className="wb-lesson-title">{lesson.shortTitle}</span>
-                  <span className="wb-lesson-sub">{lesson.dayCode}</span>
-                </span>
-                {isActive && (
-                  <svg
-                    className="wb-chevron"
-                    viewBox="0 0 24 24"
-                    aria-hidden="true"
-                  >
-                    <path d="m9 6 6 6-6 6" />
-                  </svg>
-                )}
-              </button>
-            );
-          })}
-        </div>
+        <div className="wb-sidebar">
+          <div className="wb-panel-head">
+            <span className="wb-panel-label">Lessons</span>
+            <span className="wb-panel-count">01 – 04</span>
+          </div>
 
-        <p className="wb-left-note">
-          Select a lesson to update its diagram and quick check together.
-        </p>
+          <div
+            className="wb-lesson-list"
+            role="tablist"
+            aria-label="Preview lessons"
+          >
+            {WORKBENCH_LESSONS.map((lesson) => {
+              const isActive = lesson.slug === active.slug;
+              return (
+                <button
+                  key={lesson.slug}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  className={`wb-lesson-item${isActive ? " active" : ""}`}
+                  onClick={() => handleSelect(lesson.slug)}
+                >
+                  <span className="wb-lesson-num">{lesson.num}</span>
+                  <span className="wb-lesson-copy">
+                    <span className="wb-lesson-title">{lesson.shortTitle}</span>
+                    <span className="wb-lesson-sub">{lesson.dayCode}</span>
+                  </span>
+                  {isActive && (
+                    <svg
+                      className="wb-chevron"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="m9 6 6 6-6 6" />
+                    </svg>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </aside>
 
       <div className="wb-detail">
@@ -138,19 +142,14 @@ export function HomeWorkbench() {
           </div>
         </div>
 
-        <div className="wb-panel wb-check">
+        <div className="wb-check">
           <div className="wb-panel-head">
-            <span className="wb-panel-num">02</span>
             <span className="wb-panel-label">Quick Check</span>
+            <span className="wb-panel-count">{active.panelTitle}</span>
           </div>
 
           <div className="wb-check-content">
             <div className="wb-check-main">
-              <div className="wb-check-meta">
-                <h3>{active.panelTitle}</h3>
-                <span>{active.sub}</span>
-              </div>
-
               <p className="wb-prompt">{active.prompt}</p>
 
               <button
@@ -202,6 +201,6 @@ export function HomeWorkbench() {
           </div>
         </div>
       </div>
-    </section>
+    </div>
   );
 }
