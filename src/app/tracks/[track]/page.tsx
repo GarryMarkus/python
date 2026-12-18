@@ -7,7 +7,12 @@ import {
   type CommandItem,
 } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
-import { Topbar } from "@/components/Topbar";
+import {
+  BrandMark,
+  CommandPaletteProvider,
+  CommandPaletteTrigger,
+  GitHubIconButton,
+} from "@/components/CommandPalette";
 import { TrackRoadmapView } from "@/components/TrackRoadmapView";
 
 export const dynamicParams = false;
@@ -59,19 +64,24 @@ export default async function TrackPage({
   ];
 
   return (
-    <>
-      <Topbar
-        pillText={track.numLabel}
-        brandHref="/"
-        navAriaLabel="Track Navigation"
-        navItems={[{ label: "All Tracks", href: "/#tracks" }]}
-        searchLabel="Jump"
-        searchAriaLabel="Open command palette"
-        cmdPlaceholder="Jump to any lesson or switch tracks..."
-        cmdItems={cmdItems}
-      />
-
+    <CommandPaletteProvider
+      cmdPlaceholder="Jump to any lesson or switch tracks..."
+      cmdItems={cmdItems}
+    >
       <main className="hub-container track-roadmap-shell">
+        <div className="page-masthead">
+          <div className="page-masthead-left">
+            <BrandMark pill={track.numLabel} />
+            <Link className="page-masthead-back" href="/#tracks">
+              &lt;- All Tracks
+            </Link>
+          </div>
+          <div className="hero-masthead-actions">
+            <GitHubIconButton />
+            <CommandPaletteTrigger label="Jump" />
+          </div>
+        </div>
+
         <TrackRoadmapView track={track} days={trackDays} />
 
         <footer className="footer">
@@ -85,6 +95,6 @@ export default async function TrackPage({
           </span>
         </footer>
       </main>
-    </>
+    </CommandPaletteProvider>
   );
 }

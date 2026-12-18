@@ -1,7 +1,12 @@
 import type { ReactNode } from "react";
 import { DAYS, type DayMeta } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
-import { Topbar } from "@/components/Topbar";
+import {
+  BrandMark,
+  CommandPaletteProvider,
+  CommandPaletteTrigger,
+  GitHubIconButton,
+} from "@/components/CommandPalette";
 import { SidebarCheckpoint } from "@/components/CheckpointMeter";
 import { InlineText } from "@/components/InlineText";
 import { QuizStepper } from "@/components/QuizStepper";
@@ -18,24 +23,25 @@ export function LessonShell({
   const sameTrackDays = DAYS.filter((d) => d.track === day.track);
 
   return (
-    <>
-      <Topbar
-        pillText={day.pillCode}
-        brandHref="/"
-        navAriaLabel="Course"
-        navItems={[
-          { label: "Track 01", href: `/tracks/${day.track}/` },
-          { label: "Labs", href: "#projects" },
-          { label: "Quiz", href: "#practice" },
-        ]}
-        searchLabel="Jump"
-        searchAriaLabel="Open command palette"
-        cmdPlaceholder={day.cmdPlaceholder}
-        cmdItems={day.cmdItems}
-      />
-
+    <CommandPaletteProvider
+      cmdPlaceholder={day.cmdPlaceholder}
+      cmdItems={day.cmdItems}
+    >
       <div className="lesson-shell">
         <aside className="lesson-sidebar" aria-label="Lesson Outline">
+          <div className="side-brand-bar">
+            <BrandMark pill={day.pillCode} />
+            <div className="side-brand-links">
+              <Link className="side-back-link" href={`/tracks/${day.track}/`}>
+                &lt;- Track 01 Roadmap
+              </Link>
+              <CommandPaletteTrigger
+                label="Jump"
+                className="btn-icon side-jump-btn"
+              />
+            </div>
+          </div>
+
           <div className="side-group-title">{day.dayCode} // OUTLINE</div>
           <ul className="side-nav">
             {day.outline.map((item) => (
@@ -66,6 +72,19 @@ export function LessonShell({
         </aside>
 
         <main className="lesson-main">
+          <div className="lesson-mobile-masthead">
+            <div className="page-masthead-left">
+              <BrandMark pill={day.pillCode} />
+              <Link className="page-masthead-back" href={`/tracks/${day.track}/`}>
+                &lt;- Track 01
+              </Link>
+            </div>
+            <div className="hero-masthead-actions">
+              <GitHubIconButton />
+              <CommandPaletteTrigger label="Jump" />
+            </div>
+          </div>
+
           <nav className="pill-nav" aria-label="Jump to section">
             {day.outline.map((item) => (
               <a key={item.href} href={item.href}>
@@ -167,6 +186,6 @@ export function LessonShell({
           </footer>
         </main>
       </div>
-    </>
+    </CommandPaletteProvider>
   );
 }
