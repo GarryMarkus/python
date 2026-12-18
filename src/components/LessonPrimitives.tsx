@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react";
-import { assetUrl } from "@/lib/assets";
+import { assetUrl, getImageDimensions } from "@/lib/assets";
 
 export function SectionFigure({
   src,
@@ -10,9 +10,15 @@ export function SectionFigure({
   alt: string;
   caption: string;
 }) {
+  const dims = getImageDimensions(src);
   return (
     <figure className="figure-card">
-      <img src={assetUrl(src)} alt={alt} />
+      <img
+        src={assetUrl(src)}
+        alt={alt}
+        width={dims?.width}
+        height={dims?.height}
+      />
       <figcaption>{caption}</figcaption>
     </figure>
   );

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { assetUrl } from "@/lib/assets";
+import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { DAYS, TRACKS, type TrackId } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { HomeLatestCheckpoint } from "@/components/CheckpointMeter";
@@ -64,26 +64,34 @@ export function HomeInteractiveHub() {
       </div>
 
       <section className="roadmap-grid" aria-label="Learning Tracks">
-        {TRACKS.map((track) => (
-          <button
-            key={track.id}
-            className="roadmap-card"
-            type="button"
-            data-roadmap-track={track.id}
-            onClick={() => selectRoadmapTrack(track.id)}
-          >
-            <div className="roadmap-cover">
-              <img src={assetUrl(track.coverSrc)} alt={track.coverAlt} />
-            </div>
-            <div className="roadmap-foot">
-              <div>
-                <h3 className="roadmap-title">{track.roadmapTitle}</h3>
-                <p className="roadmap-sub">{track.roadmapSub}</p>
+        {TRACKS.map((track) => {
+          const dims = getImageDimensions(track.coverSrc);
+          return (
+            <button
+              key={track.id}
+              className="roadmap-card"
+              type="button"
+              data-roadmap-track={track.id}
+              onClick={() => selectRoadmapTrack(track.id)}
+            >
+              <div className="roadmap-cover">
+                <img
+                  src={assetUrl(track.coverSrc)}
+                  alt={track.coverAlt}
+                  width={dims?.width}
+                  height={dims?.height}
+                />
               </div>
-              <span className="tag">{track.roadmapTag}</span>
-            </div>
-          </button>
-        ))}
+              <div className="roadmap-foot">
+                <div>
+                  <h3 className="roadmap-title">{track.roadmapTitle}</h3>
+                  <p className="roadmap-sub">{track.roadmapSub}</p>
+                </div>
+                <span className="tag">{track.roadmapTag}</span>
+              </div>
+            </button>
+          );
+        })}
       </section>
 
       <div id="curriculum" className="section-head" style={{ marginTop: "2.4rem" }}>
@@ -98,8 +106,12 @@ export function HomeInteractiveHub() {
 
       <div className="track-filter-row" role="tablist" aria-label="Filter by track">
         <button
+          id="tab-all"
           className={`filter-tab${activeTrack === "all" ? " active" : ""}`}
           type="button"
+          role="tab"
+          aria-selected={activeTrack === "all"}
+          aria-controls="curriculum-stack"
           onClick={() => setActiveTrack("all")}
         >
           All Tracks
@@ -107,8 +119,12 @@ export function HomeInteractiveHub() {
         {TRACKS.map((track) => (
           <button
             key={track.id}
+            id={`tab-${track.id}`}
             className={`filter-tab${activeTrack === track.id ? " active" : ""}`}
             type="button"
+            role="tab"
+            aria-selected={activeTrack === track.id}
+            aria-controls="curriculum-stack"
             onClick={() => setActiveTrack(track.id)}
           >
             {track.filterTabLabel}
@@ -128,7 +144,12 @@ export function HomeInteractiveHub() {
         />
       </div>
 
-      <div className="curriculum-stack">
+      <div
+        id="curriculum-stack"
+        className="curriculum-stack"
+        role="tabpanel"
+        aria-labelledby={activeTrack === "all" ? "tab-all" : `tab-${activeTrack}`}
+      >
         {TRACKS.map((track) => {
           if (activeTrack !== "all" && activeTrack !== track.id) return null;
 

@@ -160,6 +160,7 @@ export function Topbar({
               className="cmd-input"
               type="text"
               placeholder={cmdPlaceholder}
+              aria-label={cmdPlaceholder}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
