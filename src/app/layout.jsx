@@ -1,4 +1,3 @@
-import type { Metadata, Viewport } from "next";
 import { Courier_Prime, JetBrains_Mono } from "next/font/google";
 import { assetUrl } from "@/lib/assets";
 import { PixelBackdrop } from "@/components/PixelBackdrop";
@@ -19,11 +18,11 @@ const jetbrainsMono = JetBrains_Mono({
   display: "swap",
 });
 
-export const viewport: Viewport = {
+export const viewport = {
   themeColor: "#fafaf9",
 };
 
-export const metadata: Metadata = {
+export const metadata = {
   title: {
     default: "python-garrymarkus",
     template: "%s — python-garrymarkus",
@@ -36,11 +35,7 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }) {
   return (
     <html
       lang="en"

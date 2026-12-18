@@ -1,11 +1,5 @@
-import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import {
-  DAYS,
-  TRACKS,
-  getTrackById,
-  type CommandItem,
-} from "@/data/curriculum";
+import { DAYS, TRACKS, getTrackById } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
@@ -21,11 +15,7 @@ export function generateStaticParams() {
   return TRACKS.map((track) => ({ track: track.id }));
 }
 
-export async function generateMetadata({
-  params,
-}: {
-  params: Promise<{ track: string }>;
-}): Promise<Metadata> {
+export async function generateMetadata({ params }) {
   const { track: trackId } = await params;
   const track = getTrackById(trackId);
   if (!track) return {};
@@ -35,11 +25,7 @@ export async function generateMetadata({
   };
 }
 
-export default async function TrackPage({
-  params,
-}: {
-  params: Promise<{ track: string }>;
-}) {
+export default async function TrackPage({ params }) {
   const { track: trackId } = await params;
   const track = getTrackById(trackId);
 
@@ -49,7 +35,7 @@ export default async function TrackPage({
 
   const trackDays = DAYS.filter((day) => day.track === track.id);
 
-  const cmdItems: CommandItem[] = [
+  const cmdItems = [
     { href: "/", tag: "Hub", title: "Back to Study Hub" },
     ...trackDays.map((day) => ({
       href: `/days/${day.slug}/`,
