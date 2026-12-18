@@ -468,16 +468,16 @@ img {
   color: var(--fg2);
 }
 
-/* --- Hub Layout (Minimal Open-Paper Hero + Real Textbook Diagram) --- */
+/* --- Hub Layout (Open-Paper Hero + Framed Architecture Plate) --- */
 .hero-stage {
   position: relative;
   width: 100%;
-  padding: 2.25rem 1rem 1.85rem;
+  padding: 1.85rem 1rem 1.75rem;
 }
 
 @media (max-width: 767px) {
   .hero-stage {
-    padding: 1.5rem 1rem 1.35rem;
+    padding: 1.35rem 1rem 1.3rem;
   }
 }
 
@@ -486,7 +486,7 @@ img {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(ellipse 76% 86% at 50% 48%, rgba(250, 250, 249, 0.95) 50%, rgba(250, 250, 249, 0) 100%);
+  background: radial-gradient(ellipse 76% 86% at 50% 48%, rgba(250, 250, 249, 0.94) 48%, rgba(250, 250, 249, 0) 100%);
   z-index: 0;
 }
 
@@ -503,14 +503,14 @@ img {
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.75rem;
+  gap: 1.5rem;
   align-items: center;
 }
 
-@media (min-width: 820px) {
+@media (min-width: 860px) {
   .minimal-hero {
-    grid-template-columns: 0.95fr 1.05fr;
-    gap: 2.5rem;
+    grid-template-columns: 0.88fr 1.12fr;
+    gap: 2.25rem;
   }
 }
 
@@ -523,20 +523,20 @@ img {
 
 .minimal-hero-copy h1 {
   font-family: var(--font-mono);
-  font-size: clamp(1.95rem, 4vw, 2.8rem);
+  font-size: clamp(1.8rem, 3.6vw, 2.55rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.16;
   letter-spacing: -0.03em;
-  margin: 1.35rem 0 0.85rem;
+  margin: 1.15rem 0 0.85rem;
   color: var(--ink-900);
 }
 
 .minimal-hero-copy p {
-  margin: 0 0 1.45rem;
-  max-width: 390px;
+  margin: 0 0 1.4rem;
+  max-width: 400px;
   color: var(--fg2);
-  font-size: 0.96rem;
-  line-height: 1.58;
+  font-size: 0.93rem;
+  line-height: 1.6;
 }
 
 .minimal-hero-actions {
@@ -593,19 +593,40 @@ img {
   text-decoration: none;
 }
 
-.minimal-hero-visual {
+.hero-plate {
+  margin: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
   min-width: 0;
+}
+
+.hero-plate-canvas {
+  padding: 1.05rem 1.15rem 0.9rem;
   display: flex;
   justify-content: center;
   align-items: center;
+  background: var(--surface);
 }
 
-.minimal-hero-visual img {
+.hero-plate-canvas img {
   width: 100%;
-  max-width: 500px;
+  max-width: 520px;
   height: auto;
   display: block;
-  opacity: 0.9;
+}
+
+.hero-plate figcaption {
+  border-top: 1px solid var(--divider);
+  background: var(--elevated);
+  padding: 0.62rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  line-height: 1.48;
+  color: var(--fg2);
+  text-align: left;
 }
 
 .checkpoint-widget {

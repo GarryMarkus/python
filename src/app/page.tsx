@@ -30,11 +30,16 @@ export default function HomePage() {
             <div className="minimal-hero-copy">
               <BrandMark />
               <h1>
-                Python, DSA,
+                See how real
                 <br />
-                SQL &amp; AI/ML.
+                software fits
+                <br />
+                together.
               </h1>
-              <p>Visual study notes, real diagrams, and hands-on scripts.</p>
+              <p>
+                Notes, textbook diagrams, and scripts covering the Python,
+                algorithms, databases, and AI layers behind modern apps.
+              </p>
               <div className="minimal-hero-actions">
                 <Link className="btn-primary-dark" href={latestHref}>
                   <span>Continue {latestDayLabel}</span>
@@ -49,15 +54,22 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="minimal-hero-visual">
-              <img
-                src={assetUrl(HERO_DIAGRAM)}
-                alt="Software and data system architecture connecting API requests, cache, database, search index, and message queue"
-                width={heroDims?.width}
-                height={heroDims?.height}
-                fetchPriority="high"
-              />
-            </div>
+            <figure className="hero-plate">
+              <div className="hero-plate-canvas">
+                <img
+                  src={assetUrl(HERO_DIAGRAM)}
+                  alt="Architecture diagram showing how client API requests flow through application code, an in-memory cache, a primary database, a full-text search index, and a message queue"
+                  width={heroDims?.width}
+                  height={heroDims?.height}
+                  fetchPriority="high"
+                />
+              </div>
+              <figcaption>
+                The core layers behind a real system — application code, cache,
+                database, search, and queues — mapped across the four tracks
+                below.
+              </figcaption>
+            </figure>
           </div>
         </section>
 
