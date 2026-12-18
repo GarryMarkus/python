@@ -677,25 +677,20 @@ img {
   text-decoration: none;
 }
 
-/* 3-Column Interactive Study Workbench */
+/* Two-Column Master-Detail Study Workbench */
 .wb-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 1.1rem;
-  margin-top: 1.35rem;
-  align-items: stretch;
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: start;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 860px) {
   .wb-grid {
-    grid-template-columns: 0.92fr 1.48fr 0.92fr;
-    gap: 1.25rem;
+    grid-template-columns: 296px minmax(0, 1fr);
+    gap: 1rem;
     align-items: stretch;
-  }
-
-  .wb-panel,
-  .wb-stage {
-    height: 464px;
   }
 }
 
@@ -703,32 +698,40 @@ img {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 1.15rem;
+  padding: 1rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
   min-width: 0;
 }
 
+.wb-sidebar {
+  height: 100%;
+}
+
+.wb-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
 .wb-panel-head {
   display: flex;
   align-items: center;
-  gap: 0.38rem;
-  padding-bottom: 0.78rem;
-  margin-bottom: 0.95rem;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
   border-bottom: 1px solid var(--divider);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
 }
 
 .wb-panel-num {
-  color: var(--ink-900);
-}
-
-.wb-panel-slash {
-  color: var(--border-strong);
+  color: var(--blue);
 }
 
 .wb-panel-label {
@@ -738,15 +741,15 @@ img {
 .wb-lesson-list {
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .wb-lesson-item {
   width: 100%;
   display: flex;
   align-items: center;
-  gap: 0.72rem;
-  padding: 0.72rem 0.82rem;
+  gap: 0.7rem;
+  padding: 0.68rem 0.78rem;
   border-radius: var(--r-md);
   border: 1px solid transparent;
   background: transparent;
@@ -763,7 +766,8 @@ img {
 
 .wb-lesson-item.active {
   background: var(--blue-soft);
-  border-color: rgba(29, 78, 216, 0.25);
+  border-color: rgba(29, 78, 216, 0.35);
+  box-shadow: inset 3px 0 0 var(--blue);
   color: var(--ink-900);
 }
 
@@ -782,21 +786,21 @@ img {
 .wb-lesson-copy {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
+  gap: 0.1rem;
   min-width: 0;
   flex: 1;
 }
 
 .wb-lesson-title {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
   line-height: 1.25;
 }
 
 .wb-lesson-sub {
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   color: var(--fg3);
 }
 
@@ -813,31 +817,23 @@ img {
 
 .wb-left-note {
   margin: auto 0 0;
-  padding-top: 1.1rem;
+  padding-top: 0.9rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  line-height: 1.5;
+  line-height: 1.48;
   color: var(--fg3);
 }
 
-/* Center Textbook Diagram Frame */
-.wb-center {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  height: 100%;
-}
-
+/* Active Lesson Diagram Frame */
 .wb-stage {
-  flex: 1;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 1.15rem;
+  padding: 0.85rem;
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: stretch;
-  min-height: 300px;
+  min-height: 220px;
 }
 
 .wb-stage-inner {
@@ -845,49 +841,77 @@ img {
   background: var(--surface);
   border: 1px solid var(--divider);
   border-radius: var(--r-md);
-  padding: 1rem;
+  padding: 0.75rem;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  min-height: 200px;
 }
 
 .wb-stage-inner img {
   width: 100%;
-  height: 100%;
-  max-height: 400px;
+  height: auto;
+  max-height: 260px;
   object-fit: contain;
   display: block;
 }
 
-/* Right Quick Check Panel */
-.wb-right-body {
+/* Right Column Quick Check Card */
+.wb-check {
+  gap: 0;
+}
+
+.wb-check-content {
   display: flex;
   flex-direction: column;
   gap: 0.9rem;
+}
+
+@media (min-width: 720px) {
+  .wb-check-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.25rem;
+  }
+}
+
+.wb-check-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
   flex: 1;
+  min-width: 0;
+}
+
+.wb-check-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 0.65rem;
 }
 
 .wb-check-meta h3 {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink-900);
-  margin: 0 0 0.22rem;
+  margin: 0;
 }
 
 .wb-check-meta span {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   color: var(--fg3);
 }
 
 .wb-prompt {
   margin: 0;
   font-size: 0.88rem;
-  line-height: 1.56;
+  line-height: 1.48;
   color: var(--fg-body);
 }
 
@@ -896,7 +920,7 @@ img {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.68rem 0.85rem;
+  padding: 0.6rem 0.82rem;
   border-radius: var(--r-md);
   border: 1px solid var(--border);
   background: var(--elevated);
@@ -940,29 +964,34 @@ img {
 .wb-explain {
   margin: 0;
   font-size: 0.8rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--fg2);
 }
 
-.wb-right-actions {
-  margin-top: auto;
-  padding-top: 1rem;
+.wb-check-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+@media (min-width: 720px) {
+  .wb-check-actions {
+    width: 184px;
+  }
 }
 
 .wb-btn-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 0.55rem;
+  gap: 0.5rem;
 }
 
 .wb-btn-subtle {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  padding: 0.52rem 0.75rem;
+  padding: 0.48rem 0.65rem;
   border-radius: var(--r-md);
   border: 1px solid var(--border);
   background: var(--elevated);
@@ -981,9 +1010,9 @@ img {
   justify-content: center;
   gap: 0.45rem;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   font-weight: 700;
-  padding: 0.62rem 1rem;
+  padding: 0.56rem 0.9rem;
   border-radius: var(--r-md);
   border: 1px solid var(--blue);
   background: var(--blue-soft);

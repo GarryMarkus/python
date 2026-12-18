@@ -83,11 +83,10 @@ export function HomeWorkbench() {
 
   return (
     <section className="wb-grid" aria-label="Interactive lesson preview">
-      <aside className="wb-panel wb-left">
+      <aside className="wb-panel wb-sidebar">
         <div className="wb-panel-head">
           <span className="wb-panel-num">01</span>
-          <span className="wb-panel-slash">/</span>
-          <span className="wb-panel-label">LESSONS</span>
+          <span className="wb-panel-label">Lessons</span>
         </div>
 
         <div className="wb-lesson-list" role="tablist" aria-label="Preview lessons">
@@ -122,11 +121,11 @@ export function HomeWorkbench() {
         </div>
 
         <p className="wb-left-note">
-          Select any lesson to inspect its textbook diagram and test your recall.
+          Select a lesson to update its diagram and quick check together.
         </p>
       </aside>
 
-      <div className="wb-center">
+      <div className="wb-detail">
         <div className="wb-stage">
           <div className="wb-stage-inner">
             <img
@@ -138,70 +137,71 @@ export function HomeWorkbench() {
             />
           </div>
         </div>
+
+        <div className="wb-panel wb-check">
+          <div className="wb-panel-head">
+            <span className="wb-panel-num">02</span>
+            <span className="wb-panel-label">Quick Check</span>
+          </div>
+
+          <div className="wb-check-content">
+            <div className="wb-check-main">
+              <div className="wb-check-meta">
+                <h3>{active.panelTitle}</h3>
+                <span>{active.sub}</span>
+              </div>
+
+              <p className="wb-prompt">{active.prompt}</p>
+
+              <button
+                type="button"
+                className={`wb-answer-box${mode === "answer" ? " revealed" : ""}`}
+                onClick={() => setMode(mode === "answer" ? "idle" : "answer")}
+              >
+                <span className="wb-answer-tag">
+                  {mode === "hint" ? "HINT" : "ANSWER"}
+                </span>
+                <span className="wb-answer-val">
+                  {mode === "idle"
+                    ? "Click to reveal..."
+                    : mode === "hint"
+                    ? active.hint
+                    : active.answer}
+                </span>
+              </button>
+
+              {mode === "answer" && (
+                <p className="wb-explain">{active.explanation}</p>
+              )}
+            </div>
+
+            <div className="wb-check-actions">
+              <div className="wb-btn-pair">
+                <button
+                  type="button"
+                  className="wb-btn-subtle"
+                  onClick={() => setMode(mode === "hint" ? "idle" : "hint")}
+                >
+                  Hint
+                </button>
+                <button
+                  type="button"
+                  className="wb-btn-subtle"
+                  onClick={() => setMode("idle")}
+                >
+                  Reset
+                </button>
+              </div>
+              <Link className="wb-btn-open" href={`/days/${active.slug}/`}>
+                <span>Open Lesson</span>
+                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
-
-      <aside className="wb-panel wb-right">
-        <div className="wb-panel-head">
-          <span className="wb-panel-num">02</span>
-          <span className="wb-panel-slash">/</span>
-          <span className="wb-panel-label">QUICK CHECK</span>
-        </div>
-
-        <div className="wb-right-body">
-          <div className="wb-check-meta">
-            <h3>{active.panelTitle}</h3>
-            <span>{active.sub}</span>
-          </div>
-
-          <p className="wb-prompt">{active.prompt}</p>
-
-          <button
-            type="button"
-            className={`wb-answer-box${mode === "answer" ? " revealed" : ""}`}
-            onClick={() => setMode(mode === "answer" ? "idle" : "answer")}
-          >
-            <span className="wb-answer-tag">
-              {mode === "hint" ? "HINT" : "ANSWER"}
-            </span>
-            <span className="wb-answer-val">
-              {mode === "idle"
-                ? "Click to reveal..."
-                : mode === "hint"
-                ? active.hint
-                : active.answer}
-            </span>
-          </button>
-
-          {mode === "answer" && (
-            <p className="wb-explain">{active.explanation}</p>
-          )}
-        </div>
-
-        <div className="wb-right-actions">
-          <div className="wb-btn-pair">
-            <button
-              type="button"
-              className="wb-btn-subtle"
-              onClick={() => setMode(mode === "hint" ? "idle" : "hint")}
-            >
-              Hint
-            </button>
-            <button
-              type="button"
-              className="wb-btn-subtle"
-              onClick={() => setMode("idle")}
-            >
-              Reset
-            </button>
-          </div>
-          <Link className="wb-btn-open" href={`/days/${active.slug}/`}>
-            <span>Open Lesson</span>
-            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M5 12h14m-6-6 6 6-6 6" />
-            </svg>
-          </Link>
-        </div>
-      </aside>
     </section>
   );
 }
