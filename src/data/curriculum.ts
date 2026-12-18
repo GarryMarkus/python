@@ -94,7 +94,7 @@ export const TRACKS: TrackMeta[] = [
     roadmapTitle: "01 · Python Foundations",
     roadmapSub: "Terminal, Git, venv, strings, functions, PEP 8 · 4 Days Live",
     roadmapTag: "LIVE",
-    coverSrc: "/images/ref-track-01-python-memory.png",
+    coverSrc: "/images/ref-track-01-python-memory.webp",
     coverAlt:
       "Memory layout comparing a Python tuple of object references with a flat array of floats",
     filterTabLabel: "01 Python",
@@ -108,7 +108,7 @@ export const TRACKS: TrackMeta[] = [
     roadmapTitle: "02 · Data Structures & Algos",
     roadmapSub: "Big O, hash tables, trees, graphs · Core CS",
     roadmapTag: "NEXT",
-    coverSrc: "/images/ref-track-02-big-o.png",
+    coverSrc: "/images/ref-track-02-big-o.webp",
     coverAlt:
       "Coordinate graph comparing O(1), O(log n), and O(n) growth steps across input size",
     filterTabLabel: "02 DSA",
@@ -126,7 +126,7 @@ export const TRACKS: TrackMeta[] = [
     roadmapTitle: "03 · SQL & Data Systems",
     roadmapSub: "B-trees, joins, replication · Backend Scale",
     roadmapTag: "QUEUED",
-    coverSrc: "/images/ref-track-03-replication.png",
+    coverSrc: "/images/ref-track-03-replication.webp",
     coverAlt:
       "Leader-based database replication diagram with read-write SQL updates and read-only follower queries",
     filterTabLabel: "03 SQL & Systems",
@@ -144,7 +144,7 @@ export const TRACKS: TrackMeta[] = [
     roadmapTitle: "04 · AI Engineering",
     roadmapSub: "Prompting, evals, RAG, agents · Applied LLMs",
     roadmapTag: "QUEUED",
-    coverSrc: "/images/ref-track-04-ai-stack.png",
+    coverSrc: "/images/ref-track-04-ai-stack.webp",
     coverAlt:
       "Three layers of the AI engineering stack: application development, model development, and infrastructure",
     filterTabLabel: "04 AI Engineering",
