@@ -4,7 +4,6 @@ export const IMAGE_DIMENSIONS: Record<
   string,
   { width: number; height: number }
 > = {
-  "/images/hero-system-sketch.webp": { width: 960, height: 671 },
   "/images/ref-track-01-python-memory.webp": { width: 1014, height: 420 },
   "/images/ref-track-02-big-o.webp": { width: 1014, height: 420 },
   "/images/ref-track-03-replication.webp": { width: 1014, height: 420 },
