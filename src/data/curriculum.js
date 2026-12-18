@@ -1,102 +1,7 @@
-export type TrackId = "python" | "dsa" | "systems" | "ai";
-
-export type InlinePart =
-  | string
-  | { code: string }
-  | { strong: string }
-  | { strongCode: string };
-
-export interface QuizQuestion {
-  id: string;
-  question: InlinePart[];
-  explanation: string;
-  options: {
-    label: InlinePart[];
-    correct: boolean;
-  }[];
-}
-
-export interface ChecklistItem {
-  id: string;
-  label: InlinePart[];
-}
-
-export interface OutlineItem {
-  href: string;
-  sideLabel: string;
-  pillLabel: string;
-}
-
-export interface CommandItem {
-  href: string;
-  tag: string;
-  title: string;
-}
-
-export interface DayMeta {
-  slug: string;
-  dayNumber: number;
-  dayCode: string;
-  pillCode: string;
-  track: TrackId;
-  pageTitle: string;
-  description: string;
-  shortNavLabel: string;
-  hubTitle: string;
-  hubSummary: string;
-  keywords: string[];
-  latestTitle?: string;
-  scopeKey: "day1" | "day2" | "day3" | "day4";
-  metaChips: { label: string; tone?: "blue" }[];
-  heroHeading: InlinePart[];
-  heroLead: InlinePart[];
-  dividerLabel: string;
-  buildDividerLabel: string;
-  outline: OutlineItem[];
-  quizTitle: string;
-  quizSectionNum: string;
-  quizQuestions: QuizQuestion[];
-  checklistIds: string[];
-  checklistItems: ChecklistItem[];
-  recapBullets: { lead: InlinePart[]; body: InlinePart[] }[];
-  cmdPlaceholder: string;
-  cmdItems: CommandItem[];
-  pagerPrev: { href: string; dir: string; title: string } | null;
-  pagerNext: { href: string; dir: string; title: string } | null;
-}
-
-export interface TrackMilestone {
-  stepCode: string;
-  title: string;
-  summary: string;
-  topics: string[];
-}
-
-export interface TrackMeta {
-  id: TrackId;
-  numLabel: string;
-  roadmapTitle: string;
-  roadmapSub: string;
-  roadmapTag: string;
-  tagline: string;
-  coverSrc: string;
-  coverAlt: string;
-  filterTabLabel: string;
-  moduleTitle: string;
-  moduleMeta: string;
-  defaultOpen?: boolean;
-  muted?: boolean;
-  plannedRow?: {
-    title: string;
-    sub: string;
-  };
-  milestones: TrackMilestone[];
-}
-
 export const GITHUB_REPO_URL =
   "https://github.com/GarryMarkus/python-and-AIML-learning";
 
-export const TRACKS: TrackMeta[] = [
+export const TRACKS = [
   {
     id: "python",
     numLabel: "TRACK 01",
@@ -274,7 +179,7 @@ export const TRACKS: TrackMeta[] = [
   },
 ];
 
-export const DAYS: DayMeta[] = [
+export const DAYS = [
   {
     slug: "day-01-terminal-git-python-basics",
     dayNumber: 1,
@@ -1328,14 +1233,14 @@ export const DAYS: DayMeta[] = [
 
 export const LATEST_DAY = DAYS[DAYS.length - 1];
 
-export const SCOPE_CHECKLISTS: Record<DayMeta["scopeKey"], string[]> = {
+export const SCOPE_CHECKLISTS = {
   day1: DAYS[0].checklistIds,
   day2: DAYS[1].checklistIds,
   day3: DAYS[2].checklistIds,
   day4: DAYS[3].checklistIds,
 };
 
-export const HUB_CMD_ITEMS: CommandItem[] = [
+export const HUB_CMD_ITEMS = [
   {
     href: "/tracks/python/",
     tag: "Track 01 · Roadmap",
@@ -1398,10 +1303,10 @@ export const HUB_CMD_ITEMS: CommandItem[] = [
   },
 ];
 
-export function getDayBySlug(slug: string): DayMeta | undefined {
+export function getDayBySlug(slug) {
   return DAYS.find((d) => d.slug === slug);
 }
 
-export function getTrackById(id: string): TrackMeta | undefined {
+export function getTrackById(id) {
   return TRACKS.find((t) => t.id === id);
 }

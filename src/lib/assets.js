@@ -1,9 +1,6 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-export const IMAGE_DIMENSIONS: Record<
-  string,
-  { width: number; height: number }
-> = {
+export const IMAGE_DIMENSIONS = {
   "/images/ref-track-01-python-memory.webp": { width: 1014, height: 420 },
   "/images/ref-track-02-big-o.webp": { width: 1014, height: 420 },
   "/images/ref-track-03-replication.webp": { width: 1014, height: 420 },
@@ -26,12 +23,12 @@ export const IMAGE_DIMENSIONS: Record<
   "/images/python-type-hints-pep8.svg": { width: 880, height: 350 },
 };
 
-export function assetUrl(path: string): string {
+export function assetUrl(path) {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return `${BASE_PATH}${normalized}`;
 }
 
-export function getImageDimensions(path: string) {
+export function getImageDimensions(path) {
   const normalized = path.startsWith("/") ? path : `/${path}`;
   return IMAGE_DIMENSIONS[normalized];
 }
