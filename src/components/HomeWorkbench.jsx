@@ -4,22 +4,7 @@ import { useState } from "react";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 
-interface WorkbenchLesson {
-  num: string;
-  dayCode: string;
-  shortTitle: string;
-  panelTitle: string;
-  sub: string;
-  slug: string;
-  imageSrc: string;
-  imageAlt: string;
-  prompt: string;
-  hint: string;
-  answer: string;
-  explanation: string;
-}
-
-const WORKBENCH_LESSONS: WorkbenchLesson[] = [
+const WORKBENCH_LESSONS = [
   {
     num: "04",
     dayCode: "DAY 04",
@@ -84,14 +69,14 @@ const WORKBENCH_LESSONS: WorkbenchLesson[] = [
 
 export function HomeWorkbench() {
   const [selectedSlug, setSelectedSlug] = useState(WORKBENCH_LESSONS[0].slug);
-  const [mode, setMode] = useState<"idle" | "hint" | "answer">("idle");
+  const [mode, setMode] = useState("idle");
 
   const active =
     WORKBENCH_LESSONS.find((item) => item.slug === selectedSlug) ||
     WORKBENCH_LESSONS[0];
   const dims = getImageDimensions(active.imageSrc);
 
-  function handleSelect(slug: string) {
+  function handleSelect(slug) {
     setSelectedSlug(slug);
     setMode("idle");
   }

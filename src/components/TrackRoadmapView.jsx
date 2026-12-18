@@ -2,16 +2,12 @@
 
 import { useEffect, useState } from "react";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
-import {
-  TRACKS,
-  type DayMeta,
-  type TrackMeta,
-} from "@/data/curriculum";
+import { TRACKS } from "@/data/curriculum";
 import { CHECKPOINT_EVENT } from "@/components/CheckpointMeter";
 import { SiteLink as Link } from "@/components/SiteLink";
 
-function getProgressMap(days: DayMeta[]): Record<string, number> {
-  const map: Record<string, number> = {};
+function getProgressMap(days) {
+  const map = {};
   if (typeof window === "undefined") return map;
   for (const day of days) {
     map[day.slug] = day.checklistIds.filter(
@@ -21,14 +17,8 @@ function getProgressMap(days: DayMeta[]): Record<string, number> {
   return map;
 }
 
-export function TrackRoadmapView({
-  track,
-  days,
-}: {
-  track: TrackMeta;
-  days: DayMeta[];
-}) {
-  const [doneBySlug, setDoneBySlug] = useState<Record<string, number>>({});
+export function TrackRoadmapView({ track, days }) {
+  const [doneBySlug, setDoneBySlug] = useState({});
 
   useEffect(() => {
     if (days.length === 0) return;

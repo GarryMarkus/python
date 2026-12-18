@@ -1,15 +1,6 @@
-import type { CSSProperties, ReactNode } from "react";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
 
-export function SectionFigure({
-  src,
-  alt,
-  caption,
-}: {
-  src: string;
-  alt: string;
-  caption: string;
-}) {
+export function SectionFigure({ src, alt, caption }) {
   const dims = getImageDimensions(src);
   return (
     <figure className="figure-card">
@@ -24,17 +15,7 @@ export function SectionFigure({
   );
 }
 
-export function SleekDrawer({
-  title,
-  pill,
-  children,
-  style,
-}: {
-  title: ReactNode;
-  pill: string;
-  children: ReactNode;
-  style?: CSSProperties;
-}) {
+export function SleekDrawer({ title, pill, children, style }) {
   return (
     <details className="sleek-drawer" style={style}>
       <summary>
@@ -46,21 +27,7 @@ export function SleekDrawer({
   );
 }
 
-export interface ResourceRowItem {
-  badgeLabel: string;
-  badgeVariant: "video" | "article" | "practice";
-  title: string;
-  meta: string;
-  href: string;
-}
-
-export function ResourceRowsList({
-  heading,
-  items,
-}: {
-  heading: ReactNode;
-  items: ResourceRowItem[];
-}) {
+export function ResourceRowsList({ heading, items }) {
   return (
     <>
       <h3>{heading}</h3>
@@ -92,19 +59,7 @@ export function ResourceRowsList({
   );
 }
 
-export interface CompactResourceItem {
-  tagLabel: string;
-  tagVariant: "video" | "docs";
-  title: string;
-  description: ReactNode;
-  href: string;
-}
-
-export function CompactDeepenList({
-  items,
-}: {
-  items: CompactResourceItem[];
-}) {
+export function CompactDeepenList({ items }) {
   return (
     <>
       <p>

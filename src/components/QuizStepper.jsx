@@ -1,21 +1,20 @@
 "use client";
 
 import { useState } from "react";
-import type { QuizQuestion } from "@/data/curriculum";
 import { InlineText } from "@/components/InlineText";
 
-export function QuizStepper({ questions }: { questions: QuizQuestion[] }) {
+export function QuizStepper({ questions }) {
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [selectedOptions, setSelectedOptions] = useState<(number | null)[]>(
-    () => new Array(questions.length).fill(null)
+  const [selectedOptions, setSelectedOptions] = useState(() =>
+    new Array(questions.length).fill(null)
   );
-  const [results, setResults] = useState<(boolean | null)[]>(() =>
+  const [results, setResults] = useState(() =>
     new Array(questions.length).fill(null)
   );
 
   const scoreCount = results.filter((r) => r === true).length;
 
-  function chooseOption(qIdx: number, optIdx: number, isCorrect: boolean) {
+  function chooseOption(qIdx, optIdx, isCorrect) {
     setSelectedOptions((prev) => {
       const next = [...prev];
       next[qIdx] = optIdx;

@@ -1,14 +1,8 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 
-interface CodeBlockProps {
-  title: string;
-  code: string;
-  style?: CSSProperties;
-}
-
-export function CodeBlock({ title, code, style }: CodeBlockProps) {
+export function CodeBlock({ title, code, style }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {

@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { ChecklistItem } from "@/data/curriculum";
 import { CHECKPOINT_EVENT } from "@/components/CheckpointMeter";
 import { InlineText } from "@/components/InlineText";
 
-export function LessonChecklist({ items }: { items: ChecklistItem[] }) {
-  const [checkedMap, setCheckedMap] = useState<Record<string, boolean>>({});
+export function LessonChecklist({ items }) {
+  const [checkedMap, setCheckedMap] = useState({});
 
   useEffect(() => {
-    const initial: Record<string, boolean> = {};
+    const initial = {};
     for (const item of items) {
       initial[item.id] =
         localStorage.getItem(`studyhub-check-${item.id}`) === "true";
@@ -17,7 +16,7 @@ export function LessonChecklist({ items }: { items: ChecklistItem[] }) {
     setCheckedMap(initial);
   }, [items]);
 
-  function toggle(id: string, nextValue: boolean) {
+  function toggle(id, nextValue) {
     localStorage.setItem(`studyhub-check-${id}`, String(nextValue));
     setCheckedMap((prev) => ({ ...prev, [id]: nextValue }));
     window.dispatchEvent(new Event(CHECKPOINT_EVENT));

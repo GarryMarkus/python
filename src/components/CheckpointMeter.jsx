@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LATEST_DAY, SCOPE_CHECKLISTS, type DayMeta } from "@/data/curriculum";
+import { LATEST_DAY, SCOPE_CHECKLISTS } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 export const CHECKPOINT_EVENT = "studyhub-checkpoint-change";
 
-function countDone(ids: string[]): number {
+function countDone(ids) {
   if (typeof window === "undefined") return 0;
   return ids.filter(
     (id) => localStorage.getItem(`studyhub-check-${id}`) === "true"
   ).length;
 }
 
-export function SidebarCheckpoint({ scopeKey }: { scopeKey: DayMeta["scopeKey"] }) {
+export function SidebarCheckpoint({ scopeKey }) {
   const ids = SCOPE_CHECKLISTS[scopeKey];
   const [doneCount, setDoneCount] = useState(0);
 

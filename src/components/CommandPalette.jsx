@@ -1,31 +1,14 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useRef,
-  useState,
-  type ReactNode,
-} from "react";
-import { GITHUB_REPO_URL, type CommandItem } from "@/data/curriculum";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { GITHUB_REPO_URL } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 
-interface CommandPaletteContextValue {
-  openPalette: () => void;
-}
-
-const CommandPaletteContext = createContext<CommandPaletteContextValue>({
+const CommandPaletteContext = createContext({
   openPalette: () => {},
 });
 
-export function BrandMark({
-  href = "/",
-  pill,
-}: {
-  href?: string;
-  pill?: string;
-}) {
+export function BrandMark({ href = "/", pill }) {
   return (
     <Link className="brand" href={href}>
       <svg className="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
@@ -76,10 +59,6 @@ export function CommandPaletteTrigger({
   label = "Search",
   ariaLabel = "Open command palette",
   className = "btn-icon",
-}: {
-  label?: string;
-  ariaLabel?: string;
-  className?: string;
 }) {
   const { openPalette } = useContext(CommandPaletteContext);
   return (
@@ -103,17 +82,13 @@ export function CommandPaletteProvider({
   cmdPlaceholder,
   cmdItems,
   children,
-}: {
-  cmdPlaceholder: string;
-  cmdItems: CommandItem[];
-  children: ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef(null);
 
   useEffect(() => {
-    function onKeyDown(e: KeyboardEvent) {
+    function onKeyDown(e) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         setOpen((prev) => {

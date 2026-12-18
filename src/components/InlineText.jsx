@@ -1,7 +1,6 @@
 import { Fragment } from "react";
-import type { InlinePart } from "@/data/curriculum";
 
-export function InlineText({ parts }: { parts: InlinePart[] }) {
+export function InlineText({ parts }) {
   return (
     <>
       {parts.map((part, idx) => {

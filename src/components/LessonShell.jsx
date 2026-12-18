@@ -1,5 +1,4 @@
-import type { ReactNode } from "react";
-import { DAYS, type DayMeta } from "@/data/curriculum";
+import { DAYS } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
@@ -13,13 +12,7 @@ import { QuizStepper } from "@/components/QuizStepper";
 import { LessonChecklist } from "@/components/LessonChecklist";
 import { SleekDrawer } from "@/components/LessonPrimitives";
 
-export function LessonShell({
-  day,
-  children,
-}: {
-  day: DayMeta;
-  children: ReactNode;
-}) {
+export function LessonShell({ day, children }) {
   const sameTrackDays = DAYS.filter((d) => d.track === day.track);
 
   return (

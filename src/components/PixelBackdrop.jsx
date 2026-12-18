@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { assetUrl } from "@/lib/assets";
 
 export function PixelBackdrop() {
@@ -9,7 +8,7 @@ export function PixelBackdrop() {
     "--panorama-near": `url("${assetUrl("/images/pixel-panorama-near.svg")}")`,
     "--panorama-beacons": `url("${assetUrl("/images/pixel-panorama-beacons.svg")}")`,
     "--panorama-train": `url("${assetUrl("/images/pixel-panorama-train.svg")}")`,
-  } as CSSProperties;
+  };
 
   return (
     <div className="site-pixel-backdrop" aria-hidden="true" style={backdropStyle}>
