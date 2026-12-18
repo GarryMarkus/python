@@ -92,6 +92,7 @@ blockquote {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -538,11 +539,10 @@ img {
 }
 
 .wb-word-right {
-  background: linear-gradient(135deg, #1e40af 0%, #2563eb 52%, #60a5fa 100%);
+  background: linear-gradient(180deg, #3b82f6 0%, #2563eb 48%, #1e3a8a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 18px rgba(37, 99, 235, 0.28));
 }
 
 .wb-rule {
@@ -648,6 +648,12 @@ img {
   .wb-grid {
     grid-template-columns: 0.92fr 1.48fr 0.92fr;
     gap: 1.25rem;
+    align-items: stretch;
+  }
+
+  .wb-panel,
+  .wb-stage {
+    height: 464px;
   }
 }
 
@@ -806,8 +812,8 @@ img {
 
 .wb-stage-inner img {
   width: 100%;
-  height: auto;
-  max-height: 340px;
+  height: 100%;
+  max-height: 400px;
   object-fit: contain;
   display: block;
 }
@@ -897,7 +903,8 @@ img {
 }
 
 .wb-right-actions {
-  margin-top: 1.25rem;
+  margin-top: auto;
+  padding-top: 1rem;
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
