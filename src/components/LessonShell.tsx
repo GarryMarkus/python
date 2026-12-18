@@ -24,7 +24,7 @@ export function LessonShell({
         brandHref="/"
         navAriaLabel="Course"
         navItems={[
-          { label: "Curriculum", href: "/#curriculum" },
+          { label: "Track Roadmap", href: `/tracks/${day.track}/` },
           { label: "Labs", href: "#projects" },
           { label: "Quiz", href: "#practice" },
           { label: "GitHub", href: GITHUB_REPO_URL, external: true },
@@ -140,11 +140,11 @@ export function LessonShell({
 
             <Link
               className="pager-card"
-              href="/#curriculum"
+              href={`/tracks/${day.track}/`}
               style={{ justifyContent: "center", textAlign: "center" }}
             >
-              <span className="pager-dir">Index</span>
-              <span className="pager-title">All Tracks</span>
+              <span className="pager-dir">Roadmap</span>
+              <span className="pager-title">Track Overview</span>
             </Link>
 
             {day.pagerNext ? (

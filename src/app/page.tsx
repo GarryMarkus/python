@@ -18,7 +18,7 @@ export default function HomePage() {
         navAriaLabel="Main"
         navItems={[
           { label: "Tracks", href: "#tracks" },
-          { label: "Curriculum", href: "#curriculum" },
+          { label: "Track 01", href: "/tracks/python/" },
           { label: "Latest", href: latestHref },
           { label: "GitHub", href: GITHUB_REPO_URL, external: true },
         ]}
@@ -47,11 +47,11 @@ export default function HomePage() {
                   <path d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
               </Link>
-              <a className="btn-secondary" href="#curriculum">
+              <a className="btn-secondary" href="#tracks">
                 <svg className="ico" viewBox="0 0 24 24">
                   <path d="M4 6h16M4 12h16M4 18h10" />
                 </svg>
-                <span>Browse Curriculum</span>
+                <span>Browse Tracks</span>
               </a>
             </div>
           </div>
