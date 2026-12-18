@@ -69,8 +69,7 @@ export function HomeLatestCheckpoint() {
     <article className="checkpoint-widget" data-cp-scope={LATEST_DAY.scopeKey}>
       <div className="cp-head-row">
         <span className="cp-latest-badge">
-          <span className="status-dot" />
-          LATEST · {LATEST_DAY.dayCode}
+          {LATEST_DAY.dayCode} · CHECKPOINT
         </span>
         <span className="cp-count-text" data-cp-count>
           {doneCount} / {ids.length} done

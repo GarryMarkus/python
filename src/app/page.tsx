@@ -1,22 +1,19 @@
 import {
-  DAYS,
   GITHUB_REPO_URL,
   HUB_CMD_ITEMS,
   LATEST_DAY,
-  TRACKS,
 } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
   CommandPaletteProvider,
   CommandPaletteTrigger,
-  GitHubIconButton,
 } from "@/components/CommandPalette";
+import { HomeLatestCheckpoint } from "@/components/CheckpointMeter";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
 
 export default function HomePage() {
   const latestHref = `/days/${LATEST_DAY.slug}/`;
-  const liveTrackCount = TRACKS.filter((t) => !t.muted).length;
 
   return (
     <CommandPaletteProvider
@@ -25,62 +22,71 @@ export default function HomePage() {
     >
       <main>
         <section className="hero-stage">
-          <div className="hero-masthead">
-            <BrandMark pill="NOTES" />
-            <div className="hero-masthead-actions">
-              <GitHubIconButton />
-              <CommandPaletteTrigger label="Search" />
-            </div>
-          </div>
+          <div className="hub-hero-grid">
+            <div className="hero-copy">
+              <div className="hero-brand-line">
+                <BrandMark />
+              </div>
 
-          <div className="hub-hero">
-            <div className="hero-eyebrow">
-              <span className="status-dot" />
-              <span>
-                {liveTrackCount} OF {TRACKS.length} TRACKS ACTIVE ·{" "}
-                {DAYS.length} LESSONS LIVE
-              </span>
-            </div>
+              <h1>
+                Python, DSA, SQL
+                <br className="hero-break" /> &amp; AI/ML.{" "}
+                <span className="mapped-word">Mapped.</span>
+              </h1>
 
-            <h1>
-              Learn Python, DSA, SQL &amp; AI/ML.
-              <br className="hero-break" /> Concept by Concept.{" "}
-              <span className="mapped-word">Mapped.</span>
-            </h1>
+              <p>
+                Beginner-friendly notes, textbook diagrams, full video lectures,
+                and hands-on coding scripts — built day by day into clean track
+                roadmaps.
+              </p>
 
-            <p>
-              Concise explanations, textbook diagrams, full video lectures, and
-              hands-on coding scripts structured into clear track roadmaps.
-            </p>
-
-            <div className="hero-cta-row">
-              <Link className="btn-primary-dark" href={latestHref}>
-                <span>
-                  Continue {LATEST_DAY.dayCode.replace("DAY ", "Day ")}
-                </span>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </Link>
-              <a className="btn-secondary" href="#tracks">
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-                </svg>
-                <span>Explore {TRACKS.length} Tracks</span>
-              </a>
+              <div className="hero-cta-row">
+                <Link className="btn-primary-dark" href={latestHref}>
+                  <span>
+                    Continue {LATEST_DAY.dayCode.replace("DAY ", "Day ")}
+                  </span>
+                  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h14m-6-6 6 6-6 6" />
+                  </svg>
+                </Link>
+                <a className="btn-secondary" href="#tracks">
+                  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                  </svg>
+                  <span>Explore Tracks</span>
+                </a>
+                <CommandPaletteTrigger
+                  label="Search"
+                  className="btn-icon hero-search-btn"
+                />
+              </div>
             </div>
 
-            <div className="hero-meta-strip" aria-label="Study hub highlights">
-              <span>Visual Diagrams</span>
-              <span className="hero-meta-dot" aria-hidden="true">
-                ·
-              </span>
-              <span>Video &amp; Doc Sources</span>
-              <span className="hero-meta-dot" aria-hidden="true">
-                ·
-              </span>
-              <span>Labs &amp; Checklists</span>
-            </div>
+            <aside className="hero-panel" aria-label="Study loop and checkpoint">
+              <div className="mini-label">HOW EACH DAY WORKS</div>
+              <ol className="hero-steps-list">
+                <li className="hero-step-row">
+                  <span className="hero-step-num s1">01 · READ</span>
+                  <span className="hero-step-name">Visual Notes</span>
+                </li>
+                <li className="hero-step-row">
+                  <span className="hero-step-num s2">02 · WATCH</span>
+                  <span className="hero-step-name">Videos &amp; Docs</span>
+                </li>
+                <li className="hero-step-row">
+                  <span className="hero-step-num s3">03 · CODE</span>
+                  <span className="hero-step-name">Build Scripts</span>
+                </li>
+                <li className="hero-step-row">
+                  <span className="hero-step-num s4">04 · VERIFY</span>
+                  <span className="hero-step-name">Quiz &amp; Push</span>
+                </li>
+              </ol>
+
+              <div className="hero-panel-divider" />
+
+              <HomeLatestCheckpoint />
+            </aside>
           </div>
         </section>
 
@@ -97,10 +103,6 @@ export default function HomePage() {
               >
                 GarryMarkus/python-and-AIML-learning
               </a>
-            </span>
-            <span className="footer-status">
-              <span className="status-dot" />
-              Track 01 · Day 04 live
             </span>
           </footer>
         </div>

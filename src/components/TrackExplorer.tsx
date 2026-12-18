@@ -1,40 +1,10 @@
 import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { TRACKS } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
-import { HomeLatestCheckpoint } from "@/components/CheckpointMeter";
 
 export function HomeInteractiveHub() {
   return (
     <>
-      <section
-        className="hub-utility-bar"
-        aria-label="Study Workflow and Checkpoint"
-      >
-        <div className="utility-flow">
-          <div className="mini-label">HOW EACH DAY WORKS</div>
-          <div className="flow-steps-inline">
-            <div className="flow-step-chip">
-              <span className="flow-step-num">01 · READ</span>
-              <span className="flow-step-name">Visual Notes</span>
-            </div>
-            <div className="flow-step-chip">
-              <span className="flow-step-num">02 · WATCH</span>
-              <span className="flow-step-name">Videos &amp; Docs</span>
-            </div>
-            <div className="flow-step-chip">
-              <span className="flow-step-num">03 · CODE</span>
-              <span className="flow-step-name">Build Scripts</span>
-            </div>
-            <div className="flow-step-chip">
-              <span className="flow-step-num">04 · VERIFY</span>
-              <span className="flow-step-name">Quiz &amp; Push</span>
-            </div>
-          </div>
-        </div>
-
-        <HomeLatestCheckpoint />
-      </section>
-
       <div id="tracks" className="section-head">
         <h2>
           <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
