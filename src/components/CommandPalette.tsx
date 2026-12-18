@@ -48,7 +48,7 @@ export function BrandMark({
           strokeLinecap="round"
         />
       </svg>
-      <span>PYTHON</span>
+      <span>python</span>
       {pill ? <span className="beta-pill">{pill}</span> : null}
     </Link>
   );
