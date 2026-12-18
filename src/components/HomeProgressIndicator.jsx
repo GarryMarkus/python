@@ -61,7 +61,7 @@ export function HomeProgressIndicator() {
       <div className="dash-progress-meta">
         <span className="dash-progress-label">PROGRESS</span>
         <span className="dash-progress-count">
-          {progress.doneTasks} / {progress.totalTasks} tasks ({pct}%)
+          {progress.doneTasks} / {progress.totalTasks} tasks
         </span>
       </div>
       <div
