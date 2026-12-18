@@ -22,31 +22,33 @@ export default function HomePage() {
       cmdItems={HUB_CMD_ITEMS}
     >
       <main>
-        <section className="dash-shell">
-          <header className="wb-top-row">
-            <BrandMark />
-            <nav className="wb-top-actions" aria-label="Primary navigation">
-              <a className="wb-nav-link" href="#tracks">
-                Explore Tracks
-              </a>
-              <CommandPaletteTrigger label="Search" className="wb-search-btn" />
-            </nav>
-          </header>
+        <section className="dash-shell" aria-label="Study hub hero">
+          <div className="dash-frame">
+            <header className="wb-top-row">
+              <BrandMark />
+              <nav className="wb-top-actions" aria-label="Primary navigation">
+                <a className="wb-nav-link" href="#tracks">
+                  Explore Tracks
+                </a>
+                <CommandPaletteTrigger label="Search" className="wb-search-btn" />
+              </nav>
+            </header>
 
-          <div className="dash-header">
-            <h1 className="dash-title">Python &amp; AI/ML Study Hub</h1>
-            <div className="dash-header-right">
-              <HomeProgressIndicator />
-              <Link className="btn-primary-dark dash-cta" href={latestHref}>
-                <span>Continue Learning</span>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </Link>
-            </div>
+            <HomeWorkbench
+              headerSlot={
+                <>
+                  <h1 className="dash-title">Python &amp; AI/ML Study Hub</h1>
+                  <HomeProgressIndicator />
+                  <Link className="dash-cta" href={latestHref}>
+                    <span>Continue Learning</span>
+                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M5 12h14m-6-6 6 6-6 6" />
+                    </svg>
+                  </Link>
+                </>
+              }
+            />
           </div>
-
-          <HomeWorkbench />
         </section>
 
         <div className="hub-container">
