@@ -1,0 +1,65 @@
+import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import test from "node:test";
+import { DAYS, TRACKS, HUB_CMD_ITEMS, lessonCommands } from "../src/data/curriculum.js";
+import { resumeDay } from "../src/lib/resume.js";
+import { filterCommands } from "../src/lib/search.js";
+
+function unique(values) {
+  assert.equal(new Set(values).size, values.length);
+}
+
+test("published days have unique routes, quiz ids and storage keys", () => {
+  unique(DAYS.map((day) => day.slug));
+  unique(DAYS.map((day) => day.dayNumber));
+  unique(DAYS.flatMap((day) => day.checklistIds));
+  unique(DAYS.flatMap((day) => day.quizQuestions.map((q) => q.id)));
+  for (const day of DAYS) {
+    assert.ok(TRACKS.some((track) => track.id === day.track));
+    assert.ok(day.checklistIds.length && day.quizQuestions.length);
+    const num = String(day.dayNumber).padStart(2, "0");
+    const content = readFileSync(`src/content/days/day${num}.jsx`, "utf8");
+    for (const { href } of day.outline) {
+      if (href !== "#practice") assert.ok(content.includes(`id="${href.slice(1)}"`), href);
+      assert.ok(lessonCommands(day).some((item) => item.href === href));
+    }
+    if (day.preview) assert.ok(existsSync(`public${day.preview.imageSrc}`));
+    for (const q of day.quizQuestions) {
+      assert.equal(q.options.filter((opt) => opt.correct).length, 1, q.id);
+    }
+  }
+});
+
+test("the pager links only adjacent lessons in the same track", () => {
+  for (const track of TRACKS) {
+    const days = DAYS.filter((day) => day.track === track.id);
+    days.forEach((day, i) => {
+      assert.equal(day.pagerPrev?.href, i ? `/days/${days[i - 1].slug}/` : undefined);
+      assert.equal(day.pagerNext?.href, days[i + 1] ? `/days/${days[i + 1].slug}/` : undefined);
+    });
+  }
+});
+
+test("search covers suggested terms, punctuation and section links", () => {
+  assert.ok(filterCommands(HUB_CMD_ITEMS, "modulo").some((item) =>
+    item.href.endsWith("/#arithmetic")
+  ));
+  for (const [number, query, href] of [
+    [1, "quiz", "#practice"],
+    [2, "modulo", "#arithmetic"],
+    [4, "pep8", "#pep8"],
+    [5, "tip", "#calculator"],
+  ]) {
+    const day = DAYS.find((d) => d.dayNumber === number);
+    assert.ok(filterCommands(lessonCommands(day), query).some((item) => item.href === href));
+  }
+});
+
+test("resume prioritizes a started lesson, then the first unfinished lesson", () => {
+  const days = [{ checklistIds: ["a"] }, { checklistIds: ["b", "c"] }];
+  assert.equal(resumeDay(days, new Set()), days[0]);
+  assert.equal(resumeDay(days, new Set(["b"])), days[1]);
+  assert.equal(resumeDay(days, new Set(["b", "c"])), days[0]);
+  assert.equal(resumeDay(days, new Set(["a", "b", "c"])), days[1]);
+  assert.equal(resumeDay([], new Set()), undefined);
+});
