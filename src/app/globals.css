@@ -2560,6 +2560,8 @@ details.sleek-drawer summary:hover {
 
 .quiz-stepper-foot {
   display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
   justify-content: space-between;
   align-items: center;
   margin-top: 0.9rem;

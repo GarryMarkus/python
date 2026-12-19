@@ -2,30 +2,30 @@
 
 import { useState } from "react";
 import { InlineText } from "@/components/InlineText";
+import { saveProgress, useProgress } from "@/lib/progress";
 
-export function QuizStepper({ questions }) {
+function readAnswers(data) {
+  try {
+    return JSON.parse(data) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+export function QuizStepper({ questions, slug }) {
   const [currentIdx, setCurrentIdx] = useState(0);
-  const [selectedOptions, setSelectedOptions] = useState(() =>
-    new Array(questions.length).fill(null)
-  );
-  const [results, setResults] = useState(() =>
-    new Array(questions.length).fill(null)
-  );
+  const key = `studyhub-quiz-${slug}`;
+  const answers = readAnswers(useProgress(key));
+  const selectedOptions = questions.map(({ id, options }) => {
+    const index = answers[id];
+    return Number.isInteger(index) && options[index] ? index : null;
+  });
+  const results = questions.map((q, i) => q.options[selectedOptions[i]]?.correct);
+  const scoreCount = results.filter(Boolean).length;
 
-  const scoreCount = results.filter((r) => r === true).length;
-
-  function chooseOption(qIdx, optIdx, isCorrect) {
-    setSelectedOptions((prev) => {
-      const next = [...prev];
-      next[qIdx] = optIdx;
-      return next;
-    });
-    setResults((prev) => {
-      if (prev[qIdx] !== null) return prev;
-      const next = [...prev];
-      next[qIdx] = isCorrect;
-      return next;
-    });
+  function reset() {
+    saveProgress(key, null);
+    setCurrentIdx(0);
   }
 
   return (
@@ -59,8 +59,7 @@ export function QuizStepper({ questions }) {
       {questions.map((q, idx) => {
         const picked = selectedOptions[idx];
         const hasAnswered = picked !== null;
-        const pickedCorrect =
-          picked !== null ? q.options[picked]?.correct === true : false;
+        const pickedCorrect = results[idx];
 
         return (
           <div
@@ -82,14 +81,18 @@ export function QuizStepper({ questions }) {
                     key={oIdx}
                     className={optClasses.join(" ")}
                     type="button"
-                    onClick={() => chooseOption(idx, oIdx, opt.correct)}
+                    aria-pressed={picked === oIdx}
+                    onClick={() => saveProgress(
+                      key,
+                      JSON.stringify({ ...answers, [q.id]: oIdx })
+                    )}
                   >
                     <InlineText parts={opt.label} />
                   </button>
                 );
               })}
             </div>
-            <div className="quiz-feedback">
+            <div className="quiz-feedback" aria-live="polite">
               {hasAnswered
                 ? pickedCorrect
                   ? `Correct — ${q.explanation}`
@@ -108,6 +111,9 @@ export function QuizStepper({ questions }) {
           onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
         >
           &lt;- Prev
+        </button>
+        <button className="btn-secondary" type="button" onClick={reset}>
+          Reset quiz
         </button>
         <button
           className="btn-primary-dark"

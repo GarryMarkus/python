@@ -119,7 +119,7 @@ export function LessonShell({ day, children }) {
               {day.quizTitle}
             </h2>
 
-            <QuizStepper questions={day.quizQuestions} />
+            <QuizStepper key={day.slug} slug={day.slug} questions={day.quizQuestions} />
 
             <h3>Today&apos;s To-Do Checklist</h3>
             <LessonChecklist items={day.checklistItems} />
