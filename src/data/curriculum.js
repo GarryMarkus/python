@@ -1,19 +1,48 @@
-import { TRACKS } from "./tracks.js";
+import { TRACKS as tracks } from "./tracks.js";
 import day01 from "./days/day01.js";
 import day02 from "./days/day02.js";
 import day03 from "./days/day03.js";
 import day04 from "./days/day04.js";
 
-export { TRACKS };
-export const DAYS = [day01, day02, day03, day04];
+const lessons = [day01, day02, day03, day04];
 
-export const LATEST_DAY = DAYS[DAYS.length - 1];
+export const TRACKS = tracks.map((track) => {
+  const count = lessons.filter((day) => day.track === track.id).length;
+  if (!count) return track;
+  const status = `${count} ${count === 1 ? "Day" : "Days"} Live`;
+  return {
+    ...track,
+    roadmapTag: "LIVE",
+    moduleMeta: status.toUpperCase(),
+    roadmapSub: `${track.roadmapSub} · ${status}`,
+  };
+});
+
+function pager(day, dir) {
+  if (!day) return null;
+  return { href: `/days/${day.slug}/`, dir, title: day.pageTitle };
+}
+
+export const DAYS = lessons.map((day) => {
+  const track = getTrackById(day.track);
+  const peers = lessons.filter((item) => item.track === day.track);
+  const index = peers.indexOf(day);
+  const num = String(day.dayNumber).padStart(2, "0");
+  return {
+    ...day,
+    dayCode: `DAY ${num}`,
+    pillCode: `${track.numLabel} · D${num}`,
+    checklistIds: day.checklistItems.map((item) => item.id),
+    pagerPrev: pager(peers[index - 1], "<- Previous"),
+    pagerNext: pager(peers[index + 1], "Next ->"),
+  };
+});
 
 export const HUB_CMD_ITEMS = [
   {
     href: "/tracks/python/",
     tag: "Track 01 · Roadmap",
-    title: "Python & Developer Foundations (4 Days Live)",
+    title: "Python & Developer Foundations",
   },
   {
     href: "/tracks/dsa/",

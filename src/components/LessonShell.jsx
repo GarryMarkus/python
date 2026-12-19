@@ -1,4 +1,4 @@
-import { DAYS } from "@/data/curriculum";
+import { DAYS, getTrackById } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
@@ -13,6 +13,7 @@ import { LessonChecklist } from "@/components/LessonChecklist";
 import { SleekDrawer } from "@/components/LessonPrimitives";
 
 export function LessonShell({ day, children }) {
+  const track = getTrackById(day.track);
   const sameTrackDays = DAYS.filter((d) => d.track === day.track);
 
   return (
@@ -26,7 +27,7 @@ export function LessonShell({ day, children }) {
             <BrandMark pill={day.pillCode} />
             <div className="side-brand-links">
               <Link className="side-back-link" href={`/tracks/${day.track}/`}>
-                &lt;- Track 01 Roadmap
+                &lt;- {track.numLabel} Roadmap
               </Link>
               <CommandPaletteTrigger
                 label="Jump"
@@ -48,7 +49,7 @@ export function LessonShell({ day, children }) {
           <SidebarCheckpoint ids={day.checklistIds} />
 
           <details className="side-track-details" open>
-            <summary>TRACK 01 · PYTHON CORE</summary>
+            <summary>{track.numLabel} · {track.moduleTitle.toUpperCase()}</summary>
             <ul className="side-track-list">
               {sameTrackDays.map((item) => (
                 <li key={item.slug}>
@@ -69,7 +70,7 @@ export function LessonShell({ day, children }) {
             <div className="page-masthead-left">
               <BrandMark pill={day.pillCode} />
               <Link className="page-masthead-back" href={`/tracks/${day.track}/`}>
-                &lt;- Track 01
+                &lt;- {track.numLabel}
               </Link>
             </div>
             <div className="hero-masthead-actions">
@@ -145,7 +146,7 @@ export function LessonShell({ day, children }) {
             ) : (
               <div className="pager-card disabled">
                 <span className="pager-dir">Previous</span>
-                <span className="pager-title">Start of Track 01</span>
+                <span className="pager-title">Start of {track.numLabel}</span>
               </div>
             )}
 
@@ -173,8 +174,7 @@ export function LessonShell({ day, children }) {
 
           <footer className="footer">
             <span>
-              <Link href="/">&lt;- Study Hub</Link> · Track 01 · Python
-              Foundations
+              <Link href="/">&lt;- Study Hub</Link> · {track.numLabel} · {track.moduleTitle}
             </span>
           </footer>
         </main>

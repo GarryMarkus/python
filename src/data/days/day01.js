@@ -1,8 +1,6 @@
 export default {
   slug: "day-01-terminal-git-python-basics",
   dayNumber: 1,
-  dayCode: "DAY 01",
-  pillCode: "TRACK 01 · D01",
   track: "python",
   pageTitle: "Day 1: Terminal, Git, venv & Python Basics",
   description:
@@ -39,7 +37,7 @@ export default {
   metaChips: [
     { label: "DAY 01 // FOUNDATIONS", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "4 DIAGRAMS · 2 SCRIPTS" },
+    { label: "5 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Terminal, Git, ",
@@ -52,7 +50,6 @@ export default {
     ", clean text with Python strings, and build 2 small CLI scripts. Each section below includes its own focused video, guide, and practice links right where you need them.",
   ],
   dividerLabel: "FOUNDATIONS · 01 TO 05",
-  buildDividerLabel: "BUILD & CHECK · 06 TO 07",
   outline: [
     { href: "#terminal", sideLabel: "01 · Terminal Basics", pillLabel: "01 Terminal" },
     { href: "#git", sideLabel: "02 · Git & GitHub", pillLabel: "02 Git" },
@@ -147,7 +144,6 @@ export default {
       ],
     },
   ],
-  checklistIds: ["d1-git", "d1-venv", "d1-cs50p", "d1-scripts", "d1-push"],
   checklistItems: [
     {
       id: "d1-git",
@@ -266,10 +262,4 @@ export default {
     { href: "#projects", tag: "06 · Labs", title: "2 CLI Scripts" },
     { href: "/days/day-02-numbers-arithmetic-rounding/", tag: "Next", title: "Day 02: Numbers & Math" },
   ],
-  pagerPrev: null,
-  pagerNext: {
-    href: "/days/day-02-numbers-arithmetic-rounding/",
-    dir: "Next ->",
-    title: "Day 02: Numbers & Math",
-  },
 };

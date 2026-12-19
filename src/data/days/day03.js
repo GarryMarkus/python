@@ -1,8 +1,6 @@
 export default {
   slug: "day-03-functions-return-defaults",
   dayNumber: 3,
-  dayCode: "DAY 03",
-  pillCode: "TRACK 01 · D03",
   track: "python",
   pageTitle: "Day 3: Functions (def), Parameters, return & Defaults",
   description:
@@ -30,7 +28,7 @@ export default {
   metaChips: [
     { label: "DAY 03 // PYTHON CORE", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "2 DIAGRAMS · 2 SCRIPTS" },
+    { label: "3 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Custom Functions (",
@@ -49,7 +47,6 @@ export default {
     " inside helpers, use default arguments safely, and build 2 modular scripts.",
   ],
   dividerLabel: "CORE CONCEPTS · 01 TO 03",
-  buildDividerLabel: "BUILD & CHECK · 04 TO 05",
   outline: [
     { href: "#functions", sideLabel: "01 · def & Parameters", pillLabel: "01 def" },
     { href: "#return-vs-print", sideLabel: "02 · return vs print()", pillLabel: "02 Return" },
@@ -143,7 +140,6 @@ export default {
       ],
     },
   ],
-  checklistIds: ["d3-def", "d3-return", "d3-defaults", "d3-scripts", "d3-venv-git"],
   checklistItems: [
     {
       id: "d3-def",
@@ -247,14 +243,4 @@ export default {
     { href: "#practice", tag: "05 · Check", title: "Quiz & Checklist" },
     { href: "/days/day-02-numbers-arithmetic-rounding/", tag: "Previous", title: "Day 02: Numbers & Math" },
   ],
-  pagerPrev: {
-    href: "/days/day-02-numbers-arithmetic-rounding/",
-    dir: "<- Previous",
-    title: "Day 02: Numbers & round()",
-  },
-  pagerNext: {
-    href: "/days/day-04-scope-docstrings-typing-pep8/",
-    dir: "Next ->",
-    title: "Day 04: Scope, Hints & PEP 8",
-  },
 };

@@ -1,8 +1,6 @@
 export default {
   slug: "day-04-scope-docstrings-typing-pep8",
   dayNumber: 4,
-  dayCode: "DAY 04",
-  pillCode: "TRACK 01 · D04",
   track: "python",
   pageTitle: "Day 4: Scope, Docstrings, Type Hints & PEP 8",
   description:
@@ -29,11 +27,10 @@ export default {
     "formatting",
     "refactor",
   ],
-  latestTitle: "Scope, Docstrings, Type Hints & PEP 8",
   metaChips: [
     { label: "DAY 04 // CLEAN PYTHON", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "2 DIAGRAMS · 2 REFACTORS" },
+    { label: "4 FIGURES · 2 REFACTORS" },
   ],
   heroHeading: ["Local vs Global Scope, Docstrings, Basic Type Hints & PEP 8"],
   heroLead: [
@@ -46,7 +43,6 @@ export default {
     " type hints, format everything to PEP 8, and refactor your Day 3 scripts cleanly.",
   ],
   dividerLabel: "CORE CONCEPTS · 01 TO 03",
-  buildDividerLabel: "HANDS-ON REFACTORING LABS · 04",
   outline: [
     { href: "#scope", sideLabel: "01 · Local vs Global Scope", pillLabel: "01 Scope" },
     { href: "#docstrings", sideLabel: "02 · Docstrings & Type Hints", pillLabel: "02 Docs & Types" },
@@ -150,7 +146,6 @@ export default {
       ],
     },
   ],
-  checklistIds: ["d4-scope", "d4-docstrings", "d4-hints", "d4-pep8", "d4-refactor"],
   checklistItems: [
     {
       id: "d4-scope",
@@ -242,10 +237,4 @@ export default {
     { href: "#practice", tag: "05 · Check", title: "Quiz & Checklist" },
     { href: "/days/day-03-functions-return-defaults/", tag: "Previous", title: "Day 03: Functions & return" },
   ],
-  pagerPrev: {
-    href: "/days/day-03-functions-return-defaults/",
-    dir: "<- Previous",
-    title: "Day 03: Functions & return",
-  },
-  pagerNext: null,
 };

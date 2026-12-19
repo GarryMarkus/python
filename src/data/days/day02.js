@@ -1,8 +1,6 @@
 export default {
   slug: "day-02-numbers-arithmetic-rounding",
   dayNumber: 2,
-  dayCode: "DAY 02",
-  pillCode: "TRACK 01 · D02",
   track: "python",
   pageTitle: "Day 2: Numbers, Arithmetic, Casting & round()",
   description:
@@ -35,7 +33,7 @@ export default {
   metaChips: [
     { label: "DAY 02 // PYTHON CORE", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "3 DIAGRAMS · 2 SCRIPTS" },
+    { label: "4 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Numbers (",
@@ -51,7 +49,6 @@ export default {
     " text must be converted before doing math, how all 7 operators work, and how to build 2 real calculators. Each section includes focused video and doc links right below the concept.",
   ],
   dividerLabel: "CORE CONCEPTS · 01 TO 03",
-  buildDividerLabel: "BUILD & CHECK · 04 TO 05",
   outline: [
     { href: "#types", sideLabel: "01 · int vs float & Casting", pillLabel: "01 Types" },
     { href: "#arithmetic", sideLabel: "02 · Arithmetic Operators", pillLabel: "02 Math" },
@@ -133,7 +130,6 @@ export default {
       ],
     },
   ],
-  checklistIds: ["d2-types", "d2-ops", "d2-round", "d2-scripts", "d2-commit"],
   checklistItems: [
     {
       id: "d2-types",
@@ -246,14 +242,4 @@ export default {
     { href: "#practice", tag: "05 · Check", title: "Quiz & Checklist" },
     { href: "/days/day-01-terminal-git-python-basics/", tag: "Previous", title: "Day 01: Git & Strings" },
   ],
-  pagerPrev: {
-    href: "/days/day-01-terminal-git-python-basics/",
-    dir: "<- Previous",
-    title: "Day 01: Git, venv & Strings",
-  },
-  pagerNext: {
-    href: "/days/day-03-functions-return-defaults/",
-    dir: "Next ->",
-    title: "Day 03: Functions & return",
-  },
 };

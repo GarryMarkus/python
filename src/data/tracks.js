@@ -3,7 +3,7 @@ export const TRACKS = [
     id: "python",
     numLabel: "TRACK 01",
     roadmapTitle: "01 · Python Foundations",
-    roadmapSub: "Terminal, Git, venv, strings, functions, PEP 8 · 4 Days Live",
+    roadmapSub: "Terminal, Git, venv, strings, functions, PEP 8",
     roadmapTag: "LIVE",
     tagline:
       "Master your daily developer workflow from scratch: terminal navigation, Git & GitHub, isolated virtual environments, data types, clean functions, scope, type hints, and PEP 8.",
@@ -12,11 +12,9 @@ export const TRACKS = [
       "Memory layout comparing a Python tuple of object references with a flat array of floats",
     filterTabLabel: "01 Python",
     moduleTitle: "Python & Developer Foundations",
-    moduleMeta: "4 DAYS LIVE",
-    defaultOpen: true,
     milestones: [
       {
-        stepCode: "NEXT UP · DAY 05",
+        stepCode: "NEXT UP",
         title: "Conditionals, Loops & Collections",
         summary:
           "Branch logic with if/elif/else, iterate with for/while, and structure data using lists and dictionaries.",
@@ -38,11 +36,6 @@ export const TRACKS = [
     filterTabLabel: "02 DSA",
     moduleTitle: "Data Structures & Algorithms in Python",
     moduleMeta: "COMING NEXT",
-    muted: true,
-    plannedRow: {
-      title: "Arrays, Binary Search, Big O, Hash Tables, Trees & Graphs",
-      sub: "Core data structures, time complexity tradeoffs, and algorithmic problem solving.",
-    },
     milestones: [
       {
         stepCode: "PHASE 01",
@@ -88,11 +81,6 @@ export const TRACKS = [
     filterTabLabel: "03 SQL & Systems",
     moduleTitle: "SQL Performance & Data-Intensive Systems",
     moduleMeta: "QUEUED",
-    muted: true,
-    plannedRow: {
-      title: "B-Tree Indexes, Joins, Replication, Partitioning & Streams",
-      sub: "Query tuning, index anatomy, and distributed storage architecture.",
-    },
     milestones: [
       {
         stepCode: "PHASE 01",
@@ -138,11 +126,6 @@ export const TRACKS = [
     filterTabLabel: "04 AI Engineering",
     moduleTitle: "AI Engineering & Foundation Models",
     moduleMeta: "QUEUED",
-    muted: true,
-    plannedRow: {
-      title: "Prompting, Evaluation, RAG, Agents, Fine-Tuning & Inference",
-      sub: "Applied LLM engineering, system evaluation, and agent workflows.",
-    },
     milestones: [
       {
         stepCode: "PHASE 01",
