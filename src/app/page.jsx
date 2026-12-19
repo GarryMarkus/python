@@ -1,6 +1,7 @@
 import { GITHUB_REPO_URL } from "@/data/site";
 import {
   HUB_CMD_ITEMS,
+  getTrackById,
   DAYS,
 } from "@/data/curriculum";
 import {
@@ -13,6 +14,14 @@ import { HomeWorkbench } from "@/components/HomeWorkbench";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
 
 export default function HomePage() {
+  const previews = DAYS.filter((day) => day.preview).slice(-4).reverse().map((day) => ({
+    ...day.preview,
+    slug: day.slug,
+    dayCode: day.dayCode,
+    num: String(day.dayNumber).padStart(2, "0"),
+    sub: `${getTrackById(day.track).numLabel} · ${day.track.toUpperCase()}`,
+  }));
+
   return (
     <CommandPaletteProvider
       cmdPlaceholder="Jump to any track, day, or topic (git, venv, round, modulo...)"
@@ -53,7 +62,7 @@ export default function HomePage() {
 
           <div className="wb-rule" aria-hidden="true" />
 
-          <HomeWorkbench />
+          {previews.length > 0 && <HomeWorkbench lessons={previews} />}
         </section>
 
         <div className="hub-container">

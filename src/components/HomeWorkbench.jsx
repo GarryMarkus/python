@@ -4,76 +4,13 @@ import { useState } from "react";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 
-const WORKBENCH_LESSONS = [
-  {
-    num: "04",
-    dayCode: "DAY 04",
-    shortTitle: "Scope, Hints & PEP 8",
-    panelTitle: "Day 04: Typing & Scope",
-    sub: "TRACK 01 · PYTHON",
-    slug: "day-04-scope-docstrings-typing-pep8",
-    imageSrc: "/images/ref-python-typing-map.png",
-    imageAlt:
-      "Quadrant diagram comparing duck typing, goose typing, static duck typing, and static typing in Python",
-    prompt: "In what order does Python look up a variable name?",
-    hint: "Four letters: inside the function, enclosing, module, then built-ins.",
-    answer: "L -> E -> G -> B",
-    explanation: "Local, Enclosing, Global, and finally Built-in names.",
-  },
-  {
-    num: "03",
-    dayCode: "DAY 03",
-    shortTitle: "Functions & return",
-    panelTitle: "Day 03: Docstrings",
-    sub: "TRACK 01 · PYTHON",
-    slug: "day-03-functions-return-defaults",
-    imageSrc: "/images/ref-docstring-help-terminal.png",
-    imageAlt:
-      "Terminal output showing Python help() displaying a function docstring",
-    prompt: "What does a Python function return if it has no return line?",
-    hint: "It is Python's built-in absence-of-value singleton.",
-    answer: "None",
-    explanation: "Without return, Python always returns None automatically.",
-  },
-  {
-    num: "02",
-    dayCode: "DAY 02",
-    shortTitle: "Numbers & round()",
-    panelTitle: "Day 02: Float Bits",
-    sub: "TRACK 01 · PYTHON",
-    slug: "day-02-numbers-arithmetic-rounding",
-    imageSrc: "/images/ref-float-range-precision-bits.png",
-    imageAlt:
-      "Bit-level diagram illustrating floating-point range and precision limits",
-    prompt: "What is the type of 10 / 2 in Python 3?",
-    hint: "True division (/) never drops the decimal point.",
-    answer: "float (5.0)",
-    explanation: "Use // for floor division when you want an integer quotient.",
-  },
-  {
-    num: "01",
-    dayCode: "DAY 01",
-    shortTitle: "Git, venv & Strings",
-    panelTitle: "Day 01: Variables",
-    sub: "TRACK 01 · PYTHON",
-    slug: "day-01-terminal-git-python-basics",
-    imageSrc: "/images/ref-variables-labels-not-boxes.png",
-    imageAlt:
-      "Diagram showing Python variables as reference labels attached to objects rather than boxes",
-    prompt: "What data type does input() always return?",
-    hint: "Even when a user types 42, you must cast it before math.",
-    answer: "str",
-    explanation: "input() always reads text; wrap with int() or float() for math.",
-  },
-];
-
-export function HomeWorkbench() {
-  const [selectedSlug, setSelectedSlug] = useState(WORKBENCH_LESSONS[0].slug);
+export function HomeWorkbench({ lessons }) {
+  const [selectedSlug, setSelectedSlug] = useState(lessons[0].slug);
   const [mode, setMode] = useState("idle");
 
   const active =
-    WORKBENCH_LESSONS.find((item) => item.slug === selectedSlug) ||
-    WORKBENCH_LESSONS[0];
+    lessons.find((item) => item.slug === selectedSlug) ||
+    lessons[0];
   const dims = getImageDimensions(active.imageSrc);
 
   function handleSelect(slug) {
@@ -91,7 +28,7 @@ export function HomeWorkbench() {
         </div>
 
         <div className="wb-lesson-list" role="tablist" aria-label="Preview lessons">
-          {WORKBENCH_LESSONS.map((lesson) => {
+          {lessons.map((lesson) => {
             const isActive = lesson.slug === active.slug;
             return (
               <button

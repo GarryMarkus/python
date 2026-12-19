@@ -9,6 +9,17 @@ export default {
   hubTitle: "Terminal, Git, .venv & String Basics",
   hubSummary:
     "Git workflow, .gitignore, venv, print(), input(), f-strings, .strip/.title/.split",
+  preview: {
+    shortTitle: "Git, venv & Strings",
+    panelTitle: "Day 01: Variables",
+    imageSrc: "/images/ref-variables-labels-not-boxes.png",
+    imageAlt:
+      "Diagram showing Python variables as reference labels attached to objects rather than boxes",
+    prompt: "What data type does input() always return?",
+    hint: "Even when a user types 42, you must cast it before math.",
+    answer: "str",
+    explanation: "input() always reads text; wrap with int() or float() for math.",
+  },
   keywords: [
     "terminal",
     "powershell",

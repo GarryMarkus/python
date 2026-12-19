@@ -9,6 +9,17 @@ export default {
   hubTitle: "Numbers (int vs float), Arithmetic, Casting & round()",
   hubSummary:
     "+ - * / // % **, int(), float(), round() vs :.2f, 2 Calculator Scripts",
+  preview: {
+    shortTitle: "Numbers & round()",
+    panelTitle: "Day 02: Float Bits",
+    imageSrc: "/images/ref-float-range-precision-bits.png",
+    imageAlt:
+      "Bit-level diagram illustrating floating-point range and precision limits",
+    prompt: "What is the type of 10 / 2 in Python 3?",
+    hint: "True division (/) never drops the decimal point.",
+    answer: "float (5.0)",
+    explanation: "Use // for floor division when you want an integer quotient.",
+  },
   keywords: [
     "int",
     "float",
