@@ -5,9 +5,12 @@ Concepts used: float(), input(), +, -, *, /, //, %, **, round(), f-strings
 
 print("=== Interactive Calculator ===")
 
-num1 = float(input("Enter first number: "))
-op = input("Choose operator (+, -, *, /, //, %, **): ").strip()
-num2 = float(input("Enter second number: "))
+try:
+    num1 = float(input("Enter first number: "))
+    op = input("Choose operator (+, -, *, /, //, %, **): ").strip()
+    num2 = float(input("Enter second number: "))
+except ValueError:
+    raise SystemExit("Enter a number for each operand.")
 
 if op == "+":
     result = num1 + num2
@@ -22,7 +25,15 @@ elif op == "//":
 elif op == "%":
     result = "Error: cannot modulo by 0" if num2 == 0 else num1 % num2
 elif op == "**":
-    result = num1 ** num2
+    if num1 == 0 and num2 < 0:
+        result = "Error: zero cannot have a negative exponent"
+    elif num1 < 0 and not num2.is_integer():
+        result = "Error: use a whole exponent for a negative base"
+    else:
+        try:
+            result = num1 ** num2
+        except OverflowError:
+            result = "Error: result is too large"
 else:
     result = f"Unknown operator: {op}"
 
