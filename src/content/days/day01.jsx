@@ -6,7 +6,7 @@ import {
   SleekDrawer,
 } from "@/components/LessonPrimitives";
 
-export function Day01Content() {
+export default function Day01Content() {
   return (
     <>
       <section id="terminal" className="note-section">
