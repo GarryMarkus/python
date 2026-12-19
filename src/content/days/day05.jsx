@@ -262,27 +262,14 @@ Total: $11.50
           caption="FIG 02 // Predict each return value before running the call."
         />
         <p>
-          Save this as <code>check_day05.py</code> next to your two files.
-          From the repository root run <code>python projects/day-05/check_day05.py</code>
-          if you saved it in that folder. An assertion stops at the first
-          unexpected result. Read the failing line, fix one function and run again.
+          Run <code>python projects/day-05/check_day05.py</code> from the
+          repository root. To test your own copies, put the check file beside
+          both programs and run it from that folder. An assertion stops at the first
+          unexpected result. The loops check small totals across ten group sizes,
+          then confirm that bad inputs raise errors. If a check fails, read the
+          failing line, fix one function and run again.
         </p>
-        <CodeBlock
-          title="check_day05.py"
-          code={`from smart_greeter import greet
-from split_tip_calculator import money, parse_bill, split_bill, tip_cents
-
-
-assert greet("  aDA Lovelace ", " MORNING ") == "Good morning, Ada!"
-assert greet("  ", "midnight") == "Hello, Friend!"
-assert greet("Jo", goal="  ") == "Hello, Jo!"
-assert parse_bill("$8.5") == 850
-assert tip_cents(10, 15) == 2
-assert money(305) == "$3.05"
-assert split_bill(1150, 3) == (383, 1)
-assert split_bill(1200, 3) == (400, 0)
-print("All checks passed.")`}
-        />
+        <ProjectCode file="day-05/check_day05.py" />
         <h3>Review both files before committing</h3>
         <ul>
           <li><strong>Scope.</strong> Keep answers local. Use uppercase names for shared defaults such as <code>DEFAULT_TIP</code>.</li>
