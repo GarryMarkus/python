@@ -1,37 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useChecklist } from "@/lib/progress";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { TRACKS } from "@/data/curriculum";
-import { CHECKPOINT_EVENT } from "@/components/CheckpointMeter";
 import { SiteLink as Link } from "@/components/SiteLink";
 
-function getProgressMap(days) {
-  const map = {};
-  if (typeof window === "undefined") return map;
-  for (const day of days) {
-    map[day.slug] = day.checklistIds.filter(
-      (id) => localStorage.getItem(`studyhub-check-${id}`) === "true"
-    ).length;
-  }
-  return map;
-}
-
 export function TrackRoadmapView({ track, days }) {
-  const [doneBySlug, setDoneBySlug] = useState({});
-
-  useEffect(() => {
-    if (days.length === 0) return;
-    const sync = () => setDoneBySlug(getProgressMap(days));
-    sync();
-    window.addEventListener(CHECKPOINT_EVENT, sync);
-    window.addEventListener("storage", sync);
-    return () => {
-      window.removeEventListener(CHECKPOINT_EVENT, sync);
-      window.removeEventListener("storage", sync);
-    };
-  }, [days]);
-
+  const checked = useChecklist(days.flatMap((day) => day.checklistIds));
   const coverDims = getImageDimensions(track.coverSrc);
   const firstDay = days[0];
   const latestDay = days[days.length - 1];
@@ -132,7 +107,7 @@ export function TrackRoadmapView({ track, days }) {
       <ol className="roadmap-timeline">
         {days.map((day) => {
           const total = day.checklistIds.length;
-          const done = doneBySlug[day.slug] ?? 0;
+          const done = day.checklistIds.filter((id) => checked.has(id)).length;
           const isCompleted = total > 0 && done >= total;
           const topicLabels = day.outline
             .slice(0, 4)

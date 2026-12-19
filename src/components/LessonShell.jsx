@@ -45,7 +45,7 @@ export function LessonShell({ day, children }) {
           </ul>
 
           <div className="side-group-title">CHECKPOINT</div>
-          <SidebarCheckpoint scopeKey={day.scopeKey} />
+          <SidebarCheckpoint ids={day.checklistIds} />
 
           <details className="side-track-details" open>
             <summary>TRACK 01 · PYTHON CORE</summary>

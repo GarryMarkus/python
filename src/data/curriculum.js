@@ -220,7 +220,6 @@ export const DAYS = [
       "bio formatter",
       "greeting",
     ],
-    scopeKey: "day1",
     metaChips: [
       { label: "DAY 01 // FOUNDATIONS", tone: "blue" },
       { label: "BEGINNER" },
@@ -492,7 +491,6 @@ export const DAYS = [
       "split bill",
       "pemdas",
     ],
-    scopeKey: "day2",
     metaChips: [
       { label: "DAY 02 // PYTHON CORE", tone: "blue" },
       { label: "BEGINNER" },
@@ -747,7 +745,6 @@ export const DAYS = [
       "geometry",
       "main",
     ],
-    scopeKey: "day3",
     metaChips: [
       { label: "DAY 03 // PYTHON CORE", tone: "blue" },
       { label: "BEGINNER" },
@@ -1011,7 +1008,6 @@ export const DAYS = [
       "refactor",
     ],
     latestTitle: "Scope, Docstrings, Type Hints & PEP 8",
-    scopeKey: "day4",
     metaChips: [
       { label: "DAY 04 // CLEAN PYTHON", tone: "blue" },
       { label: "BEGINNER" },
@@ -1234,13 +1230,6 @@ export const DAYS = [
 ];
 
 export const LATEST_DAY = DAYS[DAYS.length - 1];
-
-export const SCOPE_CHECKLISTS = {
-  day1: DAYS[0].checklistIds,
-  day2: DAYS[1].checklistIds,
-  day3: DAYS[2].checklistIds,
-  day4: DAYS[3].checklistIds,
-};
 
 export const HUB_CMD_ITEMS = [
   {
