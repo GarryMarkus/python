@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="428" viewBox="0 0 840 428" role="img" aria-labelledby="title desc">
+  <title id="title">Splitting 1,150 cents among three people</title>
+  <desc id="desc">Each share starts at 383 cents. The remaining cent goes to one person so the three shares sum to $11.50.</desc>
+  <rect width="840" height="428" fill="#fff"/>
+  <g font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace" text-anchor="middle" fill="#19191b">
+    <g stroke="#d9d9d6" stroke-width="2" fill="#fafaf9">
+      <rect x="34" y="26" width="772" height="80" rx="12"/>
+      <rect x="34" y="258" width="244" height="106" rx="12" fill="#eff6ff" stroke="#93baff"/>
+      <rect x="298" y="258" width="244" height="106" rx="12"/>
+      <rect x="562" y="258" width="244" height="106" rx="12"/>
+    </g>
+    <g stroke="#737373" stroke-width="2.5" fill="none">
+      <path d="M420 106v25m0 72v17H156v25m264-25v25m0-25h264v25"/>
+      <path d="M147 236l9 9 9-9m246 0 9 9 9-9m246 0 9 9 9-9"/>
+    </g>
+    <rect x="122" y="131" width="596" height="72" rx="12" fill="#19191b"/>
+    <g font-size="26" font-weight="700">
+      <text x="420" y="76">1,000¢ bill + 150¢ tip = 1,150¢</text>
+      <text x="420" y="176" fill="#fff">divmod(1150, 3) → (383, 1)</text>
+      <text x="156" y="334" fill="#1852ae">$3.84</text>
+      <text x="420" y="334">$3.83</text>
+      <text x="684" y="334">$3.83</text>
+    </g>
+    <g font-size="22" fill="#444">
+      <text x="156" y="295">383¢ + 1¢</text>
+      <text x="420" y="295">383¢</text>
+      <text x="684" y="295">383¢</text>
+      <text x="420" y="404">$3.84 + $3.83 + $3.83 = $11.50</text>
+    </g>
+  </g>
+</svg>
