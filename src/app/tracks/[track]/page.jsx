@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/site";
 import { notFound } from "next/navigation";
 import { DAYS, TRACKS, getTrackById } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -19,10 +20,7 @@ export async function generateMetadata({ params }) {
   const { track: trackId } = await params;
   const track = getTrackById(trackId);
   if (!track) return {};
-  return {
-    title: track.roadmapTitle,
-    description: track.tagline,
-  };
+  return pageMetadata(`/tracks/${track.id}/`, track.roadmapTitle, track.tagline);
 }
 
 export default async function TrackPage({ params }) {

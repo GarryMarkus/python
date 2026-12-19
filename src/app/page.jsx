@@ -1,4 +1,4 @@
-import { GITHUB_REPO_URL } from "@/data/site";
+import { GITHUB_REPO_URL, SITE_URL } from "@/data/site";
 import {
   HUB_CMD_ITEMS,
   getTrackById,
@@ -12,6 +12,8 @@ import {
 import { ContinueLearning } from "@/components/ContinueLearning";
 import { HomeWorkbench } from "@/components/HomeWorkbench";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
+
+export const metadata = { alternates: { canonical: SITE_URL } };
 
 export default function HomePage() {
   const previews = DAYS.filter((day) => day.preview).slice(-4).reverse().map((day) => ({

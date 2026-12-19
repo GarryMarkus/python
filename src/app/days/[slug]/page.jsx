@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/data/site";
 import { notFound } from "next/navigation";
 import { DAYS, getDayBySlug } from "@/data/curriculum";
 import { LessonShell } from "@/components/LessonShell";
@@ -11,7 +12,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }) {
   const day = getDayBySlug((await params).slug);
   if (!day) notFound();
-  return { title: day.pageTitle, description: day.description };
+  return pageMetadata(`/days/${day.slug}/`, day.pageTitle, day.description);
 }
 
 export default async function DayPage({ params }) {
