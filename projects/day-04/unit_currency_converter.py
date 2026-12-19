@@ -64,7 +64,11 @@ def main() -> None:
     """Run the interactive CLI unit and currency converter."""
     print("=== Unit & Currency Converter (Day 4 Refactored) ===")
     choice: str = input("Choose (1) km->mi, (2) C->F, (3) USD->INR: ").strip()
-    output_line: str = run_converter(choice)
+    try:
+        output_line: str = run_converter(choice)
+    except ValueError:
+        print("Enter a valid number.")
+        return
     print(output_line)
 
 

@@ -76,7 +76,11 @@ def main() -> None:
     print("=== Geometry Helper (Day 4 Refactored) ===")
     prompt: str = "Shape (rectangle / circle / triangle / box): "
     shape: str = input(prompt).strip().lower()
-    result_message: str = calculate_shape(shape)
+    try:
+        result_message: str = calculate_shape(shape)
+    except ValueError:
+        print("Enter a valid number.")
+        return
     print(result_message)
 
 
