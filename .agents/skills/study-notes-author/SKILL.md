@@ -43,8 +43,8 @@ For every new Day page, add clean concept diagrams or cropped book figures to `p
 
 ## Step 4: Build the Next.js Day Component & Starter Scripts
 
-1. Copy a lesson metadata file in `src/data/days/` to `dayXX.js`. Set a unique day number, slug and track. Include the preview, search keywords, outline with section anchors, quiz, checklist items with stable unique IDs and recap. Import the file in `src/data/curriculum.js` and append it to `lessons` in publication order. Update upcoming topics in `src/data/tracks.js` as needed.
-2. Default-export the lesson from `src/content/days/dayXX.jsx`. Match the two-digit number and the section IDs to its data file. Use `SectionFigure`, `CodeBlock`, `SleekDrawer`, `ResourceRowsList` and `CompactDeepenList`. Register new image dimensions in `src/lib/assets.js`. For runnable solutions, put `<ProjectCode file="day-XX/example.py" />` inside a drawer. The shared route generates the page, navigation, track counts, search, sitemap, lesson index and recent previews from the registered data.
+1. Copy a lesson metadata file in `src/data/days/` to `dayXX.js`. Set a unique day number, slug and track. Include search keywords, outline with section anchors, quiz, checklist items with stable unique IDs and recap. Import the file in `src/data/curriculum.js` and append it to `lessons` in publication order. Update upcoming topics in `src/data/tracks.js` as needed.
+2. Default-export the lesson from `src/content/days/dayXX.jsx`. Match the two-digit number and the section IDs to its data file. Use `SectionFigure`, `CodeBlock`, `SleekDrawer`, `ResourceRowsList` and `CompactDeepenList`. Register new image dimensions in `src/lib/assets.js`. For runnable solutions, put `<ProjectCode file="day-XX/example.py" />` inside a drawer. The shared route generates the page, navigation, track counts, search, sitemap and lesson index from the registered data.
 3. Create runnable starter scripts in `projects/day-XX/` and test them with `python`.
 4. **Zero `<em>` or `<i>` tags** anywhere in JSX/CSS/SVG.
 
