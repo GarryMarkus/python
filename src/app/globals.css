@@ -1666,6 +1666,7 @@ code {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.5rem;
   padding: 0.48rem 0.85rem;
   background: var(--code-header);
   color: #9ca3af;
@@ -1675,7 +1676,13 @@ code {
   border-bottom: 1px solid #1c2027;
 }
 
+.code-header > span,
+.terminal-preview {
+  overflow-wrap: anywhere;
+}
+
 .copy-btn {
+  flex-shrink: 0;
   font-family: var(--font-mono);
   background: #1a1e26;
   color: #f3f4f6;
