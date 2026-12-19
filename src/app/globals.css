@@ -2077,7 +2077,18 @@ summary {
 }
 
 /* --- Command Palette Modal (Cmd + K, fanout.sh signature) --- */
+.cmd-backdrop::backdrop {
+  background: transparent;
+}
+
 .cmd-backdrop {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  color: inherit;
   position: fixed;
   inset: 0;
   z-index: 100;
@@ -2089,7 +2100,7 @@ summary {
   padding: 4.5rem 1rem 1rem;
 }
 
-.cmd-backdrop.open {
+.cmd-backdrop[open] {
   display: flex;
 }
 
@@ -2112,6 +2123,7 @@ summary {
 }
 
 .cmd-input {
+  min-width: 0;
   flex: 1;
   border: none;
   outline: none;

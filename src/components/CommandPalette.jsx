@@ -83,34 +83,25 @@ export function CommandPaletteProvider({
   cmdItems,
   children,
 }) {
-  const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const inputRef = useRef(null);
+  const dialog = useRef(null);
+
+  function openPalette() {
+    setQuery("");
+    dialog.current.showModal();
+  }
 
   useEffect(() => {
-    function onKeyDown(e) {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        setOpen((prev) => {
-          const next = !prev;
-          if (next) setQuery("");
-          return next;
-        });
-      } else if (e.key === "Escape") {
-        setOpen(false);
+    function onKeyDown(event) {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if (dialog.current.open) dialog.current.close();
+        else openPalette();
       }
     }
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
-
-  useEffect(() => {
-    if (!open) return;
-    const timer = setTimeout(() => {
-      inputRef.current?.focus();
-    }, 20);
-    return () => clearTimeout(timer);
-  }, [open]);
 
   const normalizedQuery = query.trim().toLowerCase();
   const visibleItems = cmdItems.filter((item) => {
@@ -118,23 +109,17 @@ export function CommandPaletteProvider({
     return `${item.tag} ${item.title}`.toLowerCase().includes(normalizedQuery);
   });
 
-  function openPalette() {
-    setQuery("");
-    setOpen(true);
-  }
-
   return (
     <CommandPaletteContext.Provider value={{ openPalette }}>
       {children}
 
-      <div
+      <dialog
+        ref={dialog}
         id="cmd-backdrop"
-        className={`cmd-backdrop${open ? " open" : ""}`}
-        role="dialog"
-        aria-modal="true"
+        className="cmd-backdrop"
         aria-label="Quick navigation"
         onClick={(e) => {
-          if (e.target === e.currentTarget) setOpen(false);
+          if (e.target === e.currentTarget) dialog.current.close();
         }}
       >
         <div className="cmd-modal">
@@ -144,7 +129,7 @@ export function CommandPaletteProvider({
               <path d="m20 20-3.5-3.5" />
             </svg>
             <input
-              ref={inputRef}
+              autoFocus
               id="cmd-input"
               className="cmd-input"
               type="text"
@@ -162,7 +147,7 @@ export function CommandPaletteProvider({
                   key={`${item.tag}-${item.href}`}
                   className="cmd-item"
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => dialog.current.close()}
                 >
                   <span className="cmd-item-tag">{item.tag}</span>
                   <span className="cmd-item-title">{item.title}</span>
@@ -172,7 +157,7 @@ export function CommandPaletteProvider({
                   key={`${item.tag}-${item.href}`}
                   className="cmd-item"
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={() => dialog.current.close()}
                 >
                   <span className="cmd-item-tag">{item.tag}</span>
                   <span className="cmd-item-title">{item.title}</span>
@@ -181,7 +166,7 @@ export function CommandPaletteProvider({
             )}
           </div>
         </div>
-      </div>
+      </dialog>
     </CommandPaletteContext.Provider>
   );
 }
