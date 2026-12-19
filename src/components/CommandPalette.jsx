@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { filterCommands } from "@/lib/search";
 import { GITHUB_REPO_URL } from "@/data/site";
 import { SiteLink as Link } from "@/components/SiteLink";
 
@@ -103,11 +104,7 @@ export function CommandPaletteProvider({
     return () => document.removeEventListener("keydown", onKeyDown);
   }, []);
 
-  const normalizedQuery = query.trim().toLowerCase();
-  const visibleItems = cmdItems.filter((item) => {
-    if (!normalizedQuery) return true;
-    return `${item.tag} ${item.title}`.toLowerCase().includes(normalizedQuery);
-  });
+  const visibleItems = filterCommands(cmdItems, query);
 
   return (
     <CommandPaletteContext.Provider value={{ openPalette }}>
@@ -141,6 +138,7 @@ export function CommandPaletteProvider({
             <span className="kbd">ESC</span>
           </div>
           <div className="cmd-results">
+            {!visibleItems.length && <span role="status">No matches found.</span>}
             {visibleItems.map((item) =>
               item.href.startsWith("#") ? (
                 <a

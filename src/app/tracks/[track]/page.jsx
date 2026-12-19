@@ -41,6 +41,7 @@ export default async function TrackPage({ params }) {
       href: `/days/${day.slug}/`,
       tag: day.dayCode,
       title: day.hubTitle,
+      keywords: day.keywords.join(" "),
     })),
     ...TRACKS.filter((t) => t.id !== track.id).map((other) => ({
       href: `/tracks/${other.id}/`,

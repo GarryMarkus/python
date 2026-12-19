@@ -38,67 +38,38 @@ export const DAYS = lessons.map((day) => {
   };
 });
 
+export function sectionCommands(day, prefix = "") {
+  return day.outline.map((item) => ({
+    href: prefix + item.href,
+    tag: `${day.dayCode} · ${item.pillLabel}`,
+    title: item.sideLabel.replace(/^\d+ · /, ""),
+    keywords: item.search ?? "",
+  }));
+}
+
+export function lessonCommands(day) {
+  return [
+    { href: "/", tag: "Hub", title: "Back to Study Hub" },
+    ...sectionCommands(day),
+    ...[day.pagerPrev, day.pagerNext].filter(Boolean).map((link) => ({
+      href: link.href, tag: link.dir, title: link.title,
+    })),
+  ];
+}
+
 export const HUB_CMD_ITEMS = [
-  {
-    href: "/tracks/python/",
-    tag: "Track 01 · Roadmap",
-    title: "Python & Developer Foundations",
-  },
-  {
-    href: "/tracks/dsa/",
-    tag: "Track 02 · Roadmap",
-    title: "Data Structures & Algorithms in Python",
-  },
-  {
-    href: "/tracks/systems/",
-    tag: "Track 03 · Roadmap",
-    title: "SQL Performance & Data-Intensive Systems",
-  },
-  {
-    href: "/tracks/ai/",
-    tag: "Track 04 · Roadmap",
-    title: "AI Engineering & Foundation Models",
-  },
-  {
-    href: "/days/day-04-scope-docstrings-typing-pep8/",
-    tag: "Track 01 · Day 04",
-    title: "Scope (LEGB), Docstrings, Type Hints & PEP 8",
-  },
-  {
-    href: "/days/day-03-functions-return-defaults/",
-    tag: "Track 01 · Day 03",
-    title: "Custom Functions (def), return & Default Arguments",
-  },
-  {
-    href: "/days/day-02-numbers-arithmetic-rounding/",
-    tag: "Track 01 · Day 02",
-    title: "Numbers, Arithmetic & round()",
-  },
-  {
-    href: "/days/day-02-numbers-arithmetic-rounding/#arithmetic",
-    tag: "Day 02 · Math",
-    title: "Operators (+ - * / // % **)",
-  },
-  {
-    href: "/days/day-02-numbers-arithmetic-rounding/#projects",
-    tag: "Day 02 · Labs",
-    title: "Calculator & Split Tip Scripts",
-  },
-  {
-    href: "/days/day-01-terminal-git-python-basics/",
-    tag: "Track 01 · Day 01",
-    title: "Terminal, Git, venv & Strings",
-  },
-  {
-    href: "/days/day-01-terminal-git-python-basics/#git",
-    tag: "Day 01 · Git",
-    title: "Git Flow & .gitignore",
-  },
-  {
-    href: "/days/day-01-terminal-git-python-basics/#projects",
-    tag: "Day 01 · Labs",
-    title: "Bio Formatter & Greeting CLI",
-  },
+  ...TRACKS.map((track) => ({
+    href: `/tracks/${track.id}/`,
+    tag: `${track.numLabel} · Roadmap`,
+    title: track.moduleTitle,
+  })),
+  ...[...DAYS].reverse().flatMap((day) => {
+    const href = `/days/${day.slug}/`;
+    return [
+      { href, tag: day.dayCode, title: day.hubTitle, keywords: day.keywords.join(" ") },
+      ...sectionCommands(day, href),
+    ];
+  }),
 ];
 
 export function getDayBySlug(slug) {

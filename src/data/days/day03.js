@@ -48,11 +48,11 @@ export default {
   ],
   dividerLabel: "CORE CONCEPTS · 01 TO 03",
   outline: [
-    { href: "#functions", sideLabel: "01 · def & Parameters", pillLabel: "01 def" },
-    { href: "#return-vs-print", sideLabel: "02 · return vs print()", pillLabel: "02 Return" },
-    { href: "#defaults", sideLabel: "03 · Default Arguments", pillLabel: "03 Defaults" },
-    { href: "#projects", sideLabel: "04 · 2 Modular Scripts", pillLabel: "04 Scripts" },
-    { href: "#practice", sideLabel: "05 · Quiz & Checklist", pillLabel: "05 Quiz" },
+    { href: "#functions", search: "def & Parameters", sideLabel: "01 · def & Parameters", pillLabel: "01 def" },
+    { href: "#return-vs-print", search: "return vs print()", sideLabel: "02 · return vs print()", pillLabel: "02 Return" },
+    { href: "#defaults", search: "Default Arguments", sideLabel: "03 · Default Arguments", pillLabel: "03 Defaults" },
+    { href: "#projects", search: "Converter & Geometry Scripts", sideLabel: "04 · 2 Modular Scripts", pillLabel: "04 Scripts" },
+    { href: "#practice", search: "Quiz & Checklist", sideLabel: "05 · Quiz & Checklist", pillLabel: "05 Quiz" },
   ],
   quizTitle: "Quick Quiz & Day 3 Checklist",
   quizSectionNum: "05",
@@ -234,13 +234,4 @@ export default {
   ],
   cmdPlaceholder:
     "Jump to section (def, return, defaults, converter, geometry, quiz...)",
-  cmdItems: [
-    { href: "/", tag: "Hub", title: "Back to Study Hub" },
-    { href: "#functions", tag: "01 · Functions", title: "def & Parameters" },
-    { href: "#return-vs-print", tag: "02 · Return", title: "return vs print()" },
-    { href: "#defaults", tag: "03 · Defaults", title: "Default Arguments" },
-    { href: "#projects", tag: "04 · Labs", title: "Converter & Geometry Scripts" },
-    { href: "#practice", tag: "05 · Check", title: "Quiz & Checklist" },
-    { href: "/days/day-02-numbers-arithmetic-rounding/", tag: "Previous", title: "Day 02: Numbers & Math" },
-  ],
 };

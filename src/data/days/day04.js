@@ -44,11 +44,11 @@ export default {
   ],
   dividerLabel: "CORE CONCEPTS · 01 TO 03",
   outline: [
-    { href: "#scope", sideLabel: "01 · Local vs Global Scope", pillLabel: "01 Scope" },
-    { href: "#docstrings", sideLabel: "02 · Docstrings & Type Hints", pillLabel: "02 Docs & Types" },
-    { href: "#pep8", sideLabel: "03 · PEP 8 Formatting", pillLabel: "03 PEP 8" },
-    { href: "#projects", sideLabel: "04 · Refactored Scripts", pillLabel: "04 Refactor" },
-    { href: "#practice", sideLabel: "05 · Quiz & Checklist", pillLabel: "05 Quiz" },
+    { href: "#scope", search: "Local vs Global Scope (LEGB) closure", sideLabel: "01 · Local vs Global Scope", pillLabel: "01 Scope" },
+    { href: "#docstrings", search: "PEP 257 Docstrings & Type Hints", sideLabel: "02 · Docstrings & Type Hints", pillLabel: "02 Docs & Types" },
+    { href: "#pep8", search: "PEP 8 Formatting Rules", sideLabel: "03 · PEP 8 Formatting", pillLabel: "03 PEP 8" },
+    { href: "#projects", search: "Refactored Converter & Geometry", sideLabel: "04 · Refactored Scripts", pillLabel: "04 Refactor" },
+    { href: "#practice", search: "Quiz & Checklist", sideLabel: "05 · Quiz & Checklist", pillLabel: "05 Quiz" },
   ],
   quizTitle: "Quick Quiz & Day 4 Checklist",
   quizSectionNum: "05",
@@ -228,13 +228,4 @@ export default {
   ],
   cmdPlaceholder:
     "Jump to section (scope, legb, docstrings, hints, pep8, refactor, quiz...)",
-  cmdItems: [
-    { href: "/", tag: "Hub", title: "Back to Study Hub" },
-    { href: "#scope", tag: "01 · Scope", title: "Local vs Global Scope (LEGB)" },
-    { href: "#docstrings", tag: "02 · Docs", title: "PEP 257 Docstrings & Type Hints" },
-    { href: "#pep8", tag: "03 · Style", title: "PEP 8 Formatting Rules" },
-    { href: "#projects", tag: "04 · Labs", title: "Refactored Converter & Geometry" },
-    { href: "#practice", tag: "05 · Check", title: "Quiz & Checklist" },
-    { href: "/days/day-03-functions-return-defaults/", tag: "Previous", title: "Day 03: Functions & return" },
-  ],
 };

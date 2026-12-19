@@ -1,4 +1,4 @@
-import { DAYS, getTrackById } from "@/data/curriculum";
+import { DAYS, getTrackById, lessonCommands } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
@@ -19,7 +19,7 @@ export function LessonShell({ day, children }) {
   return (
     <CommandPaletteProvider
       cmdPlaceholder={day.cmdPlaceholder}
-      cmdItems={day.cmdItems}
+      cmdItems={lessonCommands(day)}
     >
       <div className="lesson-shell">
         <aside className="lesson-sidebar" aria-label="Lesson Outline">
