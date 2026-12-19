@@ -13,16 +13,6 @@ export default {
     "practice", "week 1", "CS50P", "functions", "scope", "docstrings",
     "type hints", "PEP 8", "greeter", "split bill", "tip calculator", "divmod",
   ],
-  preview: {
-    shortTitle: "Greeter & Tips",
-    panelTitle: "Day 05: Split the Bill",
-    imageSrc: "/images/python-split-cents.svg",
-    imageAlt: "Three people pay $3.84, $3.83 and $3.83 to cover an $11.50 bill.",
-    prompt: "What does divmod(1150, 3) return?",
-    hint: "Count whole cents per person, then count what remains.",
-    answer: "(383, 1)",
-    explanation: "Each share starts at 383 cents. One diner adds the last cent.",
-  },
   metaChips: [
     { label: "DAY 05 // WEEK 1", tone: "blue" },
     { label: "PRACTICE DAY" },

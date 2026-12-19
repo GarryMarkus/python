@@ -23,7 +23,9 @@ test("published days have unique routes, quiz ids and storage keys", () => {
       if (href !== "#practice") assert.ok(content.includes(`id="${href.slice(1)}"`), href);
       assert.ok(lessonCommands(day).some((item) => item.href === href));
     }
-    if (day.preview) assert.ok(existsSync(`public${day.preview.imageSrc}`));
+    for (const [, src] of content.matchAll(/src="(\/images\/[^"]+)"/g)) {
+      assert.ok(existsSync(`public${src}`), src);
+    }
     for (const q of day.quizQuestions) {
       assert.equal(q.options.filter((opt) => opt.correct).length, 1, q.id);
     }

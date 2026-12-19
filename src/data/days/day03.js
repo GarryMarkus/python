@@ -9,17 +9,6 @@ export default {
   hubTitle: "Custom Functions (def), return vs print & Defaults",
   hubSummary:
     "def, parameters vs arguments, return vs side effects, default args, 2 Modular Scripts",
-  preview: {
-    shortTitle: "Functions & return",
-    panelTitle: "Day 03: Docstrings",
-    imageSrc: "/images/ref-docstring-help-terminal.png",
-    imageAlt:
-      "Terminal output showing Python help() displaying a function docstring",
-    prompt: "What does a Python function return if it has no return line?",
-    hint: "It is Python's built-in absence-of-value singleton.",
-    answer: "None",
-    explanation: "Without return, Python always returns None automatically.",
-  },
   keywords: [
     "function",
     "def",

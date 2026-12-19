@@ -9,17 +9,6 @@ export default {
   hubTitle: "Scope (LEGB), Docstrings, Type Hints & PEP 8",
   hubSummary:
     "Local/global isolation, PEP 257 docstrings, str/int/float hints, PEP 8 refactored scripts",
-  preview: {
-    shortTitle: "Scope, Hints & PEP 8",
-    panelTitle: "Day 04: Typing & Scope",
-    imageSrc: "/images/ref-python-typing-map.png",
-    imageAlt:
-      "Quadrant diagram comparing duck typing, goose typing, static duck typing, and static typing in Python",
-    prompt: "In what order does Python look up a variable name?",
-    hint: "Four letters: inside the function, enclosing, module, then built-ins.",
-    answer: "L -> E -> G -> B",
-    explanation: "Local, Enclosing, Global, and finally Built-in names.",
-  },
   keywords: [
     "scope",
     "local",
