@@ -1,5 +1,5 @@
 import { Courier_Prime, JetBrains_Mono } from "next/font/google";
-import { SITE_URL } from "@/data/curriculum";
+import { SITE_URL } from "@/data/site";
 import { assetUrl } from "@/lib/assets";
 import { PixelBackdrop } from "@/components/PixelBackdrop";
 import { BackToTop } from "@/components/BackToTop";

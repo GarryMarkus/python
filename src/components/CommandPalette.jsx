@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
-import { GITHUB_REPO_URL } from "@/data/curriculum";
+import { GITHUB_REPO_URL } from "@/data/site";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 const CommandPaletteContext = createContext({

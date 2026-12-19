@@ -1,4 +1,5 @@
-import { DAYS, SITE_URL, TRACKS } from "@/data/curriculum";
+import { SITE_URL } from "@/data/site";
+import { DAYS, TRACKS } from "@/data/curriculum";
 
 export const dynamic = "force-static";
 

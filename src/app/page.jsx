@@ -1,5 +1,5 @@
+import { GITHUB_REPO_URL } from "@/data/site";
 import {
-  GITHUB_REPO_URL,
   HUB_CMD_ITEMS,
   DAYS,
 } from "@/data/curriculum";
@@ -67,7 +67,7 @@ export default function HomePage() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                GarryMarkus/python-and-AIML-learning
+                GarryMarkus/python
               </a>
             </span>
           </footer>
