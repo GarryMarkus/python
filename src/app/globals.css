@@ -1635,6 +1635,11 @@ img {
   margin-bottom: 0.4rem;
 }
 
+/* Keep significant spaces visible in examples and quiz options. */
+:not(pre) > code {
+  white-space: pre-wrap;
+}
+
 /* Inline Code & Code Blocks */
 code {
   font-family: var(--font-code);
