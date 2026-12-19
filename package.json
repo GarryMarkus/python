@@ -5,7 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "python -m http.server 3000 --bind 127.0.0.1 --directory out",
     "check": "next build"
   },
   "dependencies": {
