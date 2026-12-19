@@ -3,10 +3,9 @@
 import { resumeDay } from "@/lib/resume";
 import { useChecklist } from "@/lib/progress";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
-import { TRACKS } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 
-export function TrackRoadmapView({ track, days }) {
+export function TrackRoadmapView({ track, days, tracks }) {
   const checked = useChecklist(days.flatMap((day) => day.checklistIds));
   const coverDims = getImageDimensions(track.coverSrc);
   const firstDay = days[0];
@@ -19,7 +18,7 @@ export function TrackRoadmapView({ track, days }) {
         <span className="track-subnav-label">SWITCH TRACK</span>
 
         <nav className="track-switcher" aria-label="Switch learning track">
-          {TRACKS.map((item) => (
+          {tracks.map((item) => (
             <Link
               key={item.id}
               href={`/tracks/${item.id}/`}
@@ -110,9 +109,7 @@ export function TrackRoadmapView({ track, days }) {
           const total = day.checklistIds.length;
           const done = day.checklistIds.filter((id) => checked.has(id)).length;
           const isCompleted = total > 0 && done >= total;
-          const topicLabels = day.outline
-            .slice(0, 4)
-            .map((o) => o.pillLabel.replace(/^\d+\s+/, ""));
+          const topicLabels = day.topics;
 
           return (
             <li key={day.slug} className="roadmap-step">

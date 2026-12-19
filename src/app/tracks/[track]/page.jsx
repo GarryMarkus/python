@@ -68,7 +68,21 @@ export default async function TrackPage({ params }) {
           </div>
         </div>
 
-        <TrackRoadmapView track={track} days={trackDays} />
+        <TrackRoadmapView
+          track={track}
+          tracks={TRACKS.map(({ id, filterTabLabel }) => ({ id, filterTabLabel }))}
+          days={trackDays.map((day) => ({
+            slug: day.slug,
+            dayCode: day.dayCode,
+            dayNumber: day.dayNumber,
+            hubTitle: day.hubTitle,
+            hubSummary: day.hubSummary,
+            checklistIds: day.checklistIds,
+            topics: day.outline.slice(0, 4).map((item) =>
+              item.pillLabel.replace(/^\d+\s+/, "")
+            ),
+          }))}
+        />
 
         <footer className="footer">
           <span>
