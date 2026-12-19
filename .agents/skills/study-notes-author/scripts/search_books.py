@@ -12,7 +12,7 @@ import pymupdf
 
 
 def search_keyword(resources_dir: Path, queries: list[str], book_filter: str | None, max_hits: int) -> None:
-    pdfs = sorted(resources_dir.glob("*.pdf"))
+    pdfs = sorted(resources_dir.rglob("*.pdf"))
     if book_filter:
         pdfs = [p for p in pdfs if book_filter.lower() in p.name.lower()]
 
@@ -41,7 +41,7 @@ def search_keyword(resources_dir: Path, queries: list[str], book_filter: str | N
 
 
 def read_pages(resources_dir: Path, book_filter: str, page_range: str) -> None:
-    pdfs = [p for p in sorted(resources_dir.glob("*.pdf")) if book_filter.lower() in p.name.lower()]
+    pdfs = [p for p in sorted(resources_dir.rglob("*.pdf")) if book_filter.lower() in p.name.lower()]
     if not pdfs:
         print(f"No PDF matching '{book_filter}' in {resources_dir}")
         return

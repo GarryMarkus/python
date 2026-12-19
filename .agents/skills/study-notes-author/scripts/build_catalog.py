@@ -13,7 +13,7 @@ def main() -> None:
     out_path = repo_root / ".agents" / "skills" / "study-notes-author" / "references" / "book_catalog.md"
     out_path.parent.mkdir(parents=True, exist_ok=True)
 
-    pdfs = sorted(resources_dir.glob("*.pdf"))
+    pdfs = sorted(resources_dir.rglob("*.pdf"))
     lines = [
         "# Local Books Catalog (`resources/`)",
         "",
