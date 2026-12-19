@@ -1,4 +1,4 @@
-import { assetUrl } from "@/lib/assets";
+import { ProjectCode } from "@/components/ProjectCode";
 import { CodeBlock } from "@/components/CodeBlock";
 import {
   CompactDeepenList,
@@ -404,82 +404,7 @@ def show_banner(title: str, repeat: int = 1) -> None:
             pill="SOLUTION"
             style={{ marginTop: "0.85rem" }}
           >
-            <CodeBlock
-              title="projects/day-04/unit_currency_converter.py"
-              style={{ margin: 0 }}
-              code={`"""Unit and currency converter with scope isolation, type hints, and PEP 8.
-
-All conversions are pure local functions with explicit parameters and return
-types. User input, menus, and printed output stay isolated inside main().
-"""
-
-KM_TO_MILES_FACTOR: float = 0.621371
-DEFAULT_USD_TO_INR: float = 83.5
-
-
-def km_to_miles(
-    kilometers: float,
-    factor: float = KM_TO_MILES_FACTOR,
-) -> float:
-    """Convert kilometers into miles rounded to 2 decimal places."""
-    return round(kilometers * factor, 2)
-
-
-def celsius_to_fahrenheit(celsius: float) -> float:
-    """Convert a Celsius temperature to Fahrenheit rounded to 2 decimals."""
-    return round((celsius * 9 / 5) + 32, 2)
-
-
-def usd_to_inr(amount: float, rate: float = DEFAULT_USD_TO_INR) -> float:
-    """Convert USD to INR using the given or default exchange rate."""
-    return round(amount * rate, 2)
-
-
-def read_float(prompt: str) -> float:
-    """Read and parse a floating-point number from standard input."""
-    raw_value: str = input(prompt).strip()
-    return float(raw_value)
-
-
-def run_converter(choice: str) -> str:
-    """Run the chosen conversion workflow and return a formatted result."""
-    if choice == "1":
-        kilometers: float = read_float("Enter kilometers: ")
-        miles: float = km_to_miles(kilometers)
-        return f"{kilometers} km = {miles} miles"
-
-    if choice == "2":
-        celsius: float = read_float("Enter Celsius: ")
-        fahrenheit: float = celsius_to_fahrenheit(celsius)
-        return f"{celsius} C = {fahrenheit} F"
-
-    if choice == "3":
-        usd_amount: float = read_float("Enter USD amount: ")
-        rate_prompt: str = (
-            f"Exchange rate (press Enter for default {DEFAULT_USD_TO_INR}): "
-        )
-        rate_text: str = input(rate_prompt).strip()
-        inr_amount: float = (
-            usd_to_inr(usd_amount)
-            if rate_text == ""
-            else usd_to_inr(usd_amount, float(rate_text))
-        )
-        return f"\${usd_amount:.2f} USD = INR {inr_amount:.2f}"
-
-    return "Invalid choice. Please enter 1, 2, or 3."
-
-
-def main() -> None:
-    """Run the interactive CLI unit and currency converter."""
-    print("=== Unit & Currency Converter (Day 4 Refactored) ===")
-    choice: str = input("Choose (1) km->mi, (2) C->F, (3) USD->INR: ").strip()
-    output_line: str = run_converter(choice)
-    print(output_line)
-
-
-if __name__ == "__main__":
-    main()`}
-            />
+            <ProjectCode file="day-04/unit_currency_converter.py" />
           </SleekDrawer>
         </article>
 
@@ -541,94 +466,7 @@ if __name__ == "__main__":
             pill="SOLUTION"
             style={{ marginTop: "0.85rem" }}
           >
-            <CodeBlock
-              title="projects/day-04/geometry_helper.py"
-              style={{ margin: 0 }}
-              code={`"""Geometry helper with clean scope, type hints, docstrings, and PEP 8.
-
-Pure calculation helpers accept typed dimensions and return float results
-without touching global state. All CLI interaction is isolated inside main().
-"""
-
-PI: float = 3.14159
-DEFAULT_HEIGHT: float = 1.0
-
-
-def rectangle_area(width: float, height: float) -> float:
-    """Return the area of a rectangle rounded to 2 decimal places."""
-    return round(width * height, 2)
-
-
-def circle_area(radius: float, pi: float = PI) -> float:
-    """Return the area of a circle using pi rounded to 2 decimal places."""
-    return round(pi * (radius ** 2), 2)
-
-
-def triangle_area(base: float, height: float = DEFAULT_HEIGHT) -> float:
-    """Return the area of a triangle given base and optional height."""
-    return round(0.5 * base * height, 2)
-
-
-def box_volume(
-    length: float,
-    width: float,
-    height: float = DEFAULT_HEIGHT,
-) -> float:
-    """Return the volume of a 3D box using an optional default height."""
-    return round(length * width * height, 2)
-
-
-def read_float(prompt: str) -> float:
-    """Prompt the user and return the input parsed as a float."""
-    raw_value: str = input(prompt).strip()
-    return float(raw_value)
-
-
-def calculate_shape(shape: str) -> str:
-    """Collect local dimensions for the chosen shape and format its output."""
-    if shape == "rectangle":
-        width: float = read_float("Width: ")
-        height: float = read_float("Height: ")
-        return f"Rectangle area = {rectangle_area(width, height)}"
-
-    if shape == "circle":
-        radius: float = read_float("Radius: ")
-        return f"Circle area = {circle_area(radius)}"
-
-    if shape == "triangle":
-        base: float = read_float("Base: ")
-        height = read_float("Height: ")
-        return f"Triangle area = {triangle_area(base, height)}"
-
-    if shape == "box":
-        length: float = read_float("Length: ")
-        width = read_float("Width: ")
-        height_prompt: str = (
-            f"Height (press Enter for default {DEFAULT_HEIGHT}): "
-        )
-        height_text: str = input(height_prompt).strip()
-        volume: float = (
-            box_volume(length, width)
-            if height_text == ""
-            else box_volume(length, width, float(height_text))
-        )
-        return f"Box volume = {volume}"
-
-    return "Unknown shape. Choose rectangle, circle, triangle, or box."
-
-
-def main() -> None:
-    """Run the interactive CLI geometry helper."""
-    print("=== Geometry Helper (Day 4 Refactored) ===")
-    prompt: str = "Shape (rectangle / circle / triangle / box): "
-    shape: str = input(prompt).strip().lower()
-    result_message: str = calculate_shape(shape)
-    print(result_message)
-
-
-if __name__ == "__main__":
-    main()`}
-            />
+            <ProjectCode file="day-04/geometry_helper.py" />
           </SleekDrawer>
         </article>
       </section>

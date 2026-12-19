@@ -1,4 +1,4 @@
-import { assetUrl } from "@/lib/assets";
+import { ProjectCode } from "@/components/ProjectCode";
 import { CodeBlock } from "@/components/CodeBlock";
 import {
   ResourceRowsList,
@@ -637,36 +637,7 @@ Bio Words  : 6
             title="Reveal Reference Solution (Try Coding First!)"
             pill="SOLUTION"
           >
-            <CodeBlock
-              title="projects/day-01/bio_formatter.py"
-              style={{ margin: 0 }}
-              code={`print("=== Name & Bio Formatter ===")
-
-raw_name = input("Enter your full name: ")
-raw_role = input("What are you learning or doing (e.g. python beginner): ")
-raw_city = input("Enter your city: ")
-raw_bio = input("Write a short one-line bio: ")
-
-clean_name = raw_name.strip().title()
-clean_role = raw_role.strip().title()
-clean_city = raw_city.strip().title()
-clean_bio = raw_bio.strip()
-
-name_parts = clean_name.split()
-first_name = name_parts[0] if name_parts else "Learner"
-handle = "@" + "_".join(clean_name.lower().split()) if name_parts else "@learner"
-bio_word_count = len(clean_bio.split())
-
-print("\\n" + "-" * 40)
-print(f"Name       : {clean_name}")
-print(f"First Name : {first_name}")
-print(f"Handle     : {handle}")
-print(f"Role       : {clean_role}")
-print(f"Location   : {clean_city}")
-print(f"Bio        : {clean_bio}")
-print(f"Bio Words  : {bio_word_count}")
-print("-" * 40)`}
-            />
+            <ProjectCode file="day-01/bio_formatter.py" />
           </SleekDrawer>
         </article>
 
@@ -714,35 +685,7 @@ Quick tip     : Keep going, Rohan Verma — small steps daily!
             title="Reveal Reference Solution (Try Coding First!)"
             pill="SOLUTION"
           >
-            <CodeBlock
-              title="projects/day-01/greeting_generator.py"
-              style={{ margin: 0 }}
-              code={`print("=== CLI Greeting Generator ===")
-
-name_input = input("What is your name? ")
-period_input = input("Time of day (morning / afternoon / evening): ")
-goal_input = input("What is one thing you are studying today? ")
-
-clean_name = name_input.strip().title()
-first_name = clean_name.split()[0] if clean_name.split() else "Friend"
-period = period_input.strip().lower()
-clean_goal = goal_input.strip()
-
-if period == "morning":
-    greeting = "Good morning"
-elif period == "afternoon":
-    greeting = "Good afternoon"
-elif period == "evening":
-    greeting = "Good evening"
-else:
-    greeting = "Hello"
-
-print("\\n" + "=" * 44)
-print(f"{greeting}, {first_name}!")
-print(f"Today's focus : {clean_goal}")
-print(f"Quick tip     : Keep going, {clean_name} — small steps daily!")
-print("=" * 44)`}
-            />
+            <ProjectCode file="day-01/greeting_generator.py" />
           </SleekDrawer>
         </article>
       </section>

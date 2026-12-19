@@ -1,4 +1,4 @@
-import { assetUrl } from "@/lib/assets";
+import { ProjectCode } from "@/components/ProjectCode";
 import { CodeBlock } from "@/components/CodeBlock";
 import {
   ResourceRowsList,
@@ -505,39 +505,7 @@ Enter second number: 5
             title="Reveal Reference Solution (Try Coding First!)"
             pill="SOLUTION"
           >
-            <CodeBlock
-              title="projects/day-02/calculator.py"
-              style={{ margin: 0 }}
-              code={`print("=== Interactive Calculator ===")
-
-num1 = float(input("Enter first number: "))
-op = input("Choose operator (+, -, *, /, //, %, **): ").strip()
-num2 = float(input("Enter second number: "))
-
-if op == "+":
-    result = num1 + num2
-elif op == "-":
-    result = num1 - num2
-elif op == "*":
-    result = num1 * num2
-elif op == "/":
-    result = "Error: cannot divide by 0" if num2 == 0 else num1 / num2
-elif op == "//":
-    result = "Error: cannot divide by 0" if num2 == 0 else num1 // num2
-elif op == "%":
-    result = "Error: cannot modulo by 0" if num2 == 0 else num1 % num2
-elif op == "**":
-    result = num1 ** num2
-else:
-    result = f"Unknown operator: {op}"
-
-print("\\n" + "-" * 36)
-if isinstance(result, str):
-    print(result)
-else:
-    print(f"{num1} {op} {num2} = {round(result, 4)}")
-print("-" * 36)`}
-            />
+            <ProjectCode file="day-02/calculator.py" />
           </SleekDrawer>
         </article>
 
@@ -587,29 +555,7 @@ Each Person   : $32.39 (split by 3)
             title="Reveal Reference Solution (Try Coding First!)"
             pill="SOLUTION"
           >
-            <CodeBlock
-              title="projects/day-02/split_tip_calculator.py"
-              style={{ margin: 0 }}
-              code={`print("=== Split & Tip Calculator ===")
-
-bill = float(input("Total bill amount ($): ").strip().replace("$", ""))
-tip_percent = float(input("Tip percentage (e.g. 15): ").strip().replace("%", ""))
-people = int(input("How many people are splitting? "))
-
-if people <= 0:
-    print("Number of people must be at least 1.")
-else:
-    tip_amount = bill * (tip_percent / 100)
-    total_bill = bill + tip_amount
-    per_person = round(total_bill / people, 2)
-
-    print("\\n" + "=" * 38)
-    print(f"Subtotal      : \${bill:.2f}")
-    print(f"Tip ({tip_percent:g}%)     : \${tip_amount:.2f}")
-    print(f"Total Bill    : \${total_bill:.2f}")
-    print(f"Each Person   : \${per_person:.2f} (split by {people})")
-    print("=" * 38)`}
-            />
+            <ProjectCode file="day-02/split_tip_calculator.py" />
           </SleekDrawer>
         </article>
       </section>
