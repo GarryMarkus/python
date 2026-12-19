@@ -1,20 +1,18 @@
 import {
   GITHUB_REPO_URL,
   HUB_CMD_ITEMS,
-  LATEST_DAY,
+  DAYS,
 } from "@/data/curriculum";
-import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
   CommandPaletteProvider,
   CommandPaletteTrigger,
 } from "@/components/CommandPalette";
+import { ContinueLearning } from "@/components/ContinueLearning";
 import { HomeWorkbench } from "@/components/HomeWorkbench";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
 
 export default function HomePage() {
-  const latestHref = `/days/${LATEST_DAY.slug}/`;
-
   return (
     <CommandPaletteProvider
       cmdPlaceholder="Jump to any track, day, or topic (git, venv, round, modulo...)"
@@ -41,12 +39,9 @@ export default function HomePage() {
               hands-on coding labs built day by day.
             </p>
             <div className="wb-cta-pair">
-              <Link className="btn-primary-dark" href={latestHref}>
-                <span>Continue Learning</span>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </Link>
+              <ContinueLearning
+                days={DAYS.map(({ slug, checklistIds }) => ({ slug, checklistIds }))}
+              />
               <a className="btn-secondary" href="#tracks">
                 <span>Explore Tracks</span>
                 <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">

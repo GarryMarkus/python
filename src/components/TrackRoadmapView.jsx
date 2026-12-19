@@ -1,5 +1,6 @@
 "use client";
 
+import { resumeDay } from "@/lib/resume";
 import { useChecklist } from "@/lib/progress";
 import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { TRACKS } from "@/data/curriculum";
@@ -9,7 +10,7 @@ export function TrackRoadmapView({ track, days }) {
   const checked = useChecklist(days.flatMap((day) => day.checklistIds));
   const coverDims = getImageDimensions(track.coverSrc);
   const firstDay = days[0];
-  const latestDay = days[days.length - 1];
+  const nextDay = resumeDay(days, checked);
   const isLive = days.length > 0;
 
   return (
@@ -45,25 +46,25 @@ export function TrackRoadmapView({ track, days }) {
           <p className="track-hero-tagline">{track.tagline}</p>
 
           <div className="track-hero-actions">
-            {latestDay ? (
+            {nextDay ? (
               <>
                 <Link
                   className="btn-primary-dark"
-                  href={`/days/${latestDay.slug}/`}
+                  href={`/days/${nextDay.slug}/`}
                 >
                   <span>
-                    Continue {latestDay.dayCode.replace("DAY ", "Day ")}
+                    Continue {nextDay.dayCode.replace("DAY ", "Day ")}
                   </span>
                   <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
                   </svg>
                 </Link>
-                {days.length > 1 && firstDay && (
+                {firstDay && firstDay !== nextDay && (
                   <Link
                     className="btn-secondary"
                     href={`/days/${firstDay.slug}/`}
                   >
-                    <span>Start from Day 01</span>
+                    <span>Start from {firstDay.dayCode.replace("DAY ", "Day ")}</span>
                   </Link>
                 )}
               </>
