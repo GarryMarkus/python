@@ -9,6 +9,7 @@ import {
   GitHubIconButton,
 } from "@/components/CommandPalette";
 import { TrackRoadmapView } from "@/components/TrackRoadmapView";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const dynamicParams = false;
 
@@ -83,16 +84,7 @@ export default async function TrackPage({ params }) {
           }))}
         />
 
-        <footer className="footer">
-          <span>
-            <Link href="/">&lt;- Study Hub</Link> · {track.numLabel} ·{" "}
-            {track.moduleTitle}
-          </span>
-          <span className="footer-status">
-            <span className="status-dot" />
-            {track.moduleMeta}
-          </span>
-        </footer>
+        <SiteFooter />
       </main>
     </CommandPaletteProvider>
   );

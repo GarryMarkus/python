@@ -12,6 +12,7 @@ import { InlineText } from "@/components/InlineText";
 import { QuizStepper } from "@/components/QuizStepper";
 import { LessonChecklist } from "@/components/LessonChecklist";
 import { SleekDrawer } from "@/components/LessonPrimitives";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export function LessonShell({ day, children }) {
   const track = getTrackById(day.track);
@@ -180,11 +181,7 @@ export function LessonShell({ day, children }) {
             )}
           </nav>
 
-          <footer className="footer">
-            <span>
-              <Link href="/">&lt;- Study Hub</Link> · {track.numLabel} · {track.moduleTitle}
-            </span>
-          </footer>
+          <SiteFooter />
         </main>
       </div>
     </CommandPaletteProvider>

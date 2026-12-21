@@ -1,4 +1,4 @@
-import { GITHUB_REPO_URL, SITE_URL } from "@/data/site";
+import { SITE_URL } from "@/data/site";
 import { DAYS, HUB_CMD_ITEMS } from "@/data/curriculum";
 import {
   BrandMark,
@@ -7,6 +7,7 @@ import {
 } from "@/components/CommandPalette";
 import { ContinueLearning } from "@/components/ContinueLearning";
 import { HomeInteractiveHub } from "@/components/TrackExplorer";
+import { SiteFooter } from "@/components/SiteFooter";
 
 export const metadata = { alternates: { canonical: SITE_URL } };
 
@@ -52,19 +53,7 @@ export default function HomePage() {
 
         <div className="hub-container">
           <HomeInteractiveHub />
-
-          <footer className="footer">
-            <span>
-              Python &amp; AI/ML Study Hub ·{" "}
-              <a
-                href={GITHUB_REPO_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GarryMarkus/python
-              </a>
-            </span>
-          </footer>
+          <SiteFooter />
         </div>
       </main>
     </CommandPaletteProvider>
