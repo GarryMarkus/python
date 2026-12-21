@@ -7,6 +7,7 @@ import {
   GitHubIconButton,
 } from "@/components/CommandPalette";
 import { SidebarCheckpoint } from "@/components/CheckpointMeter";
+import { SideOutline } from "@/components/SideOutline";
 import { InlineText } from "@/components/InlineText";
 import { QuizStepper } from "@/components/QuizStepper";
 import { LessonChecklist } from "@/components/LessonChecklist";
@@ -37,13 +38,7 @@ export function LessonShell({ day, children }) {
           </div>
 
           <div className="side-group-title">{day.dayCode} // OUTLINE</div>
-          <ul className="side-nav">
-            {day.outline.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{item.sideLabel}</a>
-              </li>
-            ))}
-          </ul>
+          <SideOutline items={day.outline} />
 
           <div className="side-group-title">CHECKPOINT</div>
           <SidebarCheckpoint ids={day.checklistIds} />
