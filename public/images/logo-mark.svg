@@ -1,10 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="GarryMarkus Study Notes Logo">
-  <style>
-    .logo-bar { stroke: #ffffff; }
-    @media (prefers-color-scheme: light) {
-      .logo-bar { stroke: #090a0d; }
-    }
-  </style>
-  <line class="logo-bar" x1="15" y1="5.5" x2="7" y2="26.5" stroke-width="4.2" stroke-linecap="round"/>
-  <line class="logo-bar" x1="25" y1="5.5" x2="17" y2="26.5" stroke-width="4.2" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Python and AI/ML Study Hub Logo">
+  <rect x="1" y="1" width="30" height="30" rx="8" fill="#090a0d"/>
+  <polyline points="8.5 10.5 15 16 8.5 21.5" fill="none" stroke="#3b82f6" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="16.5" y1="21.5" x2="23.5" y2="21.5" stroke="#10b981" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="21.5" cy="11.5" r="2.6" fill="#60a5fa"/>
 </svg>
