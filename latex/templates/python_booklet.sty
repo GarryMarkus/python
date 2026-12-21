@@ -3,11 +3,12 @@
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[a4paper, top=2.1cm, bottom=2.2cm, left=1.9cm, right=1.9cm, headheight=22pt]{geometry}
+\RequirePackage[a4paper, top=2.0cm, bottom=2.1cm, left=1.85cm, right=1.85cm, headheight=22pt]{geometry}
 \RequirePackage[scaled=0.95]{helvet}
-\RequirePackage[scaled=0.93]{inconsolata}
+\RequirePackage[scaled=0.92]{inconsolata}
 \renewcommand{\familydefault}{\sfdefault}
 \RequirePackage{microtype}
+\RequirePackage[titles]{tocloft}
 \RequirePackage[parfill]{parskip}
 \RequirePackage{xcolor}
 \RequirePackage{graphicx}
@@ -15,12 +16,13 @@
 \RequirePackage{tabularx}
 \RequirePackage{array}
 \RequirePackage{enumitem}
+\RequirePackage{needspace}
 \RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
-\RequirePackage{tocloft}
 \RequirePackage[most]{tcolorbox}
 \RequirePackage{listings}
 \RequirePackage{upquote}
+\RequirePackage{tikz}
 \RequirePackage{hyperref}
 
 % Strictly no italics anywhere (matches site typography policy)
@@ -75,17 +77,17 @@
 \fancyfoot[L]{\footnotesize\ttfamily\color{fgmuted}Python \& AI/ML Study Hub}
 \fancyfoot[R]{\footnotesize\ttfamily\bfseries\color{ink}\thepage}
 
-% Section styling with numbered blue badge
+% Section styling with numbered blue badge & orphan protection
 \titleformat{\section}
-  {\Large\bfseries\color{ink}}
+  {\needspace{6\baselineskip}\Large\bfseries\color{ink}}
   {\colorbox{accentsoft}{\strut\hspace{3pt}\texttt{\textcolor{accent}{\thesection}}\hspace{3pt}}\hspace{6pt}}
   {0pt}
   {}
   [\vspace{2pt}{\color{divider}\hrule height 0.6pt}]
-\titlespacing*{\section}{0pt}{18pt}{8pt}
+\titlespacing*{\section}{0pt}{16pt}{8pt}
 
 \titleformat{\subsection}
-  {\large\bfseries\color{ink}}
+  {\needspace{4\baselineskip}\large\bfseries\color{ink}}
   {\texttt{\textcolor{accent}{\thesubsection}}\hspace{6pt}}
   {0pt}
   {}
@@ -103,50 +105,64 @@
 \setlength{\cftbeforesecskip}{8pt}
 \setlength{\cftbeforesubsecskip}{3pt}
 
-% Lists
+% Lists (keep raggedright inside boxes too)
 \setlist[itemize]{leftmargin=1.4em, itemsep=3pt, topsep=3pt}
 \setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=3pt}
 
-% Inline code chip
-\newcommand{\code}[1]{\colorbox{inlinebg}{\hspace{2pt}\texttt{\small\color{ink}#1}\hspace{2pt}}}
+% Snug inline code chip with consistent height
+\newcommand{\code}[1]{%
+  {\setlength{\fboxsep}{1.5pt}\colorbox{inlinebg}{\vphantom{Ag}\texttt{\small\color{ink}#1}}}%
+}
 
-% Section metadata & cover page
+% Minimal monochrome >_ prompt brand mark matching python.garrymarkus.xyz
+\newcommand{\promptmark}{%
+  \begin{tikzpicture}[x=1pt, y=1pt, baseline=-4pt]
+    \draw[ink, line width=1.6pt, line cap=round, line join=round] (0,6) -- (6,1) -- (0,-4);
+    \draw[ink, line width=1.6pt, line cap=round] (8,-4) -- (14.5,-4);
+  \end{tikzpicture}%
+}
+
+% Cover page (zero parindent so rules align flush to margins)
 \newcommand{\chaptercover}[5]{%
   % #1 = Day code (e.g. DAY 01), #2 = Track label, #3 = Title, #4 = Lead summary, #5 = Meta line
   \renewcommand{\bookletheaderleft}{#1 // #3}%
   \begin{titlepage}
     \thispagestyle{empty}
-    \vspace*{0.6cm}
-    {\color{accent}\rule{\textwidth}{3pt}}\par
-    \vspace{0.9cm}
-    \noindent
-    \colorbox{accentsoft}{\strut\hspace{5pt}\texttt{\small\bfseries\color{accent}#1}\hspace{5pt}}%
-    \hspace{8pt}%
-    {\ttfamily\small\color{fgmuted}#2}\par
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{0pt}
+    \setlength{\parfillskip}{0pt plus 1fil}
+    \raggedright
+    \vspace*{0.5cm}
+    \noindent{\color{accent}\rule{\textwidth}{3pt}}\par
+    \vspace{0.85cm}
+    \noindent\promptmark\hspace{6pt}{\large\bfseries\color{ink}python}\hfill{\ttfamily\footnotesize\color{fgmuted}#2}\par
     \vspace{1.2cm}
+    \noindent{\setlength{\fboxsep}{4pt}\colorbox{accentsoft}{\texttt{\small\bfseries\color{accent}#1}}}\par
+    \vspace{0.55cm}
     {\fontsize{28}{34}\selectfont\bfseries\color{ink}#3\par}
     \vspace{0.6cm}
-    {\large\color{fgmuted}#4\par}
-    \vspace{1.1cm}
-    {\color{divider}\rule{\textwidth}{0.8pt}}\par
+    {\large\color{fgmuted}\setlength{\baselineskip}{1.45\baselineskip}#4\par}
+    \vspace{1.2cm}
+    \noindent{\color{divider}\rule{\textwidth}{0.75pt}}\par
     \vspace{0.45cm}
-    {\ttfamily\small\color{fgbody}#5}\par
+    {\ttfamily\small\color{fgbody}#5\par}
     \vspace{0.45cm}
-    {\color{divider}\rule{\textwidth}{0.8pt}}\par
+    \noindent{\color{divider}\rule{\textwidth}{0.75pt}}\par
     \vfill
     \begin{tcolorbox}[
       colback=paper,
       colframe=border,
-      arc=4pt,
+      arc=3pt,
       boxrule=0.6pt,
-      left=14pt, right=14pt, top=10pt, bottom=10pt
+      left=13pt, right=13pt, top=9pt, bottom=9pt,
+      before upper={\raggedright},
     ]
       {\ttfamily\footnotesize\bfseries\color{accent}STUDY WORKFLOW}\par
       \vspace{3pt}
       {\small\color{fgbody}Read each concept carefully, trace the examples by hand before running them, build both lab scripts inside your active virtual environment, and finish with the self-check quiz and checklist at the end of this chapter.}
     \end{tcolorbox}
     \vspace{0.5cm}
-    {\ttfamily\small\color{fgmuted}python.garrymarkus.xyz \hfill Printable Chapter Booklet\par}
+    {\ttfamily\footnotesize\color{fgmuted}python.garrymarkus.xyz \hfill Printable Chapter Booklet\par}
   \end{titlepage}
 }
 
@@ -209,7 +225,7 @@
   upquote=true,
 }
 
-% Boxed code environments (breakable across pages cleanly)
+% Boxed code environments
 \newtcblisting{pycode}[1][Python]{
   enhanced,
   breakable,
@@ -223,9 +239,9 @@
   title={#1},
   boxrule=0.6pt,
   arc=3pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  toptitle=4pt, bottomtitle=4pt,
-  before skip=7pt, after skip=8pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=6pt, after skip=7pt,
 }
 
 \newtcblisting{shcode}[1][Terminal]{
@@ -241,14 +257,15 @@
   title={#1},
   boxrule=0.6pt,
   arc=3pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  toptitle=4pt, bottomtitle=4pt,
-  before skip=7pt, after skip=8pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=6pt, after skip=7pt,
 }
 
+% Keep short CLI output transcripts together on one page
 \newtcblisting{outcode}[1][Example Output]{
   enhanced,
-  breakable,
+  unbreakable,
   listing only,
   listing options={style=txtstyle},
   colback=surface,
@@ -259,9 +276,9 @@
   title={#1},
   boxrule=0.6pt,
   arc=3pt,
-  left=8pt, right=8pt, top=6pt, bottom=6pt,
-  toptitle=4pt, bottomtitle=4pt,
-  before skip=7pt, after skip=8pt,
+  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
+  before skip=6pt, after skip=7pt,
 }
 
 % Embed an actual runnable Python file directly from projects/
@@ -277,32 +294,33 @@
     title={#1},
     boxrule=0.6pt,
     arc=3pt,
-    left=8pt, right=8pt, top=6pt, bottom=6pt,
-    toptitle=4pt, bottomtitle=4pt,
-    before skip=7pt, after skip=8pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    toptitle=3.5pt, bottomtitle=3.5pt,
+    before skip=6pt, after skip=7pt,
   ]
     \lstinputlisting[style=pystyle]{#2}
   \end{tcolorbox}
 }
 
-% Callout boxes (accent stripe on left)
+% Callout boxes (flat integrated header + crisp left accent bar, raggedright)
 \newtcolorbox{notebox}[1][NOTE]{
   enhanced,
   breakable,
   colback=accentsoft,
   colframe=accent,
   boxrule=0pt,
-  leftrule=2.5pt,
+  leftrule=3pt,
+  sharp corners=west,
   arc=2pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  left=10pt, right=10pt, top=3pt, bottom=7pt,
+  toptitle=6pt, bottomtitle=2pt,
   before skip=7pt, after skip=8pt,
+  before upper={\raggedright},
   fontupper=\small\color{fgbody},
   title={#1},
   coltitle=accent,
   colbacktitle=accentsoft,
   fonttitle=\ttfamily\scriptsize\bfseries,
-  attach boxed title to top left={yshift=-2pt, xshift=0pt},
-  boxed title style={boxrule=0pt, colframe=accentsoft, left=10pt, top=5pt, bottom=0pt},
 }
 
 \newtcolorbox{tipbox}[1][TIP]{
@@ -311,17 +329,18 @@
   colback=successsoft,
   colframe=success,
   boxrule=0pt,
-  leftrule=2.5pt,
+  leftrule=3pt,
+  sharp corners=west,
   arc=2pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  left=10pt, right=10pt, top=3pt, bottom=7pt,
+  toptitle=6pt, bottomtitle=2pt,
   before skip=7pt, after skip=8pt,
+  before upper={\raggedright},
   fontupper=\small\color{fgbody},
   title={#1},
   coltitle=success,
   colbacktitle=successsoft,
   fonttitle=\ttfamily\scriptsize\bfseries,
-  attach boxed title to top left={yshift=-2pt, xshift=0pt},
-  boxed title style={boxrule=0pt, colframe=successsoft, left=10pt, top=5pt, bottom=0pt},
 }
 
 \newtcolorbox{warnbox}[1][WATCH OUT]{
@@ -330,46 +349,48 @@
   colback=warnsoft,
   colframe=warn,
   boxrule=0pt,
-  leftrule=2.5pt,
+  leftrule=3pt,
+  sharp corners=west,
   arc=2pt,
-  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  left=10pt, right=10pt, top=3pt, bottom=7pt,
+  toptitle=6pt, bottomtitle=2pt,
   before skip=7pt, after skip=8pt,
+  before upper={\raggedright},
   fontupper=\small\color{fgbody},
   title={#1},
   coltitle=warn,
   colbacktitle=warnsoft,
   fonttitle=\ttfamily\scriptsize\bfseries,
-  attach boxed title to top left={yshift=-2pt, xshift=0pt},
-  boxed title style={boxrule=0pt, colframe=warnsoft, left=10pt, top=5pt, bottom=0pt},
 }
 
-% Figure card (bordered white card with monospace non-italic caption)
-\newcommand{\lessonfig}[2]{%
+% Figure card (optional width arg prevents upscaling small crops)
+\newcommand{\lessonfig}[3][0.88\linewidth]{%
   \begin{figure}[htbp]
     \centering
     \begin{tcolorbox}[
       colback=surface,
       colframe=border,
-      arc=4pt,
+      arc=3pt,
       boxrule=0.6pt,
       left=8pt, right=8pt, top=8pt, bottom=6pt,
       width=0.96\linewidth,
     ]
       \centering
-      \includegraphics[width=0.95\linewidth, height=0.30\textheight, keepaspectratio]{#1}\par
+      \includegraphics[width=#1, height=0.27\textheight, keepaspectratio]{#2}\par
       \vspace{5pt}
       {\color{divider}\rule{\linewidth}{0.5pt}}\par
       \vspace{4pt}
-      {\raggedright\ttfamily\scriptsize\color{fgmuted}#2\par}
+      {\raggedright\ttfamily\scriptsize\color{fgmuted}#3\par}
     \end{tcolorbox}
   \end{figure}
 }
 
-% Quiz & Checklist helpers
+% Quiz & printable hollow checkbox helpers
 \newcommand{\quizitem}[5]{%
+  \needspace{5\baselineskip}%
   \noindent\textbf{#1. #2}\par
   \vspace{2pt}
-  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
+  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt, topsep=1pt]
     \item[\texttt{A.}] #3
     \item[\texttt{B.}] #4
     \item[\texttt{C.}] #5
@@ -378,24 +399,25 @@
 }
 
 \newcommand{\checkrow}[1]{%
-  \item[\raisebox{-1pt}{\color{accent}\rule{7pt}{7pt}}\hspace{0pt}] #1
+  \item[\raisebox{-0.8pt}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.85pt}\fcolorbox{accent}{surface}{\phantom{\rule{6.5pt}{6.5pt}}}}}] #1
 }
 
 \newenvironment{labcard}[2]{%
   \begin{tcolorbox}[
     enhanced,
-    breakable,
+    unbreakable,
     colback=surface,
     colframe=border,
     colbacktitle=paper,
     coltitle=ink,
     fonttitle=\bfseries\normalsize,
     title={#1 \hfill \texttt{\footnotesize\color{accent}#2}},
-    boxrule=0.7pt,
-    arc=4pt,
-    left=11pt, right=11pt, top=8pt, bottom=8pt,
-    toptitle=6pt, bottomtitle=6pt,
-    before skip=9pt, after skip=10pt,
+    boxrule=0.65pt,
+    arc=3pt,
+    left=11pt, right=11pt, top=7pt, bottom=7pt,
+    toptitle=5.5pt, bottomtitle=5.5pt,
+    before skip=8pt, after skip=8pt,
+    before upper={\raggedright},
   ]
 }{%
   \end{tcolorbox}
