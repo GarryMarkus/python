@@ -103,22 +103,8 @@ print(alex == charles, alex is charles)  # True False`}
         </div>
 
         <ResourceRowsList
-          heading="Study Resources for Types & Casting"
+          heading="Study Reference for Types & Casting"
           items={[
-            {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "CS50P Lecture 0: int, float & Calculator",
-              meta: "Watch the int(), calculator, and float() walkthrough in Lecture 0",
-              href: "https://www.youtube.com/watch?v=nLRL_NcnK-4",
-            },
-            {
-              badgeLabel: "Notes",
-              badgeVariant: "article",
-              title: "CS50P Week 0 Official Notes",
-              meta: "Written examples for int(), float(), and casting input()",
-              href: "https://cs50.harvard.edu/python/2022/weeks/0/",
-            },
             {
               badgeLabel: "Docs",
               badgeVariant: "article",
@@ -308,6 +294,12 @@ print(alex == charles, alex is charles)  # True False`}
           so use parentheses whenever you want math order to be unmistakable.
         </div>
 
+        <SectionFigure
+          src="/images/ref-operator-special-methods.png"
+          alt="Reference table mapping Python operator categories and symbols such as +, -, *, /, //, %, **, divmod(), and round() to their special method names."
+          caption="FIG 04 // Find the Arithmetic row to see the exact dunder name behind each symbol, including __divmod__ and __round__."
+        />
+
         <ResourceRowsList
           heading="Study & Practice for Arithmetic"
           items={[
@@ -317,13 +309,6 @@ print(alex == charles, alex is charles)  # True False`}
               title: "Corey Schafer: Integers & Floats (Deep Dive)",
               meta: "Step-by-step guide to +, -, *, /, //, %, **, PEMDAS, and +=",
               href: "https://www.youtube.com/watch?v=khKv-8q7YmY",
-            },
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "Python 3 Intro: Using Python as a Calculator",
-              meta: "Official tutorial Section 3.1.1 on numeric operators",
-              href: "https://docs.python.org/3/tutorial/introduction.html",
             },
             {
               badgeLabel: "Practice",
@@ -375,7 +360,7 @@ print(alex == charles, alex is charles)  # True False`}
         <SectionFigure
           src="/images/ref-price-formatting.png"
           alt="A sample rate displays as 0.2075 or 0.21. Its reciprocal displays as 4.82."
-          caption="FIG 04 // Follow the numbered examples. ① formats four decimal places, ② displays two, and ③ formats the inverse rate. The original brl stays unchanged."
+          caption="FIG 05 // Follow the numbered examples. ① formats four decimal places, ② displays two, and ③ formats the inverse rate. The original brl stays unchanged."
         />
 
         <CodeBlock
@@ -404,7 +389,7 @@ print(round(2.5), round(3.5))  # 2 4`}
         </div>
 
         <ResourceRowsList
-          heading="Study & Practice for Rounding & Formatting"
+          heading="Study Reference for Rounding & Formatting"
           items={[
             {
               badgeLabel: "Docs",
@@ -412,20 +397,6 @@ print(round(2.5), round(3.5))  # 2 4`}
               title: "Python Built-in Docs: round(number, ndigits)",
               meta: "Official details on round-to-even ties and binary float behavior",
               href: "https://docs.python.org/3/library/functions.html#round",
-            },
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "Python Tutorial: f-string Format Specifiers",
-              meta: "How :.2f, :.3f, and column widths format numeric output",
-              href: "https://docs.python.org/3/tutorial/inputoutput.html#formatted-string-literals",
-            },
-            {
-              badgeLabel: "Practice",
-              badgeVariant: "practice",
-              title: "CS50P Problem Set 0: Tip Calculator",
-              meta: "Convert $ and % strings into floats and print a formatted tip",
-              href: "https://cs50.harvard.edu/python/2022/psets/0/",
             },
           ]}
         />

@@ -33,7 +33,7 @@ export default {
   metaChips: [
     { label: "DAY 02 // PYTHON CORE", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "4 FIGURES · 2 SCRIPTS" },
+    { label: "5 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Numbers (",
