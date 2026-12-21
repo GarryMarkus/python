@@ -1,0 +1,402 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{python_booklet}[2026/12/22 Clean study booklet style for python.garrymarkus.xyz]
+
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[a4paper, top=2.1cm, bottom=2.2cm, left=1.9cm, right=1.9cm, headheight=22pt]{geometry}
+\RequirePackage[scaled=0.95]{helvet}
+\RequirePackage[scaled=0.93]{inconsolata}
+\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage{microtype}
+\RequirePackage[parfill]{parskip}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{array}
+\RequirePackage{enumitem}
+\RequirePackage{fancyhdr}
+\RequirePackage{titlesec}
+\RequirePackage{tocloft}
+\RequirePackage[most]{tcolorbox}
+\RequirePackage{listings}
+\RequirePackage{upquote}
+\RequirePackage{hyperref}
+
+% Strictly no italics anywhere (matches site typography policy)
+\renewcommand{\emph}[1]{\textbf{#1}}
+\renewcommand{\itshape}{\upshape}
+\renewcommand{\slshape}{\upshape}
+
+% Palette matching python.garrymarkus.xyz
+\definecolor{ink}{HTML}{090A0D}
+\definecolor{fgbody}{HTML}{1F2937}
+\definecolor{fgmuted}{HTML}{525866}
+\definecolor{surface}{HTML}{FFFFFF}
+\definecolor{paper}{HTML}{FAFAF9}
+\definecolor{border}{HTML}{D4D4D0}
+\definecolor{divider}{HTML}{E7E7E4}
+\definecolor{accent}{HTML}{1D4ED8}
+\definecolor{accentsoft}{HTML}{EFF6FF}
+\definecolor{success}{HTML}{047857}
+\definecolor{successsoft}{HTML}{ECFDF5}
+\definecolor{warn}{HTML}{9A3412}
+\definecolor{warnsoft}{HTML}{FEF9EC}
+\definecolor{codebg}{HTML}{F5F6F8}
+\definecolor{codehead}{HTML}{ECEEF2}
+\definecolor{codeborder}{HTML}{D4D4D0}
+\definecolor{codestr}{HTML}{9F1239}
+\definecolor{codecmt}{HTML}{4B5563}
+\definecolor{inlinebg}{HTML}{EEF2F6}
+
+\color{fgbody}
+\raggedright
+
+% Hyperlink styling
+\hypersetup{
+  colorlinks=true,
+  linkcolor=ink,
+  urlcolor=accent,
+  citecolor=accent,
+  pdfborder={0 0 0},
+}
+
+% Header & footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{divider}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{divider}\leaders\hrule height \footrulewidth\hfill}}
+\newcommand{\bookletheaderleft}{}
+\newcommand{\bookletheaderright}{python.garrymarkus.xyz}
+\fancyhead[L]{\footnotesize\ttfamily\bfseries\color{fgmuted}\bookletheaderleft}
+\fancyhead[R]{\footnotesize\ttfamily\color{fgmuted}\bookletheaderright}
+\fancyfoot[L]{\footnotesize\ttfamily\color{fgmuted}Python \& AI/ML Study Hub}
+\fancyfoot[R]{\footnotesize\ttfamily\bfseries\color{ink}\thepage}
+
+% Section styling with numbered blue badge
+\titleformat{\section}
+  {\Large\bfseries\color{ink}}
+  {\colorbox{accentsoft}{\strut\hspace{3pt}\texttt{\textcolor{accent}{\thesection}}\hspace{3pt}}\hspace{6pt}}
+  {0pt}
+  {}
+  [\vspace{2pt}{\color{divider}\hrule height 0.6pt}]
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+
+\titleformat{\subsection}
+  {\large\bfseries\color{ink}}
+  {\texttt{\textcolor{accent}{\thesubsection}}\hspace{6pt}}
+  {0pt}
+  {}
+\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+
+% Table of contents dotted leaders
+\setcounter{tocdepth}{2}
+\renewcommand{\contentsname}{\color{ink}\bfseries Contents}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\bfseries\color{ink}}
+\renewcommand{\cftsubsecfont}{\normalfont\color{fgbody}}
+\renewcommand{\cftsecpagefont}{\ttfamily\bfseries\color{accent}}
+\renewcommand{\cftsubsecpagefont}{\ttfamily\color{fgmuted}}
+\setlength{\cftbeforesecskip}{8pt}
+\setlength{\cftbeforesubsecskip}{3pt}
+
+% Lists
+\setlist[itemize]{leftmargin=1.4em, itemsep=3pt, topsep=3pt}
+\setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=3pt}
+
+% Inline code chip
+\newcommand{\code}[1]{\colorbox{inlinebg}{\hspace{2pt}\texttt{\small\color{ink}#1}\hspace{2pt}}}
+
+% Section metadata & cover page
+\newcommand{\chaptercover}[5]{%
+  % #1 = Day code (e.g. DAY 01), #2 = Track label, #3 = Title, #4 = Lead summary, #5 = Meta line
+  \renewcommand{\bookletheaderleft}{#1 // #3}%
+  \begin{titlepage}
+    \thispagestyle{empty}
+    \vspace*{0.6cm}
+    {\color{accent}\rule{\textwidth}{3pt}}\par
+    \vspace{0.9cm}
+    \noindent
+    \colorbox{accentsoft}{\strut\hspace{5pt}\texttt{\small\bfseries\color{accent}#1}\hspace{5pt}}%
+    \hspace{8pt}%
+    {\ttfamily\small\color{fgmuted}#2}\par
+    \vspace{1.2cm}
+    {\fontsize{28}{34}\selectfont\bfseries\color{ink}#3\par}
+    \vspace{0.6cm}
+    {\large\color{fgmuted}#4\par}
+    \vspace{1.1cm}
+    {\color{divider}\rule{\textwidth}{0.8pt}}\par
+    \vspace{0.45cm}
+    {\ttfamily\small\color{fgbody}#5}\par
+    \vspace{0.45cm}
+    {\color{divider}\rule{\textwidth}{0.8pt}}\par
+    \vfill
+    \begin{tcolorbox}[
+      colback=paper,
+      colframe=border,
+      arc=4pt,
+      boxrule=0.6pt,
+      left=14pt, right=14pt, top=10pt, bottom=10pt
+    ]
+      {\ttfamily\footnotesize\bfseries\color{accent}STUDY WORKFLOW}\par
+      \vspace{3pt}
+      {\small\color{fgbody}Read each concept carefully, trace the examples by hand before running them, build both lab scripts inside your active virtual environment, and finish with the self-check quiz and checklist at the end of this chapter.}
+    \end{tcolorbox}
+    \vspace{0.5cm}
+    {\ttfamily\small\color{fgmuted}python.garrymarkus.xyz \hfill Printable Chapter Booklet\par}
+  \end{titlepage}
+}
+
+% Listings styles (zero italics!)
+\lstset{
+  literate={—}{{\textemdash}}1 {–}{{\textendash}}1 {‘}{{'}}1 {’}{{'}}1 {“}{{"}}1 {”}{{"}}1 {→}{{$\rightarrow$}}1 {×}{{$\times$}}1
+}
+
+\lstdefinestyle{pystyle}{
+  language=Python,
+  basicstyle=\ttfamily\footnotesize\upshape\color{ink},
+  keywordstyle=\bfseries\color{accent},
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecmt}\upshape,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=4,
+  frame=none,
+  aboveskip=0pt,
+  belowskip=0pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  upquote=true,
+}
+
+\lstdefinestyle{shstyle}{
+  language=bash,
+  basicstyle=\ttfamily\footnotesize\upshape\color{ink},
+  keywordstyle=\color{ink},
+  stringstyle=\color{codestr},
+  commentstyle=\color{codecmt}\upshape,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=none,
+  aboveskip=0pt,
+  belowskip=0pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  upquote=true,
+}
+
+\lstdefinestyle{txtstyle}{
+  basicstyle=\ttfamily\footnotesize\upshape\color{ink},
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=none,
+  aboveskip=0pt,
+  belowskip=0pt,
+  xleftmargin=2pt,
+  xrightmargin=2pt,
+  upquote=true,
+}
+
+% Boxed code environments (breakable across pages cleanly)
+\newtcblisting{pycode}[1][Python]{
+  enhanced,
+  breakable,
+  listing only,
+  listing options={style=pystyle},
+  colback=codebg,
+  colframe=codeborder,
+  colbacktitle=codehead,
+  coltitle=ink,
+  fonttitle=\ttfamily\scriptsize\bfseries,
+  title={#1},
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  toptitle=4pt, bottomtitle=4pt,
+  before skip=7pt, after skip=8pt,
+}
+
+\newtcblisting{shcode}[1][Terminal]{
+  enhanced,
+  breakable,
+  listing only,
+  listing options={style=shstyle},
+  colback=codebg,
+  colframe=codeborder,
+  colbacktitle=codehead,
+  coltitle=ink,
+  fonttitle=\ttfamily\scriptsize\bfseries,
+  title={#1},
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  toptitle=4pt, bottomtitle=4pt,
+  before skip=7pt, after skip=8pt,
+}
+
+\newtcblisting{outcode}[1][Example Output]{
+  enhanced,
+  breakable,
+  listing only,
+  listing options={style=txtstyle},
+  colback=surface,
+  colframe=codeborder,
+  colbacktitle=codehead,
+  coltitle=fgmuted,
+  fonttitle=\ttfamily\scriptsize\bfseries,
+  title={#1},
+  boxrule=0.6pt,
+  arc=3pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt,
+  toptitle=4pt, bottomtitle=4pt,
+  before skip=7pt, after skip=8pt,
+}
+
+% Embed an actual runnable Python file directly from projects/
+\newcommand{\pyfile}[2]{%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=codebg,
+    colframe=codeborder,
+    colbacktitle=codehead,
+    coltitle=ink,
+    fonttitle=\ttfamily\scriptsize\bfseries,
+    title={#1},
+    boxrule=0.6pt,
+    arc=3pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    toptitle=4pt, bottomtitle=4pt,
+    before skip=7pt, after skip=8pt,
+  ]
+    \lstinputlisting[style=pystyle]{#2}
+  \end{tcolorbox}
+}
+
+% Callout boxes (accent stripe on left)
+\newtcolorbox{notebox}[1][NOTE]{
+  enhanced,
+  breakable,
+  colback=accentsoft,
+  colframe=accent,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=7pt, after skip=8pt,
+  fontupper=\small\color{fgbody},
+  title={#1},
+  coltitle=accent,
+  colbacktitle=accentsoft,
+  fonttitle=\ttfamily\scriptsize\bfseries,
+  attach boxed title to top left={yshift=-2pt, xshift=0pt},
+  boxed title style={boxrule=0pt, colframe=accentsoft, left=10pt, top=5pt, bottom=0pt},
+}
+
+\newtcolorbox{tipbox}[1][TIP]{
+  enhanced,
+  breakable,
+  colback=successsoft,
+  colframe=success,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=7pt, after skip=8pt,
+  fontupper=\small\color{fgbody},
+  title={#1},
+  coltitle=success,
+  colbacktitle=successsoft,
+  fonttitle=\ttfamily\scriptsize\bfseries,
+  attach boxed title to top left={yshift=-2pt, xshift=0pt},
+  boxed title style={boxrule=0pt, colframe=successsoft, left=10pt, top=5pt, bottom=0pt},
+}
+
+\newtcolorbox{warnbox}[1][WATCH OUT]{
+  enhanced,
+  breakable,
+  colback=warnsoft,
+  colframe=warn,
+  boxrule=0pt,
+  leftrule=2.5pt,
+  arc=2pt,
+  left=10pt, right=10pt, top=7pt, bottom=7pt,
+  before skip=7pt, after skip=8pt,
+  fontupper=\small\color{fgbody},
+  title={#1},
+  coltitle=warn,
+  colbacktitle=warnsoft,
+  fonttitle=\ttfamily\scriptsize\bfseries,
+  attach boxed title to top left={yshift=-2pt, xshift=0pt},
+  boxed title style={boxrule=0pt, colframe=warnsoft, left=10pt, top=5pt, bottom=0pt},
+}
+
+% Figure card (bordered white card with monospace non-italic caption)
+\newcommand{\lessonfig}[2]{%
+  \begin{figure}[htbp]
+    \centering
+    \begin{tcolorbox}[
+      colback=surface,
+      colframe=border,
+      arc=4pt,
+      boxrule=0.6pt,
+      left=8pt, right=8pt, top=8pt, bottom=6pt,
+      width=0.96\linewidth,
+    ]
+      \centering
+      \includegraphics[width=0.95\linewidth, height=0.30\textheight, keepaspectratio]{#1}\par
+      \vspace{5pt}
+      {\color{divider}\rule{\linewidth}{0.5pt}}\par
+      \vspace{4pt}
+      {\raggedright\ttfamily\scriptsize\color{fgmuted}#2\par}
+    \end{tcolorbox}
+  \end{figure}
+}
+
+% Quiz & Checklist helpers
+\newcommand{\quizitem}[5]{%
+  \noindent\textbf{#1. #2}\par
+  \vspace{2pt}
+  \begin{itemize}[leftmargin=1.5em, itemsep=1pt, topsep=1pt]
+    \item[\texttt{A.}] #3
+    \item[\texttt{B.}] #4
+    \item[\texttt{C.}] #5
+  \end{itemize}
+  \vspace{4pt}
+}
+
+\newcommand{\checkrow}[1]{%
+  \item[\raisebox{-1pt}{\color{accent}\rule{7pt}{7pt}}\hspace{0pt}] #1
+}
+
+\newenvironment{labcard}[2]{%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=surface,
+    colframe=border,
+    colbacktitle=paper,
+    coltitle=ink,
+    fonttitle=\bfseries\normalsize,
+    title={#1 \hfill \texttt{\footnotesize\color{accent}#2}},
+    boxrule=0.7pt,
+    arc=4pt,
+    left=11pt, right=11pt, top=8pt, bottom=8pt,
+    toptitle=6pt, bottomtitle=6pt,
+    before skip=9pt, after skip=10pt,
+  ]
+}{%
+  \end{tcolorbox}
+}
