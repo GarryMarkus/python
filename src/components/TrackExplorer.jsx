@@ -38,7 +38,11 @@ export function HomeInteractiveHub() {
                   <h3 className="roadmap-title">{track.roadmapTitle}</h3>
                   <p className="roadmap-sub">{track.roadmapSub}</p>
                 </div>
-                <span className="tag">{track.roadmapTag}</span>
+                <span
+                  className={`tag${track.roadmapTag === "LIVE" ? " live" : ""}`}
+                >
+                  {track.roadmapTag}
+                </span>
               </div>
             </Link>
           );

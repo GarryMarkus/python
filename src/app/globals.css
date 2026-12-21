@@ -852,6 +852,12 @@ img {
   border: 1px solid var(--border);
 }
 
+.tag.live {
+  background: var(--green-soft);
+  color: var(--green);
+  border-color: rgba(4, 120, 87, 0.3);
+}
+
 /* --- Lesson Workspace Layout (day-01 page inspired by fanout.sh /ai/lessons) --- */
 .lesson-shell {
   max-width: 1200px;
