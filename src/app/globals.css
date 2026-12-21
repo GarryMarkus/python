@@ -267,6 +267,11 @@ main,
   color: #ffffff;
 }
 
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
 a {
   color: var(--blue);
   text-decoration: none;
