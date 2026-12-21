@@ -1,12 +1,13 @@
 /* =========================================================
    Python & AI/ML Study Hub — garrymarkus.xyz Parent UI Theme
-   Typography: Courier Prime + Consolas + JetBrains Mono · Strictly NO Italics
+   Typography: Bricolage Grotesque + Atkinson Hyperlegible + Fira Code · Strictly NO Italics
    ========================================================= */
 
 :root {
-  --font-sans: var(--font-courier-prime), "Courier Prime", "Consolas", var(--font-jetbrains-mono), "JetBrains Mono", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-mono: "Consolas", var(--font-jetbrains-mono), "JetBrains Mono", var(--font-courier-prime), "Courier Prime", "Courier New", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-code: var(--font-jetbrains-mono), "JetBrains Mono", "Consolas", var(--font-courier-prime), "Courier Prime", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-display: var(--font-bricolage-grotesque), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-atkinson-hyperlegible), "Atkinson Hyperlegible", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-code: var(--font-fira-code), "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Light Mode Tokens (Warm Study Paper + Clean White Cards) */
   --bg: #fafaf9;
@@ -517,11 +518,11 @@ img {
   flex-direction: column;
   gap: 0.15rem;
   margin: 0 0 1.05rem;
-  font-family: var(--font-mono);
-  font-size: clamp(2rem, 4.4vw, 3.35rem);
-  font-weight: 700;
-  line-height: 1.06;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 4.8vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
 }
 
 @media (min-width: 820px) {
@@ -682,8 +683,10 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  font-family: var(--font-mono);
-  font-size: 1.15rem;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   color: var(--ink-900);
   margin: 0;
 }
@@ -744,9 +747,10 @@ img {
 }
 
 .track-card h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
   margin: 0.25rem 0 0.45rem;
-  font-size: 1.16rem;
+  font-size: 1.2rem;
 }
 
 .track-card p {
@@ -1281,10 +1285,12 @@ img {
 }
 
 .lesson-header-card h1 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
   margin: 0;
-  font-size: clamp(1.32rem, 3.8vw, 1.82rem);
-  line-height: 1.22;
+  font-size: clamp(1.45rem, 4vw, 2.05rem);
+  line-height: 1.16;
   color: var(--ink-900);
 }
 
@@ -1324,9 +1330,11 @@ img {
 }
 
 .note-section h2 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin: 0 0 0.85rem;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   line-height: 1.32;
   color: var(--ink-900);
   padding-bottom: 0.65rem;
@@ -1349,9 +1357,11 @@ img {
 }
 
 .note-section h3 {
-  font-family: var(--font-mono);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 1.25rem 0 0.45rem;
-  font-size: 1rem;
+  font-size: 1.05rem;
   color: var(--fg1);
 }
 
@@ -1377,8 +1387,9 @@ img {
 /* Inline Code & Code Blocks */
 code {
   font-family: var(--font-code);
+  font-variant-ligatures: contextual;
   font-size: 0.86em;
-  font-weight: 700;
+  font-weight: 500;
   background: var(--inline-code-bg);
   color: var(--inline-code-text);
   padding: 0.1rem 0.36rem;
@@ -2076,9 +2087,10 @@ summary {
 }
 
 .roadmap-title {
-  font-family: var(--font-mono);
-  font-size: 0.94rem;
+  font-family: var(--font-display);
+  font-size: 1.04rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   margin: 0;
 }
 
@@ -2580,10 +2592,11 @@ details.sleek-drawer summary:hover {
 }
 
 .track-hero-copy h1 {
-  font-family: var(--font-mono);
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-  font-weight: 700;
-  line-height: 1.25;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.8vw, 2.05rem);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.16;
   color: var(--ink-900);
   margin: 0.6rem 0 0.55rem;
 }
@@ -2774,9 +2787,10 @@ details.sleek-drawer summary:hover {
 }
 
 .roadmap-step-title {
-  font-family: var(--font-mono);
-  font-size: 0.96rem;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--ink-900);
   margin: 0 0 0.6rem;
 }
