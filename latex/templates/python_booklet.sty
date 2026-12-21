@@ -359,53 +359,46 @@
   \begin{tcolorbox}[
     enhanced,
     unbreakable,
-    sidebyside,
-    sidebyside align=center,
-    sidebyside gap=12pt,
-    righthand width=2.45cm,
-    lower separated=false,
-    colback=surface,
+    colback=paper,
     colframe=border,
-    borderline west={2.6pt}{0pt}{accent},
-    boxrule=0.55pt,
-    arc=2.5pt,
-    left=12pt, right=10pt, top=8pt, bottom=8pt,
-    before skip=10pt, after skip=10pt,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=10pt, right=10pt, top=7pt, bottom=7pt,
+    before=\par\vspace{9pt},
+    after=\par\vspace{9pt},
     boxsep=0pt,
-    halign lower=right,
-    before upper={\raggedright},
-    before=\par\vspace{10pt},
-    after=\par\vspace{10pt},
   ]%
-    \tcbox[
-      on line,
-      enhanced,
-      colback=accentsoft,
-      colframe=border,
-      boxrule=0.35pt,
-      arc=1.5pt,
-      left=4.5pt, right=4.5pt, top=1.5pt, bottom=1.5pt,
-      boxsep=0pt,
-    ]{\fontsize{6.5}{7.5}\selectfont\bfseries\sffamily\color{accent}\MakeUppercase{#2}}%
-    \hspace{5pt}%
-    {\color{border}\textperiodcentered}%
-    \hspace{5pt}%
-    {\footnotesize\color{fgmuted}#4}\par
-    \vspace{4pt}%
-    {\fontsize{10.5}{12.5}\selectfont\bfseries\href{#5}{\color{ink}#3}}%
-    \tcblower
-    \href{#5}{%
+    \begingroup
+    \renewcommand{\tabularxcolumn}[1]{m{##1}}%
+    \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X @{\hspace{12pt}} r @{}}
       \tcbox[
         on line,
         enhanced,
-        colback=accent,
-        colframe=accent,
-        boxrule=0pt,
-        arc=2.5pt,
-        left=8pt, right=8pt, top=5pt, bottom=5pt,
+        colback=accentsoft,
+        colframe=border,
+        boxrule=0.4pt,
+        arc=1.5pt,
+        left=4pt, right=4pt, top=1.5pt, bottom=1.5pt,
         boxsep=0pt,
-      ]{\makebox[1.72cm][c]{\fontsize{8.5}{10}\selectfont\bfseries\sffamily\color{surface}#1\hspace{3pt}$\rightarrow$}}%
-    }%
+      ]{\tiny\bfseries\color{accent}\MakeUppercase{#2}}\hspace{6pt}%
+      {\small\bfseries\href{#5}{\color{ink}#3}}\par
+      \vspace{3.5pt}%
+      {\footnotesize\color{fgmuted}Source: #4}
+      &
+      \href{#5}{%
+        \tcbox[
+          on line,
+          enhanced,
+          colback=accent,
+          colframe=accent,
+          boxrule=0.4pt,
+          arc=2pt,
+          left=9pt, right=9pt, top=4pt, bottom=4pt,
+          boxsep=0pt,
+        ]{\footnotesize\bfseries\color{surface}#1\hspace{3pt}$\rightarrow$}%
+      }%
+    \end{tabularx}%
+    \endgroup
   \end{tcolorbox}%
 }
 
