@@ -223,22 +223,48 @@ export function BookletsIndex({ groups }) {
 
                     return (
                       <article key={booklet.slug} className="booklet-card">
-                        <a
-                          href={assetUrl(booklet.pdfHref)}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="booklet-card-main"
-                          title={`Open PDF: ${booklet.dayCode} — ${booklet.title}`}
-                        >
-                          <span className="booklet-num">{num}</span>
+                        <div className="booklet-card-main">
+                          <a
+                            href={assetUrl(booklet.pdfHref)}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="booklet-num"
+                            title={`Open PDF: ${booklet.dayCode} — ${booklet.title}`}
+                          >
+                            {num}
+                          </a>
                           <div className="booklet-body">
-                            <h3>{booklet.title}</h3>
+                            <h3>
+                              <a
+                                href={assetUrl(booklet.pdfHref)}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="booklet-title-link"
+                                title={`Open PDF: ${booklet.dayCode} — ${booklet.title}`}
+                              >
+                                {booklet.title}
+                              </a>
+                            </h3>
                             <p>{booklet.summary}</p>
                             <div className="booklet-size-row">
                               <span>{sizeLabel || "PDF"}</span>
+                              {booklet.pdfGrayscaleHref && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <a
+                                    href={assetUrl(booklet.pdfGrayscaleHref)}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="booklet-gs-link"
+                                    title={`Open grayscale PDF: ${booklet.dayCode}`}
+                                  >
+                                    Grayscale
+                                  </a>
+                                </>
+                              )}
                             </div>
                           </div>
-                        </a>
+                        </div>
 
                         <div className="booklet-actions">
                           <a

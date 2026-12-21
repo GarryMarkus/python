@@ -43,6 +43,7 @@ export function getBookletGroups() {
           title: day.hubTitle,
           summary: day.hubSummary,
           pdfHref: day.pdfHref,
+          pdfGrayscaleHref: day.pdfGrayscaleHref,
           sizeBytes: stat.sizeBytes,
         };
       })

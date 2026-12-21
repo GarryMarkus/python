@@ -34,6 +34,7 @@ export const DAYS = lessons.map((day) => {
     dayCode: `DAY ${num}`,
     pillCode: `${track.numLabel} · D${num}`,
     pdfHref: `/module-pdfs/${day.track}/${day.slug}.pdf`,
+    pdfGrayscaleHref: `/module-pdfs/${day.track}/${day.slug}_grayscale.pdf`,
     checklistIds: day.checklistItems.map((item) => item.id),
     pagerPrev: pager(peers[index - 1], "<- Previous"),
     pagerNext: pager(peers[index + 1], "Next ->"),

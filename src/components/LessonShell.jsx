@@ -129,6 +129,15 @@ export function LessonShell({ day, pdfSizeBytes = null, children }) {
                     <span>Open PDF{pdfLabel ? ` (${pdfLabel})` : ""}</span>
                   </a>
                   <a
+                    className="lesson-pdf-btn"
+                    href={assetUrl(day.pdfGrayscaleHref)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open printable grayscale chapter PDF"
+                  >
+                    <span>B&amp;W</span>
+                  </a>
+                  <a
                     className="lesson-pdf-btn is-icon"
                     href={assetUrl(day.pdfHref)}
                     download
