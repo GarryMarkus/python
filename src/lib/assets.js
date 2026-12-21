@@ -16,14 +16,17 @@ export const IMAGE_DIMENSIONS = {
   "/images/python-int-vs-float.svg": { width: 800, height: 235 },
   "/images/ref-aliasing-identity-labels.png": { width: 1188, height: 364 },
   "/images/ref-division-pair.png": { width: 1038, height: 534 },
+  "/images/ref-operator-special-methods.png": { width: 1161, height: 681 },
   "/images/ref-price-formatting.png": { width: 1305, height: 500 },
   "/images/ref-factorial-definition.png": { width: 1160, height: 228 },
   "/images/ref-docstring-help-terminal.png": { width: 960, height: 348 },
+  "/images/ref-function-alias-call.png": { width: 1127, height: 336 },
   "/images/python-return-vs-print.svg": { width: 800, height: 255 },
   "/images/ref-local-scope-error.png": { width: 1485, height: 660 },
   "/images/ref-enclosing-scope-closure.png": { width: 774, height: 354 },
   "/images/ref-type-check-report.png": { width: 1410, height: 255 },
   "/images/ref-typed-default.png": { width: 1505, height: 410 },
+  "/images/ref-parse-float-valueerror.png": { width: 888, height: 256 },
 };
 
 export function assetUrl(path) {
