@@ -51,13 +51,6 @@ export function BookletsIndex({ groups }) {
   return (
     <div className="booklets-shell">
       <header className="booklets-hero">
-        <Link href="/" className="booklets-crumb">
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M19 12H5m6 6-6-6 6-6" />
-          </svg>
-          <span>Home</span>
-        </Link>
-
         <div className="booklets-hero-row">
           <div>
             <h1 className="booklets-title">
@@ -178,10 +171,6 @@ export function BookletsIndex({ groups }) {
               (sum, b) => sum + (b.sizeBytes || 0),
               0
             );
-            const maxBytes = Math.max(
-              1,
-              ...group.booklets.map((b) => b.sizeBytes || 0)
-            );
 
             return (
               <section
@@ -191,13 +180,13 @@ export function BookletsIndex({ groups }) {
                 className="booklets-group"
               >
                 <div className="booklets-group-head">
-                  <div className="booklets-group-thumb">
-                    <img
-                      src={assetUrl(group.coverSrc)}
-                      alt={group.coverAlt}
-                      className="booklets-group-cover"
-                    />
-                  </div>
+                  <img
+                    src={assetUrl(group.coverSrc)}
+                    alt=""
+                    aria-hidden="true"
+                    className="booklets-group-cover"
+                  />
+                  <div className="booklets-group-scrim" aria-hidden="true" />
 
                   <div className="booklets-group-meta">
                     <div className="booklets-group-badges">
@@ -230,9 +219,6 @@ export function BookletsIndex({ groups }) {
                 <div className="booklets-grid">
                   {group.booklets.map((booklet) => {
                     const sizeLabel = formatBytes(booklet.sizeBytes);
-                    const sizePct = booklet.sizeBytes
-                      ? Math.max(10, Math.round((booklet.sizeBytes / maxBytes) * 100))
-                      : 0;
                     const num = String(booklet.dayNumber).padStart(2, "0");
 
                     return (
@@ -250,17 +236,6 @@ export function BookletsIndex({ groups }) {
                             <p>{booklet.summary}</p>
                             <div className="booklet-size-row">
                               <span>{sizeLabel || "PDF"}</span>
-                              {sizePct > 0 && (
-                                <span
-                                  className="booklet-size-bar"
-                                  aria-hidden="true"
-                                >
-                                  <span
-                                    className="booklet-size-fill"
-                                    style={{ width: `${sizePct}%` }}
-                                  />
-                                </span>
-                              )}
                             </div>
                           </div>
                         </a>
