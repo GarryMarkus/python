@@ -1,0 +1,210 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 04}{TRACK 01 // CLEAN PYTHON}%
+  {Scope (LEGB), Docstrings, Type Hints \& PEP 8}%
+  {Learn how Python resolves variable scope, document intent with PEP 257 docstrings, add basic type hints, format code to PEP 8, and refactor your Day 3 scripts cleanly.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 REFACTORED SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Local vs Global Scope \& Clean Isolation}
+
+\textbf{Scope} decides where a variable name exists and can be read. Parameters are local to each call. A nested function can keep access to names from an enclosing call even after that call returns. Variables defined at the top level of a file live in \textbf{global (module) scope}.
+
+Python searches for names using the \textbf{LEGB rule} in strict order: \textbf{L}ocal $\rightarrow$ \textbf{E}nclosing $\rightarrow$ \textbf{G}lobal $\rightarrow$ \textbf{B}uilt-in (\code{print}, \code{round}, \code{float}).
+
+\begin{pycode}[Python // Clean Scope Isolation with Constants and main()]
+DEFAULT_USD_TO_INR: float = 83.5   # Module-level constant by convention
+
+
+def usd_to_inr(amount: float, rate: float = DEFAULT_USD_TO_INR) -> float:
+    result = round(amount * rate, 2)   # 'result' is purely local here
+    return result
+
+
+def main() -> None:
+    amount = float(input("USD amount: "))   # Local to main(), not global
+    print(usd_to_inr(amount))
+
+
+if __name__ == "__main__":
+    main()
+\end{pycode}
+
+\lessonfig{../../../assets_grayscale/ref-enclosing-scope-closure.png}{FIG 01 // Follow the free variable arrow. Each call shares series with its enclosing function.}
+
+Run \code{avg = make\_averager()} once after defining the function above. \code{avg(10)} gives \code{10.0}, then \code{avg(20)} gives \code{15.0} because \code{series} holds both values. This retained access is a closure.
+
+\lessonfig{../../../assets_grayscale/ref-local-scope-error.png}{FIG 02 // The 3 above the traceback comes from print(a). Which line tried to read b?}
+
+\begin{warnbox}[WATCH OUT // READING AN UNASSIGNED LOCAL]
+Python sees \code{b = 9} in the function body and treats \code{b} as local throughout the entire function. Reading \code{print(b)} before that assignment raises \code{UnboundLocalError}---the global \code{b = 6} cannot supply the missing local value. Move the assignment above the print call to see \code{3} followed by \code{9}.
+\end{warnbox}
+
+\section{Docstrings (PEP 257) \& Basic Type Hints}
+
+\textbf{Docstrings} (PEP 257) use triple double-quotes (\code{"""..."""}) right after \code{def} or at line 1 of a file to state \textbf{what} the function does in concise, imperative English (for example, \code{"""Return the area of a circle."""}). Unlike \code{\#} comments, docstrings become live metadata accessible via \code{help(circle\_area)} and editor tooltips.
+
+\textbf{Type hints} (PEP 484) label what basic types each parameter accepts and what the function returns---starting with \code{str}, \code{int}, \code{float}, \code{bool}, and \code{-> None}.
+
+\begin{pycode}[Python // Pairing Type Hints with PEP 257 Docstrings]
+def rectangle_area(width: float, height: float) -> float:
+    """Return the area of a rectangle rounded to 2 decimal places."""
+    return round(width * height, 2)
+
+
+def show_banner(title: str, repeat: int = 1) -> None:
+    """Print the banner title the requested number of times."""
+    print(f"=== {title} ===\n" * repeat)
+\end{pycode}
+
+By default, \code{mypy} ignores completely unannotated functions---that is what makes typing \textbf{gradual}. Passing \code{--disallow-incomplete-defs} flags partially typed signatures like \code{def show\_count(count, singular) -> str:}, and \code{--disallow-untyped-defs} flags untyped ones too.
+
+\lessonfig{../../../assets_grayscale/ref-type-check-report.png}{FIG 03 // Read the filename and line number in the mypy diagnostic to locate the missing hints.}
+
+\begin{notebox}[HOW GRADUAL TYPING WORKS IN PYTHON]
+Type hints are \textbf{optional} and exist for humans, IDEs, and static analyzers (like \code{mypy} or Pylance). Python remains dynamically typed: annotations do \textbf{not} block mismatched calls at runtime and do \textbf{not} speed up standard CPython bytecode.
+\end{notebox}
+
+\section{PEP 8 Formatting \& Spacing Rules}
+
+\textbf{PEP 8} is Python's official style guide, built around the idea that code is read far more often than it is written.
+
+\lessonfig{../../../assets_grayscale/ref-typed-default.png}{FIG 04 // Notice the space after each colon and the spaces around = in the annotated plural default.}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.3}
+  \begin{tabularx}{\linewidth}{@{} l X @{}}
+    \toprule
+    \textbf{Rule} & \textbf{PEP 8 Standard} \\
+    \midrule
+    Indentation & Always 4 spaces per level (never tabs). \\
+    Line length & Max \code{79} chars for code; \code{72} chars for docstrings and comments. \\
+    Blank lines & Leave \code{2} blank lines before and after top-level \code{def} functions. \\
+    Naming & Functions/variables use \code{snake\_case}; constants use \code{UPPER\_CASE}. \\
+    Colon in params & No space before \code{:}, one space after (\code{amount: float}). \\
+    Return arrow & Spaces around \code{->} (\code{) -> float:}). \\
+    Untyped default & NO spaces around \code{=} (\code{def f(rate=83.5):}). \\
+    Typed default & USE spaces around \code{=} (\code{def f(rate: float = 83.5):}). \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\clearpage
+\section{Refactor Labs (\texttt{projects/day-04/})}
+
+Upgrade both Day 3 scripts with \code{UPPER\_CASE} constants, PEP 257 docstrings, basic type hints, clean local scope, and exact PEP 8 formatting.
+
+\begin{labcard}{Lab 01: Refactor Converter}{unit\_currency\_converter.py}
+  \begin{itemize}
+    \item Add a module docstring and constants \code{KM\_TO\_MILES\_FACTOR: float = 0.621371} and \code{DEFAULT\_USD\_TO\_INR: float = 83.5}.
+    \item Annotate all helper signatures with parameter and return types.
+    \item Isolate input parsing in \code{read\_float(prompt: str) -> float} and routing in \code{run\_converter(choice: str) -> str}.
+    \item Keep every line at most 79 characters with 2 blank lines between top-level functions.
+  \end{itemize}
+\end{labcard}
+
+\begin{outcode}[Example Run // projects/day-04/unit\_currency\_converter.py]
+=== Unit & Currency Converter (Day 4 Refactored) ===
+Choose (1) km->mi, (2) C->F, (3) USD->INR: 3
+Enter USD amount: 25
+Exchange rate (press Enter for default 83.5):
+$25.00 USD = INR 2087.50
+\end{outcode}
+
+\pyfile{Reference Solution // projects/day-04/unit\_currency\_converter.py}{../../../../projects/day-04/unit_currency_converter.py}
+
+\begin{labcard}{Lab 02: Refactor Geometry Helper}{geometry\_helper.py}
+  \begin{itemize}
+    \item Define module constants \code{PI: float = 3.14159} and \code{DEFAULT\_HEIGHT: float = 1.0}.
+    \item Add type hints and imperative PEP 257 docstrings to all four shape helpers.
+    \item Keep all user input local inside \code{read\_float}, \code{calculate\_shape}, and \code{main()}---no \code{global} keyword.
+  \end{itemize}
+\end{labcard}
+
+\begin{outcode}[Example Run // projects/day-04/geometry\_helper.py]
+=== Geometry Helper (Day 4 Refactored) ===
+Shape (rectangle / circle / triangle / box): box
+Length: 4
+Width: 3
+Height (press Enter for default 1.0):
+Box volume = 12.0
+\end{outcode}
+
+\pyfile{Reference Solution // projects/day-04/geometry\_helper.py}{../../../../projects/day-04/geometry_helper.py}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{In what order does Python search for a variable name inside a function?}%
+  {Global $\rightarrow$ Built-in $\rightarrow$ Local $\rightarrow$ Enclosing}%
+  {Local $\rightarrow$ Enclosing $\rightarrow$ Global $\rightarrow$ Built-in (LEGB)}%
+  {Built-in $\rightarrow$ Local $\rightarrow$ Global $\rightarrow$ Enclosing}
+
+\quizitem{2}{If \code{count = 0} is global and a function runs \code{print(count)} followed by \code{count = 1}, what happens?}%
+  {Prints \code{0} cleanly, then updates local \code{count}}%
+  {Raises \code{UnboundLocalError}}%
+  {Mutates global \code{count} to \code{1}}
+
+\quizitem{3}{With \code{def f(n: int) -> int: return n}, what happens at runtime if you call \code{f("hi")}?}%
+  {Python raises \code{TypeError} immediately}%
+  {Python returns \code{"hi"}; only a static checker or IDE warns you}%
+  {Python converts \code{"hi"} to an integer}
+
+\quizitem{4}{Which typed default parameter follows exact PEP 8 spacing?}%
+  {\code{def tax(rate : float=0.18) -> float:}}%
+  {\code{def tax(rate: float = 0.18) -> float:}}%
+  {\code{def tax(rate:float=0.18)->float:}}
+
+\quizitem{5}{Which docstring follows PEP 257 best practices?}%
+  {\code{"""Return the circle area rounded to 2 decimals."""}}%
+  {\code{'''This function is used for calculating circle area'''}}%
+  {\code{\# Return circle area}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} Python checks Local, Enclosing, Global, then Built-in (LEGB).\par
+\textbf{2: B.} Assigning \code{count = 1} makes \code{count} local across the whole function, so reading it first raises \code{UnboundLocalError}.\par
+\textbf{3: B.} Type hints are optional annotations for IDEs and tools like \code{mypy}; Python does not enforce them at runtime.\par
+\textbf{4: B.} No space before \code{:}, one space after \code{:}, and spaces around \code{=} when a type hint is present.\par
+\textbf{5: A.} PEP 257 recommends triple double quotes and an imperative sentence.
+\end{notebox}
+
+\subsection{Day 4 Checklist}
+\begin{itemize}
+  \checkrow{Practice local vs global scope (LEGB) and remove unnecessary globals.}
+  \checkrow{Write PEP 257 triple-double-quoted docstrings on every function and module.}
+  \checkrow{Annotate signatures with basic type hints (\code{str}, \code{int}, \code{float}, \code{-> None}).}
+  \checkrow{Check PEP 8 spacing, 4-space indent, 2 blank lines, and max 79-char lines.}
+  \checkrow{Refactor Converter and Geometry scripts with \code{main()} isolation.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Scope (LEGB):} Keep state local and put read-only defaults in \code{UPPER\_CASE} globals.
+  \item \textbf{Docstrings (PEP 257):} Use \code{"""Imperative one-line summary."""} on every public module and function.
+  \item \textbf{Type Hints:} Write \code{def fn(x: float = 1.0) -> float:} for static safety; remember Python does not enforce hints at runtime.
+  \item \textbf{PEP 8:} 4 spaces, max 79 chars (72 for docstrings), 2 blank lines between top-level functions, spaces around \code{=} with type hints.
+\end{itemize}
+
+\subsection{References \& Further Practice}
+\begin{itemize}
+  \reflink{Video}{Corey Schafer: Variable Scope \& LEGB Rule}{https://www.youtube.com/watch?v=QVdf0LgmICw}
+  \reflink{Video}{Corey Schafer: Python Type Hints}{https://www.youtube.com/watch?v=fM4O9bModsE}
+  \reflink{PEP}{PEP 257 --- Docstring Conventions}{https://peps.python.org/pep-0257/}
+  \reflink{PEP}{PEP 8 --- Style Guide for Python Code}{https://peps.python.org/pep-0008/}
+\end{itemize}
+
+\modulefooterlink{End of Day 04 --- Scope (LEGB), Docstrings, Type Hints \& PEP 8}{https://python.garrymarkus.xyz/days/day-04-scope-docstrings-typing-pep8/}
+
+\end{document}
