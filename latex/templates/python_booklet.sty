@@ -138,24 +138,16 @@
   {\setlength{\fboxsep}{1.2pt}\colorbox{inlinebg}{\vphantom{Ag}\texttt{\small\color{ink}#1}}}%
 }
 
-% Minimalist centered cover page matching chess booklet.tex / game_booklet.tex
+% Minimalist centered cover page matching chess booklet.tex (heading + Garry Markus only)
 \newcommand{\chaptercover}[5]{%
   % #1 = Day code, #2 = Track label, #3 = Title, #4 = Lead summary, #5 = Meta line
   \begin{titlepage}
     \hypersetup{pageanchor=false}
     \thispagestyle{empty}
     \centering
-    \vspace*{6.8cm}
-    {\Large\textbf{#1}\quad\textbullet\quad #2\par}
-    \vspace{0.75cm}
+    \vspace*{7.5cm}
     {\Huge\textbf{\color{ink}#3}\par}
-    \vspace{0.65cm}
-    \begin{minipage}{0.82\textwidth}
-      \centering\normalsize\color{fgmuted}#4\par
-    \end{minipage}\par
-    \vspace{0.65cm}
-    {\small\color{fgmuted}#5\par}
-    \vspace{1.4cm}
+    \vspace{1.5cm}
     {\Large Garry Markus\par}
     \vfill
   \end{titlepage}
