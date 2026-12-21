@@ -57,12 +57,15 @@ test("search covers suggested terms, punctuation and section links", () => {
   }
 });
 
-test("every published day has a latex chapter source and compiled pdf", () => {
+test("every published day has color and grayscale latex sources and compiled pdfs", () => {
   for (const day of DAYS) {
     const base = `latex/chapters/${day.track}/${day.slug}/${day.slug}`;
     assert.ok(existsSync(`${base}.tex`), `missing ${base}.tex`);
     assert.ok(existsSync(`${base}.pdf`), `missing ${base}.pdf`);
+    assert.ok(existsSync(`${base}_grayscale.tex`), `missing ${base}_grayscale.tex`);
+    assert.ok(existsSync(`${base}_grayscale.pdf`), `missing ${base}_grayscale.pdf`);
     assert.equal(day.pdfHref, `/module-pdfs/${day.track}/${day.slug}.pdf`);
+    assert.equal(day.pdfGrayscaleHref, `/module-pdfs/${day.track}/${day.slug}_grayscale.pdf`);
   }
 });
 

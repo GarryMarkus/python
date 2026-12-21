@@ -18,7 +18,7 @@ Whenever the user asks to create study notes, add a new Day page, explain a conc
    - Keep `resources/`, `node_modules/`, `.next/`, `out/`, and `*.tsbuildinfo` in `.gitignore` so local PDFs and build artifacts are never committed or pushed to GitHub.
    - Use `output: "export"` in `next.config.mjs` so `npm run build` outputs a clean static bundle to `out/` (deployed by `.github/workflows/deploy.yml`).
    - Run `npm run build` before finishing content changes.
-   - Keep a matching LaTeX chapter booklet in `latex/chapters/<track>/<slug>/<slug>.tex` compiled to `.pdf` via `python latex/tools/compile_chapters.py <slug>` for every new day/module so both the Day page (`Open PDF`) and the `/booklets/` Chapter Index stay synced (`scripts/prepare-pdfs.mjs` runs automatically on `predev`/`prebuild`).
+   - Keep a matching LaTeX chapter booklet in `latex/chapters/<track>/<slug>/<slug>.tex` compiled to both color (`.pdf`) and grayscale (`_grayscale.pdf`) via `python latex/tools/compile_chapters.py <slug>` (including figures, reference links, and the last-page online module link) so both the Day page and `/booklets/` Chapter Index stay synced (`scripts/prepare-pdfs.mjs` runs automatically on `predev`/`prebuild`).
    - Commit after every major or minor change (do not batch multiple unrelated changes into one commit).
    - Every commit message must be a single line in strictly lowercase English, preserving uppercase letters only for exact file names or folder names (e.g. `update README.md`, `refactor src/Components/Navbar.tsx`).
    - Do not add multi-line descriptions, footers, or conventional commit prefixes unless explicitly instructed.
