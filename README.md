@@ -74,7 +74,7 @@ Structured, visual study notes, reference diagrams, and runnable Python coding l
 | **02** | [Numbers (`int` vs `float`), Arithmetic, Casting & `round()`](https://python.garrymarkus.xyz/days/day-02-numbers-arithmetic-rounding/) | `calculator.py`, `split_tip_calculator.py` | Type casting, aliasing/identity, `divmod`, operator dunder table, price formatting |
 | **03** | [Custom Functions (`def`), `return` vs `print()` & Defaults](https://python.garrymarkus.xyz/days/day-03-functions-return-defaults/) | `unit_currency_converter.py`, `geometry_helper.py` | Factorial + `help()` screen, first-class aliases, `return` vs `print()` |
 | **04** | [Scope (LEGB), Docstrings, Type Hints & PEP 8](https://python.garrymarkus.xyz/days/day-04-scope-docstrings-typing-pep8/) | Refactored `unit_currency_converter.py`, `geometry_helper.py` | Closure scope, `UnboundLocalError`, mypy report, typed default spacing |
-| **05** | [Smart Greeter, Exact-Cent Split & Testing](https://python.garrymarkus.xyz/days/day-05-smart-greeter-tip-splitter/) | `smart_greeter.py`, `split_tip_calculator.py`, `check_day05.py` | Exact cent split, `try/except ValueError`, plural edge cases, zero-case test |
+| **05** | [Smart Greeter, Exact-Cent Split & Testing](https://python.garrymarkus.xyz/days/day-05-smart-greeter-split-tip-calculator/) | `smart_greeter.py`, `split_tip_calculator.py`, `check_day05.py` | Exact cent split, `try/except ValueError`, plural edge cases, zero-case test |
 
 <table>
   <tr>
