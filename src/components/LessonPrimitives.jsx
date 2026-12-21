@@ -1,19 +1,18 @@
 import { assetUrl, getImageDimensions } from "@/lib/assets";
+import { FigureLightbox } from "@/components/FigureLightbox";
 
 export function SectionFigure({ src, alt, caption }) {
   const dims = getImageDimensions(src);
   const url = assetUrl(src);
   return (
     <figure className="figure-card">
-      <a href={url} target="_blank" rel="noopener noreferrer" title="Open full-size figure in a new tab">
-        <img
-          src={url}
-          alt={alt}
-          width={dims?.width}
-          height={dims?.height}
-          loading="lazy"
-        />
-      </a>
+      <FigureLightbox
+        src={url}
+        alt={alt}
+        width={dims?.width}
+        height={dims?.height}
+        caption={caption}
+      />
       <figcaption>{caption}</figcaption>
     </figure>
   );
