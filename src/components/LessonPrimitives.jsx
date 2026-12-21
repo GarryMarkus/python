@@ -2,14 +2,18 @@ import { assetUrl, getImageDimensions } from "@/lib/assets";
 
 export function SectionFigure({ src, alt, caption }) {
   const dims = getImageDimensions(src);
+  const url = assetUrl(src);
   return (
     <figure className="figure-card">
-      <img
-        src={assetUrl(src)}
-        alt={alt}
-        width={dims?.width}
-        height={dims?.height}
-      />
+      <a href={url} target="_blank" rel="noopener noreferrer" title="Open full-size figure in a new tab">
+        <img
+          src={url}
+          alt={alt}
+          width={dims?.width}
+          height={dims?.height}
+          loading="lazy"
+        />
+      </a>
       <figcaption>{caption}</figcaption>
     </figure>
   );

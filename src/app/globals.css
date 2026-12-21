@@ -1534,9 +1534,14 @@ code {
   padding: 0;
 }
 
+.figure-card a {
+  display: block;
+  cursor: zoom-in;
+}
+
 .figure-card img {
   border-radius: var(--r-md);
-  width: 100%;
+  margin-inline: auto;
   background: var(--surface);
   border: 1px solid var(--divider);
 }
