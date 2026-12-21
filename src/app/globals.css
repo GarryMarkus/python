@@ -634,67 +634,6 @@ img {
   text-decoration: none;
 }
 
-.checkpoint-widget {
-  background: transparent;
-  color: var(--cp-text);
-  border: none;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 0.42rem;
-}
-
-.cp-head-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.cp-latest-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.38rem;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--fg2);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.cp-latest-title {
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--fg1);
-  line-height: 1.32;
-  text-decoration: none;
-}
-
-.cp-latest-title:hover {
-  color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.cp-actions-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-.cp-link.secondary {
-  color: var(--fg2);
-}
-
-.cp-link.secondary:hover {
-  color: var(--fg1);
-}
-
 .cp-count-text {
   font-family: var(--font-mono);
   font-size: 0.8rem;
