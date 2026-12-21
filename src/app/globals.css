@@ -352,19 +352,10 @@ img {
 }
 
 .brand-logo {
-  width: 22px;
-  height: 22px;
+  width: 24px;
+  height: 24px;
   flex-shrink: 0;
   display: block;
-}
-
-.brand-logo-bar {
-  stroke: var(--ink-900);
-  transition: stroke 0.16s ease, transform 0.16s ease;
-}
-
-.brand:hover .brand-logo-bar {
-  stroke: var(--blue);
 }
 
 .beta-pill {
