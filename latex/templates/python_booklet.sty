@@ -353,10 +353,52 @@
   \end{figure}
 }
 
-% Reference link entry for References section (use \# for anchors inside URLs)
-\newcommand{\reflink}[3]{%
-  % #1 = Category (Video / Docs / Practice / PEP), #2 = Title, #3 = URL
-  \item \textbf{[#1]} \href{#3}{#2}\\{\footnotesize\color{fgmuted}\url{#3}}
+% Inline reference link card with clickable button and visible source text
+% Usage: \refbtn[Action]{Category}{Title}{Source text}{URL} (use \# for anchors inside URLs)
+\newcommand{\refbtn}[5][Open]{%
+  \begin{tcolorbox}[
+    enhanced,
+    unbreakable,
+    colback=paper,
+    colframe=border,
+    boxrule=0.5pt,
+    arc=2pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=5pt, after skip=5pt,
+    boxsep=0pt,
+  ]%
+    \begingroup
+    \renewcommand{\tabularxcolumn}[1]{m{##1}}%
+    \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X @{\hspace{10pt}} r @{}}
+      \tcbox[
+        on line,
+        enhanced,
+        colback=accentsoft,
+        colframe=border,
+        boxrule=0.4pt,
+        arc=1.5pt,
+        left=4pt, right=4pt, top=1.5pt, bottom=1.5pt,
+        boxsep=0pt,
+      ]{\tiny\bfseries\color{accent}\MakeUppercase{#2}}\hspace{5pt}%
+      {\small\bfseries\href{#5}{\color{ink}#3}}\par
+      \vspace{2pt}%
+      {\footnotesize\color{fgmuted}Source: #4}
+      &
+      \href{#5}{%
+        \tcbox[
+          on line,
+          enhanced,
+          colback=accent,
+          colframe=accent,
+          boxrule=0.4pt,
+          arc=2pt,
+          left=8pt, right=8pt, top=3.5pt, bottom=3.5pt,
+          boxsep=0pt,
+        ]{\footnotesize\bfseries\color{surface}#1\hspace{3pt}$\rightarrow$}%
+      }%
+    \end{tabularx}%
+    \endgroup
+  \end{tcolorbox}%
 }
 
 % Quiz & printable hollow checkbox helpers
