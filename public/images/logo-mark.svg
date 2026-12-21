@@ -1,10 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="python study hub logo">
   <style>
-    .mark { stroke: #090a0d; }
+    .mark { fill: #090a0d; }
     @media (prefers-color-scheme: dark) {
-      .mark { stroke: #f3f4f6; }
+      .mark { fill: #f3f4f6; }
     }
   </style>
-  <polyline class="mark" points="6.5 9.5 14.5 16 6.5 22.5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <line class="mark" x1="16.5" y1="22.5" x2="25.5" y2="22.5" stroke-width="3" stroke-linecap="round"/>
+  <rect class="mark" x="6" y="6.5" width="16" height="3.2" rx="1"/>
+  <rect class="mark" x="11.5" y="14.4" width="14.5" height="3.2" rx="1"/>
+  <rect class="mark" x="11.5" y="22.3" width="9.5" height="3.2" rx="1"/>
+  <rect class="mark" x="6" y="14.4" width="2" height="11.1" rx="1" opacity="0.3"/>
 </svg>
