@@ -84,10 +84,12 @@ print(lewis is charles)                  # True
 print(alex == charles, alex is charles)  # True False`}
         />
         <p>
-          Use <code>==</code> for numeric values. <code>is</code> checks
-          identity. Try <code>x = 3</code>, <code>y = x</code>, then{" "}
-          <code>x = x + 1</code>. Numbers are immutable, so only the label
-          <code> x</code> moves to 4. What does <code>y</code> still point to?
+          Use <code>==</code> to compare values and reserve <code>is</code> for
+          identity checks (most commonly singletons such as <code>None</code>).
+          An object&apos;s identity never changes once created. Try{" "}
+          <code>x = 3</code>, <code>y = x</code>, then <code>x = x + 1</code>.
+          Numbers are immutable, so only the label <code>x</code> moves to{" "}
+          <code>4</code>. What does <code>y</code> still point to?
         </p>
 
         <div className="callout warn">
