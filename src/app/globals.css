@@ -2944,6 +2944,7 @@ details.sleek-drawer summary:hover {
   min-height: 51px;
   padding-bottom: 0.85rem;
   margin-bottom: 1.05rem;
+  border-bottom: 1px solid transparent;
 }
 
 .booklets-shell {
