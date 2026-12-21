@@ -310,9 +310,11 @@ deactivate`}
             and hands back what they typed <strong>as text (<code>str</code>)</strong>.
           </li>
           <li>
-            <strong>Variables</strong> — Names you attach to values so you can
-            reuse them later (use lowercase words separated by underscores, like{" "}
-            <code>first_name</code>).
+            <strong>Variables</strong> — Names bound to objects so you can reuse
+            them later (use lowercase words separated by underscores, like{" "}
+            <code>first_name</code>). Read an assignment from right to left:
+            Python creates or retrieves the object on the right first, then
+            attaches the name on the left as a label.
           </li>
           <li>
             <strong>
