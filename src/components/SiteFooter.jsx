@@ -20,6 +20,8 @@ export function SiteFooter() {
           </>
         )}
         <span className="site-footer-dot" aria-hidden="true">·</span>
+        <Link href="/booklets/">Chapter Index</Link>
+        <span className="site-footer-dot" aria-hidden="true">·</span>
         <a
           href={`${GITHUB_REPO_URL}/tree/main/projects`}
           target="_blank"
