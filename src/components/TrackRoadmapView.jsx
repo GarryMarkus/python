@@ -6,30 +6,29 @@ import { assetUrl, getImageDimensions } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 export function TrackRoadmapView({ track, days, tracks }) {
-  const checked = useChecklist(days.flatMap((day) => day.checklistIds));
+  const allIds = days.flatMap((day) => day.checklistIds);
+  const checked = useChecklist(allIds);
   const coverDims = getImageDimensions(track.coverSrc);
   const firstDay = days[0];
   const nextDay = resumeDay(days, checked);
   const isLive = days.length > 0;
+  const doneTotal = checked.size;
+  const pct = allIds.length ? Math.round((doneTotal / allIds.length) * 100) : 0;
 
   return (
     <>
-      <div className="track-subnav">
-        <span className="track-subnav-label">SWITCH TRACK</span>
-
-        <nav className="track-switcher" aria-label="Switch learning track">
-          {tracks.map((item) => (
-            <Link
-              key={item.id}
-              href={`/tracks/${item.id}/`}
-              className={`filter-tab${item.id === track.id ? " active" : ""}`}
-              aria-current={item.id === track.id ? "page" : undefined}
-            >
-              {item.filterTabLabel}
-            </Link>
-          ))}
-        </nav>
-      </div>
+      <nav className="track-switcher" aria-label="Switch learning track">
+        {tracks.map((item) => (
+          <Link
+            key={item.id}
+            href={`/tracks/${item.id}/`}
+            className={`filter-tab${item.id === track.id ? " active" : ""}`}
+            aria-current={item.id === track.id ? "page" : undefined}
+          >
+            {item.filterTabLabel}
+          </Link>
+        ))}
+      </nav>
 
       <section className="track-hero-card">
         <div className="track-hero-copy">
@@ -37,12 +36,24 @@ export function TrackRoadmapView({ track, days, tracks }) {
             <span className={`meta-chip${isLive ? " blue" : ""}`}>
               {track.numLabel}
             </span>
-            <span className="meta-chip">{track.roadmapTag}</span>
-            <span className="meta-chip">{track.moduleMeta}</span>
+            <span className={`tag${isLive ? " live" : ""}`}>
+              {isLive ? <span className="status-dot" aria-hidden="true" /> : null}
+              {track.roadmapTag}
+            </span>
           </div>
 
           <h1>{track.moduleTitle}</h1>
-          <p className="track-hero-tagline">{track.tagline}</p>
+
+          {isLive && (
+            <div className="track-overall-progress" aria-label={`Overall progress: ${doneTotal} of ${allIds.length} tasks`}>
+              <div className="track-overall-bar">
+                <span style={{ width: `${pct}%` }} />
+              </div>
+              <span className="track-overall-count">
+                {doneTotal}/{allIds.length}
+              </span>
+            </div>
+          )}
 
           <div className="track-hero-actions">
             {nextDay ? (
@@ -52,7 +63,7 @@ export function TrackRoadmapView({ track, days, tracks }) {
                   href={`/days/${nextDay.slug}/`}
                 >
                   <span>
-                    Continue {nextDay.dayCode.replace("DAY ", "Day ")}
+                    Continue {nextDay.dayCode.replace("DAY ", "D")}
                   </span>
                   <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -63,13 +74,13 @@ export function TrackRoadmapView({ track, days, tracks }) {
                     className="btn-secondary"
                     href={`/days/${firstDay.slug}/`}
                   >
-                    <span>Start from {firstDay.dayCode.replace("DAY ", "Day ")}</span>
+                    <span>D01</span>
                   </Link>
                 )}
               </>
             ) : (
               <Link className="btn-primary-dark" href="/tracks/python/">
-                <span>Explore Live Track 01</span>
+                <span>Track 01</span>
                 <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M5 12h14m-6-6 6 6-6 6" />
                 </svg>
@@ -90,17 +101,15 @@ export function TrackRoadmapView({ track, days, tracks }) {
         </div>
       </section>
 
-      <div id="roadmap" className="section-head" style={{ marginTop: "2rem" }}>
+      <div id="roadmap" className="section-head" style={{ marginTop: "1.75rem" }}>
         <h2>
           <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
             <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
           </svg>
-          <span>Step-by-step roadmap</span>
+          <span>Roadmap</span>
         </h2>
-        <span>
-          {isLive
-            ? `${days.length} LESSONS LIVE · PICK ANY STEP`
-            : `${track.milestones.length} PHASES PLANNED`}
+        <span className="section-count-pill">
+          {isLive ? `${days.length} LIVE` : `${track.milestones.length} PLANNED`}
         </span>
       </div>
 
@@ -109,7 +118,6 @@ export function TrackRoadmapView({ track, days, tracks }) {
           const total = day.checklistIds.length;
           const done = day.checklistIds.filter((id) => checked.has(id)).length;
           const isCompleted = total > 0 && done >= total;
-          const topicLabels = day.topics;
 
           return (
             <li key={day.slug} className="roadmap-step">
@@ -120,26 +128,37 @@ export function TrackRoadmapView({ track, days, tracks }) {
                 {String(day.dayNumber).padStart(2, "0")}
               </div>
 
-              <Link className="roadmap-step-card" href={`/days/${day.slug}/`}>
+              <Link
+                className="roadmap-step-card"
+                href={`/days/${day.slug}/`}
+                title={day.hubSummary}
+              >
                 <div className="roadmap-step-top">
                   <div className="roadmap-step-badges">
                     <span className="lesson-day-code">{day.dayCode}</span>
-                    <span
-                      className={`roadmap-progress-pill${
-                        isCompleted ? " complete" : ""
-                      }`}
-                    >
-                      {done} / {total} tasks
+                    <span className="roadmap-mini-progress" aria-label={`${done} of ${total} tasks done`}>
+                      <span className="side-progress-bars">
+                        {day.checklistIds.map((id, idx) => (
+                          <span
+                            key={id}
+                            className={`cp-seg${idx < done ? " done" : ""}`}
+                          />
+                        ))}
+                      </span>
+                      <span className="side-progress-count">
+                        {done}/{total}
+                      </span>
                     </span>
                   </div>
-                  <span className="lesson-row-action">Open Lesson -&gt;</span>
+                  <svg className="ico roadmap-step-chevron" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m9 6 6 6-6 6" />
+                  </svg>
                 </div>
 
                 <h3 className="roadmap-step-title">{day.hubTitle}</h3>
-                <p className="roadmap-step-summary">{day.hubSummary}</p>
 
                 <div className="roadmap-topic-list">
-                  {topicLabels.map((topic) => (
+                  {day.topics.map((topic) => (
                     <span key={topic} className="roadmap-topic-chip">
                       {topic}
                     </span>
@@ -161,18 +180,13 @@ export function TrackRoadmapView({ track, days, tracks }) {
                 {stepLabel}
               </div>
 
-              <div className="roadmap-step-card upcoming">
+              <div className="roadmap-step-card upcoming" title={milestone.summary}>
                 <div className="roadmap-step-top">
-                  <div className="roadmap-step-badges">
-                    <span className="lesson-day-code">
-                      {milestone.stepCode}
-                    </span>
-                  </div>
-                  <span className="roadmap-upcoming-label">Upcoming</span>
+                  <span className="lesson-day-code">{milestone.stepCode}</span>
+                  <span className="roadmap-upcoming-label">Soon</span>
                 </div>
 
                 <h3 className="roadmap-step-title">{milestone.title}</h3>
-                <p className="roadmap-step-summary">{milestone.summary}</p>
 
                 <div className="roadmap-topic-list">
                   {milestone.topics.map((topic) => (

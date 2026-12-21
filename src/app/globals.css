@@ -2481,27 +2481,11 @@ details.sleek-drawer summary:hover {
   padding-top: 1.35rem;
 }
 
-.track-subnav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  margin-bottom: 1.1rem;
-}
-
-.track-subnav-label {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--fg3);
-}
-
 .track-switcher {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-bottom: 1rem;
 }
 
 .track-hero-card {
@@ -2532,11 +2516,35 @@ details.sleek-drawer summary:hover {
   margin: 0.6rem 0 0.55rem;
 }
 
-.track-hero-tagline {
+.track-overall-progress {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0 0 1rem;
+  max-width: 280px;
+}
+
+.track-overall-bar {
+  flex: 1;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--cp-bar-track);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.track-overall-bar span {
+  display: block;
+  height: 100%;
+  background: var(--green-dot);
+  transition: width 0.2s ease;
+}
+
+.track-overall-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
   color: var(--fg2);
-  font-size: 0.92rem;
-  line-height: 1.6;
-  margin: 0 0 1.05rem;
 }
 
 .track-hero-actions {
@@ -2624,8 +2632,20 @@ details.sleek-drawer summary:hover {
   text-decoration: none;
 }
 
-.roadmap-step-card:hover .lesson-row-action {
+.roadmap-step-card:hover .roadmap-step-chevron {
   color: var(--blue);
+  transform: translateX(2px);
+}
+
+.roadmap-step-chevron {
+  color: var(--fg3);
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.roadmap-mini-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
 .roadmap-step-card.upcoming {
@@ -2683,17 +2703,10 @@ details.sleek-drawer summary:hover {
 
 .roadmap-step-title {
   font-family: var(--font-mono);
-  font-size: 1rem;
+  font-size: 0.96rem;
   font-weight: 700;
   color: var(--ink-900);
-  margin: 0 0 0.3rem;
-}
-
-.roadmap-step-summary {
-  font-size: 0.86rem;
-  color: var(--fg2);
-  line-height: 1.55;
-  margin: 0 0 0.72rem;
+  margin: 0 0 0.6rem;
 }
 
 .roadmap-topic-list {
