@@ -489,6 +489,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  min-height: 36px;
   margin-bottom: 1.35rem;
 }
 
@@ -496,6 +497,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
+  min-height: 36px;
   font-family: var(--font-mono);
   font-size: 0.8rem;
   font-weight: 700;
@@ -503,7 +505,7 @@ img {
   background: transparent;
   border: 1px solid transparent;
   border-radius: var(--r-pill);
-  padding: 0.3rem 0.45rem;
+  padding: 0 0.45rem;
   cursor: pointer;
 }
 
@@ -531,6 +533,7 @@ img {
     align-items: baseline;
     justify-content: space-between;
     gap: 1.5rem;
+    min-height: 60px;
   }
 }
 
@@ -565,6 +568,7 @@ img {
     align-items: center;
     justify-content: space-between;
     gap: 2rem;
+    min-height: 82px;
   }
 }
 
