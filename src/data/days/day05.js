@@ -16,7 +16,7 @@ export default {
   metaChips: [
     { label: "DAY 05 // WEEK 1", tone: "blue" },
     { label: "PRACTICE DAY" },
-    { label: "3 FIGURES · 2 PROJECTS" },
+    { label: "4 FIGURES · 2 PROJECTS" },
   ],
   heroHeading: ["Smart Greeter CLI and Interactive Split & Tip Calculator"],
   heroLead: [

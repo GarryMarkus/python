@@ -73,18 +73,6 @@ if __name__ == "__main__":
               meta: "Full lecture on input, string methods, scope and return values",
               href: "https://www.youtube.com/watch?v=JP7ITIXGpHk",
             },
-            {
-              badgeLabel: "Notes", badgeVariant: "article",
-              title: "CS50P Week 0 · Lecture notes",
-              meta: "Follow the progression from a greeting to a reusable function",
-              href: "https://cs50.harvard.edu/python/2022/notes/0/",
-            },
-            {
-              badgeLabel: "Docs", badgeVariant: "article",
-              title: "Python · Defining functions",
-              meta: "Check parameter binding, local names and default arguments",
-              href: "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
-            },
           ]}
         />
       </section>
@@ -145,6 +133,17 @@ Today's goal: Test a function`}</div>
           period. Check that a blank name still produces “Friend” and that an
           empty goal leaves no trailing newline.
         </p>
+        <ResourceRowsList
+          heading="Reference for text cleanup"
+          items={[
+            {
+              badgeLabel: "Docs", badgeVariant: "article",
+              title: "Python Built-in Docs: String Methods",
+              meta: "Official reference for .strip(), .lower(), .title(), and .split()",
+              href: "https://docs.python.org/3/library/stdtypes.html#string-methods",
+            },
+          ]}
+        />
       </section>
 
       <section id="calculator" className="note-section">
@@ -218,6 +217,11 @@ Total: $11.50
             then catch it in <code>main()</code> to print a message and end
             the run cleanly.
           </div>
+          <SectionFigure
+            src="/images/ref-parse-float-valueerror.png"
+            alt="parse_token tries float(token) and catches ValueError to return the original text unchanged."
+            caption="FIG 02 // Same try / except ValueError pattern: attempt the numeric conversion, and handle bad text cleanly instead of crashing."
+          />
           <SleekDrawer title="Compare your split and tip calculator" pill="SOLUTION">
             <ProjectCode file="day-05/split_tip_calculator.py" />
           </SleekDrawer>
@@ -237,12 +241,6 @@ Total: $11.50
               meta: "Full lecture on ValueError, try, except and raising errors",
               href: "https://www.youtube.com/watch?v=LW7g1169v7w",
             },
-            {
-              badgeLabel: "Docs", badgeVariant: "article",
-              title: "Python · divmod",
-              meta: "Compare the quotient and remainder with // and %",
-              href: "https://docs.python.org/3/library/functions.html#divmod",
-            },
           ]}
         />
       </section>
@@ -259,12 +257,12 @@ Total: $11.50
         <SectionFigure
           src="/images/ref-function-cases.png"
           alt="Three calls to show_count produce 99 birds, 1 bird and no birds."
-          caption="FIG 02 // Cover the output lines. Which count uses the singular? Which one replaces the number with the word no?"
+          caption="FIG 03 // Cover the output lines. Which count uses the singular? Which one replaces the number with the word no?"
         />
         <SectionFigure
           src="/images/ref-count-zero-test.png"
           alt="test_show_count_zero saves show_count(0, 'part') as got and asserts that it equals 'no parts'."
-          caption="FIG 03 // Turn the zero case into a test. Changing bird to part checks whether the function uses the supplied noun."
+          caption="FIG 04 // Turn the zero case into a test. Changing bird to part checks whether the function uses the supplied noun."
         />
         <p>
           Apply that pattern to the receipt. Start with{" "}
@@ -295,31 +293,13 @@ Total: $11.50
           why the smaller share can be zero even when the bill is positive.
         </p>
         <ResourceRowsList
-          heading="Check your work against the guides"
+          heading="Study reference for testing"
           items={[
             {
               badgeLabel: "Video", badgeVariant: "video",
               title: "CS50P · Unit Tests",
               meta: "Full lecture on assertions, test cases and separating side effects",
               href: "https://www.youtube.com/watch?v=tIrcxwLqzjQ",
-            },
-            {
-              badgeLabel: "Docs", badgeVariant: "article",
-              title: "Python · Type hints",
-              meta: "Review annotations and runtime behavior",
-              href: "https://docs.python.org/3/library/typing.html",
-            },
-            {
-              badgeLabel: "Docs", badgeVariant: "article",
-              title: "PEP 257 · Docstring conventions",
-              meta: "Check the opening line of each helper",
-              href: "https://peps.python.org/pep-0257/",
-            },
-            {
-              badgeLabel: "Docs", badgeVariant: "article",
-              title: "PEP 8 · Style guide",
-              meta: "Review names, spacing and line length",
-              href: "https://peps.python.org/pep-0008/",
             },
           ]}
         />
