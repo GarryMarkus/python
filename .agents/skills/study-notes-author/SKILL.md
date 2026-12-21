@@ -37,9 +37,12 @@ Run `search_web` to verify exact URLs (never guess URLs) for:
 
 ## Step 3: Create Diagram Assets in `public/images/`
 
-For every new Day page, add clean concept diagrams or cropped book figures to `public/images/`:
-- Prefer topic-matching textbook figures cropped cleanly onto crisp `#ffffff` frames (`public/images/ref-*.png`).
-- For custom diagrams (when no book figure fits), create `fanout.sh`-palette `.svg` diagrams in `public/images/` (`#f7f7f8`, `#ffffff`, `#151617`, `#dedee2` borders, `'Consolas', 'Courier Prime', monospace`, **zero italics**).
+Apply these rules to every module, lesson, exercise and content revision.
+
+1. Search the local PDFs first. Prefer a clean screenshot of the exact diagram, worked example or terminal session that teaches the point. Inspect the rendered page and crop with PyMuPDF into `public/images/ref-*.png`. Exclude headers, credits, page numbers, unrelated text and cut-off labels. Keep the original material faithful.
+2. Match in both directions. Read the image closely, including variable names, arrows, units, values and outputs. In the adjacent text, walk through those details and give the learner a prediction or small check. If the image teaches something else, find a better one. Avoid adding unrelated material just to justify an image.
+3. When the books have no suitable visual, draw an original, subject-specific notebook illustration. Use expressive ink contours, hand-drawn arrows, purposeful sketches and restrained colored-pencil marks on white. Keep code and labels straight, legible and in Consolas, Courier Prime or JetBrains Mono. Avoid generic generated art, stock icons and repeated card diagrams. If generating an image, require this same hand-drawn style and check every label.
+4. Use `SectionFigure` with descriptive alt text and a concise caption. Register dimensions. Check the image at phone and desktop sizes, verify examples by running them, and check numbering and the lesson figure count. Preserve a larger view for dense diagrams.
 
 ## Step 4: Build the Next.js Day Component & Starter Scripts
 
