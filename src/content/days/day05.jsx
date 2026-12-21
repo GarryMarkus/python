@@ -252,15 +252,27 @@ Total: $11.50
       <section id="review" className="note-section">
         <h2><span className="sec-num">04</span> Test and review</h2>
         <p>
-          A useful test changes one thing at a time. Here the same helper
+          A useful test changes one thing at a time. Day 4’s show_count helper
           receives a large count, one and zero. Each call exercises a different
           wording rule. Use that pattern for the greeter and the split.
         </p>
         <SectionFigure
           src="/images/ref-function-cases.png"
           alt="Three calls to show_count produce 99 birds, 1 bird and no birds."
-          caption="FIG 02 // Predict each return value before running the call."
+          caption="FIG 02 // Cover the output lines. Which count uses the singular? Which one replaces the number with the word no?"
         />
+        <SectionFigure
+          src="/images/ref-count-zero-test.png"
+          alt="test_show_count_zero saves show_count(0, 'part') as got and asserts that it equals 'no parts'."
+          caption="FIG 03 // Turn the zero case into a test. Changing bird to part checks whether the function uses the supplied noun."
+        />
+        <p>
+          Apply that pattern to the receipt. Start with{" "}
+          <code>assert split_bill(1150, 3) == (383, 1)</code>. Change only
+          the diner count to 1 and expect <code>(1150, 0)</code>. With zero
+          diners, check for <code>ValueError</code>. Zero is a valid number
+          of birds, but a bill needs someone to pay it.
+        </p>
         <p>
           Run <code>python projects/day-05/check_day05.py</code> from the
           repository root. To test your own copies, put the check file beside

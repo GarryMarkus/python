@@ -1,31 +1,34 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="840" height="428" viewBox="0 0 840 428" role="img" aria-labelledby="title desc">
-  <title id="title">Splitting 1,150 cents among three people</title>
-  <desc id="desc">Each share starts at 383 cents. The remaining cent goes to one person so the three shares sum to $11.50.</desc>
-  <rect width="840" height="428" fill="#fff"/>
-  <g font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace" text-anchor="middle" fill="#19191b">
-    <g stroke="#d9d9d6" stroke-width="2" fill="#fafaf9">
-      <rect x="34" y="26" width="772" height="80" rx="12"/>
-      <rect x="34" y="258" width="244" height="106" rx="12" fill="#eff6ff" stroke="#93baff"/>
-      <rect x="298" y="258" width="244" height="106" rx="12"/>
-      <rect x="562" y="258" width="244" height="106" rx="12"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="865" height="326" viewBox="0 0 865 326" role="img" aria-labelledby="title">
+  <title id="title">Three diners split eleven dollars and fifty cents</title>
+  <rect width="865" height="326" fill="#fff"/>
+  <g stroke="#20304c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path fill="#fff9e9" d="M26 25L55 37 81 24 113 37 139 26 164 39 197 27 226 39 270 23 266 293 239 279 211 294 184 281 151 293 113 280 79 292 54 281 23 295Z"/>
+    <path stroke-dasharray="8 7" d="M46 161L247 158"/>
+    <path stroke="#3867ab" d="M53 222L239 218M78 226L227 223"/>
+    <g stroke="none" fill="#20304c" text-anchor="middle" font-size="22" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace">
+      <text x="138" y="86">Bill   $10.00</text><text x="138" y="132">Tip    $1.50</text>
+      <text x="138" y="202">Total $11.50</text><text x="549" y="51">divmod(1150, 3) → (383, 1)</text>
     </g>
-    <g stroke="#737373" stroke-width="2.5" fill="none">
-      <path d="M420 106v25m0 72v17H156v25m264-25v25m0-25h264v25"/>
-      <path d="M147 236l9 9 9-9m246 0 9 9 9-9m246 0 9 9 9-9"/>
+    <path d="M513 66Q453 64 417 112L417 94M417 112L434 107"/>
+    <g transform="translate(396 183) rotate(-3)">
+      <path fill="#ffedb6" d="M-62 0C-65 -82 61 -86 62 1C65 83 -59 85 -62 0Z"/>
+      <circle r="49" fill="white" stroke-width="2"/>
+      <path d="M-77 -50L-77 52M-84 -49Q-87 -3 -77 -15Q-67 -6 -70 -50M75 52L75 -51Q57 -23 69 0L75 1"/>
+      <g stroke="none" fill="#20304c" text-anchor="middle" font-size="22" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace"><text y="9">$3.84</text></g>
     </g>
-    <rect x="122" y="131" width="596" height="72" rx="12" fill="#19191b"/>
-    <g font-size="26" font-weight="700">
-      <text x="420" y="76">1,000¢ bill + 150¢ tip = 1,150¢</text>
-      <text x="420" y="176" fill="#fff">divmod(1150, 3) → (383, 1)</text>
-      <text x="156" y="334" fill="#1852ae">$3.84</text>
-      <text x="420" y="334">$3.83</text>
-      <text x="684" y="334">$3.83</text>
+    <g transform="translate(578 183) rotate(0)">
+      <path fill="#d9e9fd" d="M-62 0C-65 -82 61 -86 62 1C65 83 -59 85 -62 0Z"/>
+      <circle r="49" fill="white" stroke-width="2"/>
+      <path d="M-77 -50L-77 52M-84 -49Q-87 -3 -77 -15Q-67 -6 -70 -50M75 52L75 -51Q57 -23 69 0L75 1"/>
+      <g stroke="none" fill="#20304c" text-anchor="middle" font-size="22" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace"><text y="9">$3.83</text></g>
     </g>
-    <g font-size="22" fill="#444">
-      <text x="156" y="295">383¢ + 1¢</text>
-      <text x="420" y="295">383¢</text>
-      <text x="684" y="295">383¢</text>
-      <text x="420" y="404">$3.84 + $3.83 + $3.83 = $11.50</text>
+    <g transform="translate(760 183) rotate(3)">
+      <path fill="#d9e9fd" d="M-62 0C-65 -82 61 -86 62 1C65 83 -59 85 -62 0Z"/>
+      <circle r="49" fill="white" stroke-width="2"/>
+      <path d="M-77 -50L-77 52M-84 -49Q-87 -3 -77 -15Q-67 -6 -70 -50M75 52L75 -51Q57 -23 69 0L75 1"/>
+      <g stroke="none" fill="#20304c" text-anchor="middle" font-size="22" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace"><text y="9">$3.83</text></g>
     </g>
+    <path fill="#ffcf65" d="M415 239C411 189 482 195 482 235C486 282 416 279 415 239Z"/>
+    <g stroke="none" fill="#20304c" text-anchor="middle" font-size="22" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace"><text x="448" y="246">+1¢</text><text x="549" y="306">384 + 383 + 383 = 1150¢</text></g>
   </g>
 </svg>

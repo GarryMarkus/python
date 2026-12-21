@@ -1,8 +1,9 @@
 export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export const IMAGE_DIMENSIONS = {
+  "/images/ref-count-zero-test.png": { width: 888, height: 240 },
   "/images/ref-function-cases.png": { width: 670, height: 340 },
-  "/images/python-split-cents.svg": { width: 840, height: 428 },
+  "/images/python-split-cents.svg": { width: 865, height: 326 },
   "/images/ref-track-01-python-memory.webp": { width: 1014, height: 420 },
   "/images/ref-track-02-big-o.webp": { width: 1014, height: 420 },
   "/images/ref-track-03-replication.webp": { width: 1014, height: 420 },
