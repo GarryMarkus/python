@@ -1,6 +1,5 @@
 import { DAYS } from "@/data/curriculum";
 import { GITHUB_REPO_URL } from "@/data/site";
-import { assetUrl } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 export function SiteFooter() {
@@ -17,17 +16,17 @@ export function SiteFooter() {
         {firstDay && (
           <>
             <span className="site-footer-dot" aria-hidden="true">·</span>
-            <Link href={`/days/${firstDay.slug}/`}>Day 01</Link>
+            <Link href={`/days/${firstDay.slug}/`}>Start Day 01</Link>
           </>
         )}
         <span className="site-footer-dot" aria-hidden="true">·</span>
-        <a href={GITHUB_REPO_URL} target="_blank" rel="noopener noreferrer">
-          GitHub
+        <a
+          href={`${GITHUB_REPO_URL}/tree/main/projects`}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Practice Scripts
         </a>
-        <span className="site-footer-dot" aria-hidden="true">·</span>
-        <a href={assetUrl("/sitemap.xml")}>Sitemap</a>
-        <span className="site-footer-dot" aria-hidden="true">·</span>
-        <a href={assetUrl("/llms.txt")}>Index</a>
       </nav>
     </footer>
   );
