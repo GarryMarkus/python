@@ -780,9 +780,23 @@ img {
   gap: 0.4rem;
 }
 
-.tag {
+.section-count-pill {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.16rem 0.5rem;
+  border-radius: var(--r-sm);
+  background: var(--green-soft);
+  color: var(--green);
+  border: 1px solid rgba(4, 120, 87, 0.25);
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
   font-weight: 700;
   padding: 0.18rem 0.52rem;
   border-radius: var(--r-sm);
@@ -2034,17 +2048,38 @@ summary {
   gap: 0.5rem;
 }
 
-.roadmap-title {
-  font-family: var(--font-mono);
-  font-size: 0.96rem;
-  font-weight: 700;
-  margin: 0;
+.roadmap-card.is-muted {
+  opacity: 0.78;
 }
 
-.roadmap-sub {
-  font-size: 0.82rem;
-  color: var(--fg2);
-  margin: 0.2rem 0 0;
+.roadmap-card.is-muted:hover {
+  opacity: 1;
+}
+
+.roadmap-card.is-live {
+  border-color: rgba(4, 120, 87, 0.32);
+}
+
+.roadmap-foot-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.12rem;
+  min-width: 0;
+}
+
+.roadmap-num {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fg3);
+}
+
+.roadmap-title {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin: 0;
 }
 
 /* --- Sleek Resource Filter Tabs & Compact Rows --- */

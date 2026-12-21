@@ -32,9 +32,7 @@ export default function HomePage() {
 
           <div className="wb-sub-row">
             <p className="wb-subtitle">
-              Structured Python, DSA, SQL &amp; AI/ML tracks,
-              <br className="wb-sub-break" /> real textbook diagrams, and
-              hands-on coding labs built day by day.
+              Python · DSA · SQL · AI/ML
             </p>
             <div className="wb-cta-pair">
               <ContinueLearning
