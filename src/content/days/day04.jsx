@@ -20,10 +20,9 @@ export default function Day04Content() {
         </h2>
         <p>
           <strong>Scope</strong> decides where a variable name exists and can be
-          read. Variables created inside a function (including its parameters)
-          belong to that function&apos;s <strong>local scope</strong>—they
-          disappear as soon as <code>return</code> finishes and cannot interfere
-          with variables in other functions. Variables defined at the top level
+          read. Parameters are local to each call. A nested function can keep
+          access to names from an enclosing call even after that call returns.
+          Variables defined at the top level
           of a file live in <strong>global (module) scope</strong>.
         </p>
         <p>
@@ -34,15 +33,9 @@ export default function Day04Content() {
           uilt-in (<code>print</code>, <code>round</code>, <code>float</code>).
         </p>
 
-        <SectionFigure
-          src="/images/python-scope-legb.svg"
-          alt="Python LEGB scope lookup from Local to Built-in plus clean design pattern and UnboundLocalError trap"
-          caption="FIG 01 // Python looks outward from Local to Built-in; keep mutable state inside local functions and put UPPER_CASE constants at module scope."
-        />
-
         <CodeBlock
           title="Python · Clean Scope Isolation with UPPER_CASE Constants + main()"
-          code={`DEFAULT_USD_TO_INR: float = 83.5   # Module-level constant (read-only)
+          code={`DEFAULT_USD_TO_INR: float = 83.5   # Module-level constant by convention
 
 
 def usd_to_inr(amount: float, rate: float = DEFAULT_USD_TO_INR) -> float:
@@ -61,22 +54,35 @@ if __name__ == "__main__":
 
         <SectionFigure
           src="/images/ref-enclosing-scope-closure.png"
-          alt="Diagram showing enclosing scope variables captured inside a nested inner function"
-          caption="ENCLOSING SCOPE (E) // An inner function can read variables from its enclosing outer function (E in LEGB) without making them global."
+          alt="make_averager returns averager, which appends each new value to the captured series and returns the mean."
+          caption="FIG 01 // Follow the free variable arrow. Each call shares series with its enclosing function and gets fresh local names new_value and total."
+        />
+
+        <p>
+          Run <code>avg = make_averager()</code> once after defining the
+          function above. <code>avg(10)</code> gives 10.0. Then{" "}
+          <code>avg(20)</code> gives 15.0 because <code>series</code> now
+          holds both values. This retained access is a closure.
+          The built-ins <code>sum</code> and <code>len</code> calculate the
+          total and count. What would <code>avg(30)</code> return next?
+        </p>
+
+        <SectionFigure
+          src="/images/ref-local-scope-error.png"
+          alt="Calling f2(3) prints 3, then reading b before the local assignment b = 9 raises UnboundLocalError."
+          caption="FIG 02 // The 3 above the traceback comes from print(a). Which line tried to read b?"
         />
 
         <div className="callout-box amber">
           <div className="callout-head">
-            WATCH OUT · THE <code>UnboundLocalError</code> COMPILE-TIME TRAP
+            WATCH OUT · READING AN UNASSIGNED LOCAL
           </div>
           <p>
-            When Python compiles a function body, any variable assigned anywhere
-            inside that function (even after a <code>print(x)</code> line!) is
-            marked <strong>local</strong> across the entire function. If a global{" "}
-            <code>x = 6</code> exists outside, running{" "}
-            <code>print(x); x = 9</code> raises <code>UnboundLocalError</code>{" "}
-            instead of printing <code>6</code>. Avoid mutating globals
-            altogether—pass arguments in and <code>return</code> new values out.
+            Python sees <code>b = 9</code> in the function and treats{" "}
+            <code>b</code> as local throughout it. At runtime, <code>print(b)</code>
+            {" "}runs before that assignment. The global <code>b = 6</code>
+            {" "}cannot supply the missing local value. Move the assignment
+            above the print call to see 3 followed by 9.
           </p>
         </div>
 
@@ -187,10 +193,17 @@ def show_banner(title: str, repeat: int = 1) -> None:
     print(f"=== {title} ===\\n" * repeat)`}
         />
 
+        <p>
+          Imagine <code>def show_count(count, singular) -&gt; str:</code>.
+          Only the result has a type hint. With{" "}
+          <code>--disallow-incomplete-defs</code>, mypy flags the missing
+          input types. Try adding <code>count: int</code> and{" "}
+          <code>singular: str</code> before checking the full example below.
+        </p>
         <SectionFigure
-          src="/images/ref-python-typing-map.png"
-          alt="Python typing map showing runtime checking (duck and goose typing) versus static checking (PEP 484 type hints)"
-          caption="FIG 02 // Runtime duck typing versus PEP 484 static type hints checked by editors and external analyzers."
+          src="/images/ref-type-check-report.png"
+          alt="mypy flags missing parameter annotations at line 14 of messages.py."
+          caption="FIG 03 // The command starts with a test file. Read the filename in the diagnostic to find the function that needs editing."
         />
 
         <div className="callout-box blue">
@@ -254,10 +267,17 @@ def show_banner(title: str, repeat: int = 1) -> None:
         </p>
 
         <SectionFigure
-          src="/images/python-type-hints-pep8.svg"
-          alt="Anatomy of a PEP 8 typed function showing colon spacing, equals spacing with defaults, arrow spacing, and PEP 257 docstring"
-          caption="FIG 03 // Exact PEP 8 spacing rules when combining parameters, type hints, default values, and return arrows."
+          src="/images/ref-typed-default.png"
+          alt="show_count takes an integer count, a singular string and an optional plural string, and returns a string."
+          caption="FIG 04 // Notice the space after each colon and the spaces around = in the annotated plural default. The arrow gives the return type."
         />
+
+        <p>
+          Trace <code>show_count(2, "bird")</code>. The empty default makes
+          the function add an s, giving “2 birds”. Passing{" "}
+          <code>show_count(2, "child", "children")</code> supplies the
+          irregular plural directly. Which line handles a count of 1?
+        </p>
 
         <div className="compare-grid">
           <div className="compare-card">

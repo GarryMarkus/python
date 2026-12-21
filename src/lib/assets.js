@@ -19,10 +19,10 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-factorial-definition.png": { width: 1160, height: 228 },
   "/images/ref-docstring-help-terminal.png": { width: 960, height: 348 },
   "/images/python-return-vs-print.svg": { width: 800, height: 255 },
-  "/images/python-scope-legb.svg": { width: 880, height: 390 },
+  "/images/ref-local-scope-error.png": { width: 1485, height: 660 },
   "/images/ref-enclosing-scope-closure.png": { width: 774, height: 354 },
-  "/images/ref-python-typing-map.png": { width: 1407, height: 1059 },
-  "/images/python-type-hints-pep8.svg": { width: 880, height: 350 },
+  "/images/ref-type-check-report.png": { width: 1410, height: 255 },
+  "/images/ref-typed-default.png": { width: 1505, height: 410 },
 };
 
 export function assetUrl(path) {

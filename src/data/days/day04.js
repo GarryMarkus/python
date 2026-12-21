@@ -78,7 +78,7 @@ export default {
         " on the next line. What happens?",
       ],
       explanation:
-        "Assigning count = count + 1 inside a function makes count local across the entire function body, so reading count first raises UnboundLocalError.",
+        "Assigning count = 1 inside a function makes count local across the entire function body, so reading count first raises UnboundLocalError.",
       options: [
         {
           label: ["It prints ", { code: "0" }, " cleanly, then updates local ", { code: "count" }],
