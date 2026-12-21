@@ -11,7 +11,7 @@ Whenever the user asks to create study notes, add a new Day page, explain a conc
    - Include verified **in-depth YouTube video references** (full lectures/deep-dive playlists so the user can study each topic completely in depth), official documentation links, and hands-on practice exercises/projects.
 3. **Strict Design & Typography Rules**:
    - Follow the **`fanout.sh`** + `garrymarkus.xyz` design language (`src/app/globals.css`: `#fafaf9` / `#ffffff` surfaces, hairline borders, tactile cards, `Ctrl+K` Command Palette, sidebar outline + live checkpoint meter, wavy dividers, continuous 1-bit pixel panorama backdrop).
-   - Use **Consolas + Courier Prime + JetBrains Mono** typography across JSX, CSS, and SVG diagrams.
+   - Use **Bricolage Grotesque + Atkinson Hyperlegible + Fira Code** typography across JSX and CSS (with monospace for code and UI badges).
    - **Strictly NO italics anywhere** (`font-style: normal !important`, no `<em>` or `<i>` tags, no italic SVG text).
    - Put SVG diagrams and cropped textbook PNGs in `public/images/` and reference them via `assetUrl("/images/...")`.
 4. **Next.js Static Export, Git & Strict Commit Rules**:
