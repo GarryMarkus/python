@@ -28,7 +28,7 @@ export default {
   metaChips: [
     { label: "DAY 03 // PYTHON CORE", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "3 FIGURES · 2 SCRIPTS" },
+    { label: "4 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Custom Functions (",

@@ -85,23 +85,15 @@ print(greet("ROHAN"))      # Hello, Rohan!`}
           <code>say_hi = greet</code>) or pass it into another function!
         </div>
 
+        <SectionFigure
+          src="/images/ref-function-alias-call.png"
+          alt="Interactive session assigning fact = factorial, calling fact(5) to get 120, and passing factorial to map over range(11)."
+          caption="FIG 03 // Notice there are no parentheses in fact = factorial. Without (), you copy the function reference instead of calling it."
+        />
+
         <ResourceRowsList
-          heading="Study Resources for Defining Functions"
+          heading="Study Reference for Defining Functions"
           items={[
-            {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "CS50P Lecture 0: Defining Functions (def)",
-              meta: "Watch David Malan introduce def, main(), parameters, and scope",
-              href: "https://www.youtube.com/watch?v=nLRL_NcnK-4",
-            },
-            {
-              badgeLabel: "Notes",
-              badgeVariant: "article",
-              title: "CS50P Week 0 Official Notes",
-              meta: "Written walkthrough of def, parameters, and return values",
-              href: "https://cs50.harvard.edu/python/2022/weeks/0/",
-            },
             {
               badgeLabel: "Docs",
               badgeVariant: "article",
@@ -153,7 +145,7 @@ print(greet("ROHAN"))      # Hello, Rohan!`}
         <SectionFigure
           src="/images/python-return-vs-print.svg"
           alt="A megaphone displays 68.0 while print returns None. The converter delivers 68.0 to temp_f."
-          caption="FIG 03 // Enter 20 below. temp_f holds 68.0, so you can use it again. Assigning the result of print(68.0) would store None."
+          caption="FIG 04 // Enter 20 below. temp_f holds 68.0, so you can use it again. Assigning the result of print(68.0) would store None."
         />
 
         <CodeBlock
