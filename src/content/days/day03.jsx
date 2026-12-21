@@ -165,8 +165,11 @@ if __name__ == "__main__":
         <div className="callout tip">
           <strong>RULE · One Function, One Job</strong>
           If a helper function computes a number or cleans a string, use{" "}
-          <code>return</code>—not <code>print()</code>. That makes the function
-          easy to test and reuse in other scripts.
+          <code>return</code>—not <code>print()</code>. In Python, returning{" "}
+          <code>None</code> signals an in-place change or side effect (like{" "}
+          <code>list.sort()</code>), which cannot be chained—whereas functions
+          returning a new value (like <code>sorted()</code> or <code>str</code>{" "}
+          methods) can be reused, tested, and chained cleanly.
         </div>
 
         <ResourceRowsList
@@ -236,15 +239,16 @@ print(usd_to_inr(10, rate=84)) # 840.0  (overrides rate by keyword name)`}
             WATCH OUT · Never Use Mutable Default Values (<code>[]</code> or{" "}
             <code>{"{}"}</code>)
           </strong>
-          Python evaluates default values <strong>only once</strong>—when the{" "}
-          <code>def</code> statement first runs, not each time you call the
-          function. That is completely safe for immutable numbers, strings, or{" "}
-          <code>None</code>, but{" "}
+          Python passes arguments by <strong>call by sharing</strong>{" "}
+          (parameters become aliases of the argument references) and evaluates
+          default values <strong>only once</strong>—at <code>def</code> time,
+          storing them on the function object itself. That is safe for
+          immutable numbers, strings, or <code>None</code>, but{" "}
           <strong>
             never use a mutable list or dict as a default
           </strong>{" "}
-          (like <code>def add(x, items=[]):</code>), because every call would
-          accidentally share and mutate the exact same list! Use{" "}
+          (like <code>def add(x, items=[]):</code>), because every call that
+          omits the argument mutates the exact same shared list! Use{" "}
           <code>items=None</code> and create <code>[]</code> inside the function
           instead.
         </div>
