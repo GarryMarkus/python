@@ -13,10 +13,10 @@ export function BrandMark({ href = "/", pill }) {
   return (
     <Link className="brand" href={href}>
       <svg className="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
-        <rect className="brand-logo-fill" x="6" y="6.5" width="16" height="3.2" rx="1" />
-        <rect className="brand-logo-fill" x="11.5" y="14.4" width="14.5" height="3.2" rx="1" />
-        <rect className="brand-logo-fill" x="11.5" y="22.3" width="9.5" height="3.2" rx="1" />
-        <rect className="brand-logo-fill guide" x="6" y="14.4" width="2" height="11.1" rx="1" />
+        <rect className="brand-logo-fill" x="4" y="6" width="16" height="4" rx="1" />
+        <rect className="brand-logo-fill" x="10" y="14" width="18" height="4" rx="1" />
+        <rect className="brand-logo-fill" x="10" y="22" width="10" height="4" rx="1" />
+        <rect className="brand-logo-guide" x="4" y="14" width="2" height="12" rx="1" />
       </svg>
       <span>python</span>
       {pill ? <span className="beta-pill">{pill}</span> : null}

@@ -363,11 +363,13 @@ img {
   transition: fill 0.16s ease;
 }
 
-.brand-logo-fill.guide {
-  opacity: 0.3;
+.brand-logo-guide {
+  fill: var(--blue);
+  transition: fill 0.16s ease;
 }
 
-.brand:hover .brand-logo-fill {
+.brand:hover .brand-logo-fill,
+.brand:hover .brand-logo-guide {
   fill: var(--blue);
 }
 
