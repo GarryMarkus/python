@@ -28,3 +28,15 @@ __pycache__/
 Thumbs.db
 .vscode/
 .idea/
+
+# LaTeX build artifacts & published static PDF copies
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+*.listing
+public/module-pdfs/

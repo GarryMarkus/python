@@ -4,6 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/prepare-pdfs.mjs",
+    "prebuild": "node scripts/prepare-pdfs.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "python -m http.server 3000 --bind 127.0.0.1 --directory out",
