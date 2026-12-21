@@ -4,7 +4,7 @@ export const TRACKS = [
     numLabel: "TRACK 01",
     roadmapTitle: "01 · Python Foundations",
     roadmapSub: "Terminal, Git, venv, strings, functions, PEP 8",
-    roadmapTag: "LIVE",
+    roadmapTag: "ACTIVE",
     tagline:
       "Master your daily developer workflow from scratch: terminal navigation, Git & GitHub, isolated virtual environments, data types, clean functions, scope, type hints, and PEP 8.",
     coverSrc: "/images/ref-track-01-python-memory.webp",

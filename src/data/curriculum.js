@@ -10,10 +10,10 @@ const lessons = [day01, day02, day03, day04, day05];
 export const TRACKS = tracks.map((track) => {
   const count = lessons.filter((day) => day.track === track.id).length;
   if (!count) return track;
-  const status = `${count} ${count === 1 ? "Day" : "Days"} Live`;
+  const status = `${count} ${count === 1 ? "Day" : "Days"} Open`;
   return {
     ...track,
-    roadmapTag: "LIVE",
+    roadmapTag: "ACTIVE",
     moduleMeta: status.toUpperCase(),
     roadmapSub: `${track.roadmapSub} · ${status}`,
   };

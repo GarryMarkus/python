@@ -30,7 +30,7 @@ Structured, visual study notes, reference diagrams, and runnable Python coding l
       <br />
       <strong>01 · Python &amp; Developer Foundations</strong>
       <br />
-      <img src="https://img.shields.io/badge/LIVE-5_Days-047857?style=flat-square" alt="LIVE 5 Days" />
+      <img src="https://img.shields.io/badge/ACTIVE-5_Days-047857?style=flat-square" alt="ACTIVE 5 Days" />
     </td>
     <td width="50%" align="center">
       <a href="https://python.garrymarkus.xyz/tracks/dsa/">

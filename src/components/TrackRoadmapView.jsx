@@ -109,7 +109,7 @@ export function TrackRoadmapView({ track, days, tracks }) {
           <span>Roadmap</span>
         </h2>
         <span className="section-count-pill">
-          {isLive ? `${days.length} LIVE` : `${track.milestones.length} PLANNED`}
+          {isLive ? `${days.length} DAYS` : `${track.milestones.length} PLANNED`}
         </span>
       </div>
 

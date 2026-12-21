@@ -3,7 +3,7 @@ import { TRACKS } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 export function HomeInteractiveHub() {
-  const liveCount = TRACKS.filter((t) => t.roadmapTag === "LIVE").length;
+  const activeCount = TRACKS.filter((t) => t.roadmapTag === "ACTIVE").length;
 
   return (
     <>
@@ -15,18 +15,18 @@ export function HomeInteractiveHub() {
           <span>Tracks</span>
         </h2>
         <span className="section-count-pill">
-          {liveCount}/{TRACKS.length} LIVE
+          {activeCount}/{TRACKS.length} ACTIVE
         </span>
       </div>
 
       <section className="roadmap-grid" aria-label="Learning Tracks">
         {TRACKS.map((track) => {
           const dims = getImageDimensions(track.coverSrc);
-          const isLive = track.roadmapTag === "LIVE";
+          const isActive = track.roadmapTag === "ACTIVE";
           return (
             <Link
               key={track.id}
-              className={`roadmap-card${isLive ? " is-live" : " is-muted"}`}
+              className={`roadmap-card${isActive ? " is-live" : " is-muted"}`}
               href={`/tracks/${track.id}/`}
               data-roadmap-track={track.id}
               title={track.roadmapSub}
@@ -46,8 +46,8 @@ export function HomeInteractiveHub() {
                     {track.roadmapTitle.replace(/^\d+\s*·\s*/, "")}
                   </h3>
                 </div>
-                <span className={`tag${isLive ? " live" : ""}`}>
-                  {isLive ? <span className="status-dot" aria-hidden="true" /> : null}
+                <span className={`tag${isActive ? " live" : ""}`}>
+                  {isActive ? <span className="status-dot" aria-hidden="true" /> : null}
                   {track.roadmapTag}
                 </span>
               </div>
