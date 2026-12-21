@@ -210,32 +210,11 @@ __pycache__/
               href: "https://www.youtube.com/watch?v=RGOj5yH7evk",
             },
             {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "Corey Schafer: Git Tutorial (Deep Dive)",
-              meta: "Thorough command-line fundamentals and fixing common mistakes",
-              href: "https://www.youtube.com/watch?v=HVjjoMvutj4",
-            },
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "GitHub Docs: Ignoring Files (.gitignore)",
-              meta: "Patterns for keeping .venv, logs, and secrets out of Git",
-              href: "https://docs.github.com/en/get-started/git-basics/ignoring-files",
-            },
-            {
               badgeLabel: "Practice",
               badgeVariant: "practice",
               title: "Learn Git Branching (Interactive Game)",
               meta: "Practice Git commands in your browser with live commit trees",
               href: "https://pcottle.github.io/learnGitBranching/",
-            },
-            {
-              badgeLabel: "Practice",
-              badgeVariant: "practice",
-              title: "GitHub Skills",
-              meta: "Hands-on beginner courses inside real GitHub repositories",
-              href: "https://skills.github.com/",
             },
           ]}
         />
@@ -291,27 +270,13 @@ deactivate`}
         </div>
 
         <ResourceRowsList
-          heading="Study Resources for Virtual Environments"
+          heading="Study Reference for Virtual Environments"
           items={[
-            {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "Corey Schafer: Python VENV (Windows)",
-              meta: "Step-by-step setup and package management on Windows",
-              href: "https://www.youtube.com/watch?v=APOPm01BVrk",
-            },
-            {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "Corey Schafer: Python VENV (Mac & Linux)",
-              meta: "Full Unix terminal workflow for virtual environments",
-              href: "https://www.youtube.com/watch?v=Kg1Yvry_Ydk",
-            },
             {
               badgeLabel: "Docs",
               badgeVariant: "article",
               title: "Python 3 Tutorial: Virtual Environments & Packages",
-              meta: "Official reference on venv, pip install, and requirements.txt",
+              meta: "Official OS-neutral reference on venv, pip install, and requirements.txt",
               href: "https://docs.python.org/3/tutorial/venv.html",
             },
           ]}
@@ -402,7 +367,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
         />
 
         <ResourceRowsList
-          heading="Study Resources for Python I/O & f-strings"
+          heading="Study Reference for Python I/O & f-strings"
           items={[
             {
               badgeLabel: "Video",
@@ -410,20 +375,6 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
               title: "CS50P Lecture 0: Functions & Variables",
               meta: "Clear introduction to print(), input(), variables, and f-strings",
               href: "https://www.youtube.com/watch?v=nLRL_NcnK-4",
-            },
-            {
-              badgeLabel: "Notes",
-              badgeVariant: "article",
-              title: "CS50P Week 0 Official Notes",
-              meta: "Concise written summary of Lecture 0 with runnable examples",
-              href: "https://cs50.harvard.edu/python/2022/weeks/0/",
-            },
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "Python 3 Tutorial: Using the Interpreter",
-              meta: "How to launch and run Python interactively in your terminal",
-              href: "https://docs.python.org/3/tutorial/interpreter.html",
             },
           ]}
         />
@@ -553,13 +504,6 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
               title: "Corey Schafer: Python Strings (Deep Dive)",
               meta: "Full guide to indexing, slicing, string methods, and dir()/help()",
               href: "https://www.youtube.com/watch?v=k9TUPpGqYTo",
-            },
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "Python Built-in Docs: String Methods",
-              meta: "Official reference for .strip(), .lower(), .title(), .split(), and .replace()",
-              href: "https://docs.python.org/3/library/stdtypes.html#string-methods",
             },
             {
               badgeLabel: "Practice",
