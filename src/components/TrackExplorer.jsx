@@ -48,7 +48,6 @@ export function HomeInteractiveHub() {
                 </div>
                 <div className="roadmap-foot-meta">
                   <span className={`tag${isActive ? " live" : ""}`}>
-                    {isActive ? <span className="status-dot" aria-hidden="true" /> : null}
                     {track.roadmapTag}
                   </span>
                   <svg className="ico roadmap-arrow" viewBox="0 0 24 24" aria-hidden="true">

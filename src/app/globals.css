@@ -792,11 +792,8 @@ img {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 700;
-  padding: 0.16rem 0.5rem;
-  border-radius: var(--r-sm);
-  background: var(--green-soft);
-  color: var(--green);
-  border: 1px solid rgba(4, 120, 87, 0.25);
+  letter-spacing: 0.06em;
+  color: var(--fg3);
 }
 
 .tag {
@@ -804,19 +801,14 @@ img {
   align-items: center;
   gap: 0.35rem;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  padding: 0.18rem 0.52rem;
-  border-radius: var(--r-sm);
-  background: var(--surface);
-  color: var(--fg2);
-  border: 1px solid var(--border);
+  letter-spacing: 0.08em;
+  color: var(--fg3);
 }
 
 .tag.live {
-  background: var(--green-soft);
-  color: var(--green);
-  border-color: rgba(4, 120, 87, 0.3);
+  color: var(--fg1);
 }
 
 /* --- Lesson Workspace Layout (day-01 page inspired by fanout.sh /ai/lessons) --- */
@@ -2038,10 +2030,6 @@ summary {
   box-shadow: 0 10px 26px -14px rgba(9, 10, 13, 0.22);
   border-color: var(--border-strong);
   text-decoration: none;
-}
-
-.roadmap-card.is-live {
-  border-color: rgba(4, 120, 87, 0.28);
 }
 
 .roadmap-cover {

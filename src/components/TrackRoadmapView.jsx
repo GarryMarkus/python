@@ -37,7 +37,6 @@ export function TrackRoadmapView({ track, days, tracks }) {
               {track.numLabel}
             </span>
             <span className={`tag${isLive ? " live" : ""}`}>
-              {isLive ? <span className="status-dot" aria-hidden="true" /> : null}
               {track.roadmapTag}
             </span>
           </div>
