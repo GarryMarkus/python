@@ -1,4 +1,5 @@
 import { DAYS, getTrackById, lessonCommands } from "@/data/curriculum";
+import { assetUrl } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
@@ -14,9 +15,15 @@ import { LessonChecklist } from "@/components/LessonChecklist";
 import { SleekDrawer } from "@/components/LessonPrimitives";
 import { SiteFooter } from "@/components/SiteFooter";
 
-export function LessonShell({ day, children }) {
+export function LessonShell({ day, pdfSizeBytes = null, children }) {
   const track = getTrackById(day.track);
   const sameTrackDays = DAYS.filter((d) => d.track === day.track);
+  const pdfLabel =
+    pdfSizeBytes && pdfSizeBytes > 0
+      ? pdfSizeBytes >= 1024 * 1024
+        ? `${(pdfSizeBytes / (1024 * 1024)).toFixed(1)} MB`
+        : `${Math.round(pdfSizeBytes / 1024)} KB`
+      : null;
 
   return (
     <CommandPaletteProvider
@@ -95,15 +102,47 @@ export function LessonShell({ day, children }) {
           </nav>
 
           <section className="lesson-header-card">
-            <div className="meta-row">
-              {day.metaChips.map((chip) => (
-                <span
-                  key={chip.label}
-                  className={`meta-chip${chip.tone ? ` ${chip.tone}` : ""}`}
-                >
-                  {chip.label}
-                </span>
-              ))}
+            <div className="lesson-header-top">
+              <div className="meta-row">
+                {day.metaChips.map((chip) => (
+                  <span
+                    key={chip.label}
+                    className={`meta-chip${chip.tone ? ` ${chip.tone}` : ""}`}
+                  >
+                    {chip.label}
+                  </span>
+                ))}
+              </div>
+              {pdfSizeBytes && day.pdfHref && (
+                <div className="lesson-pdf-actions">
+                  <a
+                    className="lesson-pdf-btn"
+                    href={assetUrl(day.pdfHref)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Open printable chapter PDF in a new tab"
+                  >
+                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                      <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    <span>Open PDF{pdfLabel ? ` (${pdfLabel})` : ""}</span>
+                  </a>
+                  <a
+                    className="lesson-pdf-btn is-icon"
+                    href={assetUrl(day.pdfHref)}
+                    download
+                    aria-label="Download chapter PDF"
+                    title="Download PDF"
+                  >
+                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              )}
             </div>
             <h1>
               <InlineText parts={day.heroHeading} />

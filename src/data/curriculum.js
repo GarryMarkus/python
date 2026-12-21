@@ -33,6 +33,7 @@ export const DAYS = lessons.map((day) => {
     ...day,
     dayCode: `DAY ${num}`,
     pillCode: `${track.numLabel} · D${num}`,
+    pdfHref: `/module-pdfs/${day.track}/${day.slug}.pdf`,
     checklistIds: day.checklistItems.map((item) => item.id),
     pagerPrev: pager(peers[index - 1], "<- Previous"),
     pagerNext: pager(peers[index + 1], "Next ->"),
@@ -51,6 +52,7 @@ export function sectionCommands(day, prefix = "") {
 export function lessonCommands(day) {
   return [
     { href: "/", tag: "Hub", title: "Back to Study Hub" },
+    { href: "/booklets/", tag: "PDF", title: "Chapter Index (Printable Booklets)", keywords: "pdf latex download print" },
     ...sectionCommands(day),
     ...[day.pagerPrev, day.pagerNext].filter(Boolean).map((link) => ({
       href: link.href, tag: link.dir, title: link.title,
@@ -59,6 +61,7 @@ export function lessonCommands(day) {
 }
 
 export const HUB_CMD_ITEMS = [
+  { href: "/booklets/", tag: "PDF Index", title: "Chapter Index (Printable Booklets)", keywords: "pdf latex booklets download print" },
   ...TRACKS.map((track) => ({
     href: `/tracks/${track.id}/`,
     tag: `${track.numLabel} · Roadmap`,
