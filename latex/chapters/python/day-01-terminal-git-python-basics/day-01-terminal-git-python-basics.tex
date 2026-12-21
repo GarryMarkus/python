@@ -3,7 +3,7 @@
 
 \begin{document}
 
-\chaptercover{DAY 01}{TRACK 01 // PYTHON FOUNDATIONS}%
+\chaptercover{DAY 01}{TRACK 01 --- PYTHON FOUNDATIONS}%
   {Terminal, Git, venv \& Python Basics}%
   {Move around in the terminal, save your code with Git, isolate projects with \texttt{.venv}, clean text with Python strings, and build two small CLI scripts.}%
   {LEVEL: BEGINNER \quad\textbullet\quad 5 FIGURES \quad\textbullet\quad 2 STARTER SCRIPTS}
@@ -21,7 +21,7 @@ When you open a \textbf{terminal} (PowerShell on Windows, Terminal on Mac or Lin
 
 Look at the first line in the terminal figure below. The shell displays the \code{\$} prompt. The user types \code{python3 ramanujan.py}. The first word starts Python and the second names the script. On Windows you might use \code{python} or \code{py} instead. Always check your current folder before running a script.
 
-\lessonfig{../../../../public/images/ref-terminal-python-run.png}{FIG 01 // Only the first line contains a command. The last \$ means the shell is ready again.}
+\lessonfig{../../../../public/images/ref-terminal-python-run.png}{FIG 01 --- Only the first line contains a command. The last \$ means the shell is ready again.}
 
 \begin{table}[htbp]
   \centering
@@ -41,7 +41,7 @@ Look at the first line in the terminal figure below. The shell displays the \cod
   \end{tabularx}
 \end{table}
 
-\begin{tipbox}[TIP // USE TAB AUTOCOMPLETE]
+\begin{tipbox}[TIP --- USE TAB AUTOCOMPLETE]
 Start typing the first two letters of any folder or filename and press \code{Tab}. The terminal fills in the rest automatically, preventing spelling mistakes.
 \end{tipbox}
 
@@ -51,9 +51,9 @@ Think of \textbf{Git} as a save-game system for your code on your laptop, and \t
 
 Follow one edit through the workflow sketch below. \code{git add .} stages the current changes under your working folder. If you edit a file again, stage it again to include that edit. \code{git commit} records the staged snapshot locally. Once your branch has a remote configured, \code{git push} sends those commits there.
 
-\lessonfig{../../../assets/git-workflow-diagram.png}{FIG 02 // Where is a commit before you push? It is already in the history on your computer.}
+\lessonfig{../../../assets/git-workflow-diagram.png}{FIG 02 --- Where is a commit before you push? It is already in the history on your computer.}
 
-\begin{shcode}[Terminal // Everyday Git Flow]
+\begin{shcode}[Terminal --- Everyday Git Flow]
 git init                     # only for a new local repository
 git status                   # check which files changed or are staged
 git add .                    # stage all modified files for the next snapshot
@@ -77,9 +77,9 @@ As you build more projects, you will install third-party Python packages. If eve
 
 Give each project its own \textbf{virtual environment}. Both folders can contain a directory called \code{.venv}, with completely separate paths and package versions. Activating an environment puts its Python first on your shell's search path.
 
-\lessonfig{../../../assets/python-venv-isolation.png}{FIG 03 // Run python -m pip --version after activation. Which project's .venv appears in the path?}
+\lessonfig{../../../assets/python-venv-isolation.png}{FIG 03 --- Run python -m pip --version after activation. Which project's .venv appears in the path?}
 
-\begin{shcode}[Terminal // Create, Activate and Exit .venv]
+\begin{shcode}[Terminal --- Create, Activate and Exit .venv]
 python -m venv .venv          # create a private .venv folder (once per project)
 
 # Activate it (pick the command for your OS):
@@ -91,7 +91,7 @@ source .venv/bin/activate     # Mac / Linux
 deactivate
 \end{shcode}
 
-\begin{notebox}[NOTE // IF POWERSHELL BLOCKS ACTIVATE.PS1]
+\begin{notebox}[NOTE --- IF POWERSHELL BLOCKS ACTIVATE.PS1]
 Windows PowerShell sometimes restricts local scripts by default. Use Command Prompt (\code{.venv\textbackslash Scripts\textbackslash activate.bat}) or allow local user scripts once with \code{Set-ExecutionPolicy -Scope CurrentUser RemoteSigned}.
 \end{notebox}
 
@@ -105,13 +105,13 @@ These four core pieces let a Python script interact with a person:
   \item \textbf{f-strings (\code{f"..."})} drop variables straight inside \code{\{curly\_braces\}} instead of gluing pieces with \code{+}.
 \end{itemize}
 
-\lessonfig{../../../../public/images/ref-variables-labels-not-boxes.png}{FIG 04 // After b = a, both names refer to the same list.}
+\lessonfig{../../../../public/images/ref-variables-labels-not-boxes.png}{FIG 04 --- After b = a, both names refer to the same list.}
 
 \begin{notebox}[FOLLOW THE TWO LABELS]
 Start with \code{a = [1, 2, 3]} and then \code{b = a}. Both names refer to one list. If you call \code{b.append(4)}, \code{print(a)} shows \code{[1, 2, 3, 4]} too. Assigning \code{b = []} instead moves just the label \code{b} to a new empty list.
 \end{notebox}
 
-\begin{pycode}[Python // Input, Variables and f-string Output]
+\begin{pycode}[Python --- Input, Variables and f-string Output]
 # 1. input() asks the user and binds their answer to a variable label
 name = input("What is your name? ")
 topic = input("Today's topic: ")
@@ -120,7 +120,7 @@ topic = input("Today's topic: ")
 print(f"Welcome, {name}! Have fun learning {topic}.")
 \end{pycode}
 
-\begin{tipbox}[QUICK TRACE // STICKY-NOTE BINDING]
+\begin{tipbox}[QUICK TRACE --- STICKY-NOTE BINDING]
 Trace \code{a = "hello"; b = a; a = "world"} in your head. What does \code{print(b)} output? It prints \code{hello}: strings are immutable, so \code{a = "world"} moves label \code{a} to a new object while \code{b} stays attached to \code{"hello"}.
 \end{tipbox}
 
@@ -130,7 +130,7 @@ Real people rarely type cleanly---they add extra spaces, type in ALL CAPS, or fo
 
 Look at the middle layer of the sandwich figure below. That is where you work with a Python string (\code{str}). The terminal normally handles decoding incoming bytes and encoding outgoing text. With \code{raw = input("Name: ")} you already have text.
 
-\lessonfig{../../../../public/images/ref-unicode-sandwich.png}{FIG 05 // The middle layer is where you trim spaces and change capitalization.}
+\lessonfig{../../../../public/images/ref-unicode-sandwich.png}{FIG 05 --- The middle layer is where you trim spaces and change capitalization.}
 
 Try \code{raw = "~~aDA~lovelace~~"}. Because strings are immutable, \code{clean = raw.strip().title()} returns \code{"Ada~Lovelace"} and leaves \code{raw} unchanged. Check the return type before chaining another method: \code{clean.split()} returns a \code{list} of words, so calling \code{.title()} on that list would fail.
 
@@ -150,7 +150,7 @@ Try \code{raw = "~~aDA~lovelace~~"}. Because strings are immutable, \code{clean 
   \end{tabularx}
 \end{table}
 
-\begin{notebox}[UNDER THE HOOD // NATIVE UNICODE AND len()]
+\begin{notebox}[UNDER THE HOOD --- NATIVE UNICODE AND len()]
 Every Python 3 \code{str} stores Unicode characters natively---not raw bytes---so international names, accents, and emojis work out of the box. And when you count characters or words with \code{len(words)}, \code{len()} is a built-in function rather than a \code{.len()} method because Python reads the stored length directly from the object header for speed.
 \end{notebox}
 
@@ -169,7 +169,7 @@ Create both files in your editor and test them in the terminal. Read the specifi
   \end{itemize}
 \end{labcard}
 
-\begin{outcode}[Example Run // bio\_formatter.py]
+\begin{outcode}[Example Run --- bio\_formatter.py]
 Enter your full name:   aLiCe   sMiTh
 What are you learning or doing (e.g. python beginner):  python beginner
 Enter your city:  pune
@@ -186,7 +186,7 @@ Bio Words  : 6
 ----------------------------------------
 \end{outcode}
 
-\pyfile{Reference Solution // projects/day-01/bio\_formatter.py}{../../../../projects/day-01/bio_formatter.py}
+\pyfile{Reference Solution --- projects/day-01/bio\_formatter.py}{../../../../projects/day-01/bio_formatter.py}
 
 \begin{labcard}{Lab 02: CLI Greeting Generator}{greeting\_generator.py}
   Build a friendly welcome banner that adapts to the time of day even with uppercase letters or extra spaces.
@@ -197,7 +197,7 @@ Bio Words  : 6
   \end{itemize}
 \end{labcard}
 
-\begin{outcode}[Example Run // greeting\_generator.py]
+\begin{outcode}[Example Run --- greeting\_generator.py]
 What is your name?   rohan verma
 Time of day (morning / afternoon / evening):   MORNING
 What is one thing you are studying today?   Git and Python strings
@@ -209,7 +209,7 @@ Quick tip     : Keep going, Rohan Verma -- small steps daily!
 ============================================
 \end{outcode}
 
-\pyfile{Reference Solution // projects/day-01/greeting\_generator.py}{../../../../projects/day-01/greeting_generator.py}
+\pyfile{Reference Solution --- projects/day-01/greeting\_generator.py}{../../../../projects/day-01/greeting_generator.py}
 
 \section{Quiz, Checklist \& Recap}
 

@@ -3,7 +3,7 @@
 
 \begin{document}
 
-\chaptercover{DAY 05}{TRACK 01 // WEEK 1 PRACTICE DAY}%
+\chaptercover{DAY 05}{TRACK 01 --- WEEK 1 PRACTICE DAY}%
   {Smart Greeter CLI \& Split-Tip Calculator}%
   {Rebuild your Day 1 greeting and Day 2 calculator with small, typed functions. Test blank names, uneven bill splits, and invalid inputs without typing into a prompt.}%
   {LEVEL: PRACTICE DAY \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 PROJECTS + TEST SUITE}
@@ -36,7 +36,7 @@ Can you change a greeting without opening the terminal? Can you prove three frie
   \end{tabularx}
 \end{table}
 
-\begin{pycode}[Python // Trace One Value Across a Function Call]
+\begin{pycode}[Python --- Trace One Value Across a Function Call]
 def first_name(raw_name: str) -> str:
     """Return the first word in title case or a friendly fallback."""
     words = raw_name.split()
@@ -67,7 +67,7 @@ The \code{if \_\_name\_\_ == "\_\_main\_\_":} guard runs \code{main()} only when
   \end{enumerate}
 \end{labcard}
 
-\begin{outcode}[Example Run // projects/day-05/smart\_greeter.py]
+\begin{outcode}[Example Run --- projects/day-05/smart\_greeter.py]
 Name:   aDA   Lovelace
 Time (morning, afternoon, evening): MORNING
 Goal (optional): Test a function
@@ -75,13 +75,13 @@ Good morning, Ada!
 Today's goal: Test a function
 \end{outcode}
 
-\pyfile{Reference Solution // projects/day-05/smart\_greeter.py}{../../../../projects/day-05/smart_greeter.py}
+\pyfile{Reference Solution --- projects/day-05/smart\_greeter.py}{../../../../projects/day-05/smart_greeter.py}
 
 \section{Interactive Split \& Tip Calculator}
 
 Collecting \code{\$3.83} from each of three friends for an \code{\$11.50} bill leaves you one cent short. Working in integer \textbf{cents} and calling \code{divmod()} tracks the exact extra cents so the sum always matches the total.
 
-\lessonfig{../../../assets/python-split-cents.png}{FIG 01 // The quotient is the base share. The remainder counts diners who pay one extra cent.}
+\lessonfig{../../../assets/python-split-cents.png}{FIG 01 --- The quotient is the base share. The remainder counts diners who pay one extra cent.}
 
 \begin{labcard}{Lab 02: Exact Bill Splitter}{split\_tip\_calculator.py}
   \begin{enumerate}
@@ -92,7 +92,7 @@ Collecting \code{\$3.83} from each of three friends for an \code{\$11.50} bill l
   \end{enumerate}
 \end{labcard}
 
-\begin{pycode}[Python // Exact Cents Check]
+\begin{pycode}[Python --- Exact Cents Check]
 total = 1000 + 150
 people = 3
 base, extra = divmod(total, people)
@@ -100,7 +100,7 @@ print(base, extra)  # 383 1
 assert base * people + extra == total
 \end{pycode}
 
-\begin{outcode}[Example Run // projects/day-05/split\_tip\_calculator.py]
+\begin{outcode}[Example Run --- projects/day-05/split\_tip\_calculator.py]
 Bill: $10.00
 Tip % (Enter for 15):
 People: 3
@@ -114,22 +114,22 @@ Total: $11.50
 A type hint cannot stop someone from typing \code{"two"}. Converting that text with \code{int()} raises \code{ValueError}. Raise the same error for zero diners and catch it in \code{main()} so the program exits cleanly.
 \end{warnbox}
 
-\lessonfig[0.58\linewidth]{../../../../public/images/ref-parse-float-valueerror.png}{FIG 02 // Same try / except ValueError pattern: attempt the conversion and handle bad text cleanly.}
+\lessonfig[0.58\linewidth]{../../../../public/images/ref-parse-float-valueerror.png}{FIG 02 --- Same try / except ValueError pattern: attempt the conversion and handle bad text cleanly.}
 
-\pyfile{Reference Solution // projects/day-05/split\_tip\_calculator.py}{../../../../projects/day-05/split_tip_calculator.py}
+\pyfile{Reference Solution --- projects/day-05/split\_tip\_calculator.py}{../../../../projects/day-05/split_tip_calculator.py}
 
 \clearpage
 \section{Test and Review}
 
 A useful test changes one thing at a time: test a typical input, a boundary case, and an error case.
 
-\lessonfig[0.52\linewidth]{../../../../public/images/ref-function-cases.png}{FIG 03 // Three calls exercise different wording rules: plural, singular, and zero.}
+\lessonfig[0.52\linewidth]{../../../../public/images/ref-function-cases.png}{FIG 03 --- Three calls exercise different wording rules: plural, singular, and zero.}
 
-\lessonfig[0.60\linewidth]{../../../../public/images/ref-count-zero-test.png}{FIG 04 // Turn the zero boundary case directly into an assertion test.}
+\lessonfig[0.60\linewidth]{../../../../public/images/ref-count-zero-test.png}{FIG 04 --- Turn the zero boundary case directly into an assertion test.}
 
 Run \code{python projects/day-05/check\_day05.py} from the repository root to verify every helper and error case:
 
-\pyfile{Test Suite // projects/day-05/check\_day05.py}{../../../../projects/day-05/check_day05.py}
+\pyfile{Test Suite --- projects/day-05/check\_day05.py}{../../../../projects/day-05/check_day05.py}
 
 \subsection{Pre-Commit Review Checklist}
 \begin{itemize}

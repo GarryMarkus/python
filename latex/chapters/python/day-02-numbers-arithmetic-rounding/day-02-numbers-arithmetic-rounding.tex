@@ -3,7 +3,7 @@
 
 \begin{document}
 
-\chaptercover{DAY 02}{TRACK 01 // PYTHON CORE}%
+\chaptercover{DAY 02}{TRACK 01 --- PYTHON CORE}%
   {Numbers, Arithmetic, Casting \& round()}%
   {Learn how Python treats whole numbers and decimals, why \texttt{input()} text must be converted before doing math, how all seven operators work, and how to build two calculators.}%
   {LEVEL: BEGINNER \quad\textbullet\quad 5 FIGURES \quad\textbullet\quad 2 CALCULATOR SCRIPTS}
@@ -21,9 +21,9 @@ Python separates numbers into two everyday types: \textbf{\code{int}} (whole num
 
 The biggest beginner trap is mixing text with numbers. Because \code{input()} \textbf{always returns a string (\code{str})}, typing \code{10} and \code{5} gives \code{"10" + "5" == "105"} instead of \code{15}. Convert text first using \textbf{type casting}: \code{int(...)} for whole counts, or \code{float(...)} for prices and measurements.
 
-\lessonfig{../../../assets/python-int-vs-float.png}{FIG 01 // Enter 3 for People and 12.50 for Bill. The float 12.5 has no record of the trailing zero.}
+\lessonfig{../../../assets/python-int-vs-float.png}{FIG 01 --- Enter 3 for People and 12.50 for Bill. The float 12.5 has no record of the trailing zero.}
 
-\begin{pycode}[Python // Type Casting Safely]
+\begin{pycode}[Python --- Type Casting Safely]
 # Without casting, + glues two strings together:
 raw_a = input("First number: ")     # "10" (str)
 raw_b = input("Second number: ")    # "5"  (str)
@@ -35,11 +35,11 @@ bill   = float(input("Bill ($): ")) # decimal price (float)
 print(type(people), type(bill))     # <class 'int'> <class 'float'>
 \end{pycode}
 
-\lessonfig{../../../../public/images/ref-aliasing-identity-labels.png}{FIG 02 // Count the labels, then the dictionaries. Three names refer to just two objects.}
+\lessonfig{../../../../public/images/ref-aliasing-identity-labels.png}{FIG 02 --- Count the labels, then the dictionaries. Three names refer to just two objects.}
 
 Each cloud holds a dictionary, a collection of keys and values. Predict which labels share a cloud before running these comparisons:
 
-\begin{pycode}[Python // Same Value or Same Object?]
+\begin{pycode}[Python --- Same Value or Same Object?]
 charles = {"name": "C.L.D.", "born": 1832}
 lewis = charles
 alex = charles.copy()
@@ -50,7 +50,7 @@ print(alex == charles, alex is charles)  # True False
 
 Use \code{==} to compare values and reserve \code{is} for identity checks (most commonly singletons such as \code{None}). An object's identity never changes once created.
 
-\begin{warnbox}[WATCH OUT // int("3.5") RAISES ValueError]
+\begin{warnbox}[WATCH OUT --- int("3.5") RAISES ValueError]
 \code{int()} only parses whole-number text (like \code{"42"}). If the user might type a decimal like \code{"3.5"}, convert with \code{float("3.5")} first---and remember \code{int(3.9)} truncates the \code{.9} to give \code{3} without rounding up.
 \end{warnbox}
 
@@ -64,7 +64,7 @@ Python supports seven core arithmetic operators. Basic \code{+}, \code{-}, and \
   \item \textbf{\code{**} (Power / Exponent)} raises a number to a power (\code{2 ** 3 == 8}). Never use \code{\^{}} for powers in Python---it means bitwise XOR.
 \end{itemize}
 
-\lessonfig[0.64\linewidth]{../../../../public/images/ref-division-pair.png}{FIG 03 // Two groups of eight leave four. The star in *t passes the pair as two arguments.}
+\lessonfig[0.64\linewidth]{../../../../public/images/ref-division-pair.png}{FIG 03 --- Two groups of eight leave four. The star in *t passes the pair as two arguments.}
 
 \begin{table}[htbp]
   \centering
@@ -85,11 +85,11 @@ Python supports seven core arithmetic operators. Basic \code{+}, \code{-}, and \
   \end{tabularx}
 \end{table}
 
-\begin{notebox}[UNDER THE HOOD // SPECIAL METHODS BEHIND OPERATORS]
+\begin{notebox}[UNDER THE HOOD --- SPECIAL METHODS BEHIND OPERATORS]
 Python maps every math symbol to an internal dunder method: \code{+} calls \code{\_\_add\_\_}, \code{/} calls \code{\_\_truediv\_\_}, \code{//} calls \code{\_\_floordiv\_\_}, \code{\%} calls \code{\_\_mod\_\_}, and \code{**} calls \code{\_\_pow\_\_}. Standard precedence applies (\code{(...)} $\rightarrow$ \code{**} $\rightarrow$ \code{* / // \%} $\rightarrow$ \code{+ -}), so use parentheses whenever order should be unmistakable.
 \end{notebox}
 
-\lessonfig{../../../../public/images/ref-operator-special-methods.png}{FIG 04 // Find the Arithmetic row to see the exact dunder name behind each symbol, including \_\_divmod\_\_ and \_\_round\_\_.}
+\lessonfig{../../../../public/images/ref-operator-special-methods.png}{FIG 04 --- Find the Arithmetic row to see the exact dunder name behind each symbol, including \_\_divmod\_\_ and \_\_round\_\_.}
 
 \section{\texttt{round()} vs Money Formatting (\texttt{:.2f})}
 
@@ -99,9 +99,9 @@ Dividing numbers often produces long trailing decimals like \code{100 / 3 = 33.3
   \item \textbf{\code{f"\{value:.2f\}"}} keeps a fixed number of digits when printing. \code{round(12.50, 2)} prints as \code{12.5}, whereas \code{f"\$\{12.50:.2f\}"} always prints \code{\$12.50}.
 \end{itemize}
 
-\lessonfig{../../../../public/images/ref-price-formatting.png}{FIG 05 // Examples show four decimal places, two decimal places, and the inverse rate. The original brl stays unchanged.}
+\lessonfig{../../../../public/images/ref-price-formatting.png}{FIG 05 --- Examples show four decimal places, two decimal places, and the inverse rate. The original brl stays unchanged.}
 
-\begin{pycode}[Python // round() and :.2f Precision]
+\begin{pycode}[Python --- round() and :.2f Precision]
 each = 100 / 3               # 33.333333333333336
 print(round(each))           # 33
 print(round(each, 2))        # 33.33
@@ -114,7 +114,7 @@ print(f"Pay: ${price:.2f}")  # Pay: $12.50
 print(round(2.5), round(3.5))  # 2 4
 \end{pycode}
 
-\begin{notebox}[NOTE // WHY round(2.5) IS 2 (ROUND-TO-EVEN)]
+\begin{notebox}[NOTE --- WHY round(2.5) IS 2 (ROUND-TO-EVEN)]
 When a value sits exactly halfway (\code{.5}), Python rounds to the nearest \textbf{even} number (banker's rounding)---so \code{round(2.5)} is \code{2} and \code{round(3.5)} is \code{4}. Under the hood, \code{round()} invokes the object's \code{\_\_round\_\_} method.
 \end{notebox}
 
@@ -132,7 +132,7 @@ Build both calculators and test them with integers, decimals, and edge cases lik
   \end{itemize}
 \end{labcard}
 
-\begin{outcode}[Example Run // calculator.py]
+\begin{outcode}[Example Run --- calculator.py]
 Enter first number: 17
 Choose operator (+, -, *, /, //, %, **): //
 Enter second number: 5
@@ -142,7 +142,7 @@ Enter second number: 5
 ------------------------------------
 \end{outcode}
 
-\pyfile{Reference Solution // projects/day-02/calculator.py}{../../../../projects/day-02/calculator.py}
+\pyfile{Reference Solution --- projects/day-02/calculator.py}{../../../../projects/day-02/calculator.py}
 
 \begin{labcard}{Lab 02: Split \& Tip Calculator}{split\_tip\_calculator.py}
   Build a bill splitter calculating the tip, total bill, and each person's share formatted like currency.
@@ -153,7 +153,7 @@ Enter second number: 5
   \end{itemize}
 \end{labcard}
 
-\begin{outcode}[Example Run // split\_tip\_calculator.py]
+\begin{outcode}[Example Run --- split\_tip\_calculator.py]
 Total bill amount ($): $84.50
 Tip percentage (e.g. 15): 15%
 How many people are splitting? 3
@@ -166,7 +166,7 @@ Each Person   : $32.39 (split by 3)
 ======================================
 \end{outcode}
 
-\pyfile{Reference Solution // projects/day-02/split\_tip\_calculator.py}{../../../../projects/day-02/split_tip_calculator.py}
+\pyfile{Reference Solution --- projects/day-02/split\_tip\_calculator.py}{../../../../projects/day-02/split_tip_calculator.py}
 
 \section{Quiz, Checklist \& Recap}
 
