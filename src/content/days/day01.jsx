@@ -25,18 +25,17 @@ export default function Day01Content() {
           short commands instead of clicking.
         </p>
         <p>
-          Every command has two parts: the <strong>program</strong> you want to
-          run (like <code>cd</code> or <code>python</code>) and the{" "}
-          <strong>target</strong> you want it to act on (like a folder name or a{" "}
-          <code>.py</code> file). Before running any Python or Git command,
-          glance at your prompt path to make sure you are inside the right
-          project folder.
+          Look at the first line in the terminal below. The shell displays
+          the <code>$</code> prompt. The user types <code>python3 ramanujan.py</code>.
+          The first word starts Python and the second names the script.
+          On Windows you might use <code>python</code> or <code>py</code> instead.
+          Check your current folder before running a script.
         </p>
 
         <SectionFigure
           src="/images/ref-terminal-python-run.png"
-          alt="Terminal window running python3 ramanujan.py and printing script output before returning to the $ prompt"
-          caption="FIG 01 // Running python3 ramanujan.py in the terminal: prompt ($), program (python3), target file (ramanujan.py), and live output before returning to the prompt."
+          alt="A shell runs python3 ramanujan.py, displays Text, Numbers and Words, then shows another dollar prompt."
+          caption="FIG 01 // Only the first line contains a command. The last $ means the shell is ready again."
         />
 
         <div className="table-wrap">
@@ -159,35 +158,33 @@ export default function Day01Content() {
           with short messages explaining what changed.
         </p>
         <p>
-          Saving happens in two deliberate steps: <code>git add .</code> packs
-          your edited files into a temporary <strong>Staging Area</strong> (like
-          putting items in a shipping box), and{" "}
-          <code>git commit -m &quot;...&quot;</code> seals the box into permanent
-          history. Running <code>git push</code> uploads those sealed commits to
-          GitHub.
+          Follow one edit through the sketch. <code>git add .</code> stages
+          the current changes under your working folder. If you edit a file
+          again, stage it again to include that edit. <code>git commit</code>{" "}
+          records the staged snapshot locally. Once your branch has a remote
+          configured, <code>git push</code> sends the commits there.
         </p>
 
         <SectionFigure
           src="/images/git-workflow-diagram.svg"
-          alt="Git 4-stage workflow diagram"
-          caption="FIG 02 // Edit -> Stage (git add .) -> Save Snapshot (git commit) -> Upload (git push)."
+          alt="A marked-up file passes through the staging tray, into local commit history, then up to a remote repository."
+          caption="FIG 02 // Where is a commit before you push? It is already in the history on your computer."
         />
 
         <CodeBlock
           title="Terminal · Everyday Git Flow"
-          code={`git init                     # turn a normal folder into a Git repo (once per project)
+          code={`git init                     # only for a new local repository
 git status                   # check which files changed or are staged (run often!)
 git add .                    # stage all modified files for the next snapshot
 git commit -m "add day 1"    # save a permanent snapshot in local history
-git push                     # upload committed snapshots to GitHub`}
+git push                     # once the upstream branch is configured`}
         />
 
         <p>
-          Before your very first <code>git add .</code>, always create a plain
-          file named <code>.gitignore</code>. Any folder or file listed inside
-          it (like <code>.venv/</code>, Python cache <code>__pycache__/</code>,
-          or secret API keys in <code>.env</code>) is skipped by Git so your
-          repository stays clean and lightweight.
+          Create <code>.gitignore</code> before staging files. Its patterns
+          keep untracked files such as <code>.env</code> and the local{" "}
+          <code>.venv/</code> directory out of ordinary staging. Adding a
+          pattern does not remove files that Git already tracks.
         </p>
 
         <SleekDrawer title="Essential Python .gitignore Template" pill=".GITIGNORE">
@@ -259,17 +256,17 @@ __pycache__/
           break Project A.
         </p>
         <p>
-          A <strong>virtual environment</strong> solves this by creating a
-          private, self-contained <code>.venv</code> folder right inside your
-          project. When you activate it, <code>python</code> and{" "}
-          <code>pip</code> use only that project&apos;s isolated copy—keeping
-          everything clean and reproducible.
+          Give each project its own <strong>virtual environment</strong>.
+          In the drawing, both folders contain a directory called <code>.venv</code>,
+          but their paths differ. Project A can keep version 1 of a package
+          while Project B uses version 2. Activating an environment puts its
+          Python first on your shell’s search path.
         </p>
 
         <SectionFigure
           src="/images/python-venv-isolation.svg"
-          alt="Global Python conflict vs isolated .venv boxes"
-          caption="FIG 03 // Each project keeps its own packages inside .venv so versions never clash."
+          alt="Two project folders each contain their own .venv. The same package is at version 1 in A and version 2 in B."
+          caption="FIG 03 // Run python -m pip --version after activation. Which project’s .venv appears in the path?"
         />
 
         <CodeBlock
@@ -364,18 +361,17 @@ deactivate`}
 
         <SectionFigure
           src="/images/ref-variables-labels-not-boxes.png"
-          alt="Diagram showing variables are sticky-note labels attached to objects rather than separate storage boxes"
-          caption="MENTAL MODEL // Variables are sticky-note labels stuck onto objects in memory—assigning b = a attaches a second label to the same value."
+          alt="The crossed-out drawing shows two boxes. The correct drawing attaches both a and b to one list containing 1, 2 and 3."
+          caption="FIG 04 // After b = a, both names refer to the same list."
         />
 
         <div className="callout">
-          <strong>MENTAL MODEL · Variables Are Labels, Not Boxes</strong>
-          When Python runs <code>name = input(...)</code>, it creates the text
-          object on the right side first, then sticks the label <code>name</code>{" "}
-          onto it (so assignment always means &quot;bind label to object&quot;).
-          That is also why f-strings work so naturally: putting variables directly
-          inside <code>{"{name}"}</code> makes code far cleaner than older
-          string-formatting styles.
+          <strong>Follow the two yellow labels</strong>
+          Start with <code>a = [1, 2, 3]</code> and then <code>b = a</code>.
+          The right side shows one list. If you add a number using{" "}
+          <code>b.append(4)</code>, <code>print(a)</code> shows{" "}
+          <code>[1, 2, 3, 4]</code> too. Assigning <code>b = []</code> instead
+          moves just the label <code>b</code> to a new empty list.
         </div>
 
         <SleekDrawer
@@ -449,18 +445,25 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
           accessed with a dot (<code>.</code>) right after the text.
         </p>
         <p>
-          Because strings in Python are <strong>immutable</strong> (cannot be
-          edited in place), every string method returns a{" "}
-          <strong>brand-new cleaned string</strong>. You can even chain methods
-          left-to-right on one line, and attach your variable label to the final
-          result: <code>clean = raw.strip().title()</code>.
+          Look at the middle layer of the sandwich. That is where you work
+          with a Python string (<code>str</code>). The terminal normally handles
+          decoding incoming bytes and encoding outgoing text. With{" "}
+          <code>raw = input("Name: ")</code> you already have text.
         </p>
 
         <SectionFigure
           src="/images/ref-unicode-sandwich.png"
-          alt="Unicode sandwich text workflow: decode input bytes to str, process 100 percent str text, encode output"
-          caption="FIG 04 // Keep all text cleaning inside pure str: turn raw input into str, run .strip().title().split(), then encode cleanly on output."
+          alt="Three layers show bytes decoded into a string, text processing in the middle, then a string encoded back into bytes."
+          caption="FIG 05 // The middle layer is where you trim spaces and change capitalization."
         />
+
+        <p>
+          Try <code>raw = "  aDA lovelace  "</code>. Since strings are immutable,{" "}
+          <code>clean = raw.strip().title()</code> gives <code>"Ada Lovelace"</code>{" "}
+          and leaves <code>raw</code> unchanged. Check the return type before
+          chaining another method. <code>clean.split()</code> returns a list
+          of words, so calling <code>.title()</code> on that list would fail.
+        </p>
 
         <div className="table-wrap">
           <table>

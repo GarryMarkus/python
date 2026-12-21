@@ -1,81 +1,38 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 384" role="img" aria-labelledby="git-title git-desc">
-  <title id="git-title">Git and GitHub 4-Stage Workflow</title>
-  <desc id="git-desc">Diagram showing Working Folder filtered by .gitignore, git add to Staging Area, git commit to Local Repository, and git push to GitHub Cloud.</desc>
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#272727"/>
-    </marker>
-  </defs>
-
-  <rect width="880" height="384" rx="10" fill="#f7f7f8" stroke="#e8e8ea" stroke-width="1.25"/>
-
-  <rect x="24" y="18" width="832" height="36" rx="6" fill="#ffffff" stroke="#dedee2" stroke-width="1"/>
-  <text x="440" y="40" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#272727">FIG 02 // GIT &amp; GITHUB 4-STAGE PIPELINE</text>
-
-  <!-- Stage 1: x=24..184 (160w) -->
-  <rect x="24" y="74" width="160" height="166" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <rect x="38" y="88" width="92" height="22" rx="4" fill="#e9f7ef"/>
-  <text x="84" y="103" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#0f9d58">01 WORKING</text>
-  <text x="104" y="136" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="14" font-weight="700" fill="#1d1d1d">Your Folder</text>
-  <text x="104" y="160" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#6d6d6d">Files you edit</text>
-  <text x="104" y="177" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#6d6d6d">on your laptop</text>
-  <rect x="36" y="198" width="136" height="26" rx="4" fill="#f4f4f5" stroke="#e8e8ea"/>
-  <text x="104" y="215" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">app.py  index.html</text>
-
-  <!-- .gitignore filter -->
-  <line x1="104" y1="240" x2="104" y2="266" stroke="#e8822a" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <rect x="24" y="266" width="160" height="94" rx="10" fill="#fef2e6" stroke="#f0d3b5" stroke-width="1.25"/>
-  <text x="104" y="292" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="12" font-weight="700" fill="#e8822a">.gitignore FILTER</text>
-  <text x="104" y="316" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#272727">Blocks .venv/, .env,</text>
-  <text x="104" y="334" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#272727">&amp; cache files</text>
-
-  <!-- Gap 1: x=184..248 (64w) -->
-  <line x1="188" y1="158" x2="242" y2="158" stroke="#272727" stroke-width="1.5" marker-end="url(#arr)"/>
-  <rect x="188" y="124" width="56" height="22" rx="4" fill="#1d1d1d"/>
-  <text x="216" y="139" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#ffffff">git add</text>
-
-  <!-- Stage 2: x=248..408 (160w) -->
-  <rect x="248" y="74" width="160" height="166" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <rect x="262" y="88" width="92" height="22" rx="4" fill="#e4ecfd"/>
-  <text x="308" y="103" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#1062fe">02 STAGING</text>
-  <text x="328" y="136" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="14" font-weight="700" fill="#1d1d1d">Staging Box</text>
-  <text x="328" y="160" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#6d6d6d">Packed &amp; ready</text>
-  <text x="328" y="177" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#6d6d6d">for next save</text>
-  <rect x="260" y="198" width="136" height="26" rx="4" fill="#f4f4f5" stroke="#e8e8ea"/>
-  <text x="328" y="215" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">git status: ready</text>
-
-  <!-- Gap 2: x=408..472 (64w) -->
-  <line x1="412" y1="158" x2="466" y2="158" stroke="#272727" stroke-width="1.5" marker-end="url(#arr)"/>
-  <rect x="412" y="124" width="56" height="22" rx="4" fill="#1d1d1d"/>
-  <text x="440" y="139" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#ffffff">commit</text>
-
-  <!-- Stage 3: x=472..632 (160w) -->
-  <rect x="472" y="74" width="160" height="166" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <rect x="486" y="88" width="104" height="22" rx="4" fill="#f2effd"/>
-  <text x="538" y="103" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#6e56cf">03 LOCAL REPO</text>
-  <text x="552" y="136" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="14" font-weight="700" fill="#1d1d1d">Saved History</text>
-  <text x="552" y="160" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#6d6d6d">Permanent local</text>
-  <text x="552" y="177" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#6d6d6d">checkpoint</text>
-  <rect x="484" y="198" width="136" height="26" rx="4" fill="#f4f4f5" stroke="#e8e8ea"/>
-  <text x="552" y="215" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#272727">-m "Day 1 notes"</text>
-
-  <!-- Gap 3: x=632..696 (64w) -->
-  <line x1="636" y1="158" x2="690" y2="158" stroke="#272727" stroke-width="1.5" marker-end="url(#arr)"/>
-  <rect x="638" y="124" width="52" height="22" rx="4" fill="#1d1d1d"/>
-  <text x="664" y="139" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#ffffff">push</text>
-
-  <!-- Stage 4: x=696..856 (160w) -->
-  <rect x="696" y="74" width="160" height="166" rx="10" fill="#151617" stroke="#2a2b2e" stroke-width="1.25"/>
-  <rect x="710" y="88" width="90" height="22" rx="4" fill="#202123"/>
-  <text x="755" y="103" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#7fa9ff">04 GITHUB</text>
-  <text x="776" y="136" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="14" font-weight="700" fill="#f2f4f7">Cloud Backup</text>
-  <text x="776" y="160" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#a9b0ba">Online repo +</text>
-  <text x="776" y="177" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#a9b0ba">GitHub Pages</text>
-  <rect x="708" y="198" width="136" height="26" rx="4" fill="#202123" stroke="#36373b"/>
-  <text x="776" y="215" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="10.5" font-weight="700" fill="#4ed08a">origin / main</text>
-
-  <!-- Sequence bar -->
-  <rect x="208" y="274" width="648" height="86" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <text x="228" y="306" font-family="'Consolas', 'Courier Prime', monospace" font-size="12" font-weight="700" fill="#1062fe">EVERYDAY COMMAND SEQUENCE</text>
-  <text x="228" y="336" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#1d1d1d">git init  --&gt;  git add .  --&gt;  git commit -m "msg"  --&gt;  git push</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="294" viewBox="0 0 840 294" role="img" aria-labelledby="title">
+  <title id="title">From a local edit to a remote repository</title>
+  <rect width="840" height="294" fill="#fff"/>
+  <g stroke="#20304c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<!-- A pencil, the working sheet and its folded corner -->
+    <path fill="#edf4ff" d="M44 80l70-5 25 22 3 83-91 6Q45 137 44 80Z"/>
+    <path fill="#fff" d="M36 72q40-4 72-5l23 22 5 82-93 6Z"/>
+    <path d="M108 67l1 25 22-3M55 106l46-3m-44 16 31-1m-29 15 39-3m-37 16 27-2"/>
+    <path fill="#ffd667" d="M91 157l5-23 54-67q5-6 14 4t0 11l-57 67Z"/>
+    <path d="M96 134l11 15m35-70 15 11M92 154l6-3"/>
+    <!-- Loose arrows and a staging tray -->
+    <path stroke="#155fa8" d="M164 122q36-19 78-3l-14-16m14 16-21 7M375 123q47-15 84 0l-15-14m15 14-21 7M600 129q42 8 77-12l-18-4m18 4-8 16"/>
+    <path d="M253 149l19-44 74-4 20 47" fill="#c5dbf4"/>
+    <path fill="#fff" d="M273 151l4-73 70 4-4 74Z"/>
+    <path d="M290 97l41 2m-43 11 28 2m-28 11 41 1"/>
+    <path fill="#ffe397" d="M252 145l36-1 6 12 31-1 6-12 36-1-4 36-108 2Z"/>
+    <path d="M262 171l12-17m-2 18 9-12m68 10 8-12" stroke="#b46a28" stroke-width="2"/>
+    <!-- Bound local history -->
+    <path fill="#baded1" d="M484 66l85 4 7 11-5 103-97-4 1-103Z"/>
+    <path d="M476 169l85 4 7-103m-6 103 7 9m-79-108-4 95"/>
+    <path stroke-width="5" stroke="#fff" d="M480 175l79 3"/>
+    <path d="M522 95l-2 53"/>
+    <path fill="#fff" d="M515 98a7 7 0 1 0 14 0 7 7 0 1 0-14 0M514 122a7 7 0 1 0 14 0 7 7 0 1 0-14 0M513 146a7 7 0 1 0 14 0 7 7 0 1 0-14 0"/>
+    <!-- Remote -->
+    <path fill="#d9e9fd" d="M711 161c-39-4-32-57 1-56-1-51 70-55 76-4 33-4 51 56 0 60Z"/>
+    <path d="M748 145l1-46-17 21m17-21 17 18m-62 56q46 3 92-1"/>
+    <g stroke="none" fill="#20304c" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace" font-weight="700" font-size="24" text-anchor="middle">
+      <text x="90" y="228">Edit</text><text x="310" y="228">Staged</text>
+      <text x="522" y="228">Committed</text><text x="748" y="228">Pushed</text>
+      <g fill="#155fa8" font-size="21">
+        <text x="203" y="50">git add .</text><text x="419" y="50">git commit</text><text x="638" y="50">git push</text>
+      </g>
+      <text x="311" y="275" font-size="19">on your computer</text>
+      <text x="747" y="275" font-size="19">on GitHub</text>
+    </g>
+    <path d="M32 247q269 4 582 0m55 1q88-3 149 1" stroke="#6782a0" stroke-width="2"/>
+  </g>
 </svg>
