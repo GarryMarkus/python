@@ -188,7 +188,7 @@ main,
   background-image: var(--panorama-clouds, url("/images/pixel-panorama-clouds.svg"));
   background-position: 0 top;
   background-size: 1280px 212px;
-  opacity: 0.58;
+  opacity: 0.72;
   will-change: transform;
   animation: panorama-scroll-x 95s linear infinite;
 }
@@ -211,7 +211,7 @@ main,
   background-image: var(--panorama-far, url("/images/pixel-panorama-far.svg"));
   background-position: 0 bottom;
   background-size: 1280px 380px;
-  opacity: 0.46;
+  opacity: 0.65;
   will-change: transform;
   animation: panorama-scroll-x 200s linear infinite;
 }
@@ -222,7 +222,7 @@ main,
   background-image: var(--panorama-near, url("/images/pixel-panorama-near.svg"));
   background-position: center bottom;
   background-size: 1280px 224px;
-  opacity: 0.52;
+  opacity: 0.73;
 }
 
 .panorama-near::before {
