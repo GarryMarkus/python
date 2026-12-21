@@ -1,0 +1,189 @@
+\documentclass[11pt]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 03}{TRACK 01 // PYTHON CORE}%
+  {Custom Functions (def), return \& Defaults}%
+  {Bundle reusable logic into clean \texttt{def} functions, understand why \texttt{return} beats \texttt{print()} inside helpers, use default arguments safely, and build two modular scripts.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 MODULAR SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Defining Custom Functions (\texttt{def}) \& Parameters}
+
+With the \textbf{\code{def}} keyword, you bundle a named block of code with a clear job you can call anywhere in your script. Inside the parentheses \code{(...)} you list \textbf{parameters}---placeholder names for the inputs your function expects. When you call the function (\code{usd\_to\_inr(25)}), the value you pass (\code{25}) is an \textbf{argument}.
+
+Adding a triple-quoted string right under the \code{def} line creates a \textbf{docstring} explaining what the function does.
+
+\lessonfig{../../../../public/images/ref-factorial-definition.png}{FIG 01 // Find the parameter n and the docstring. Prompts and circled numbers sit outside the Python code.}
+
+For a positive integer, the exclamation mark means multiply down to 1. Trace \code{factorial(3)}: each call lowers the argument by one until it returns \code{1}, giving \code{3 * 2 * 1 = 6}. Now look for the same docstring inside \code{help(factorial)}:
+
+\lessonfig{../../../../public/images/ref-docstring-help-terminal.png}{FIG 02 // help(factorial) shows the signature and docstring. Calling factorial(3) returns 6.}
+
+\begin{pycode}[Python // Defining and Calling a Function]
+def greet(name):
+    """Build a friendly greeting string for name."""
+    clean = name.strip().title()
+    return f"Hello, {clean}!"
+
+# Call the function multiple times with different arguments:
+print(greet("  alice "))   # Hello, Alice!
+print(greet("ROHAN"))      # Hello, Rohan!
+\end{pycode}
+
+\begin{notebox}[UNDER THE HOOD // FUNCTIONS ARE FIRST-CLASS OBJECTS]
+Every function is a real runtime object (\code{type(greet)} is \code{<class 'function'>}). Its docstring is stored on \code{greet.\_\_doc\_\_}, which powers \code{help(greet)}. You can even assign a function object to another name (\code{say\_hi = greet}) or pass it into another function without parentheses.
+\end{notebox}
+
+\lessonfig{../../../../public/images/ref-function-alias-call.png}{FIG 03 // No parentheses in fact = factorial: you copy the function reference instead of calling it.}
+
+\section{\texttt{return} Values vs Side Effects (\texttt{print()})}
+
+Knowing the difference between \textbf{returning a value} and \textbf{printing to the screen} is a foundational Python habit:
+\begin{itemize}
+  \item \textbf{\code{print(...)} is a side effect:} it writes text to the terminal and returns \textbf{\code{None}}. You cannot multiply or reuse what a function only prints.
+  \item \textbf{\code{return ...} hands a value back:} it exits the function immediately and gives the computed result to the caller so you can store, test, chain, or print it inside \code{main()}.
+\end{itemize}
+
+\lessonfig{../../../assets/python-return-vs-print.png}{FIG 04 // temp\_f holds 68.0 so you can reuse it. Assigning the result of print(68.0) would store None.}
+
+\begin{pycode}[Python // Modular Pattern: Helpers return, main() prints]
+def c_to_f(celsius):
+    return round((celsius * 9 / 5) + 32, 2)
+
+def main():
+    temp_c = float(input("Temp in C: "))
+    temp_f = c_to_f(temp_c)              # capture returned value
+    print(f"{temp_c} C = {temp_f} F")    # main() decides how to show it
+
+if __name__ == "__main__":
+    main()
+\end{pycode}
+
+\begin{tipbox}[RULE // ONE FUNCTION, ONE JOB]
+If a helper computes a number or cleans a string, use \code{return}---not \code{print()}. Returning \code{None} signals an in-place side effect (like \code{list.sort()}), whereas returning a new value (like \code{sorted()}) lets callers reuse and test results cleanly.
+\end{tipbox}
+
+\section{Default Arguments (\texttt{rate=83.5})}
+
+Writing \code{param=default\_value} inside the \code{def} line makes that argument optional: callers can omit it to use the default or pass their own value to override it. One strict syntax rule: \textbf{all parameters with defaults must come after parameters without defaults}.
+
+\begin{pycode}[Python // Calling Functions With Default Arguments]
+def usd_to_inr(amount, rate=83.5):
+    return round(amount * rate, 2)
+
+print(usd_to_inr(10))          # 835.0  (uses default rate=83.5)
+print(usd_to_inr(10, 85.0))    # 850.0  (overrides rate positionally)
+print(usd_to_inr(10, rate=84)) # 840.0  (overrides rate by keyword name)
+\end{pycode}
+
+\begin{warnbox}[WATCH OUT // NEVER USE MUTABLE DEFAULTS]
+Python passes arguments by \textbf{call by sharing} and evaluates default values \textbf{only once}---at \code{def} time. Never write \code{def add(x, items=[]):}, because every call that omits \code{items} mutates the same shared list. Use \code{items=None} and create \code{[]} inside the function body instead.
+\end{warnbox}
+
+\begin{tipbox}[QUICK FIX // SHARED DEFAULT BUG]
+Wrong: \code{def add\_item(item, cart=[]): cart.append(item); return cart}\par
+Right: \code{def add\_item(item, cart=None):} followed by \code{if cart is None: cart = []}.
+\end{tipbox}
+
+\clearpage
+\section{Build 2 Modular Scripts From Scratch}
+
+Build both scripts using pure helper functions (\code{def} + \code{return}) called from a \code{main()} function.
+
+\begin{labcard}{Lab 01: Unit \& Currency Converter}{unit\_currency\_converter.py}
+  Build a converter with three pure helpers and a \code{main()} menu.
+  \begin{itemize}
+    \item \textbf{3 helpers:} \code{km\_to\_miles(km, factor=0.621371)}, \code{celsius\_to\_fahrenheit(c)}, and \code{usd\_to\_inr(amount, rate=83.5)}---each returns a value rounded to 2 decimals with no \code{print()} inside.
+    \item \textbf{Build \code{main()}:} let users pick \code{1}, \code{2}, or \code{3}; allow pressing Enter on option \code{3} to use the default \code{83.5} rate.
+    \item \textbf{Entry guard:} run \code{main()} under \code{if \_\_name\_\_ == "\_\_main\_\_":}.
+  \end{itemize}
+\end{labcard}
+
+\begin{outcode}[Example Run // unit\_currency\_converter.py]
+Choose (1) km->mi, (2) C->F, (3) USD->INR: 3
+Enter USD amount: 25
+Exchange rate (press Enter for default 83.5):
+$25.00 USD = INR 2087.50
+\end{outcode}
+
+\pyfile{Reference Solution // projects/day-03/unit\_currency\_converter.py}{../../../../projects/day-03/unit_currency_converter.py}
+
+\begin{labcard}{Lab 02: Geometry Helper}{geometry\_helper.py}
+  Build a shape calculator where every formula lives in its own clean helper function.
+  \begin{itemize}
+    \item \textbf{4 helpers:} \code{rectangle\_area(width, height)}, \code{circle\_area(radius, pi=3.14159)}, \code{triangle\_area(base, height=1.0)}, and \code{box\_volume(length, width, height=1.0)}.
+    \item \textbf{Build \code{main()}:} normalize shape input with \code{.strip().lower()} and allow pressing Enter for default box height \code{1.0}.
+  \end{itemize}
+\end{labcard}
+
+\begin{outcode}[Example Run // geometry\_helper.py]
+Shape (rectangle / circle / triangle / box): circle
+Radius: 5
+Circle area = 78.54
+\end{outcode}
+
+\pyfile{Reference Solution // projects/day-03/geometry\_helper.py}{../../../../projects/day-03/geometry_helper.py}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{If a function uses \code{print(a + b)} without \code{return}, what does \code{x = add(2, 3)} store in \code{x}?}%
+  {\code{5}}%
+  {\code{None}}%
+  {\code{"5"}}
+
+\quizitem{2}{Which function signature is valid in Python?}%
+  {\code{def calc(rate=1.5, price):}}%
+  {\code{def calc(price, rate=1.5):}}%
+  {\code{function calc(price, rate=1.5):}}
+
+\quizitem{3}{Given \code{def area(w, h=1.0): return w * h}, what does \code{area(4)} return?}%
+  {\code{TypeError}}%
+  {\code{4.0}}%
+  {\code{5.0}}
+
+\quizitem{4}{Why should you avoid \code{def add\_item(x, items=[]):}?}%
+  {Python does not allow lists inside functions}%
+  {The same default list is shared and keeps growing across function calls}%
+  {It converts the list into a tuple}
+
+\quizitem{5}{Where does Python store a function's triple-quoted docstring?}%
+  {\code{fn.\_\_doc\_\_}}%
+  {\code{fn.\_\_return\_\_}}%
+  {\code{fn.\_\_print\_\_}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} A function without a \code{return} statement returns \code{None} by default.\par
+\textbf{2: B.} Parameters with default values must come after parameters without defaults.\par
+\textbf{3: B.} Calling \code{area(4)} uses default \code{height=1.0}, giving \code{4.0}.\par
+\textbf{4: B.} Defaults are evaluated once at \code{def} time, so \code{[]} is shared across calls. Use \code{None} instead.\par
+\textbf{5: A.} Triple-quoted docstrings right inside \code{def} are stored on \code{fn.\_\_doc\_\_} and shown by \code{help(fn)}.
+\end{notebox}
+
+\subsection{Day 3 Checklist}
+\begin{itemize}
+  \checkrow{Write custom functions with \code{def}, parameters, and docstrings.}
+  \checkrow{Practice returning values with \code{return} instead of \code{print()} inside helpers.}
+  \checkrow{Use default arguments safely and avoid mutable \code{[]} defaults.}
+  \checkrow{Build and run \code{unit\_currency\_converter.py} and \code{geometry\_helper.py}.}
+  \checkrow{Verify active \code{.venv} and push Day 3 scripts to GitHub.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{\code{def} \& Parameters:} Bundle reusable logic under a clear name; document it with a triple-quoted docstring.
+  \item \textbf{\code{return} vs \code{print()}:} \code{print()} displays text and returns \code{None}; \code{return} hands a usable value back.
+  \item \textbf{Default Arguments:} Place optional defaults after required parameters, and never use mutable lists or dicts as defaults.
+  \item \textbf{Modular Layout:} Keep helpers pure and handle \code{input()}/\code{print()} inside \code{main()}.
+\end{itemize}
+
+\end{document}
