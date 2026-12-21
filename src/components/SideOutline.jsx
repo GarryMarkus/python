@@ -31,17 +31,22 @@ export function SideOutline({ items }) {
   }, [items]);
 
   return (
-    <ul className="side-nav">
-      {items.map((item) => {
+    <ul className="side-nav" aria-label="Section timeline">
+      {items.map((item, idx) => {
         const isActive = item.href === activeHref;
+        const shortLabel = item.pillLabel.replace(/^\d+\s+/, "");
+        const stepNum = String(idx + 1).padStart(2, "0");
         return (
           <li key={item.href}>
             <a
               href={item.href}
               className={isActive ? "active" : undefined}
               aria-current={isActive ? "location" : undefined}
+              title={item.sideLabel}
             >
-              {item.sideLabel}
+              <span className="side-step-dot" aria-hidden="true" />
+              <span className="side-step-num">{stepNum}</span>
+              <span className="side-step-label">{shortLabel}</span>
             </a>
           </li>
         );

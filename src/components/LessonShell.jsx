@@ -23,41 +23,52 @@ export function LessonShell({ day, children }) {
       cmdItems={lessonCommands(day)}
     >
       <div className="lesson-shell">
-        <aside className="lesson-sidebar" aria-label="Lesson Outline">
-          <div className="side-brand-bar">
-            <BrandMark pill={day.pillCode} />
-            <div className="side-brand-links">
-              <Link className="side-back-link" href={`/tracks/${day.track}/`}>
-                &lt;- {track.numLabel} Roadmap
-              </Link>
-              <CommandPaletteTrigger
-                label="Jump"
-                className="btn-icon side-jump-btn"
-              />
-            </div>
+        <aside className="lesson-sidebar" aria-label="Lesson navigation">
+          <div className="side-top-row">
+            <BrandMark />
+            <CommandPaletteTrigger
+              label="Jump"
+              className="btn-icon side-jump-btn"
+            />
           </div>
 
-          <div className="side-group-title">{day.dayCode} // OUTLINE</div>
-          <SideOutline items={day.outline} />
-
-          <div className="side-group-title">CHECKPOINT</div>
-          <SidebarCheckpoint ids={day.checklistIds} />
-
-          <details className="side-track-details" open>
-            <summary>{track.numLabel} · {track.moduleTitle.toUpperCase()}</summary>
-            <ul className="side-track-list">
-              {sameTrackDays.map((item) => (
-                <li key={item.slug}>
+          <nav className="side-day-strip" aria-label={`${track.numLabel} days`}>
+            <Link
+              className="side-roadmap-btn"
+              href={`/tracks/${day.track}/`}
+              title={`Back to ${track.numLabel} roadmap`}
+              aria-label={`Back to ${track.numLabel} roadmap`}
+            >
+              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </Link>
+            <div className="side-day-pills">
+              {sameTrackDays.map((item) => {
+                const isCurrent = item.slug === day.slug;
+                const num = String(item.dayNumber).padStart(2, "0");
+                return (
                   <Link
+                    key={item.slug}
                     href={`/days/${item.slug}/`}
-                    className={item.slug === day.slug ? "current" : undefined}
+                    className={`side-day-pill${isCurrent ? " current" : ""}`}
+                    aria-current={isCurrent ? "page" : undefined}
+                    title={`${item.dayCode}: ${item.hubTitle}`}
+                    aria-label={`${item.dayCode}: ${item.hubTitle}`}
                   >
-                    {item.shortNavLabel}
+                    {num}
                   </Link>
-                </li>
-              ))}
-            </ul>
-          </details>
+                );
+              })}
+            </div>
+          </nav>
+
+          <div className="side-outline-head">
+            <span>{day.dayCode}</span>
+            <SidebarCheckpoint ids={day.checklistIds} />
+          </div>
+
+          <SideOutline items={day.outline} />
         </aside>
 
         <main className="lesson-main">

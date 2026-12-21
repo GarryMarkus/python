@@ -6,21 +6,23 @@ export function SidebarCheckpoint({ ids }) {
   const doneCount = useChecklist(ids).size;
 
   return (
-    <div className="side-progress-box">
-      <div className="side-progress-title">
-        <span>Today&apos;s Tasks</span>
-        <span data-cp-count>
-          {doneCount} / {ids.length} done
-        </span>
-      </div>
-      <div className="checkpoint-bars">
+    <a
+      className="side-progress-strip"
+      href="#practice"
+      title={`Checklist: ${doneCount} of ${ids.length} completed`}
+      aria-label={`Checklist progress: ${doneCount} of ${ids.length} completed`}
+    >
+      <div className="side-progress-bars">
         {ids.map((id, idx) => (
           <span
             key={id}
-            className={`cp-bar${idx < doneCount ? " done" : ""}`}
+            className={`cp-seg${idx < doneCount ? " done" : ""}`}
           />
         ))}
       </div>
-    </div>
+      <span className="side-progress-count" data-cp-count>
+        {doneCount}/{ids.length}
+      </span>
+    </a>
   );
 }
