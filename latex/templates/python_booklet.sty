@@ -1,60 +1,97 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{python_booklet}[2026/12/22 Clean study booklet style for python.garrymarkus.xyz]
+\ProvidesPackage{python_booklet}[2026/12/22 Chess-style book layout (color + grayscale) for python.garrymarkus.xyz]
+
+\newif\if@pygrayscale
+\@pygrayscalefalse
+\DeclareOption{grayscale}{\@pygrayscaletrue}
+\ProcessOptions\relax
 
 \RequirePackage[T1]{fontenc}
 \RequirePackage[utf8]{inputenc}
-\RequirePackage[a4paper, top=2.0cm, bottom=2.1cm, left=1.85cm, right=1.85cm, headheight=22pt]{geometry}
-\RequirePackage[scaled=0.95]{helvet}
-\RequirePackage[scaled=0.92]{inconsolata}
-\renewcommand{\familydefault}{\sfdefault}
+\RequirePackage{lmodern}
+\RequirePackage[a4paper, margin=2.0cm]{geometry}
 \RequirePackage{microtype}
+\RequirePackage{fancyhdr}
 \RequirePackage[titles]{tocloft}
-\RequirePackage[parfill]{parskip}
-\RequirePackage{xcolor}
-\RequirePackage{graphicx}
 \RequirePackage{booktabs}
 \RequirePackage{tabularx}
 \RequirePackage{array}
 \RequirePackage{enumitem}
 \RequirePackage{needspace}
-\RequirePackage{fancyhdr}
 \RequirePackage{titlesec}
-\RequirePackage[most]{tcolorbox}
+\RequirePackage{xcolor}
+\RequirePackage{graphicx}
+\RequirePackage{float}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable,listings,skins}
 \RequirePackage{listings}
 \RequirePackage{upquote}
-\RequirePackage{tikz}
 \RequirePackage{hyperref}
 
-% Strictly no italics anywhere (matches site typography policy)
+% Strictly no italics anywhere (matches python.garrymarkus.xyz policy)
 \renewcommand{\emph}[1]{\textbf{#1}}
 \renewcommand{\itshape}{\upshape}
 \renewcommand{\slshape}{\upshape}
 
-% Palette matching python.garrymarkus.xyz
-\definecolor{ink}{HTML}{090A0D}
-\definecolor{fgbody}{HTML}{1F2937}
-\definecolor{fgmuted}{HTML}{525866}
-\definecolor{surface}{HTML}{FFFFFF}
-\definecolor{paper}{HTML}{FAFAF9}
-\definecolor{border}{HTML}{D4D4D0}
-\definecolor{divider}{HTML}{E7E7E4}
-\definecolor{accent}{HTML}{1D4ED8}
-\definecolor{accentsoft}{HTML}{EFF6FF}
-\definecolor{success}{HTML}{047857}
-\definecolor{successsoft}{HTML}{ECFDF5}
-\definecolor{warn}{HTML}{9A3412}
-\definecolor{warnsoft}{HTML}{FEF9EC}
-\definecolor{codebg}{HTML}{F5F6F8}
-\definecolor{codehead}{HTML}{ECEEF2}
-\definecolor{codeborder}{HTML}{D4D4D0}
-\definecolor{codestr}{HTML}{9F1239}
-\definecolor{codecmt}{HTML}{4B5563}
-\definecolor{inlinebg}{HTML}{EEF2F6}
+% Palette: restrained color by default, crisp monochrome in [grayscale] mode
+\if@pygrayscale
+  \definecolor{ink}{HTML}{111111}
+  \definecolor{fgbody}{HTML}{1F1F1F}
+  \definecolor{fgmuted}{HTML}{555555}
+  \definecolor{surface}{HTML}{FFFFFF}
+  \definecolor{paper}{HTML}{F7F7F7}
+  \definecolor{border}{HTML}{B8B8B8}
+  \definecolor{divider}{HTML}{CFCFCF}
+  \definecolor{accent}{HTML}{2A2A2A}
+  \definecolor{accentsoft}{HTML}{F2F2F2}
+  \definecolor{cardhead}{HTML}{525252}
+  \definecolor{cardheadtext}{HTML}{FFFFFF}
+  \definecolor{success}{HTML}{2E2E2E}
+  \definecolor{successsoft}{HTML}{F4F4F4}
+  \definecolor{warn}{HTML}{222222}
+  \definecolor{warnsoft}{HTML}{F0F0F0}
+  \definecolor{codebg}{HTML}{F8F8F8}
+  \definecolor{codehead}{HTML}{EAEAEA}
+  \definecolor{codeborder}{HTML}{BDBDBD}
+  \definecolor{codestr}{HTML}{333333}
+  \definecolor{codecmt}{HTML}{666666}
+  \definecolor{inlinebg}{HTML}{EFEFEF}
+\else
+  \definecolor{ink}{HTML}{0F172A}
+  \definecolor{fgbody}{HTML}{1F2937}
+  \definecolor{fgmuted}{HTML}{4B5563}
+  \definecolor{surface}{HTML}{FFFFFF}
+  \definecolor{paper}{HTML}{FAFAF9}
+  \definecolor{border}{HTML}{CBD5E1}
+  \definecolor{divider}{HTML}{D4D4D8}
+  \definecolor{accent}{HTML}{1D4ED8}
+  \definecolor{accentsoft}{HTML}{EFF6FF}
+  \definecolor{cardhead}{HTML}{1E3A8A}
+  \definecolor{cardheadtext}{HTML}{FFFFFF}
+  \definecolor{success}{HTML}{047857}
+  \definecolor{successsoft}{HTML}{ECFDF5}
+  \definecolor{warn}{HTML}{9A3412}
+  \definecolor{warnsoft}{HTML}{FEF9EC}
+  \definecolor{codebg}{HTML}{F8FAFC}
+  \definecolor{codehead}{HTML}{E2E8F0}
+  \definecolor{codeborder}{HTML}{CBD5E1}
+  \definecolor{codestr}{HTML}{9F1239}
+  \definecolor{codecmt}{HTML}{475569}
+  \definecolor{inlinebg}{HTML}{EEF2F6}
+\fi
 
+% Classic chess-book page style: clean margins, centered page number, no header rules
 \color{fgbody}
 \raggedright
+\pagestyle{plain}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 
-% Hyperlink styling
+\setlength{\parskip}{0.28cm plus 0.14cm minus 0.08cm}
+\setlength{\parindent}{0pt}
+\setlength{\columnsep}{1.0cm}
+
+% Hyperlinks (clean printable styling without harsh boxes)
 \hypersetup{
   colorlinks=true,
   linkcolor=ink,
@@ -63,110 +100,68 @@
   pdfborder={0 0 0},
 }
 
-% Header & footer
-\pagestyle{fancy}
-\fancyhf{}
-\renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\footrulewidth}{0.4pt}
-\renewcommand{\headrule}{\hbox to\headwidth{\color{divider}\leaders\hrule height \headrulewidth\hfill}}
-\renewcommand{\footrule}{\hbox to\headwidth{\color{divider}\leaders\hrule height \footrulewidth\hfill}}
-\newcommand{\bookletheaderleft}{}
-\newcommand{\bookletheaderright}{python.garrymarkus.xyz}
-\fancyhead[L]{\footnotesize\ttfamily\bfseries\color{fgmuted}\bookletheaderleft}
-\fancyhead[R]{\footnotesize\ttfamily\color{fgmuted}\bookletheaderright}
-\fancyfoot[L]{\footnotesize\ttfamily\color{fgmuted}Python \& AI/ML Study Hub}
-\fancyfoot[R]{\footnotesize\ttfamily\bfseries\color{ink}\thepage}
+% Tight list spacing matching chess_macros.sty
+\setlist[enumerate]{noitemsep,topsep=4pt plus 2pt minus 1pt,partopsep=0pt,parsep=0pt,leftmargin=1.8em}
+\setlist[itemize]{noitemsep,topsep=4pt plus 2pt minus 1pt,partopsep=0pt,parsep=0pt,leftmargin=1.6em}
 
-% Section styling with numbered blue badge & orphan protection
+% Clean unboxed section headings matching chess book style
 \titleformat{\section}
-  {\needspace{6\baselineskip}\Large\bfseries\color{ink}}
-  {\colorbox{accentsoft}{\strut\hspace{3pt}\texttt{\textcolor{accent}{\thesection}}\hspace{3pt}}\hspace{6pt}}
+  {\needspace{5\baselineskip}\Large\bfseries\color{ink}}
+  {\thesection.\hspace{0.45em}}
   {0pt}
   {}
-  [\vspace{2pt}{\color{divider}\hrule height 0.6pt}]
-\titlespacing*{\section}{0pt}{16pt}{8pt}
+\titlespacing*{\section}{0pt}{0.6cm plus 0.18cm minus 0.08cm}{0.32cm plus 0.08cm minus 0.06cm}
 
 \titleformat{\subsection}
   {\needspace{4\baselineskip}\large\bfseries\color{ink}}
-  {\texttt{\textcolor{accent}{\thesubsection}}\hspace{6pt}}
+  {\thesubsection\hspace{0.45em}}
   {0pt}
   {}
-\titlespacing*{\subsection}{0pt}{12pt}{4pt}
+\titlespacing*{\subsection}{0pt}{0.48cm plus 0.15cm minus 0.06cm}{0.24cm plus 0.06cm minus 0.05cm}
 
-% Table of contents dotted leaders
+% Dotted-leader Table of Contents matching chess booklet.tex
 \setcounter{tocdepth}{2}
 \renewcommand{\contentsname}{\color{ink}\bfseries Contents}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsubsecleader}{\cftdotfill{\cftdotsep}}
 \renewcommand{\cftsecfont}{\bfseries\color{ink}}
 \renewcommand{\cftsubsecfont}{\normalfont\color{fgbody}}
-\renewcommand{\cftsecpagefont}{\ttfamily\bfseries\color{accent}}
-\renewcommand{\cftsubsecpagefont}{\ttfamily\color{fgmuted}}
-\setlength{\cftbeforesecskip}{8pt}
-\setlength{\cftbeforesubsecskip}{3pt}
+\renewcommand{\cftsecpagefont}{\bfseries\color{ink}}
+\renewcommand{\cftsubsecpagefont}{\normalfont\color{fgmuted}}
+\setlength{\cftbeforesecskip}{8pt plus 2pt minus 1pt}
+\setlength{\cftbeforesubsecskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\cftsecindent}{0pt}
+\setlength{\cftsubsecindent}{1.2em}
 
-% Lists (keep raggedright inside boxes too)
-\setlist[itemize]{leftmargin=1.4em, itemsep=3pt, topsep=3pt}
-\setlist[enumerate]{leftmargin=1.6em, itemsep=3pt, topsep=3pt}
-
-% Snug inline code chip with consistent height
+% Minimalist inline code styling
 \newcommand{\code}[1]{%
-  {\setlength{\fboxsep}{1.5pt}\colorbox{inlinebg}{\vphantom{Ag}\texttt{\small\color{ink}#1}}}%
+  {\setlength{\fboxsep}{1.2pt}\colorbox{inlinebg}{\vphantom{Ag}\texttt{\small\color{ink}#1}}}%
 }
 
-% Minimal monochrome >_ prompt brand mark matching python.garrymarkus.xyz
-\newcommand{\promptmark}{%
-  \begin{tikzpicture}[x=1pt, y=1pt, baseline=-4pt]
-    \draw[ink, line width=1.6pt, line cap=round, line join=round] (0,6) -- (6,1) -- (0,-4);
-    \draw[ink, line width=1.6pt, line cap=round] (8,-4) -- (14.5,-4);
-  \end{tikzpicture}%
-}
-
-% Cover page (zero parindent so rules align flush to margins)
+% Minimalist centered cover page matching chess booklet.tex / game_booklet.tex
 \newcommand{\chaptercover}[5]{%
-  % #1 = Day code (e.g. DAY 01), #2 = Track label, #3 = Title, #4 = Lead summary, #5 = Meta line
-  \renewcommand{\bookletheaderleft}{#1 // #3}%
+  % #1 = Day code, #2 = Track label, #3 = Title, #4 = Lead summary, #5 = Meta line
   \begin{titlepage}
+    \hypersetup{pageanchor=false}
     \thispagestyle{empty}
-    \setlength{\parindent}{0pt}
-    \setlength{\parskip}{0pt}
-    \setlength{\parfillskip}{0pt plus 1fil}
-    \raggedright
-    \vspace*{0.5cm}
-    \noindent{\color{accent}\rule{\textwidth}{3pt}}\par
-    \vspace{0.85cm}
-    \noindent\promptmark\hspace{6pt}{\large\bfseries\color{ink}python}\hfill{\ttfamily\footnotesize\color{fgmuted}#2}\par
-    \vspace{1.2cm}
-    \noindent{\setlength{\fboxsep}{4pt}\colorbox{accentsoft}{\texttt{\small\bfseries\color{accent}#1}}}\par
-    \vspace{0.55cm}
-    {\fontsize{28}{34}\selectfont\bfseries\color{ink}#3\par}
-    \vspace{0.6cm}
-    {\large\color{fgmuted}\setlength{\baselineskip}{1.45\baselineskip}#4\par}
-    \vspace{1.2cm}
-    \noindent{\color{divider}\rule{\textwidth}{0.75pt}}\par
-    \vspace{0.45cm}
-    {\ttfamily\small\color{fgbody}#5\par}
-    \vspace{0.45cm}
-    \noindent{\color{divider}\rule{\textwidth}{0.75pt}}\par
+    \centering
+    \vspace*{6.8cm}
+    {\Large\textbf{#1}\quad\textbullet\quad #2\par}
+    \vspace{0.75cm}
+    {\Huge\textbf{\color{ink}#3}\par}
+    \vspace{0.65cm}
+    \begin{minipage}{0.82\textwidth}
+      \centering\normalsize\color{fgmuted}#4\par
+    \end{minipage}\par
+    \vspace{0.65cm}
+    {\small\color{fgmuted}#5\par}
+    \vspace{1.4cm}
+    {\Large Garry Markus\par}
     \vfill
-    \begin{tcolorbox}[
-      colback=paper,
-      colframe=border,
-      arc=3pt,
-      boxrule=0.6pt,
-      left=13pt, right=13pt, top=9pt, bottom=9pt,
-      before upper={\raggedright},
-    ]
-      {\ttfamily\footnotesize\bfseries\color{accent}STUDY WORKFLOW}\par
-      \vspace{3pt}
-      {\small\color{fgbody}Read each concept carefully, trace the examples by hand before running them, build both lab scripts inside your active virtual environment, and finish with the self-check quiz and checklist at the end of this chapter.}
-    \end{tcolorbox}
-    \vspace{0.5cm}
-    {\ttfamily\footnotesize\color{fgmuted}python.garrymarkus.xyz \hfill Printable Chapter Booklet\par}
   \end{titlepage}
 }
 
-% Listings styles (zero italics!)
+% Listings styles (zero italics, crisp classic monospace)
 \lstset{
   literate={—}{{\textemdash}}1 {–}{{\textendash}}1 {‘}{{'}}1 {’}{{'}}1 {“}{{"}}1 {”}{{"}}1 {→}{{$\rightarrow$}}1 {×}{{$\times$}}1
 }
@@ -194,7 +189,7 @@
 \lstdefinestyle{shstyle}{
   language=bash,
   basicstyle=\ttfamily\footnotesize\upshape\color{ink},
-  keywordstyle=\color{ink},
+  keywordstyle=\bfseries\color{ink},
   stringstyle=\color{codestr},
   commentstyle=\color{codecmt}\upshape,
   showstringspaces=false,
@@ -225,7 +220,7 @@
   upquote=true,
 }
 
-% Boxed code environments
+% Subtle book-style framed code blocks (matches chess Game 01 cards)
 \newtcblisting{pycode}[1][Python]{
   enhanced,
   breakable,
@@ -235,11 +230,11 @@
   colframe=codeborder,
   colbacktitle=codehead,
   coltitle=ink,
-  fonttitle=\ttfamily\scriptsize\bfseries,
+  fonttitle=\small\bfseries,
   title={#1},
   boxrule=0.6pt,
-  arc=3pt,
-  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  arc=2pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt,
   toptitle=3.5pt, bottomtitle=3.5pt,
   before skip=6pt, after skip=7pt,
 }
@@ -253,16 +248,15 @@
   colframe=codeborder,
   colbacktitle=codehead,
   coltitle=ink,
-  fonttitle=\ttfamily\scriptsize\bfseries,
+  fonttitle=\small\bfseries,
   title={#1},
   boxrule=0.6pt,
-  arc=3pt,
-  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  arc=2pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt,
   toptitle=3.5pt, bottomtitle=3.5pt,
   before skip=6pt, after skip=7pt,
 }
 
-% Keep short CLI output transcripts together on one page
 \newtcblisting{outcode}[1][Example Output]{
   enhanced,
   unbreakable,
@@ -272,11 +266,11 @@
   colframe=codeborder,
   colbacktitle=codehead,
   coltitle=fgmuted,
-  fonttitle=\ttfamily\scriptsize\bfseries,
+  fonttitle=\small\bfseries,
   title={#1},
   boxrule=0.6pt,
-  arc=3pt,
-  left=8pt, right=8pt, top=5pt, bottom=5pt,
+  arc=2pt,
+  left=9pt, right=9pt, top=5pt, bottom=5pt,
   toptitle=3.5pt, bottomtitle=3.5pt,
   before skip=6pt, after skip=7pt,
 }
@@ -290,11 +284,11 @@
     colframe=codeborder,
     colbacktitle=codehead,
     coltitle=ink,
-    fonttitle=\ttfamily\scriptsize\bfseries,
+    fonttitle=\small\bfseries,
     title={#1},
     boxrule=0.6pt,
-    arc=3pt,
-    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    arc=2pt,
+    left=9pt, right=9pt, top=5pt, bottom=5pt,
     toptitle=3.5pt, bottomtitle=3.5pt,
     before skip=6pt, after skip=7pt,
   ]
@@ -302,25 +296,23 @@
   \end{tcolorbox}
 }
 
-% Callout boxes (flat integrated header + crisp left accent bar, raggedright)
+% Callout cards matching chess Game 01 tcolorbox header style
 \newtcolorbox{notebox}[1][NOTE]{
   enhanced,
   breakable,
   colback=accentsoft,
-  colframe=accent,
-  boxrule=0pt,
-  leftrule=3pt,
-  sharp corners=west,
+  colframe=cardhead,
+  colbacktitle=cardhead,
+  coltitle=cardheadtext,
+  fonttitle=\small\bfseries,
+  title={#1},
+  boxrule=0.6pt,
   arc=2pt,
-  left=10pt, right=10pt, top=3pt, bottom=7pt,
-  toptitle=6pt, bottomtitle=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
   before skip=7pt, after skip=8pt,
   before upper={\raggedright},
   fontupper=\small\color{fgbody},
-  title={#1},
-  coltitle=accent,
-  colbacktitle=accentsoft,
-  fonttitle=\ttfamily\scriptsize\bfseries,
 }
 
 \newtcolorbox{tipbox}[1][TIP]{
@@ -328,19 +320,17 @@
   breakable,
   colback=successsoft,
   colframe=success,
-  boxrule=0pt,
-  leftrule=3pt,
-  sharp corners=west,
+  colbacktitle=success,
+  coltitle=surface,
+  fonttitle=\small\bfseries,
+  title={#1},
+  boxrule=0.6pt,
   arc=2pt,
-  left=10pt, right=10pt, top=3pt, bottom=7pt,
-  toptitle=6pt, bottomtitle=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
   before skip=7pt, after skip=8pt,
   before upper={\raggedright},
   fontupper=\small\color{fgbody},
-  title={#1},
-  coltitle=success,
-  colbacktitle=successsoft,
-  fonttitle=\ttfamily\scriptsize\bfseries,
 }
 
 \newtcolorbox{warnbox}[1][WATCH OUT]{
@@ -348,41 +338,33 @@
   breakable,
   colback=warnsoft,
   colframe=warn,
-  boxrule=0pt,
-  leftrule=3pt,
-  sharp corners=west,
+  colbacktitle=warn,
+  coltitle=surface,
+  fonttitle=\small\bfseries,
+  title={#1},
+  boxrule=0.6pt,
   arc=2pt,
-  left=10pt, right=10pt, top=3pt, bottom=7pt,
-  toptitle=6pt, bottomtitle=2pt,
+  left=10pt, right=10pt, top=6pt, bottom=6pt,
+  toptitle=3.5pt, bottomtitle=3.5pt,
   before skip=7pt, after skip=8pt,
   before upper={\raggedright},
   fontupper=\small\color{fgbody},
-  title={#1},
-  coltitle=warn,
-  colbacktitle=warnsoft,
-  fonttitle=\ttfamily\scriptsize\bfseries,
 }
 
-% Figure card (optional width arg prevents upscaling small crops)
-\newcommand{\lessonfig}[3][0.88\linewidth]{%
-  \begin{figure}[htbp]
+% Centered figure with crisp caption (compile_chapters.py swaps image paths for [grayscale])
+\newcommand{\lessonfig}[3][0.86\linewidth]{%
+  \begin{figure}[!htbp]
     \centering
-    \begin{tcolorbox}[
-      colback=surface,
-      colframe=border,
-      arc=3pt,
-      boxrule=0.6pt,
-      left=8pt, right=8pt, top=8pt, bottom=6pt,
-      width=0.96\linewidth,
-    ]
-      \centering
-      \includegraphics[width=#1, height=0.27\textheight, keepaspectratio]{#2}\par
-      \vspace{5pt}
-      {\color{divider}\rule{\linewidth}{0.5pt}}\par
-      \vspace{4pt}
-      {\raggedright\ttfamily\scriptsize\color{fgmuted}#3\par}
-    \end{tcolorbox}
+    \includegraphics[width=#1, height=0.28\textheight, keepaspectratio]{#2}\par
+    \vspace{3pt}
+    {\small\textbf{#3}\par}
   \end{figure}
+}
+
+% Reference link entry for References section (use \# for anchors inside URLs)
+\newcommand{\reflink}[3]{%
+  % #1 = Category (Video / Docs / Practice / PEP), #2 = Title, #3 = URL
+  \item \textbf{[#1]} \href{#3}{#2}\\{\footnotesize\color{fgmuted}\url{#3}}
 }
 
 % Quiz & printable hollow checkbox helpers
@@ -390,35 +372,47 @@
   \needspace{5\baselineskip}%
   \noindent\textbf{#1. #2}\par
   \vspace{2pt}
-  \begin{itemize}[leftmargin=1.5em, itemsep=1.5pt, topsep=1pt]
-    \item[\texttt{A.}] #3
-    \item[\texttt{B.}] #4
-    \item[\texttt{C.}] #5
+  \begin{itemize}[leftmargin=1.8em, itemsep=1.5pt, topsep=1pt]
+    \item[\textbf{A.}] #3
+    \item[\textbf{B.}] #4
+    \item[\textbf{C.}] #5
   \end{itemize}
   \vspace{4pt}
 }
 
 \newcommand{\checkrow}[1]{%
-  \item[\raisebox{-0.8pt}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.85pt}\fcolorbox{accent}{surface}{\phantom{\rule{6.5pt}{6.5pt}}}}}] #1
+  \item[\raisebox{-0.8pt}{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}\fcolorbox{accent}{surface}{\phantom{\rule{6.5pt}{6.5pt}}}}}] #1
 }
 
 \newenvironment{labcard}[2]{%
   \begin{tcolorbox}[
     enhanced,
     unbreakable,
-    colback=surface,
+    colback=paper,
     colframe=border,
-    colbacktitle=paper,
+    colbacktitle=codehead,
     coltitle=ink,
-    fonttitle=\bfseries\normalsize,
+    fonttitle=\normalsize\bfseries,
     title={#1 \hfill \texttt{\footnotesize\color{accent}#2}},
-    boxrule=0.65pt,
-    arc=3pt,
-    left=11pt, right=11pt, top=7pt, bottom=7pt,
-    toptitle=5.5pt, bottomtitle=5.5pt,
+    boxrule=0.6pt,
+    arc=2pt,
+    left=10pt, right=10pt, top=6pt, bottom=6pt,
+    toptitle=4pt, bottomtitle=4pt,
     before skip=8pt, after skip=8pt,
     before upper={\raggedright},
   ]
 }{%
   \end{tcolorbox}
+}
+
+% Closing line on the last page linking back to the interactive website module
+\newcommand{\modulefooterlink}[2]{%
+  \vfill
+  \begin{center}
+    {\color{divider}\rule{0.62\textwidth}{0.5pt}}\par
+    \vspace{5pt}
+    {\small #1\par}
+    \vspace{2pt}
+    {\small\textbf{Online Module:} \href{#2}{\url{#2}}\par}
+  \end{center}
 }
