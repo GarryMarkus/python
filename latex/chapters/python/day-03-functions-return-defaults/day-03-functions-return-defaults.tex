@@ -21,11 +21,11 @@ With the \textbf{\code{def}} keyword, you bundle a named block of code with a cl
 
 Adding a triple-quoted string right under the \code{def} line creates a \textbf{docstring} explaining what the function does.
 
-\lessonfig{../../../../public/images/ref-factorial-definition.png}{FIG 01 // Find the parameter n and the docstring. Prompts and circled numbers sit outside the Python code.}
+\lessonfig[0.72\linewidth]{../../../../public/images/ref-factorial-definition.png}{FIG 01 // Find the parameter n and the docstring. Prompts and circled numbers sit outside the Python code.}
 
 For a positive integer, the exclamation mark means multiply down to 1. Trace \code{factorial(3)}: each call lowers the argument by one until it returns \code{1}, giving \code{3 * 2 * 1 = 6}. Now look for the same docstring inside \code{help(factorial)}:
 
-\lessonfig{../../../../public/images/ref-docstring-help-terminal.png}{FIG 02 // help(factorial) shows the signature and docstring. Calling factorial(3) returns 6.}
+\lessonfig[0.68\linewidth]{../../../../public/images/ref-docstring-help-terminal.png}{FIG 02 // help(factorial) shows the signature and docstring. Calling factorial(3) returns 6.}
 
 \begin{pycode}[Python // Defining and Calling a Function]
 def greet(name):
@@ -42,7 +42,7 @@ print(greet("ROHAN"))      # Hello, Rohan!
 Every function is a real runtime object (\code{type(greet)} is \code{<class 'function'>}). Its docstring is stored on \code{greet.\_\_doc\_\_}, which powers \code{help(greet)}. You can even assign a function object to another name (\code{say\_hi = greet}) or pass it into another function without parentheses.
 \end{notebox}
 
-\lessonfig{../../../../public/images/ref-function-alias-call.png}{FIG 03 // No parentheses in fact = factorial: you copy the function reference instead of calling it.}
+\lessonfig[0.72\linewidth]{../../../../public/images/ref-function-alias-call.png}{FIG 03 // No parentheses in fact = factorial: you copy the function reference instead of calling it.}
 
 \section{\texttt{return} Values vs Side Effects (\texttt{print()})}
 

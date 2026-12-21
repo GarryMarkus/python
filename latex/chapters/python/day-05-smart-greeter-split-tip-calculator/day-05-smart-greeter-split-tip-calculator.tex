@@ -114,7 +114,7 @@ Total: $11.50
 A type hint cannot stop someone from typing \code{"two"}. Converting that text with \code{int()} raises \code{ValueError}. Raise the same error for zero diners and catch it in \code{main()} so the program exits cleanly.
 \end{warnbox}
 
-\lessonfig{../../../../public/images/ref-parse-float-valueerror.png}{FIG 02 // Same try / except ValueError pattern: attempt the conversion and handle bad text cleanly.}
+\lessonfig[0.58\linewidth]{../../../../public/images/ref-parse-float-valueerror.png}{FIG 02 // Same try / except ValueError pattern: attempt the conversion and handle bad text cleanly.}
 
 \pyfile{Reference Solution // projects/day-05/split\_tip\_calculator.py}{../../../../projects/day-05/split_tip_calculator.py}
 
@@ -123,9 +123,9 @@ A type hint cannot stop someone from typing \code{"two"}. Converting that text w
 
 A useful test changes one thing at a time: test a typical input, a boundary case, and an error case.
 
-\lessonfig{../../../../public/images/ref-function-cases.png}{FIG 03 // Three calls exercise different wording rules: plural, singular, and zero.}
+\lessonfig[0.52\linewidth]{../../../../public/images/ref-function-cases.png}{FIG 03 // Three calls exercise different wording rules: plural, singular, and zero.}
 
-\lessonfig{../../../../public/images/ref-count-zero-test.png}{FIG 04 // Turn the zero boundary case directly into an assertion test.}
+\lessonfig[0.60\linewidth]{../../../../public/images/ref-count-zero-test.png}{FIG 04 // Turn the zero boundary case directly into an assertion test.}
 
 Run \code{python projects/day-05/check\_day05.py} from the repository root to verify every helper and error case:
 

@@ -132,7 +132,7 @@ Look at the middle layer of the sandwich figure below. That is where you work wi
 
 \lessonfig{../../../../public/images/ref-unicode-sandwich.png}{FIG 05 // The middle layer is where you trim spaces and change capitalization.}
 
-Try \code{raw = "  aDA lovelace  "}. Because strings are immutable, \code{clean = raw.strip().title()} returns \code{"Ada Lovelace"} and leaves \code{raw} unchanged. Check the return type before chaining another method: \code{clean.split()} returns a \code{list} of words, so calling \code{.title()} on that list would fail.
+Try \code{raw = "~~aDA~lovelace~~"}. Because strings are immutable, \code{clean = raw.strip().title()} returns \code{"Ada~Lovelace"} and leaves \code{raw} unchanged. Check the return type before chaining another method: \code{clean.split()} returns a \code{list} of words, so calling \code{.title()} on that list would fail.
 
 \begin{table}[htbp]
   \centering
@@ -142,7 +142,7 @@ Try \code{raw = "  aDA lovelace  "}. Because strings are immutable, \code{clean 
     \toprule
     \textbf{Method} & \textbf{What it does} & \textbf{Example} & \textbf{Result} \\
     \midrule
-    \code{.strip()} & Removes spaces at the start and end only & \code{"  hi there  ".strip()} & \code{"hi there"} \\
+    \code{.strip()} & Removes spaces at the start and end only & \code{"~~hi~there~~".strip()} & \code{"hi~there"} \\
     \code{.lower()} & Converts every letter to lowercase & \code{"MoRnInG".lower()} & \code{"morning"} \\
     \code{.title()} & Capitalizes the first letter of every word & \code{"ada lovelace".title()} & \code{"Ada Lovelace"} \\
     \code{.split()} & Splits text by whitespace into a list & \code{"Ada Lovelace".split()} & \code{["Ada", "Lovelace"]} \\
@@ -220,9 +220,9 @@ Quick tip     : Keep going, Rohan Verma -- small steps daily!
   {String (\code{str})}%
   {List (\code{list})}
 
-\quizitem{2}{What does \code{"  Ada   Lovelace  ".strip()} return?}%
-  {\code{"Ada Lovelace"}}%
-  {\code{"Ada   Lovelace"}}%
+\quizitem{2}{What does \code{"~~Ada~~~Lovelace~~".strip()} return?}%
+  {\code{"Ada~Lovelace"}}%
+  {\code{"Ada~~~Lovelace"}}%
   {\code{"AdaLovelace"}}
 
 \quizitem{3}{Which command packs your changed files into the Staging Area before committing?}%
