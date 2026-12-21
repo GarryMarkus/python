@@ -4,31 +4,31 @@
   <rect width="880" height="390" rx="10" fill="#f7f7f8" stroke="#e8e8ea" stroke-width="1.25"/>
 
   <rect x="24" y="18" width="832" height="36" rx="6" fill="#ffffff" stroke="#dedee2" stroke-width="1"/>
-  <text x="440" y="40" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#272727">FIG 01 // PYTHON SCOPE LOOKUP ORDER: L -&gt; E -&gt; G -&gt; B</text>
+  <text x="440" y="40" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#272727">FIG 01 · PYTHON SCOPE LOOKUP ORDER: L -&gt; E -&gt; G -&gt; B</text>
 
   <!-- Concentric Scope Boxes on Left -->
   <!-- B: Built-in -->
   <rect x="24" y="72" width="492" height="296" rx="10" fill="#ffffff" stroke="#c8c9d0" stroke-width="1.25"/>
   <rect x="38" y="84" width="174" height="22" rx="4" fill="#f0f1f4"/>
-  <text x="125" y="99" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#525252">B // BUILT-IN SCOPE</text>
+  <text x="125" y="99" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#525252">B · BUILT-IN SCOPE</text>
   <text x="224" y="99" font-family="'Consolas', monospace" font-size="11.5" fill="#707070">print, len, round, float</text>
 
   <!-- G: Global -->
   <rect x="44" y="120" width="452" height="230" rx="9" fill="#f7f9ff" stroke="#b9cefc" stroke-width="1.25"/>
   <rect x="58" y="132" width="166" height="22" rx="4" fill="#e4ecfd"/>
-  <text x="141" y="147" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#1062fe">G // GLOBAL (MODULE)</text>
+  <text x="141" y="147" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#1062fe">G · GLOBAL (MODULE)</text>
   <text x="234" y="147" font-family="'Consolas', monospace" font-size="11.5" fill="#272727">DEFAULT_PI = 3.14159</text>
 
   <!-- E: Enclosing -->
   <rect x="64" y="168" width="412" height="164" rx="8" fill="#faf8ff" stroke="#d5ccf8" stroke-width="1.25"/>
   <rect x="78" y="180" width="186" height="22" rx="4" fill="#efeaff"/>
-  <text x="171" y="195" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#6e56cf">E // ENCLOSING FUNCTION</text>
+  <text x="171" y="195" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#6e56cf">E · ENCLOSING FUNCTION</text>
   <text x="274" y="195" font-family="'Consolas', monospace" font-size="11.5" fill="#525252">outer() variables</text>
 
   <!-- L: Local -->
   <rect x="84" y="216" width="372" height="98" rx="8" fill="#151617" stroke="#2a2b2e" stroke-width="1.25"/>
   <rect x="98" y="228" width="148" height="22" rx="4" fill="#1d392c"/>
-  <text x="172" y="243" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#4ed08a">L // LOCAL SCOPE</text>
+  <text x="172" y="243" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#4ed08a">L · LOCAL SCOPE</text>
   <text x="98" y="272" font-family="'Consolas', monospace" font-size="12.5" fill="#f2f4f7">def circle_area(radius: float):</text>
   <text x="116" y="294" font-family="'Consolas', monospace" font-size="12.5" fill="#a9b0ba">area = round(DEFAULT_PI * radius**2, 2)</text>
 
