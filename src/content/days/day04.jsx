@@ -170,11 +170,15 @@ def show_banner(title: str, repeat: int = 1) -> None:
         />
 
         <p>
-          Imagine <code>def show_count(count, singular) -&gt; str:</code>.
-          Only the result has a type hint. With{" "}
+          By default, <code>mypy</code> ignores functions that have no
+          annotations at all—that is what makes typing <strong>gradual</strong>.
+          Imagine <code>def show_count(count, singular) -&gt; str:</code>. Only
+          the result has a type hint. With{" "}
           <code>--disallow-incomplete-defs</code>, mypy flags the missing
-          input types. Try adding <code>count: int</code> and{" "}
-          <code>singular: str</code> before checking the full example below.
+          input types. (Use <code>--disallow-untyped-defs</code> to flag
+          completely unannotated functions too.) Try adding{" "}
+          <code>count: int</code> and <code>singular: str</code> before checking
+          the full example below.
         </p>
         <SectionFigure
           src="/images/ref-type-check-report.png"
