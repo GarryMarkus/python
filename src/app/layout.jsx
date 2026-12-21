@@ -54,7 +54,10 @@ export const metadata = {
       "Structured visual study notes for Python, DSA, SQL, Backend, and AI/ML.",
   },
   icons: {
-    icon: [{ url: assetUrl("/images/logo-mark.svg"), type: "image/svg+xml" }],
+    icon: [
+      { url: assetUrl("/images/logo-mark.svg"), type: "image/svg+xml" },
+      { url: assetUrl("/images/logo-mark.png"), sizes: "180x180", type: "image/png" },
+    ],
     apple: [{ url: assetUrl("/images/logo-mark.png") }],
   },
 };
