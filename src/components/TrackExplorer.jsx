@@ -46,10 +46,15 @@ export function HomeInteractiveHub() {
                     {track.roadmapTitle.replace(/^\d+\s*·\s*/, "")}
                   </h3>
                 </div>
-                <span className={`tag${isActive ? " live" : ""}`}>
-                  {isActive ? <span className="status-dot" aria-hidden="true" /> : null}
-                  {track.roadmapTag}
-                </span>
+                <div className="roadmap-foot-meta">
+                  <span className={`tag${isActive ? " live" : ""}`}>
+                    {isActive ? <span className="status-dot" aria-hidden="true" /> : null}
+                    {track.roadmapTag}
+                  </span>
+                  <svg className="ico roadmap-arrow" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M7 17 17 7M7 7h10v10" />
+                  </svg>
+                </div>
               </div>
             </Link>
           );

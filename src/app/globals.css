@@ -2030,23 +2030,18 @@ summary {
   text-align: left;
   color: var(--fg1);
   text-decoration: none;
-  transition: border-color 0.18s ease, background-color 0.18s ease, opacity 0.18s ease;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease, opacity 0.2s ease;
 }
 
 .roadmap-card:hover,
 .roadmap-card:focus-visible {
-  background: var(--elevated);
+  box-shadow: 0 10px 26px -14px rgba(9, 10, 13, 0.22);
   border-color: var(--border-strong);
   text-decoration: none;
 }
 
 .roadmap-card.is-live {
-  border-color: rgba(4, 120, 87, 0.3);
-}
-
-.roadmap-card.is-live:hover,
-.roadmap-card.is-live:focus-visible {
-  border-color: rgba(4, 120, 87, 0.6);
+  border-color: rgba(4, 120, 87, 0.28);
 }
 
 .roadmap-cover {
@@ -2056,12 +2051,6 @@ summary {
   border: 1px solid var(--divider);
   width: 100%;
   aspect-ratio: 1014 / 420;
-  transition: border-color 0.18s ease;
-}
-
-.roadmap-card:hover .roadmap-cover,
-.roadmap-card:focus-visible .roadmap-cover {
-  border-color: var(--border);
 }
 
 .roadmap-cover img {
@@ -2078,23 +2067,35 @@ summary {
   gap: 0.5rem;
 }
 
+.roadmap-foot-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.roadmap-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--fg2);
+  opacity: 0;
+  transform: translate(-3px, 3px);
+  transition: opacity 0.18s ease, transform 0.2s ease;
+}
+
+.roadmap-card:hover .roadmap-arrow,
+.roadmap-card:focus-visible .roadmap-arrow {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
 .roadmap-card.is-muted {
-  opacity: 0.85;
+  opacity: 0.86;
 }
 
 .roadmap-card.is-muted:hover,
 .roadmap-card.is-muted:focus-visible {
   opacity: 1;
-}
-
-.roadmap-card:hover .roadmap-title,
-.roadmap-card:focus-visible .roadmap-title {
-  color: var(--blue);
-}
-
-.roadmap-card.is-live:hover .roadmap-title,
-.roadmap-card.is-live:focus-visible .roadmap-title {
-  color: var(--green);
 }
 
 .roadmap-foot-copy {
@@ -2118,7 +2119,6 @@ summary {
   font-weight: 700;
   letter-spacing: -0.015em;
   margin: 0;
-  transition: color 0.16s ease;
 }
 
 /* --- Sleek Resource Filter Tabs & Compact Rows --- */
