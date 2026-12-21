@@ -82,7 +82,7 @@ if __name__ == "__main__":
       <section id="greeter" className="note-section">
         <h2><span className="sec-num">02</span> Smart Greeter CLI</h2>
         <article className="lab-card">
-          <div className="lab-card-head">
+          <div className="lab-head">
             <h3>Greet a learner by first name</h3>
             <span className="meta-chip blue">LAB 01</span>
           </div>
@@ -159,7 +159,7 @@ Today's goal: Test a function`}</div>
           caption="FIG 01 // The quotient is the base share. The remainder counts diners who pay one more cent."
         />
         <article className="lab-card">
-          <div className="lab-card-head">
+          <div className="lab-head">
             <h3>Keep the total exact</h3>
             <span className="meta-chip blue">LAB 02</span>
           </div>

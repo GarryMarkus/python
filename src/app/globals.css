@@ -1453,48 +1453,6 @@ code {
   color: var(--orange);
 }
 
-.callout-box {
-  border: 1px solid var(--border);
-  background: var(--elevated);
-  padding: 0.9rem 1rem;
-  border-radius: var(--r-md);
-  margin: 1rem 0;
-  font-size: 0.93rem;
-  box-shadow: var(--shadow-sm);
-}
-
-.callout-box.blue {
-  background: var(--math-soft);
-  border-color: rgba(59, 130, 246, 0.28);
-}
-
-.callout-box.amber {
-  background: var(--orange-soft);
-  border-color: rgba(245, 158, 11, 0.3);
-}
-
-.callout-head {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  margin-bottom: 0.32rem;
-  color: var(--fg1);
-}
-
-.callout-box.blue .callout-head {
-  color: var(--blue);
-}
-
-.callout-box.amber .callout-head {
-  color: var(--orange);
-}
-
-.callout-box p:last-child {
-  margin-bottom: 0;
-}
-
 .compare-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -2316,8 +2274,7 @@ details.sleek-drawer summary:hover {
   margin-bottom: 0;
 }
 
-.lab-head,
-.lab-card-head {
+.lab-head {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -2326,8 +2283,7 @@ details.sleek-drawer summary:hover {
   margin-bottom: 0.55rem;
 }
 
-.lab-head h3,
-.lab-card-head h3 {
+.lab-head h3 {
   margin: 0;
   color: var(--ink-900);
 }

@@ -73,17 +73,13 @@ if __name__ == "__main__":
           caption="FIG 02 // The 3 above the traceback comes from print(a). Which line tried to read b?"
         />
 
-        <div className="callout-box amber">
-          <div className="callout-head">
-            WATCH OUT · READING AN UNASSIGNED LOCAL
-          </div>
-          <p>
-            Python sees <code>b = 9</code> in the function and treats{" "}
-            <code>b</code> as local throughout it. At runtime, <code>print(b)</code>
-            {" "}runs before that assignment. The global <code>b = 6</code>
-            {" "}cannot supply the missing local value. Move the assignment
-            above the print call to see 3 followed by 9.
-          </p>
+        <div className="callout warn">
+          <strong>WATCH OUT · READING AN UNASSIGNED LOCAL</strong>
+          Python sees <code>b = 9</code> in the function and treats{" "}
+          <code>b</code> as local throughout it. At runtime, <code>print(b)</code>
+          {" "}runs before that assignment. The global <code>b = 6</code>
+          {" "}cannot supply the missing local value. Move the assignment
+          above the print call to see 3 followed by 9.
         </div>
 
         <SleekDrawer
@@ -186,17 +182,15 @@ def show_banner(title: str, repeat: int = 1) -> None:
           caption="FIG 03 // The command starts with a test file. Read the filename in the diagnostic to find the function that needs editing."
         />
 
-        <div className="callout-box blue">
-          <div className="callout-head">HOW GRADUAL TYPING WORKS IN PYTHON</div>
-          <p>
-            Type hints are <strong>optional</strong> and exist for humans, IDEs,
-            and static analyzers (like <code>mypy</code> or Pylance)—Python
-            itself remains dynamically typed. Annotations do{" "}
-            <strong>not</strong> enforce type errors at runtime (passing{" "}
-            <code>&quot;abc&quot;</code> to <code>width: float</code> won&apos;t trigger a
-            type-hint check before running) and do <strong>not</strong> speed up
-            standard CPython bytecode.
-          </p>
+        <div className="callout">
+          <strong>HOW GRADUAL TYPING WORKS IN PYTHON</strong>
+          Type hints are <strong>optional</strong> and exist for humans, IDEs,
+          and static analyzers (like <code>mypy</code> or Pylance)—Python
+          itself remains dynamically typed. Annotations do{" "}
+          <strong>not</strong> enforce type errors at runtime (passing{" "}
+          <code>&quot;abc&quot;</code> to <code>width: float</code> won&apos;t trigger a
+          type-hint check before running) and do <strong>not</strong> speed up
+          standard CPython bytecode.
         </div>
 
         <CompactDeepenList
@@ -333,7 +327,7 @@ def show_banner(title: str, repeat: int = 1) -> None:
         </p>
 
         <article className="lab-card">
-          <div className="lab-card-head">
+          <div className="lab-head">
             <h3>
               Lab 01: Refactor <code>unit_currency_converter.py</code>
             </h3>
@@ -394,7 +388,7 @@ def show_banner(title: str, repeat: int = 1) -> None:
         </article>
 
         <article className="lab-card">
-          <div className="lab-card-head">
+          <div className="lab-head">
             <h3>
               Lab 02: Refactor <code>geometry_helper.py</code>
             </h3>
