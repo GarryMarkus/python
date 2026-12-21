@@ -1,57 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 356" role="img" aria-labelledby="cast-title cast-desc">
-  <title id="cast-title">Numeric Types and Type Casting</title>
-  <desc id="cast-desc">Shows how input() returns string text and how int() and float() convert text into numbers for math.</desc>
-  <defs>
-    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 1 L 10 5 L 0 9 z" fill="#272727"/>
-    </marker>
-  </defs>
-  <rect width="880" height="356" rx="10" fill="#f7f7f8" stroke="#e8e8ea" stroke-width="1.25"/>
-
-  <rect x="24" y="18" width="832" height="36" rx="6" fill="#ffffff" stroke="#dedee2" stroke-width="1"/>
-  <text x="440" y="40" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#272727">FIG 01 // TYPES &amp; CASTING: str -&gt; int() AND float()</text>
-
-  <!-- Input string box -->
-  <rect x="24" y="72" width="224" height="148" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <rect x="40" y="86" width="128" height="22" rx="4" fill="#fdecea"/>
-  <text x="104" y="101" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#e4402c">FROM input()</text>
-  <text x="136" y="138" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="16" font-weight="700" fill="#e4402c">"25"  "12.5"</text>
-  <text x="136" y="166" text-anchor="middle" font-family="'Courier Prime', 'Consolas', monospace" font-size="12" fill="#6d6d6d">Type: str (text)</text>
-  <text x="136" y="186" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" fill="#e4402c">"25" + "5" = "255"</text>
-
-  <!-- Arrows -->
-  <line x1="248" y1="120" x2="318" y2="108" stroke="#272727" stroke-width="1.5" marker-end="url(#arr)"/>
-  <line x1="248" y1="176" x2="318" y2="192" stroke="#272727" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- int() Card -->
-  <rect x="322" y="68" width="256" height="92" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <rect x="338" y="80" width="84" height="22" rx="4" fill="#e4ecfd"/>
-  <text x="380" y="95" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" font-weight="700" fill="#1062fe">int("25")</text>
-  <text x="440" y="95" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">--&gt; 25 (whole)</text>
-  <text x="338" y="124" font-family="'Courier Prime', 'Consolas', monospace" font-size="12" fill="#6d6d6d">No decimal point: -3, 0, 42</text>
-  <text x="338" y="143" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" fill="#272727">int(3.9) == 3  (cuts .9)</text>
-
-  <!-- float() Card -->
-  <rect x="322" y="172" width="256" height="92" rx="10" fill="#ffffff" stroke="#dedee2" stroke-width="1.25"/>
-  <rect x="338" y="184" width="108" height="22" rx="4" fill="#e9f7ef"/>
-  <text x="392" y="199" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" font-weight="700" fill="#0f9d58">float("12.5")</text>
-  <text x="458" y="199" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">--&gt; 12.5</text>
-  <text x="338" y="228" font-family="'Courier Prime', 'Consolas', monospace" font-size="12" fill="#6d6d6d">Has a decimal: prices, weights</text>
-  <text x="338" y="247" font-family="'Consolas', 'Courier Prime', monospace" font-size="11.5" fill="#272727">float(5) == 5.0</text>
-
-  <!-- Arrow to real math -->
-  <line x1="578" y1="146" x2="626" y2="146" stroke="#272727" stroke-width="1.5" marker-end="url(#arr)"/>
-
-  <!-- Output box -->
-  <rect x="630" y="72" width="226" height="192" rx="10" fill="#151617" stroke="#2a2b2e" stroke-width="1.25"/>
-  <rect x="646" y="88" width="126" height="22" rx="4" fill="#202123"/>
-  <text x="709" y="103" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="11" font-weight="700" fill="#4ed08a">READY FOR MATH</text>
-  <text x="646" y="140" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#f2f4f7">25 + 5      = 30</text>
-  <text x="646" y="168" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#f2f4f7">12.5 * 2    = 25.0</text>
-  <text x="646" y="196" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#7fa9ff">10 / 2      = 5.0</text>
-  <text x="646" y="232" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#a9b0ba">/ always returns a float</text>
-
-  <!-- Bottom rule bar -->
-  <rect x="24" y="282" width="832" height="54" rx="8" fill="#ffffff" stroke="#dedee2" stroke-width="1"/>
-  <text x="44" y="314" font-family="'Consolas', 'Courier Prime', monospace" font-size="13" font-weight="700" fill="#1d1d1d">SAFE PATTERN:  price = float(input("Bill ($): "))   # wrap input() right away</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="235" viewBox="0 0 800 235" role="img" aria-labelledby="title">
+  <title id="title">Converting order details</title>
+  <rect width="800" height="235" fill="#fff"/>
+  <g stroke="#20304c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path fill="#ffedb6" d="M45 34L281 26 353 97 286 192 46 201Q54 178 40 165L37 65Q51 54 45 34Z"/>
+    <path fill="#baded1" d="M454 28L703 35 771 119 690 202 445 193Q458 179 444 158L449 60Q463 49 454 28Z"/>
+    <circle cx="305" cy="100" r="10" fill="white"/><circle cx="721" cy="117" r="10" fill="white"/>
+    <path d="M305 99Q380 67 367 21Q355 3 354 34Q350 70 390 78M721 118Q798 68 782 27Q769 4 768 44L792 85"/>
+    <path stroke="#3762af" stroke-width="2" d="M87 132L268 126M97 136L221 131M485 124L676 130M529 129L644 133"/>
+    <g stroke="none" fill="#20304c" text-anchor="middle" font-size="25" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace">
+      <text x="169" y="76">People</text><text x="170" y="115">int("3")</text><text x="170" y="171">3</text>
+      <text x="581" y="74">Bill</text><text x="581" y="112">float("12.50")</text><text x="581" y="170">12.5</text>
+    </g>
+  </g>
 </svg>

@@ -47,8 +47,8 @@ export default function Day02Content() {
 
         <SectionFigure
           src="/images/python-int-vs-float.svg"
-          alt="Type casting diagram from input() str to int() and float()"
-          caption="FIG 01 // Cast user text into int() or float() right when reading input()."
+          alt="Two handwritten order tags convert the text 3 to a whole count and 12.50 to a float."
+          caption="FIG 01 // Enter 3 for People and 12.50 for Bill. The float 12.5 has no record of the trailing zero."
         />
 
         <CodeBlock
@@ -66,43 +66,29 @@ print(type(people), type(bill))     # <class 'int'> <class 'float'>`}
 
         <SectionFigure
           src="/images/ref-aliasing-identity-labels.png"
-          alt="Diagram showing two labels bound to the same object versus a separate object with equal value"
-          caption="OBJECT IDENTITY // Two variable labels can point to the exact same object (== and is), while another object can hold equal values at a different memory address (== only)."
+          alt="The labels charles and lewis share one dictionary. The alex label sits on a separate copy."
+          caption="FIG 02 // Count the labels, then the dictionaries. Three names refer to just two objects."
         />
 
-        <div className="callout">
-          <strong>UNDER THE HOOD · Numbers Are Immutable Objects</strong>
-          Every number in Python is a real object in memory (not just a raw C
-          value): a <code>float</code> object carries metadata like a reference
-          count and type tag alongside its numeric value. Because numbers are
-          immutable, running <code>x = int(x)</code> or <code>x = x + 1</code>{" "}
-          creates a new numeric object and moves your variable label{" "}
-          <code>x</code> to it without modifying the original value.
-        </div>
+        <p>
+          Each cloud holds a dictionary, a collection of keys and values.
+          Predict which labels share a cloud before running these comparisons.
+        </p>
+        <CodeBlock
+          title="Python · Same value or same object?"
+          code={`charles = {"name": "C.L.D.", "born": 1832}
+lewis = charles
+alex = charles.copy()
 
-        <SleekDrawer
-          title={
-            <>
-              Quick Practice: Compare <code>==</code> vs <code>is</code> in
-              Python REPL
-            </>
-          }
-          pill="PRACTICE"
-          style={{ marginBottom: "1.1rem" }}
-        >
-          <p>
-            Open Python in your terminal and run:{" "}
-            <code>a = 1000.5; b = a; c = 1000.5</code>. Check{" "}
-            <code>b == c</code> vs <code>b is c</code> and <code>id(a)</code>{" "}
-            vs <code>id(b)</code>.
-          </p>
-          <p style={{ marginBottom: 0 }}>
-            <strong>Takeaway:</strong> <code>==</code> checks whether two objects
-            have the same <strong>value</strong>, while <code>is</code> checks
-            whether both labels point to the <strong>exact same object</strong> in
-            memory.
-          </p>
-        </SleekDrawer>
+print(lewis is charles)                  # True
+print(alex == charles, alex is charles)  # True False`}
+        />
+        <p>
+          Use <code>==</code> for numeric values. <code>is</code> checks
+          identity. Try <code>x = 3</code>, <code>y = x</code>, then{" "}
+          <code>x = x + 1</code>. Numbers are immutable, so only the label
+          <code> x</code> moves to 4. What does <code>y</code> still point to?
+        </p>
 
         <div className="callout warn">
           <strong>
@@ -194,9 +180,9 @@ print(type(people), type(bill))     # <class 'int'> <class 'float'>`}
         </ul>
 
         <SectionFigure
-          src="/images/python-division-operators.svg"
-          alt="Comparison of /, //, %, and ** operators"
-          caption="FIG 02 // 17 / 5 = 3.4, 17 // 5 = 3 (whole groups), and 17 % 5 = 2 (remainder)."
+          src="/images/ref-division-pair.png"
+          alt="divmod(20, 8) and divmod(*t) both give quotient 2 and remainder 4."
+          caption="FIG 03 // Two groups of eight leave four. The star in *t passes the pair as two arguments. Try divmod(17, 5) and compare with // and %."
         />
 
         <div className="table-wrap">
@@ -387,9 +373,9 @@ print(type(people), type(bill))     # <class 'int'> <class 'float'>`}
         </ul>
 
         <SectionFigure
-          src="/images/ref-float-range-precision-bits.png"
-          alt="Floating-point bit layout showing sign, range, and precision bits across FP32, FP16, BF16, and TF32"
-          caption="FIG 03 // Floats store numbers using fixed sign, range, and precision bits—explaining tiny decimal rounding limits and why round() or :.2f locks clean display digits."
+          src="/images/ref-price-formatting.png"
+          alt="A sample rate displays as 0.2075 or 0.21. Its reciprocal displays as 4.82."
+          caption="FIG 04 // Follow the numbered examples. ① formats four decimal places, ② displays two, and ③ formats the inverse rate. The original brl stays unchanged."
         />
 
         <CodeBlock
