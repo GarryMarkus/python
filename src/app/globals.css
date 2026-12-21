@@ -188,7 +188,7 @@ main,
   background-image: var(--panorama-clouds, url("/images/pixel-panorama-clouds.svg"));
   background-position: 0 top;
   background-size: 1280px 212px;
-  opacity: 0.86;
+  opacity: 0.58;
   will-change: transform;
   animation: panorama-scroll-x 95s linear infinite;
 }
@@ -211,7 +211,7 @@ main,
   background-image: var(--panorama-far, url("/images/pixel-panorama-far.svg"));
   background-position: 0 bottom;
   background-size: 1280px 380px;
-  opacity: 0.84;
+  opacity: 0.46;
   will-change: transform;
   animation: panorama-scroll-x 200s linear infinite;
 }
@@ -222,7 +222,7 @@ main,
   background-image: var(--panorama-near, url("/images/pixel-panorama-near.svg"));
   background-position: center bottom;
   background-size: 1280px 224px;
-  opacity: 0.94;
+  opacity: 0.52;
 }
 
 .panorama-near::before {
@@ -2569,24 +2569,23 @@ details.sleek-drawer summary:hover {
 
 .site-footer {
   margin-top: 2.5rem;
-  padding: 0 0 2.5rem;
+  padding: 0 0 6.5rem;
   text-align: center;
 }
 
 .site-footer-divider {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.85rem;
 }
 
 .site-footer-motto {
   font-family: var(--font-display);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 800;
   letter-spacing: 0.14em;
   background: linear-gradient(180deg, #3b82f6 0%, #2563eb 52%, #1e3a8a 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 4px var(--bg)) drop-shadow(0 0 8px var(--bg));
 }
 
 .site-footer-links {
@@ -2596,17 +2595,13 @@ details.sleek-drawer summary:hover {
   justify-content: center;
   gap: 0.4rem 0.75rem;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 700;
+  font-size: 0.82rem;
+  font-weight: 600;
 }
 
-.site-footer-links a,
-.site-footer-dot {
+.site-footer-links a {
   color: var(--ink-900);
   text-decoration: none;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 4px var(--bg);
-  text-shadow: 0 0 6px var(--bg);
   transition: color 0.15s ease;
 }
 
@@ -2617,7 +2612,7 @@ details.sleek-drawer summary:hover {
 }
 
 .site-footer-dot {
-  color: var(--fg3);
+  color: var(--border-strong);
 }
 
 /* --- Track Roadmap Page Layout & Timeline --- */
