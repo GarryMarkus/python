@@ -39,10 +39,28 @@ export default function Day03Content() {
         </p>
 
         <SectionFigure
-          src="/images/python-function-anatomy.svg"
-          alt="Anatomy of a Python function: def, parameter, default argument, docstring, and return"
-          caption="FIG 01 // Every clean function has a clear name, inputs (parameters), docstring, and return value."
+          src="/images/ref-factorial-definition.png"
+          alt="The factorial function takes n, documents its result as returns n!, and calls itself with n minus one."
+          caption="FIG 01 // Find the parameter n and the docstring. The prompts and circled number are outside the Python code."
         />
+
+        <p>
+          For a positive integer, the exclamation mark means multiply down to 1.
+          Trace <code>factorial(3)</code>. Each call lowers the argument by one
+          until the function returns 1, giving <code>3 * 2 * 1</code>.
+          Now look for the same docstring in the help screen.
+        </p>
+
+        <SectionFigure
+          src="/images/ref-docstring-help-terminal.png"
+          alt="The help screen shows factorial(n) followed by returns n!"
+          caption="FIG 02 // help(factorial) shows the signature and docstring. Calling factorial(3) gives the number 6."
+        />
+
+        <p>
+          Try the same check with the greeting below. Add <code>help(greet)</code>
+          after the definition. Which line appears under <code>greet(name)</code>?
+        </p>
 
         <CodeBlock
           title="Python · Defining and Calling a Function"
@@ -54,12 +72,6 @@ export default function Day03Content() {
 # Call the function multiple times with different arguments:
 print(greet("  alice "))   # Hello, Alice!
 print(greet("ROHAN"))      # Hello, Rohan!`}
-        />
-
-        <SectionFigure
-          src="/images/ref-docstring-help-terminal.png"
-          alt="Terminal help() output reading a function's triple-quoted __doc__ docstring"
-          caption="LIVE METADATA // Running help(fn) in Python reads the triple-quoted docstring straight from fn.__doc__."
         />
 
         <div className="callout">
@@ -140,8 +152,8 @@ print(greet("ROHAN"))      # Hello, Rohan!`}
 
         <SectionFigure
           src="/images/python-return-vs-print.svg"
-          alt="Comparison between print() side effect returning None and return giving a reusable value"
-          caption="FIG 02 // Keep calculation helpers pure with return; let main() handle input() and print()."
+          alt="A megaphone displays 68.0 while print returns None. The converter delivers 68.0 to temp_f."
+          caption="FIG 03 // Enter 20 below. temp_f holds 68.0, so you can use it again. Assigning the result of print(68.0) would store None."
         />
 
         <CodeBlock
