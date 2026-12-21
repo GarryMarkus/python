@@ -122,30 +122,6 @@ if __name__ == "__main__":
                 "complete walkthrough of Local, Enclosing, Global, Built-in & traps",
               href: "https://www.youtube.com/watch?v=QVdf0LgmICw",
             },
-            {
-              tagLabel: "VIDEO",
-              tagVariant: "video",
-              title: "Corey Schafer: if __name__ == '__main__'",
-              description: (
-                <>
-                  why wrapping script entry logic inside <code>main()</code>{" "}
-                  keeps modules importable
-                </>
-              ),
-              href: "https://www.youtube.com/watch?v=Gvwfm29CY6o",
-            },
-            {
-              tagLabel: "PEP 8",
-              tagVariant: "docs",
-              title: "PEP 8: Constants & Module Scope",
-              description: (
-                <>
-                  why top-level read-only defaults use{" "}
-                  <code>UPPER_CASE_WITH_UNDERSCORES</code>
-                </>
-              ),
-              href: "https://peps.python.org/pep-0008/#constants",
-            },
           ]}
         />
       </section>
@@ -228,13 +204,6 @@ def show_banner(title: str, repeat: int = 1) -> None:
               description:
                 "practical breakdown of annotations, type checking vs runtime validation",
               href: "https://www.youtube.com/watch?v=fM4O9bModsE",
-            },
-            {
-              tagLabel: "DOCS",
-              tagVariant: "docs",
-              title: "Python 3 Official Docs: typing — Support for Type Hints",
-              description: "authoritative reference on annotations and checkers",
-              href: "https://docs.python.org/3/library/typing.html",
             },
             {
               tagLabel: "PEP 257",
@@ -334,14 +303,6 @@ def show_banner(title: str, repeat: int = 1) -> None:
               description:
                 "the official Python standard for layout, whitespace, and naming",
               href: "https://peps.python.org/pep-0008/",
-            },
-            {
-              tagLabel: "GUIDE",
-              tagVariant: "docs",
-              title: "Real Python: Beautiful Python Code With PEP 8",
-              description:
-                "side-by-side beginner examples and linter setup tips",
-              href: "https://realpython.com/python-pep8/",
             },
           ]}
         />
