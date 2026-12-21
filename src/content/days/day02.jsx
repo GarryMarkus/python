@@ -48,7 +48,7 @@ export default function Day02Content() {
         <SectionFigure
           src="/images/python-int-vs-float.svg"
           alt="Two handwritten order tags convert the text 3 to a whole count and 12.50 to a float."
-          caption="FIG 01 // Enter 3 for People and 12.50 for Bill. The float 12.5 has no record of the trailing zero."
+          caption="FIG 01 · Enter 3 for People and 12.50 for Bill. The float 12.5 has no record of the trailing zero."
         />
 
         <CodeBlock
@@ -67,7 +67,7 @@ print(type(people), type(bill))     # <class 'int'> <class 'float'>`}
         <SectionFigure
           src="/images/ref-aliasing-identity-labels.png"
           alt="The labels charles and lewis share one dictionary. The alex label sits on a separate copy."
-          caption="FIG 02 // Count the labels, then the dictionaries. Three names refer to just two objects."
+          caption="FIG 02 · Count the labels, then the dictionaries. Three names refer to just two objects."
         />
 
         <p>
@@ -170,7 +170,7 @@ print(alex == charles, alex is charles)  # True False`}
         <SectionFigure
           src="/images/ref-division-pair.png"
           alt="divmod(20, 8) and divmod(*t) both give quotient 2 and remainder 4."
-          caption="FIG 03 // Two groups of eight leave four. The star in *t passes the pair as two arguments. Try divmod(17, 5) and compare with // and %."
+          caption="FIG 03 · Two groups of eight leave four. The star in *t passes the pair as two arguments. Try divmod(17, 5) and compare with // and %."
         />
 
         <div className="table-wrap">
@@ -299,7 +299,7 @@ print(alex == charles, alex is charles)  # True False`}
         <SectionFigure
           src="/images/ref-operator-special-methods.png"
           alt="Reference table mapping Python operator categories and symbols such as +, -, *, /, //, %, **, divmod(), and round() to their special method names."
-          caption="FIG 04 // Find the Arithmetic row to see the exact dunder name behind each symbol, including __divmod__ and __round__."
+          caption="FIG 04 · Find the Arithmetic row to see the exact dunder name behind each symbol, including __divmod__ and __round__."
         />
 
         <ResourceRowsList
@@ -362,7 +362,7 @@ print(alex == charles, alex is charles)  # True False`}
         <SectionFigure
           src="/images/ref-price-formatting.png"
           alt="A sample rate displays as 0.2075 or 0.21. Its reciprocal displays as 4.82."
-          caption="FIG 05 // Follow the numbered examples. ① formats four decimal places, ② displays two, and ③ formats the inverse rate. The original brl stays unchanged."
+          caption="FIG 05 · Follow the numbered examples. ① formats four decimal places, ② displays two, and ③ formats the inverse rate. The original brl stays unchanged."
         />
 
         <CodeBlock

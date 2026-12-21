@@ -41,7 +41,7 @@ export default function Day03Content() {
         <SectionFigure
           src="/images/ref-factorial-definition.png"
           alt="The factorial function takes n, documents its result as returns n!, and calls itself with n minus one."
-          caption="FIG 01 // Find the parameter n and the docstring. The prompts and circled number are outside the Python code."
+          caption="FIG 01 · Find the parameter n and the docstring. The prompts and circled number are outside the Python code."
         />
 
         <p>
@@ -54,7 +54,7 @@ export default function Day03Content() {
         <SectionFigure
           src="/images/ref-docstring-help-terminal.png"
           alt="The help screen shows factorial(n) followed by returns n!"
-          caption="FIG 02 // help(factorial) shows the signature and docstring. Calling factorial(3) gives the number 6."
+          caption="FIG 02 · help(factorial) shows the signature and docstring. Calling factorial(3) gives the number 6."
         />
 
         <p>
@@ -88,7 +88,7 @@ print(greet("ROHAN"))      # Hello, Rohan!`}
         <SectionFigure
           src="/images/ref-function-alias-call.png"
           alt="Interactive session assigning fact = factorial, calling fact(5) to get 120, and passing factorial to map over range(11)."
-          caption="FIG 03 // Notice there are no parentheses in fact = factorial. Without (), you copy the function reference instead of calling it."
+          caption="FIG 03 · Notice there are no parentheses in fact = factorial. Without (), you copy the function reference instead of calling it."
         />
 
         <ResourceRowsList
@@ -145,7 +145,7 @@ print(greet("ROHAN"))      # Hello, Rohan!`}
         <SectionFigure
           src="/images/python-return-vs-print.svg"
           alt="A megaphone displays 68.0 while print returns None. The converter delivers 68.0 to temp_f."
-          caption="FIG 04 // Enter 20 below. temp_f holds 68.0, so you can use it again. Assigning the result of print(68.0) would store None."
+          caption="FIG 04 · Enter 20 below. temp_f holds 68.0, so you can use it again. Assigning the result of print(68.0) would store None."
         />
 
         <CodeBlock

@@ -26,7 +26,7 @@ export default {
     "main",
   ],
   metaChips: [
-    { label: "DAY 03 // PYTHON CORE", tone: "blue" },
+    { label: "DAY 03 · PYTHON CORE", tone: "blue" },
     { label: "BEGINNER" },
     { label: "4 FIGURES · 2 SCRIPTS" },
   ],

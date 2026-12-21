@@ -35,7 +35,7 @@ export default function Day01Content() {
         <SectionFigure
           src="/images/ref-terminal-python-run.png"
           alt="A shell runs python3 ramanujan.py, displays Text, Numbers and Words, then shows another dollar prompt."
-          caption="FIG 01 // Only the first line contains a command. The last $ means the shell is ready again."
+          caption="FIG 01 · Only the first line contains a command. The last $ means the shell is ready again."
         />
 
         <div className="table-wrap">
@@ -168,7 +168,7 @@ export default function Day01Content() {
         <SectionFigure
           src="/images/git-workflow-diagram.svg"
           alt="A marked-up file passes through the staging tray, into local commit history, then up to a remote repository."
-          caption="FIG 02 // Where is a commit before you push? It is already in the history on your computer."
+          caption="FIG 02 · Where is a commit before you push? It is already in the history on your computer."
         />
 
         <CodeBlock
@@ -245,7 +245,7 @@ __pycache__/
         <SectionFigure
           src="/images/python-venv-isolation.svg"
           alt="Two project folders each contain their own .venv. The same package is at version 1 in A and version 2 in B."
-          caption="FIG 03 // Run python -m pip --version after activation. Which project’s .venv appears in the path?"
+          caption="FIG 03 · Run python -m pip --version after activation. Which project’s .venv appears in the path?"
         />
 
         <CodeBlock
@@ -329,7 +329,7 @@ deactivate`}
         <SectionFigure
           src="/images/ref-variables-labels-not-boxes.png"
           alt="The crossed-out drawing shows two boxes. The correct drawing attaches both a and b to one list containing 1, 2 and 3."
-          caption="FIG 04 // After b = a, both names refer to the same list."
+          caption="FIG 04 · After b = a, both names refer to the same list."
         />
 
         <div className="callout">
@@ -407,7 +407,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
         <SectionFigure
           src="/images/ref-unicode-sandwich.png"
           alt="Three layers show bytes decoded into a string, text processing in the middle, then a string encoded back into bytes."
-          caption="FIG 05 // The middle layer is where you trim spaces and change capitalization."
+          caption="FIG 05 · The middle layer is where you trim spaces and change capitalization."
         />
 
         <p>

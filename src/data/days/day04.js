@@ -28,7 +28,7 @@ export default {
     "refactor",
   ],
   metaChips: [
-    { label: "DAY 04 // CLEAN PYTHON", tone: "blue" },
+    { label: "DAY 04 · CLEAN PYTHON", tone: "blue" },
     { label: "BEGINNER" },
     { label: "4 FIGURES · 2 REFACTORS" },
   ],

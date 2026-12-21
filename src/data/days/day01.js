@@ -35,7 +35,7 @@ export default {
     "greeting",
   ],
   metaChips: [
-    { label: "DAY 01 // FOUNDATIONS", tone: "blue" },
+    { label: "DAY 01 · FOUNDATIONS", tone: "blue" },
     { label: "BEGINNER" },
     { label: "5 FIGURES · 2 SCRIPTS" },
   ],

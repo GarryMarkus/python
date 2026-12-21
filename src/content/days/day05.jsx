@@ -156,7 +156,7 @@ Today's goal: Test a function`}</div>
         <SectionFigure
           src="/images/python-split-cents.svg"
           alt="A 1,000-cent bill plus 150 cents of tip splits into payments of 384, 383 and 383 cents."
-          caption="FIG 01 // The quotient is the base share. The remainder counts diners who pay one more cent."
+          caption="FIG 01 · The quotient is the base share. The remainder counts diners who pay one more cent."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -220,7 +220,7 @@ Total: $11.50
           <SectionFigure
             src="/images/ref-parse-float-valueerror.png"
             alt="parse_token tries float(token) and catches ValueError to return the original text unchanged."
-            caption="FIG 02 // Same try / except ValueError pattern: attempt the numeric conversion, and handle bad text cleanly instead of crashing."
+            caption="FIG 02 · Same try / except ValueError pattern: attempt the numeric conversion, and handle bad text cleanly instead of crashing."
           />
           <SleekDrawer title="Compare your split and tip calculator" pill="SOLUTION">
             <ProjectCode file="day-05/split_tip_calculator.py" />
@@ -257,12 +257,12 @@ Total: $11.50
         <SectionFigure
           src="/images/ref-function-cases.png"
           alt="Three calls to show_count produce 99 birds, 1 bird and no birds."
-          caption="FIG 03 // Cover the output lines. Which count uses the singular? Which one replaces the number with the word no?"
+          caption="FIG 03 · Cover the output lines. Which count uses the singular? Which one replaces the number with the word no?"
         />
         <SectionFigure
           src="/images/ref-count-zero-test.png"
           alt="test_show_count_zero saves show_count(0, 'part') as got and asserts that it equals 'no parts'."
-          caption="FIG 04 // Turn the zero case into a test. Changing bird to part checks whether the function uses the supplied noun."
+          caption="FIG 04 · Turn the zero case into a test. Changing bird to part checks whether the function uses the supplied noun."
         />
         <p>
           Apply that pattern to the receipt. Start with{" "}

@@ -55,7 +55,7 @@ if __name__ == "__main__":
         <SectionFigure
           src="/images/ref-enclosing-scope-closure.png"
           alt="make_averager returns averager, which appends each new value to the captured series and returns the mean."
-          caption="FIG 01 // Follow the free variable arrow. Each call shares series with its enclosing function and gets fresh local names new_value and total."
+          caption="FIG 01 · Follow the free variable arrow. Each call shares series with its enclosing function and gets fresh local names new_value and total."
         />
 
         <p>
@@ -70,7 +70,7 @@ if __name__ == "__main__":
         <SectionFigure
           src="/images/ref-local-scope-error.png"
           alt="Calling f2(3) prints 3, then reading b before the local assignment b = 9 raises UnboundLocalError."
-          caption="FIG 02 // The 3 above the traceback comes from print(a). Which line tried to read b?"
+          caption="FIG 02 · The 3 above the traceback comes from print(a). Which line tried to read b?"
         />
 
         <div className="callout warn">
@@ -179,7 +179,7 @@ def show_banner(title: str, repeat: int = 1) -> None:
         <SectionFigure
           src="/images/ref-type-check-report.png"
           alt="mypy flags missing parameter annotations at line 14 of messages.py."
-          caption="FIG 03 // The command starts with a test file. Read the filename in the diagnostic to find the function that needs editing."
+          caption="FIG 03 · The command starts with a test file. Read the filename in the diagnostic to find the function that needs editing."
         />
 
         <div className="callout">
@@ -236,7 +236,7 @@ def show_banner(title: str, repeat: int = 1) -> None:
         <SectionFigure
           src="/images/ref-typed-default.png"
           alt="show_count takes an integer count, a singular string and an optional plural string, and returns a string."
-          caption="FIG 04 // Notice the space after each colon and the spaces around = in the annotated plural default. The arrow gives the return type."
+          caption="FIG 04 · Notice the space after each colon and the spaces around = in the annotated plural default. The arrow gives the return type."
         />
 
         <p>

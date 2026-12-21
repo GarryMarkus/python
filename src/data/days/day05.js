@@ -14,7 +14,7 @@ export default {
     "type hints", "PEP 8", "greeter", "split bill", "tip calculator", "divmod",
   ],
   metaChips: [
-    { label: "DAY 05 // WEEK 1", tone: "blue" },
+    { label: "DAY 05 · WEEK 1", tone: "blue" },
     { label: "PRACTICE DAY" },
     { label: "4 FIGURES · 2 PROJECTS" },
   ],

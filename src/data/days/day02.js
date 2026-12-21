@@ -31,7 +31,7 @@ export default {
     "pemdas",
   ],
   metaChips: [
-    { label: "DAY 02 // PYTHON CORE", tone: "blue" },
+    { label: "DAY 02 · PYTHON CORE", tone: "blue" },
     { label: "BEGINNER" },
     { label: "5 FIGURES · 2 SCRIPTS" },
   ],
