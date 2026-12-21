@@ -54,6 +54,8 @@ Use \code{==} to compare values and reserve \code{is} for identity checks (most 
 \code{int()} only parses whole-number text (like \code{"42"}). If the user might type a decimal like \code{"3.5"}, convert with \code{float("3.5")} first---and remember \code{int(3.9)} truncates the \code{.9} to give \code{3} without rounding up.
 \end{warnbox}
 
+\refbtn[Read]{Docs}{Python Built-in Docs: int() \& float()}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/functions.html\#int}
+
 \section{Arithmetic Operators}
 
 Python supports seven core arithmetic operators. Basic \code{+}, \code{-}, and \code{*} behave like a normal calculator, while division and powers follow specific rules:
@@ -91,6 +93,9 @@ Python maps every math symbol to an internal dunder method: \code{+} calls \code
 
 \lessonfig{../../../../public/images/ref-operator-special-methods.png}{FIG 04 --- Find the Arithmetic row to see the exact dunder name behind each symbol, including \_\_divmod\_\_ and \_\_round\_\_.}
 
+\refbtn[Watch]{Video}{Integers \& Floats (Deep Dive)}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=khKv-8q7YmY}
+\refbtn[Practice]{Practice}{CS50P Problem Set 0: Einstein}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/psets/0/}
+
 \section{\texttt{round()} vs Money Formatting (\texttt{:.2f})}
 
 Dividing numbers often produces long trailing decimals like \code{100 / 3 = 33.333333333333336}. Choose between calculating a rounded value and formatting text for display:
@@ -117,6 +122,8 @@ print(round(2.5), round(3.5))  # 2 4
 \begin{notebox}[NOTE --- WHY round(2.5) IS 2 (ROUND-TO-EVEN)]
 When a value sits exactly halfway (\code{.5}), Python rounds to the nearest \textbf{even} number (banker's rounding)---so \code{round(2.5)} is \code{2} and \code{round(3.5)} is \code{4}. Under the hood, \code{round()} invokes the object's \code{\_\_round\_\_} method.
 \end{notebox}
+
+\refbtn[Read]{Docs}{Python Built-in Docs: round(number, ndigits)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/functions.html\#round}
 
 \clearpage
 \section{Build 2 Scripts From Scratch}
@@ -220,14 +227,6 @@ Each Person   : $32.39 (split by 3)
   \item \textbf{Type Casting:} Wrap \code{input()} in \code{int(...)} or \code{float(...)} before doing math.
   \item \textbf{Operators:} \code{+}, \code{-}, \code{*}, \code{/} (always \code{float}), \code{//} (whole quotient), \code{\%} (remainder), and \code{**} (power).
   \item \textbf{\code{round()} vs \code{:.2f}:} Use \code{round(val, 2)} for math rounding (banker's round-to-even on \code{.5}) and \code{f"\$\{val:.2f\}"} to always print 2 decimal digits.
-\end{itemize}
-
-\subsection{References \& Further Practice}
-\begin{itemize}
-  \reflink{Docs}{Python Built-in Docs: int() \& float()}{https://docs.python.org/3/library/functions.html\#int}
-  \reflink{Video}{Corey Schafer: Integers \& Floats (Deep Dive)}{https://www.youtube.com/watch?v=khKv-8q7YmY}
-  \reflink{Practice}{CS50P Problem Set 0: Einstein}{https://cs50.harvard.edu/python/2022/psets/0/}
-  \reflink{Docs}{Python Built-in Docs: round(number, ndigits)}{https://docs.python.org/3/library/functions.html\#round}
 \end{itemize}
 
 \modulefooterlink{End of Day 02 --- Numbers, Arithmetic, Casting \& round()}{https://python.garrymarkus.xyz/days/day-02-numbers-arithmetic-rounding/}

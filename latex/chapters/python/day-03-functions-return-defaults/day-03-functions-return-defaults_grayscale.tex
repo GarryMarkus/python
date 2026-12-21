@@ -44,6 +44,8 @@ Every function is a real runtime object (\code{type(greet)} is \code{<class 'fun
 
 \lessonfig[0.72\linewidth]{../../../assets_grayscale/ref-function-alias-call.png}{FIG 03 --- No parentheses in fact = factorial: you copy the function reference instead of calling it.}
 
+\refbtn[Read]{Docs}{Python 3 Tutorial: Defining Functions}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/controlflow.html\#defining-functions}
+
 \section{\texttt{return} Values vs Side Effects (\texttt{print()})}
 
 Knowing the difference between \textbf{returning a value} and \textbf{printing to the screen} is a foundational Python habit:
@@ -71,6 +73,9 @@ if __name__ == "__main__":
 If a helper computes a number or cleans a string, use \code{return}---not \code{print()}. Returning \code{None} signals an in-place side effect (like \code{list.sort()}), whereas returning a new value (like \code{sorted()}) lets callers reuse and test results cleanly.
 \end{tipbox}
 
+\refbtn[Watch]{Video}{Python Functions (Deep Dive)}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=9Os0o3wzS_I}
+\refbtn[Practice]{Practice}{CS50P Problem Set 0: Making Faces \& Tip Calculator}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/psets/0/}
+
 \section{Default Arguments (\texttt{rate=83.5})}
 
 Writing \code{param=default\_value} inside the \code{def} line makes that argument optional: callers can omit it to use the default or pass their own value to override it. One strict syntax rule: \textbf{all parameters with defaults must come after parameters without defaults}.
@@ -92,6 +97,8 @@ Python passes arguments by \textbf{call by sharing} and evaluates default values
 Wrong: \code{def add\_item(item, cart=[]): cart.append(item); return cart}\par
 Right: \code{def add\_item(item, cart=None):} followed by \code{if cart is None: cart = []}.
 \end{tipbox}
+
+\refbtn[Read]{Docs}{Python 3 Tutorial: Default Argument Values (4.9.1)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/controlflow.html\#default-argument-values}
 
 \clearpage
 \section{Build 2 Modular Scripts From Scratch}
@@ -184,14 +191,6 @@ Circle area = 78.54
   \item \textbf{\code{return} vs \code{print()}:} \code{print()} displays text and returns \code{None}; \code{return} hands a usable value back.
   \item \textbf{Default Arguments:} Place optional defaults after required parameters, and never use mutable lists or dicts as defaults.
   \item \textbf{Modular Layout:} Keep helpers pure and handle \code{input()}/\code{print()} inside \code{main()}.
-\end{itemize}
-
-\subsection{References \& Further Practice}
-\begin{itemize}
-  \reflink{Docs}{Python 3 Tutorial: Defining Functions}{https://docs.python.org/3/tutorial/controlflow.html\#defining-functions}
-  \reflink{Video}{Corey Schafer: Python Functions (Deep Dive)}{https://www.youtube.com/watch?v=9Os0o3wzS_I}
-  \reflink{Practice}{CS50P Problem Set 0: Making Faces \& Tip Calculator}{https://cs50.harvard.edu/python/2022/psets/0/}
-  \reflink{Docs}{Python 3 Tutorial: Default Argument Values (4.9.1)}{https://docs.python.org/3/tutorial/controlflow.html\#default-argument-values}
 \end{itemize}
 
 \modulefooterlink{End of Day 03 --- Custom Functions (def), return \& Defaults}{https://python.garrymarkus.xyz/days/day-03-functions-return-defaults/}

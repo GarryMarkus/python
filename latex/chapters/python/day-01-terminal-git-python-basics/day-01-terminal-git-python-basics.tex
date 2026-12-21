@@ -45,6 +45,8 @@ Look at the first line in the terminal figure below. The shell displays the \cod
 Start typing the first two letters of any folder or filename and press \code{Tab}. The terminal fills in the rest automatically, preventing spelling mistakes.
 \end{tipbox}
 
+\refbtn[Read]{Guide}{MDN: Command Line Crash Course}{MDN Web Docs (developer.mozilla.org)}{https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line}
+
 \section{Git \& GitHub}
 
 Think of \textbf{Git} as a save-game system for your code on your laptop, and \textbf{GitHub} as the online drive where you back up those save points. Instead of naming files \code{final\_v2\_fixed.py}, Git records clean snapshots with short messages explaining what changed.
@@ -71,6 +73,9 @@ __pycache__/
 .DS_Store
 \end{shcode}
 
+\refbtn[Watch]{Video}{Git \& GitHub for Beginners}{freeCodeCamp on YouTube (youtube.com)}{https://www.youtube.com/watch?v=RGOj5yH7evk}
+\refbtn[Practice]{Practice}{Learn Git Branching (Interactive Game)}{pcottle.github.io}{https://pcottle.github.io/learnGitBranching/}
+
 \section{Virtual Environments (\texttt{venv})}
 
 As you build more projects, you will install third-party Python packages. If every project shares your computer's single global Python folder, upgrading a package for Project B can accidentally break Project A.
@@ -94,6 +99,8 @@ deactivate
 \begin{notebox}[NOTE --- IF POWERSHELL BLOCKS ACTIVATE.PS1]
 Windows PowerShell sometimes restricts local scripts by default. Use Command Prompt (\code{.venv\textbackslash Scripts\textbackslash activate.bat}) or allow local user scripts once with \code{Set-ExecutionPolicy -Scope CurrentUser RemoteSigned}.
 \end{notebox}
+
+\refbtn[Read]{Docs}{Python 3 Tutorial: Virtual Environments \& Packages}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/venv.html}
 
 \section{\texttt{print()}, Variables, \texttt{input()} \& f-strings}
 
@@ -124,6 +131,8 @@ print(f"Welcome, {name}! Have fun learning {topic}.")
 Trace \code{a = "hello"; b = a; a = "world"} in your head. What does \code{print(b)} output? It prints \code{hello}: strings are immutable, so \code{a = "world"} moves label \code{a} to a new object while \code{b} stays attached to \code{"hello"}.
 \end{tipbox}
 
+\refbtn[Watch]{Video}{CS50P Lecture 0: Functions \& Variables}{Harvard CS50P on YouTube (youtube.com)}{https://www.youtube.com/watch?v=nLRL_NcnK-4}
+
 \section{String Methods}
 
 Real people rarely type cleanly---they add extra spaces, type in ALL CAPS, or forget capitals. Python gives every string built-in helper tools called \textbf{methods}, accessed with a dot (\code{.}) right after the text.
@@ -153,6 +162,9 @@ Try \code{raw = "~~aDA~lovelace~~"}. Because strings are immutable, \code{clean 
 \begin{notebox}[UNDER THE HOOD --- NATIVE UNICODE AND len()]
 Every Python 3 \code{str} stores Unicode characters natively---not raw bytes---so international names, accents, and emojis work out of the box. And when you count characters or words with \code{len(words)}, \code{len()} is a built-in function rather than a \code{.len()} method because Python reads the stored length directly from the object header for speed.
 \end{notebox}
+
+\refbtn[Watch]{Video}{Python Strings (Deep Dive)}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=k9TUPpGqYTo}
+\refbtn[Practice]{Practice}{CS50P Problem Set 0: Indoor Voice \& Playback Speed}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/psets/0/}
 
 \clearpage
 \section{Build 2 Scripts From Scratch}
@@ -264,17 +276,6 @@ Quick tip     : Keep going, Rohan Verma -- small steps daily!
   \item \textbf{\code{.gitignore}:} Add \code{.venv/}, \code{\_\_pycache\_\_/}, and \code{.env} before staging so heavy or secret files stay local.
   \item \textbf{Virtual Environments:} Run \code{python -m venv .venv} and activate it so every project has its own clean packages.
   \item \textbf{I/O \& Strings:} \code{input()} always returns \code{str}; chain \code{.strip()}, \code{.lower()}, \code{.title()}, and \code{.split()}, and format cleanly with f-strings.
-\end{itemize}
-
-\subsection{References \& Further Practice}
-\begin{itemize}
-  \reflink{Guide}{MDN: Command Line Crash Course}{https://developer.mozilla.org/en-US/docs/Learn/Tools_and_testing/Understanding_client-side_tools/Command_line}
-  \reflink{Video}{freeCodeCamp: Git \& GitHub for Beginners}{https://www.youtube.com/watch?v=RGOj5yH7evk}
-  \reflink{Practice}{Learn Git Branching (Interactive Game)}{https://pcottle.github.io/learnGitBranching/}
-  \reflink{Docs}{Python 3 Tutorial: Virtual Environments \& Packages}{https://docs.python.org/3/tutorial/venv.html}
-  \reflink{Video}{CS50P Lecture 0: Functions \& Variables}{https://www.youtube.com/watch?v=nLRL_NcnK-4}
-  \reflink{Video}{Corey Schafer: Python Strings (Deep Dive)}{https://www.youtube.com/watch?v=k9TUPpGqYTo}
-  \reflink{Practice}{CS50P Problem Set 0: Indoor Voice \& Playback Speed}{https://cs50.harvard.edu/python/2022/psets/0/}
 \end{itemize}
 
 \modulefooterlink{End of Day 01 --- Terminal, Git, venv \& Python Basics}{https://python.garrymarkus.xyz/days/day-01-terminal-git-python-basics/}

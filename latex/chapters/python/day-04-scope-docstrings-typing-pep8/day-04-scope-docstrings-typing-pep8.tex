@@ -49,6 +49,8 @@ Run \code{avg = make\_averager()} once after defining the function above. \code{
 Python sees \code{b = 9} in the function body and treats \code{b} as local throughout the entire function. Reading \code{print(b)} before that assignment raises \code{UnboundLocalError}---the global \code{b = 6} cannot supply the missing local value. Move the assignment above the print call to see \code{3} followed by \code{9}.
 \end{warnbox}
 
+\refbtn[Watch]{Video}{Variable Scope \& LEGB Rule}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=QVdf0LgmICw}
+
 \section{Docstrings (PEP 257) \& Basic Type Hints}
 
 \textbf{Docstrings} (PEP 257) use triple double-quotes (\code{"""..."""}) right after \code{def} or at line 1 of a file to state \textbf{what} the function does in concise, imperative English (for example, \code{"""Return the area of a circle."""}). Unlike \code{\#} comments, docstrings become live metadata accessible via \code{help(circle\_area)} and editor tooltips.
@@ -73,6 +75,9 @@ By default, \code{mypy} ignores completely unannotated functions---that is what 
 \begin{notebox}[HOW GRADUAL TYPING WORKS IN PYTHON]
 Type hints are \textbf{optional} and exist for humans, IDEs, and static analyzers (like \code{mypy} or Pylance). Python remains dynamically typed: annotations do \textbf{not} block mismatched calls at runtime and do \textbf{not} speed up standard CPython bytecode.
 \end{notebox}
+
+\refbtn[Watch]{Video}{Python Type Hints}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=fM4O9bModsE}
+\refbtn[Read]{PEP}{PEP 257 --- Docstring Conventions}{Python PEPs (peps.python.org)}{https://peps.python.org/pep-0257/}
 
 \section{PEP 8 Formatting \& Spacing Rules}
 
@@ -99,6 +104,8 @@ Type hints are \textbf{optional} and exist for humans, IDEs, and static analyzer
     \bottomrule
   \end{tabularx}
 \end{table}
+
+\refbtn[Read]{PEP}{PEP 8 --- Style Guide for Python Code}{Python PEPs (peps.python.org)}{https://peps.python.org/pep-0008/}
 
 \clearpage
 \section{Refactor Labs (\texttt{projects/day-04/})}
@@ -195,14 +202,6 @@ Box volume = 12.0
   \item \textbf{Docstrings (PEP 257):} Use \code{"""Imperative one-line summary."""} on every public module and function.
   \item \textbf{Type Hints:} Write \code{def fn(x: float = 1.0) -> float:} for static safety; remember Python does not enforce hints at runtime.
   \item \textbf{PEP 8:} 4 spaces, max 79 chars (72 for docstrings), 2 blank lines between top-level functions, spaces around \code{=} with type hints.
-\end{itemize}
-
-\subsection{References \& Further Practice}
-\begin{itemize}
-  \reflink{Video}{Corey Schafer: Variable Scope \& LEGB Rule}{https://www.youtube.com/watch?v=QVdf0LgmICw}
-  \reflink{Video}{Corey Schafer: Python Type Hints}{https://www.youtube.com/watch?v=fM4O9bModsE}
-  \reflink{PEP}{PEP 257 --- Docstring Conventions}{https://peps.python.org/pep-0257/}
-  \reflink{PEP}{PEP 8 --- Style Guide for Python Code}{https://peps.python.org/pep-0008/}
 \end{itemize}
 
 \modulefooterlink{End of Day 04 --- Scope (LEGB), Docstrings, Type Hints \& PEP 8}{https://python.garrymarkus.xyz/days/day-04-scope-docstrings-typing-pep8/}
