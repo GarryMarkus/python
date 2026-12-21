@@ -1,21 +1,35 @@
-import { Courier_Prime, JetBrains_Mono } from "next/font/google";
+import {
+  Atkinson_Hyperlegible,
+  Bricolage_Grotesque,
+  Fira_Code,
+} from "next/font/google";
 import { SITE_URL } from "@/data/site";
 import { assetUrl } from "@/lib/assets";
 import { PixelBackdrop } from "@/components/PixelBackdrop";
 import { BackToTop } from "@/components/BackToTop";
 import "./globals.css";
 
-const courierPrime = Courier_Prime({
+const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-courier-prime",
+  weight: ["400", "500", "600", "700", "800"],
+  style: ["normal"],
+  variable: "--font-bricolage-grotesque",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const atkinsonHyperlegible = Atkinson_Hyperlegible({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  style: ["normal"],
+  variable: "--font-atkinson-hyperlegible",
+  display: "swap",
+});
+
+const firaCode = Fira_Code({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-jetbrains-mono",
+  style: ["normal"],
+  variable: "--font-fira-code",
   display: "swap",
 });
 
@@ -49,7 +63,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${courierPrime.variable} ${jetbrainsMono.variable}`}
+      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${firaCode.variable}`}
     >
       <body>
         <PixelBackdrop />
