@@ -24,10 +24,10 @@ export default function BookletsPage() {
       cmdPlaceholder="Jump to any track, day, or topic (git, venv, round, modulo...)"
       cmdItems={HUB_CMD_ITEMS}
     >
-      <main className="hub-container track-roadmap-shell">
-        <div className="page-masthead">
+      <main className="booklets-page-shell">
+        <div className="page-masthead booklets-masthead">
           <div className="page-masthead-left">
-            <BrandMark pill="PDF INDEX" />
+            <BrandMark />
           </div>
           <div className="hero-masthead-actions">
             <GitHubIconButton />
