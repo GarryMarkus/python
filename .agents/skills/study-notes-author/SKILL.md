@@ -49,7 +49,8 @@ Apply these rules to every module, lesson, exercise and content revision.
 1. Copy a lesson metadata file in `src/data/days/` to `dayXX.js`. Set a unique day number, slug and track. Include search keywords, outline with section anchors, quiz, checklist items with stable unique IDs and recap. Import the file in `src/data/curriculum.js` and append it to `lessons` in publication order. Update upcoming topics in `src/data/tracks.js` as needed.
 2. Default-export the lesson from `src/content/days/dayXX.jsx`. Match the two-digit number and the section IDs to its data file. Use `SectionFigure`, `CodeBlock`, `SleekDrawer`, `ResourceRowsList` and `CompactDeepenList`. Register new image dimensions in `src/lib/assets.js`. For runnable solutions, put `<ProjectCode file="day-XX/example.py" />` inside a drawer. The shared route generates the page, navigation, track counts, search, sitemap and lesson index from the registered data.
 3. Create runnable starter scripts in `projects/day-XX/` and test them with `python`.
-4. **Zero `<em>` or `<i>` tags** anywhere in JSX/CSS/SVG.
+4. Create a matching printable LaTeX chapter booklet in `latex/chapters/<track>/<slug>/<slug>.tex` using `python_booklet.sty` (`latex/templates/python_booklet.sty`), embedding the lesson's figures, runnable scripts (`\pyfile`), quiz + answer key, checklist, and recap. Compile it with `python latex/tools/compile_chapters.py <slug>`. `scripts/prepare-pdfs.mjs` copies all compiled PDFs into `public/module-pdfs/` automatically during `predev`/`prebuild` so both the Day page (`Open PDF` button) and `/booklets/` (Chapter Index) stay synced.
+5. **Zero `<em>` or `<i>` tags** anywhere in JSX/CSS/SVG (and no italics in LaTeX booklets).
 
 ## Step 5: Verify Before Finishing
 

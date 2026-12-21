@@ -57,6 +57,15 @@ test("search covers suggested terms, punctuation and section links", () => {
   }
 });
 
+test("every published day has a latex chapter source and compiled pdf", () => {
+  for (const day of DAYS) {
+    const base = `latex/chapters/${day.track}/${day.slug}/${day.slug}`;
+    assert.ok(existsSync(`${base}.tex`), `missing ${base}.tex`);
+    assert.ok(existsSync(`${base}.pdf`), `missing ${base}.pdf`);
+    assert.equal(day.pdfHref, `/module-pdfs/${day.track}/${day.slug}.pdf`);
+  }
+});
+
 test("resume prioritizes a started lesson, then the first unfinished lesson", () => {
   const days = [{ checklistIds: ["a"] }, { checklistIds: ["b", "c"] }];
   assert.equal(resumeDay(days, new Set()), days[0]);
