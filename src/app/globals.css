@@ -1175,6 +1175,12 @@ img {
   text-align: right;
 }
 
+.pager-card.center {
+  align-items: center;
+  justify-content: center;
+  padding-inline: 1rem;
+}
+
 .pager-card.disabled {
   opacity: 0.5;
   pointer-events: none;
@@ -1243,9 +1249,9 @@ img {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
-  padding: 1.5rem 1.35rem;
+  padding: 1.15rem 1.3rem;
   box-shadow: var(--shadow-sm);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.1rem;
 }
 
 .meta-row {
@@ -1276,16 +1282,10 @@ img {
 
 .lesson-header-card h1 {
   font-family: var(--font-mono);
-  margin: 0 0 0.55rem;
-  font-size: clamp(1.38rem, 4vw, 1.9rem);
-  line-height: 1.25;
-  color: var(--ink-900);
-}
-
-.lesson-header-card p {
   margin: 0;
-  color: var(--fg2);
-  font-size: 0.96rem;
+  font-size: clamp(1.32rem, 3.8vw, 1.82rem);
+  line-height: 1.22;
+  color: var(--ink-900);
 }
 
 /* Wavy Section Divider (fanout.sh signature) */
@@ -2111,6 +2111,78 @@ summary {
   background: var(--ink-900);
   color: var(--fg-inv);
   border-color: var(--ink-900);
+}
+
+.ref-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.05rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--divider);
+}
+
+.ref-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  max-width: 100%;
+  padding: 0.36rem 0.65rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+  background: var(--sidebar);
+  color: var(--fg1);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+
+.ref-chip:hover {
+  background: var(--hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.ref-chip-ico {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  flex-shrink: 0;
+  background: var(--blue-soft);
+  color: var(--blue);
+}
+
+.ref-chip-ico .ico {
+  width: 12px;
+  height: 12px;
+}
+
+.ref-chip.video .ref-chip-ico {
+  background: var(--red-soft);
+  color: var(--red);
+}
+
+.ref-chip.practice .ref-chip-ico {
+  background: var(--green-soft);
+  color: var(--green);
+}
+
+.ref-chip-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ref-chip-ext {
+  width: 12px;
+  height: 12px;
+  color: var(--fg3);
 }
 
 .res-compact-list {

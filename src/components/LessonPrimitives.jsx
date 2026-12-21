@@ -30,63 +30,78 @@ export function SleekDrawer({ title, pill, children, style }) {
   );
 }
 
-export function ResourceRowsList({ heading, items }) {
+function ResourceIcon({ variant }) {
+  if (variant === "video") {
+    return (
+      <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <polygon points="6 4 20 12 6 20 6 4" />
+      </svg>
+    );
+  }
+  if (variant === "practice") {
+    return (
+      <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+        <polyline points="4 17 10 11 4 5" />
+        <line x1="12" y1="19" x2="20" y2="19" />
+      </svg>
+    );
+  }
   return (
-    <>
-      <h3>{heading}</h3>
-      <div className="res-compact-list">
-        {items.map((item) => (
-          <a
-            key={item.title}
-            className="res-row"
-            href={item.href}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <div className="res-row-left">
-              <span className={`badge badge-${item.badgeVariant}`}>
-                {item.badgeLabel}
-              </span>
-              <div>
-                <div className="res-row-title">{item.title}</div>
-                <div className="res-row-meta">{item.meta}</div>
-              </div>
-            </div>
-            <svg className="ico" viewBox="0 0 24 24">
-              <path d="M7 17 17 7M7 7h10v10" />
-            </svg>
-          </a>
-        ))}
-      </div>
-    </>
+    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    </svg>
+  );
+}
+
+export function ResourceRowsList({ items }) {
+  return (
+    <div className="ref-chip-row" aria-label="References">
+      {items.map((item) => (
+        <a
+          key={item.title}
+          className={`ref-chip ${item.badgeVariant}`}
+          href={item.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={item.meta}
+        >
+          <span className="ref-chip-ico">
+            <ResourceIcon variant={item.badgeVariant} />
+          </span>
+          <span className="ref-chip-title">{item.title}</span>
+          <svg className="ico ref-chip-ext" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10" />
+          </svg>
+        </a>
+      ))}
+    </div>
   );
 }
 
 export function CompactDeepenList({ items }) {
   return (
-    <>
-      <p>
-        <strong>Deepen this topic:</strong>
-      </p>
-      <div className="res-compact-list">
-        {items.map((item) => (
+    <div className="ref-chip-row" aria-label="References">
+      {items.map((item) => {
+        const variant = item.tagVariant === "video" ? "video" : "article";
+        return (
           <a
             key={item.title}
-            className="res-compact-item"
+            className={`ref-chip ${variant}`}
             href={item.href}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <span className={`res-compact-tag ${item.tagVariant}`}>
-              {item.tagLabel}
+            <span className="ref-chip-ico">
+              <ResourceIcon variant={variant} />
             </span>
-            <span className="res-compact-text">
-              <strong>{item.title}</strong> — {item.description}
-            </span>
-            <span className="res-compact-arrow">-&gt;</span>
+            <span className="ref-chip-title">{item.title}</span>
+            <svg className="ico ref-chip-ext" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10" />
+            </svg>
           </a>
-        ))}
-      </div>
-    </>
+        );
+      })}
+    </div>
   );
 }

@@ -107,9 +107,6 @@ export function LessonShell({ day, children }) {
             <h1>
               <InlineText parts={day.heroHeading} />
             </h1>
-            <p>
-              <InlineText parts={day.heroLead} />
-            </p>
           </section>
 
           <div className="wavy-divider">{day.dividerLabel}</div>
@@ -146,34 +143,39 @@ export function LessonShell({ day, children }) {
           <nav className="lesson-pager" aria-label="Lesson navigation">
             {day.pagerPrev ? (
               <Link className="pager-card" href={day.pagerPrev.href}>
-                <span className="pager-dir">{day.pagerPrev.dir}</span>
+                <span className="pager-dir" aria-hidden="true">&lt;-</span>
                 <span className="pager-title">{day.pagerPrev.title}</span>
               </Link>
             ) : (
               <div className="pager-card disabled">
-                <span className="pager-dir">Previous</span>
-                <span className="pager-title">Start of {track.numLabel}</span>
+                <span className="pager-dir" aria-hidden="true">&lt;-</span>
+                <span className="pager-title">{track.numLabel}</span>
               </div>
             )}
 
             <Link
-              className="pager-card"
+              className="pager-card center"
               href={`/tracks/${day.track}/`}
-              style={{ justifyContent: "center", textAlign: "center" }}
+              aria-label="Track Roadmap"
+              title="Track Roadmap"
             >
-              <span className="pager-dir">Roadmap</span>
-              <span className="pager-title">Track Overview</span>
+              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg>
             </Link>
 
             {day.pagerNext ? (
               <Link className="pager-card right" href={day.pagerNext.href}>
-                <span className="pager-dir">{day.pagerNext.dir}</span>
+                <span className="pager-dir" aria-hidden="true">-&gt;</span>
                 <span className="pager-title">{day.pagerNext.title}</span>
               </Link>
             ) : (
               <div className="pager-card right disabled">
-                <span className="pager-dir">Next</span>
-                <span className="pager-title">Next lesson coming soon</span>
+                <span className="pager-dir" aria-hidden="true">-&gt;</span>
+                <span className="pager-title">Soon</span>
               </div>
             )}
           </nav>
