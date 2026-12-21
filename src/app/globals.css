@@ -2602,13 +2602,19 @@ details.sleek-drawer summary:hover {
 .site-footer-links a {
   color: var(--ink-900);
   text-decoration: none;
-  transition: color 0.15s ease;
+  transition: color 0.16s ease, opacity 0.16s ease, transform 0.16s ease;
 }
 
-.site-footer-links a:hover {
+.site-footer-links:hover a:not(:hover) {
+  opacity: 0.45;
+}
+
+.site-footer-links a:hover,
+.site-footer-links a:focus-visible {
   color: var(--blue);
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  opacity: 1;
+  transform: translateY(-1px);
+  text-decoration: none;
 }
 
 .site-footer-dot {
