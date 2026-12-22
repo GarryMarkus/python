@@ -34,9 +34,9 @@ Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try
 Start \code{x = 0}. Given operations (\code{++X}, \code{X++}, \code{-{}-X}, \code{X-{}-}), compute final \code{x} and refuse any unknown command loudly. Samples: \code{['++X', 'X++', '-{}-X'] -> 1}; \code{['X++', 'BAD'] -> ValueError}.
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-flow-state-sim.png}{FIG 02 --- Hardware control panel: green adds 1, amber subtracts 1, red trips ValueError.}
+\lessonfig{../../../assets/dsa-flow-state-sim.png}{FIG 02 --- Guarded state loop: green adds 1, amber subtracts 1, red raises ValueError.}
 
-\begin{notebox}[CONTROL CONSOLE --- EXECUTION CHECKLIST (O(n) TIME, O(1) SPACE)]
+\begin{notebox}[ALGORITHM --- GUARDED STATE LOOP (O(n) TIME, O(1) SPACE)]
 \textbf{INIT:} Reset register \code{x = 0} before reading any command.\par
 \textbf{STRIP:} Trim stray whitespace with \code{raw.strip()}.\par
 \textbf{FLIP:} Add \code{1} for \code{"++X"}/\code{"X++"}; subtract \code{1} for \code{"-{}-X"}/\code{"X-{}-"}.\par

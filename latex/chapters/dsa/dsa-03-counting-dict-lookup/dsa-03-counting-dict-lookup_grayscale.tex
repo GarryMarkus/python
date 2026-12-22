@@ -37,13 +37,13 @@ A Python \textbf{dictionary} (hash table) stores \code{key: value} pairs and ach
 Turn a mixed-case word uppercase only if it has strictly more uppercase than lowercase letters; otherwise convert it to lowercase. Samples: \code{HoUse -> house}, \code{ViP -> VIP}, \code{maTRIx -> matrix}.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-dict-wordcase.png}{FIG 02 --- Twin-bin mailroom sorter: watch the verdict scale tip toward lowercase on a 3--3 tie.}
+\lessonfig{../../../assets_grayscale/dsa-flow-dict-wordcase.png}{FIG 02 --- Case count \& tie-break scale: ties always tip to lowercase.}
 
-\begin{notebox}[MAILROOM DESK CARD --- CASE SORTER (O(n) TIME, O(1) SPACE)]
-\textbf{OPEN:} Start an empty counter dict for \code{"upper"} and \code{"lower"}.\par
-\textbf{SORT:} Drop each letter into its bin via \code{.get(bucket, 0) + 1}.\par
+\begin{notebox}[ALGORITHM --- CASE SORTER (O(n) TIME, O(1) SPACE)]
+\textbf{INIT:} Start an empty counter dict for \code{"upper"} and \code{"lower"}.\par
+\textbf{SORT:} Count each letter via \code{.get(bucket, 0) + 1}.\par
 \textbf{WEIGH:} Check whether \code{upper > lower} strictly.\par
-\textbf{STAMP:} Return \code{.upper()} if yes; \code{.lower()} on loss or tie.
+\textbf{OUT:} Return \code{.upper()} if yes; \code{.lower()} on loss or tie.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/word\_case.py]
@@ -63,7 +63,7 @@ Given a list of numbers and a \code{target}, return indices \code{[i, j]} of two
 
 \lessonfig{../../../assets_grayscale/dsa-two-sum-trace.png}{FIG 03 --- Check the dict BEFORE inserting the current index so an element can never pair with itself.}
 
-\begin{notebox}[MAILROOM DESK CARD --- COMPLEMENT LOOKUP (O(n) TIME, O(n) SPACE)]
+\begin{notebox}[ALGORITHM --- COMPLEMENT MAP (O(n) TIME, O(n) SPACE)]
 \textbf{INDEX:} Keep an open dict mapping \code{seen\_value -> index}.\par
 \textbf{NEED:} For each \code{(index, value)}, compute \code{need = target - value}.\par
 \textbf{CHECK:} BEFORE filing, if \code{need} is already in \code{seen}, return \code{[seen[need], index]}.\par

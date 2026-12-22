@@ -36,11 +36,11 @@ Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
 (1) Given 4 horseshoe colors, how many must be replaced so all 4 are distinct? (\code{[1,7,3,3] -> 1}). (2) Given a username, check if the count of \textbf{distinct} letters is even (\code{CHAT WITH HER!}) or odd (\code{IGNORE HIM!}).
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-flow-set-patterns.png}{FIG 03 --- Guestbook passport (Labs 1 \& 2) and bouncer exit hatch (Lab 3).}
+\lessonfig{../../../assets/dsa-flow-set-patterns.png}{FIG 03 --- Set deduplication (Labs 1 \& 2) and early-exit seen set loop (Lab 3).}
 
-\begin{notebox}[TICKET-STUB --- MISSING SLOTS \& EVEN/ODD GATE]
-\textbf{Lab 1 (Missing Slots):} Stamp all 4 colors into \code{set()}, read \code{k = len(unique)}, return \code{4 - k}.\par
-\textbf{Lab 2 (Even/Odd Gate):} Convert username to \code{set()}, test \code{len(unique) \% 2 == 0}. \textbf{Edge case:} \code{"xiaodao"} has 7 letters total, yet only 5 unique.
+\begin{notebox}[ALGORITHM --- MISSING COUNT \& DISTINCT PARITY]
+\textbf{Lab 1 (Missing Count):} Add all 4 colors into \code{set()}, read \code{k = len(unique)}, return \code{4 - k}.\par
+\textbf{Lab 2 (Distinct Parity):} Convert username to \code{set()}, test \code{len(unique) \% 2 == 0}. \textbf{Edge case:} \code{"xiaodao"} has 7 letters total, yet only 5 unique.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/horseshoe.py]
@@ -68,11 +68,11 @@ Given an integer list \code{nums}, return \code{True} on the first repeat and \c
 
 \lessonfig{../../../assets/dsa-duplicate-tradeoffs.png}{FIG 04 --- Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed.}
 
-\begin{notebox}[TICKET-STUB --- BOUNCER EXIT HATCH (O(n) TIME, O(n) SPACE)]
-01. Start an empty clipboard \code{seen = set()}.\par
-02. Check each arriving \code{value} against \code{seen} (\code{O(1)} avg).\par
-03. Already stamped? Pull the exit hatch and return \code{True} immediately.\par
-04. Otherwise stamp it; return \code{False} only if zero repeats appeared.
+\begin{notebox}[ALGORITHM --- EARLY-EXIT SEEN SET (O(n) TIME, O(n) SPACE)]
+01. Start an empty set \code{seen = set()}.\par
+02. Check each \code{value} against \code{seen} (\code{O(1)} avg).\par
+03. Already present? Return \code{True} immediately.\par
+04. Otherwise call \code{seen.add(value)}; return \code{False} if zero repeats appeared.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/contains\_duplicate.py]

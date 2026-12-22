@@ -60,9 +60,9 @@ Unlike index reads, \textbf{searching by value} checks cells one by one from \co
 Each row holds 3 friends voting \code{1} (sure) or \code{0} (unsure). A problem is solved only if at least \code{2} friends are sure. Samples: \code{[[1,1,0], [1,1,1], [1,0,0]] -> 2}, \code{[[0,0,0], [1,0,1]] -> 1}.
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-flow-list-counting.png}{FIG 04 --- Ballot conveyor (Lab 1) and leaderboard cutoff laser (Lab 2) --- trace both lanes.}
+\lessonfig{../../../assets/dsa-flow-list-counting.png}{FIG 04 --- Row counter (Lab 1) and cutoff qualifier (Lab 2) --- trace both before coding.}
 
-\begin{notebox}[BLUEPRINT LEDGER --- BALLOT CONVEYOR (O(n) TIME, O(1) SPACE)]
+\begin{notebox}[ALGORITHM --- ROW VOTE COUNTER (O(n) TIME, O(1) SPACE)]
 \textbf{INIT:} Set running counter \code{count = 0}.\par
 \textbf{SCAN:} Roll each 3-vote row \code{[a, b, c]} through the sum check.\par
 \textbf{KEEP:} If \code{a + b + c >= 2}, tick \code{count += 1}; else drop the card.\par
@@ -83,7 +83,7 @@ Solvable: 2
 Given descending scores and a 1-based place \code{k}, count every contestant scoring at least as high as the \code{k}-th finisher AND strictly above \code{0}. Samples: \code{[10,9,8,7,7,7,5,5], k=5 -> 6}; \code{[0,0,0,0], k=2 -> 0}.
 \end{tipbox}
 
-\begin{notebox}[BLUEPRINT LEDGER --- CUTOFF LASER (O(n) TIME, O(1) SPACE)]
+\begin{notebox}[ALGORITHM --- CUTOFF QUALIFIER (O(n) TIME, O(1) SPACE)]
 \textbf{LOCK:} Pin \code{cutoff = scores[k - 1]} in \code{O(1)}.\par
 \textbf{SCAN:} Walk across every entry in \code{scores} once.\par
 \textbf{GUARD:} Pass only entries with \code{score >= cutoff} AND \code{score > 0}.\par

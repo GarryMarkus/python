@@ -45,13 +45,13 @@ Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 
 Given a whole-number weight \code{w}, decide whether it can be divided into two strictly positive even integers (not necessarily equal). Samples: \code{8 -> YES (2 + 6)}, \code{5 -> NO}, \code{2 -> NO}. \textbf{Twist:} check the smallest even number before coding!
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-flow-parity-abbrev.png}{FIG 03 --- Gatehouse switches for both Module 01 problems --- trace the trap signpost before coding.}
+\lessonfig{../../../assets/dsa-flow-parity-abbrev.png}{FIG 03 --- Sketch flowcharts for both problems --- trace the w = 2 trap before coding.}
 
-\begin{notebox}[PUNCH-CARD TRACE --- PARITY SWITCH (O(1) TIME, O(1) SPACE)]
+\begin{notebox}[ALGORITHM --- PARITY SPLIT (O(1) TIME, O(1) SPACE)]
 1. Read integer weight \code{w}.\par
-2. Gate 1: verify \code{w > 2} (smaller numbers cannot split into two positive evens).\par
-3. Gate 2: verify \code{w \% 2 == 0}.\par
-4. Stamp \code{YES} if both gates pass; otherwise stamp \code{NO}. \textbf{Edge case:} \code{w = 2} gives \code{1 + 1} (odd).
+2. Check \code{w > 2} (smaller numbers cannot split into two positive evens).\par
+3. Check \code{w \% 2 == 0}.\par
+4. Return \code{YES} if both pass; otherwise return \code{NO}. \textbf{Edge case:} \code{w = 2} gives \code{1 + 1} (odd).
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
@@ -73,9 +73,9 @@ Leave any word of length \code{10} or fewer untouched. If strictly longer than \
 
 \lessonfig{../../../assets/python-slice-ruler.png}{FIG 04 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
 
-\begin{notebox}[PUNCH-CARD TRACE --- WORD SLICER (O(n) TIME, O(1) EXTRA)]
+\begin{notebox}[ALGORITHM --- WORD SLICER (O(n) TIME, O(1) EXTRA)]
 1. Measure \code{n = len(word)}.\par
-2. If \code{n <= 10}, stamp \textbf{KEEP FULL} and return \code{word}.\par
+2. If \code{n <= 10}, keep the full word unchanged.\par
 3. Otherwise join \code{word[0]}, \code{n - 2}, and \code{word[-1]}.\par
 \textbf{Edge case:} \code{localization} has 12 letters -> 10 in the middle -> \code{l10n}.
 \end{notebox}
