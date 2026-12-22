@@ -5,8 +5,8 @@
 
 \chaptercover{DSA 04}{TRACK 02 --- DSA}%
   {Sets \& Duplicates}%
-  {Deduplication, distinct-count parity, and O(n) duplicate checks.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 3 LABS \quad\textbullet\quad SET OPERATIONS}
+  {Set uniqueness, hash-set speed vs array-set cost, time-space trade-offs, and duplicate checks.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 3 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -15,9 +15,21 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
+\section{How Sets Enforce Uniqueness}
+
+A \textbf{set} adds one simple rule to a collection: \textbf{no duplicates allowed}. In an array-based set, appending \code{"figs"} must first scan every existing cell to prove it is not already there (\code{n + 1} steps). Python backs its \code{set} with a hash table so that check drops to \code{O(1)} average.
+
+\lessonfig[0.74\linewidth]{../../../assets_grayscale/ref-set-check-before-insert.png}{FIG 01 --- In an array-based set, every insert checks for duplicates linearly (O(n)). Python backs its set with a hash table for O(1) average checks.}
+
+\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 02 --- Python's built-in set operators combine unique groups declaratively: | union, \& intersection, - only in A, \^{} in either only.}
+
+\begin{tipbox}[EMPTY SET GOTCHA]
+Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
+\end{tipbox}
+
 \section{Deduplicating with set() \& Distinct Parity}
 
-Whenever a problem asks ``how many unique items exist?'' or ``are there any repeats?'', converting to a \code{set} collapses duplicates in one line at \code{O(n)} average cost.
+Whenever a problem asks ``how many unique items exist?'' or ``is the number of distinct characters even?'', converting with \code{set()} removes all duplicates in one clear \code{O(n)} pass.
 
 \begin{outcode}[Example Run --- projects/dsa-04/horseshoe.py]
 === Horseshoe (CF 228A · Set Uniqueness) ===
@@ -40,9 +52,24 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
 \refbtn[Solve]{Practice}{Codeforces 228A --- Horseshoe (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/228/A}
 \refbtn[Solve]{Practice}{Codeforces 236A --- Boy or Girl (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/236/A}
 
-\section{Duplicate Detection with a Seen Set (O(n))}
+\section{Duplicate Detection: Time vs Space Trade-Offs}
 
-Unlike pair-sum lookup (which needs indices), duplicate detection only needs yes/no membership. Check \code{if value in seen: return True} to exit early on the very first repeat.
+Checking whether a list has any duplicate value is the classic trade-off between \textbf{speed} and \textbf{memory}:
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Strategy} & \textbf{Time} & \textbf{Space} & \textbf{Best when} \\
+    \midrule
+    Nested loops (all pairs) & \code{O(n\^{}2)} & \code{O(1)} & Tiny inputs or near-zero extra RAM \\
+    Sort + check neighbors & \code{O(n log n)} & \code{O(log n)} & Balanced speed and memory \\
+    Seen hash set (early exit) & \code{O(n)} & \code{O(n)} & Fastest runtime --- standard default \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \begin{outcode}[Example Run --- projects/dsa-04/contains\_duplicate.py]
 === Contains Duplicate (LC #217 · Seen Set) ===
@@ -57,43 +84,64 @@ Unlike pair-sum lookup (which needs indices), duplicate detection only needs yes
 
 \refbtn[Solve]{Practice}{LeetCode \#217 --- Contains Duplicate (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/contains-duplicate/}
 
+\section{Extra Practice Drills: Sets in Action}
+
+\begin{enumerate}
+  \item \textbf{First duplicate value:} Given \code{["a", "b", "c", "d", "c", "e", "f"]}, return \code{"c"} in \code{O(n)}.
+  \item \textbf{Array-based set math:} On a 100-item \textbf{array-based} set (no hashing), how many steps take place to insert a new item at index \code{0}?
+\end{enumerate}
+
+\begin{notebox}[DRILL ANSWERS]
+\textbf{1. First duplicate:} Maintain \code{seen = set()}; on the first \code{if item in seen: return item}.\par
+\textbf{2. \code{201} steps:} Scan \code{100} cells to confirm uniqueness, shift \code{100} cells right, then write \code{1} new value.
+\end{notebox}
+
 \section{Quiz, Checklist \& Recap}
 
 \subsection{Quick Quiz}
 
-\quizitem{1}{With 4 horseshoe colors \code{[1, 7, 3, 3]}, what does \code{4 - len(set(colors))} return?}%
+\quizitem{1}{Why is inserting at the END of an array-based set slower than inserting at the end of a plain array?}%
+  {The set must first scan all N items to confirm the value is not already present (N + 1 steps).}%
+  {Because sets sort every item from largest to smallest on every insert.}%
+  {Because sets copy all items to disk before adding one.}
+
+\quizitem{2}{Compare the three duplicate-check strategies: nested loops vs sorting vs hash set.}%
+  {\code{O(n\^{}2)} / \code{O(1)} \textbullet\ \code{O(n log n)} / \code{O(log n)} \textbullet\ \code{O(n)} / \code{O(n)}.}%
+  {All three use \code{O(n)} time and \code{O(1)} space.}%
+  {Sorting is \code{O(1)} time and hash sets are \code{O(n\^{}2)} time.}
+
+\quizitem{3}{With 4 horseshoe colors \code{[1, 7, 3, 3]}, what does \code{4 - len(set(colors))} return?}%
   {\code{1} (3 unique colors, so 1 replacement needed).}%
   {\code{3}}%
   {\code{0}}
 
-\quizitem{2}{For distinct-character parity, what does \code{len(set(username)) \% 2 == 0} test?}%
+\quizitem{4}{For distinct-character parity, what does \code{len(set(username)) \% 2 == 0} test?}%
   {Whether the number of UNIQUE characters is even.}%
   {Whether the total length of the string is even.}%
   {Whether every character appears twice.}
 
-\quizitem{3}{Why use a \code{set} instead of a \code{dict} when checking for any duplicate integer?}%
-  {We only need \code{O(1)} membership (seen or not), not an index or count.}%
-  {Because sets use less code than lists and sort numbers automatically.}%
-  {Because dicts cannot store integers as keys.}
-
 \begin{notebox}[ANSWER KEY]
-\textbf{1: A.} \code{set([1, 7, 3, 3])} has length 3, so \code{4 - 3 = 1} new color is required.\par
-\textbf{2: A.} Converting to a set removes duplicate letters before checking \code{\% 2 == 0}.\par
-\textbf{3: A.} A seen set tracks presence cleanly in \code{O(1)} average lookup and \code{O(n)} space.
+\textbf{1: A.} A single extra rule (no duplicates) forces a uniqueness check before every insert; Python uses hashing to make that check \code{O(1)} average.\par
+\textbf{2: A.} Hash sets trade extra memory for \code{O(n)} speed; sorting balances both; nested loops save memory at \code{O(n\^{}2)} time cost.\par
+\textbf{3: A.} \code{set([1, 7, 3, 3])} has length 3, so \code{4 - 3 = 1} new color is required.\par
+\textbf{4: A.} Converting to a set removes duplicate letters before checking \code{\% 2 == 0}.
 \end{notebox}
 
 \subsection{DSA 04 Checklist}
 \begin{itemize}
+  \checkrow{Compare array-based set insertion (\code{N + 1}) vs Python hash-set lookup (\code{O(1)} avg).}
   \checkrow{Solve CF 228A (Horseshoe, 800) using \code{4 - len(set(colors))}.}
   \checkrow{Solve CF 236A (Boy or Girl, 800) using distinct character parity.}
-  \checkrow{Solve LC \#217 (Contains Duplicate, Easy) with a seen set and pass \code{check\_dsa04.py}.}
+  \checkrow{Solve LC \#217 (Contains Duplicate, Easy) and compare its time/space trade-off.}
+  \checkrow{Pass \code{python projects/dsa-04/check\_dsa04.py} cleanly.}
 \end{itemize}
 
 \subsection{Quick Revision Summary}
 \begin{itemize}
+  \item \textbf{Uniqueness Has a Cost:} An array-based set takes \code{N + 1} steps to append; Python's hash set makes that check \code{O(1)} avg.
+  \item \textbf{Time vs Space:} Pick \code{O(n)}/\code{O(n)} seen set for speed, \code{O(n log n)} sort for balance, or \code{O(n\^{}2)} loops when RAM is tiny.
   \item \textbf{Deduplication:} Use \code{len(set(items))} whenever you only care how many distinct values exist.
-  \item \textbf{Early Exit:} Loop and check \code{if x in seen: return True} so duplicates stop as early as possible.
-  \item \textbf{Space Trade-off:} Storing visited elements trades \code{O(n)} memory for \code{O(1)} average membership tests.
+  \item \textbf{Early Exit:} Check \code{if value in seen: return True} so duplicate checks stop on the first repeat.
 \end{itemize}
 
 \modulefooterlink{End of DSA 04 --- Sets \& Duplicates}{https://python.garrymarkus.xyz/days/dsa-04-set-uniqueness-duplicates/}

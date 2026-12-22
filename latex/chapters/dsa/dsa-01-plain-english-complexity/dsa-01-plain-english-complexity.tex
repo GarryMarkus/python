@@ -5,8 +5,8 @@
 
 \chaptercover{DSA 01}{TRACK 02 --- DSA}%
   {Complexity Basics}%
-  {Plain-English reasoning, O(1) parity checks, and O(n) string slicing.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 LABS}
+  {Steps vs seconds, Big-O growth classes, plain-English planning, and O(1) vs O(n) warm-ups.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -15,11 +15,44 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{Plain-English Approach \& O(1) vs O(n)}
+\section{Measuring Speed: Steps \& Big-O Basics}
 
-Before writing a single line of Python, write a \textbf{2-sentence plain-English rule} and test the smallest tricky input on paper. Then ask: does this run in constant steps (\code{O(1)}) or scale with the length of the input (\code{O(n)})?
+When we call an algorithm ``fast,'' we do \textbf{not} measure seconds. Seconds change depending on your laptop, battery mode, and background apps. Instead, we count \textbf{computational steps}: if Algorithm A takes 5 steps and Algorithm B takes 500 steps, A beats B on every computer ever built.
 
-\lessonfig[0.62\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 01 --- Keep complexity concrete first: O(1) runs a fixed formula, O(n) reads the input linearly, and O(n\^{}2) explodes on nested scans.}
+\textbf{Big-O notation} answers one single question: \textbf{if the input has \code{n} items, how many steps does this algorithm take as \code{n} grows?}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Big-O} & \textbf{Name} & \textbf{Steps (n = 1,024)} & \textbf{Mental picture} \\
+    \midrule
+    \code{O(1)} & Constant & \textasciitilde 1 (fixed) & Direct formula or index jump --- ignores \code{n} \\
+    \code{O(log n)} & Logarithmic & \textasciitilde 10 & Repeatedly halving until 1 item remains \\
+    \code{O(n)} & Linear & 1,024 & One single pass touching each element once \\
+    \code{O(n log n)} & Linearithmic & \textasciitilde 10,240 & Python's built-in \code{sorted()} \\
+    \code{O(n\^{}2)} & Quadratic & \textasciitilde 1,048,576 & Nested loop checking every pair \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 01 --- Why Big-O drops constants: even 4n climbs in a straight line while n\^{}2 bends sharply upward and overtakes every linear multiple.}
+
+\begin{tipbox}[KEY INTUITION: O(log n) MEANS HALVING]
+How many times can you divide \code{8} by \code{2} until you reach \code{1}? Three times (\code{8 -> 4 -> 2 -> 1}), so \code{log2(8) = 3}. Doubling an input from \code{512} to \code{1,024} adds only \textbf{one extra step}.
+\end{tipbox}
+
+\section{Plain-English Planning Before Coding}
+
+Most beginner bugs happen before typing Python --- by jumping straight into loops without stating the rule clearly. Use this 3-step habit on every problem:
+
+\begin{enumerate}
+  \item \textbf{Restate in 2 plain sentences:} What goes in, what comes out, and what single rule decides the answer?
+  \item \textbf{Test the smallest tricky input on paper:} Check \code{0}, \code{1}, \code{2}, empty strings, or exact boundary lengths.
+  \item \textbf{Name the step count:} Does your plan run fixed math (\code{O(1)}), one pass (\code{O(n)}), or nested passes (\code{O(n\^{}2)})?
+\end{enumerate}
 
 \begin{table}[htbp]
   \centering
@@ -29,19 +62,19 @@ Before writing a single line of Python, write a \textbf{2-sentence plain-English
     \toprule
     \textbf{Day} & \textbf{Python Pair} & \textbf{DSA Focus} & \textbf{Schedule} \\
     \midrule
-    Tue Dec 22 & \code{for} loops \& slicing & Plain-English + \code{O(1)} vs \code{O(n)} & Half-day \\
-    Wed Dec 23 & Lists \& comprehensions & 1D list indexing \& counting & Half-day \\
+    Tue Dec 22 & \code{for} loops \& slicing & Complexity basics \& planning & Half-day \\
+    Wed Dec 23 & Lists \& comprehensions & List indexing \& counting & Half-day \\
     Thu Dec 24 & Rest (\code{0h}) & Full recovery (\code{0m}) & Coaching/Rest \\
-    Fri Dec 25 & Dicts (\code{.get()}, \code{.items()}) & Counting \& dict lookup & Half-day \\
-    Sat Dec 26 & Sets \& Tuples & Set uniqueness \& duplicates & AM only \\
-    Sun Dec 27 & Error handling & Light simulation \& blind recall & AM only \\
+    Fri Dec 25 & Dicts (\code{.get()}, \code{.items()}) & Dictionary lookup \& counting & Half-day \\
+    Sat Dec 26 & Sets \& Tuples & Sets \& duplicate detection & AM only \\
+    Sun Dec 27 & Error handling & Simulation \& blind recall & AM only \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
 \section{Parity \& Boundary Checks (O(1))}
 
-\textbf{Plain-English rule:} split a weight into two positive even integers only when it is even \textbf{and} strictly greater than \code{2}. Test the trap case \code{w = 2} first: \code{2 = 1 + 1} (both odd), so the answer is \code{NO}.
+\textbf{Plain-English rule:} split a weight \code{w} into two positive even integers only when it is divisible by \code{2} \textbf{and} strictly greater than \code{2}. Test the trap case \code{w = 2} first: \code{2 = 1 + 1} (both odd), so the answer is \code{NO}.
 
 \begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
 === Watermelon (CF 4A · O(1)) ===
@@ -56,9 +89,11 @@ w=100 -> YES
 
 \refbtn[Solve]{Practice}{Codeforces 4A --- Watermelon (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/4/A}
 
-\section{Length Check \& String Abbreviation (O(n))}
+\section{Length Check \& String Slicing (O(n))}
 
-\textbf{Plain-English rule:} keep any word of length \code{10} or less untouched. For longer words, glue together the first character (\code{w[0]}), the count of middle characters (\code{len(w) - 2}), and the last character (\code{w[-1]}).
+\textbf{Plain-English rule:} leave any word of length \code{10} or fewer unchanged. For longer words, glue together \code{w[0]}, \code{len(w) - 2}, and \code{w[-1]}. Reading and trimming a word of length \code{n} scales linearly --- \code{O(n)}.
+
+\lessonfig{../../../assets/python-slice-ruler.png}{FIG 02 --- Positive index 0 grabs the first character and negative index -1 grabs the last --- no need to compute len(w) - 1.}
 
 \begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]
 === Way Too Long Words (CF 71A · O(n)) ===
@@ -75,44 +110,91 @@ pneumonoultramicroscopicsilicovolcanoconiosis -> p43s
 
 \refbtn[Solve]{Practice}{Codeforces 71A --- Way Too Long Words (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/71/A}
 
+\section{Extra Practice Drills: Classify the Big-O}
+
+Classify each function in Big-O notation before checking the answers below:
+
+\begin{pycode}[Drills --- Predict Big-O for Each Function]
+# A. Leap year check
+def is_leap_year(year):
+    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+
+# B. Sum every item in an array
+def array_sum(array):
+    total = 0
+    for number in array:
+        total += number
+    return total
+
+# C. Doubling grains on a chessboard until reaching n
+def chessboard_space(grains):
+    spaces, placed = 1, 1
+    while placed < grains:
+        placed *= 2
+        spaces += 1
+    return spaces
+
+# D. Median of an already-sorted array
+def median(array):
+    mid = len(array) // 2
+    if len(array) % 2 == 0:
+        return (array[mid - 1] + array[mid]) / 2.0
+    return array[mid]
+\end{pycode}
+
+\begin{notebox}[DRILL ANSWERS]
+\textbf{A. \code{O(1)}:} Fixed arithmetic checks regardless of how large \code{year} is.\par
+\textbf{B. \code{O(n)}:} Single loop visits every element once.\par
+\textbf{C. \code{O(log n)}:} Doubling each round reaches \code{n} in \code{log2(n)} steps.\par
+\textbf{D. \code{O(1)}:} Jumps straight to \code{array[mid]} without looping.
+\end{notebox}
+
 \section{Quiz, Checklist \& Recap}
 
 \subsection{Quick Quiz}
 
-\quizitem{1}{Why does \code{can\_split\_watermelon(2)} return \code{False} even though \code{2 \% 2 == 0}?}%
+\quizitem{1}{Why measure algorithm speed in computational steps instead of seconds?}%
+  {Seconds vary by hardware, whereas step counts stay comparable across every computer.}%
+  {Because Python cannot measure elapsed wall-clock time.}%
+  {Because every computer executes exactly 1,000 steps per second.}
+
+\quizitem{2}{If an algorithm always runs 3 steps whether the input has 5 items or 5,000,000 items, what is its Big-O class?}%
+  {\code{O(1)} (constant time)}%
+  {\code{O(3)}}%
+  {\code{O(n)} (linear time)}
+
+\quizitem{3}{Why does \code{can\_split\_watermelon(2)} return \code{False} even though \code{2 \% 2 == 0}?}%
   {Because the only positive split is \code{1 + 1}, and neither part is even.}%
   {Because Python treats \code{2} as an odd integer.}%
   {Because modulo \code{\%} fails on numbers below 4.}
 
-\quizitem{2}{For a word of length \code{10}, what should the abbreviation rule return?}%
-  {The original word unchanged (only strictly longer than 10 is shortened).}%
-  {First letter + \code{8} + last letter.}%
-  {An empty string.}
-
-\quizitem{3}{How do the time complexities of parity checking vs abbreviating a word of length \code{n} compare?}%
-  {\code{O(1)} math check vs \code{O(n)} string read/length/slice work.}%
-  {Both are always \code{O(n\^{}2)}.}%
-  {Both are \code{O(log n)}.}
+\quizitem{4}{What is the time complexity of a loop that doubles \code{placed\_grains *= 2} until reaching \code{n}?}%
+  {\code{O(log n)} (logarithmic time)}%
+  {\code{O(n)} (linear time)}%
+  {\code{O(n\^{}2)} (quadratic time)}
 
 \begin{notebox}[ANSWER KEY]
-\textbf{1: A.} Checking \code{weight > 2} catches the smallest even boundary before testing \code{weight \% 2 == 0}.\par
-\textbf{2: A.} Boundary check: \code{len(word) <= 10} keeps the word intact; length 11 becomes first + \code{'9'} + last.\par
-\textbf{3: A.} A single comparison and modulo runs in constant \code{O(1)} time; reading a word scales linearly with its length \code{n}.
+\textbf{1: A.} If Operation A takes 5 steps and Operation B takes 500 steps, A beats B regardless of CPU speed.\par
+\textbf{2: A.} Big-O drops constant multipliers and fixed numbers because growth does not depend on \code{n}.\par
+\textbf{3: A.} Checking \code{weight > 2} catches the smallest even boundary before testing \code{weight \% 2 == 0}.\par
+\textbf{4: A.} Doubling each round reaches \code{n} in \code{log2(n)} steps --- equivalent to repeatedly halving \code{n} until 1.
 \end{notebox}
 
 \subsection{DSA 01 Checklist}
 \begin{itemize}
-  \checkrow{Write a 2-sentence plain-English plan and one edge case before coding each problem.}
+  \checkrow{Explain Big-O's key question (``if there are n elements, how many steps?'') in your own words.}
   \checkrow{Solve CF 4A (Watermelon, 800) with the \code{w > 2} guard.}
   \checkrow{Solve CF 71A (Way Too Long Words, 800) using indexing and \code{len()}.}
+  \checkrow{Classify the 4 practice snippets (leap year, sum, doubling, median) by Big-O.}
   \checkrow{Pass \code{python projects/dsa-01/check\_dsa01.py} cleanly.}
 \end{itemize}
 
 \subsection{Quick Revision Summary}
 \begin{itemize}
-  \item \textbf{Plain English First:} State the rule and test the smallest tricky input before touching the keyboard.
-  \item \textbf{O(1) Parity:} Check \code{weight > 2 and weight \% 2 == 0} to avoid the \code{w = 2} trap.
-  \item \textbf{O(n) String Check:} Keep words with \code{len(w) <= 10}; otherwise format \code{f'\{w[0]\}\{len(w)-2\}\{w[-1]\}'}.
+  \item \textbf{Steps, Not Seconds:} Count computational steps so comparisons hold on any machine.
+  \item \textbf{Drop Constants:} \code{O(2n)}, \code{O(4n)}, and \code{O(n/2)} are all \code{O(n)}, overtaken eventually by \code{O(n\^{}2)}.
+  \item \textbf{O(log n) Intuition:} How many times can you halve \code{n} until you reach \code{1}? Doubling \code{n} adds just one extra step.
+  \item \textbf{Plain English First:} State the rule and test the smallest boundary case before coding.
 \end{itemize}
 
 \modulefooterlink{End of DSA 01 --- Complexity Basics}{https://python.garrymarkus.xyz/days/dsa-01-plain-english-complexity/}

@@ -5,8 +5,8 @@
 
 \chaptercover{DSA 05}{TRACK 02 --- DSA}%
   {Simulation \& Recall}%
-  {Guarded state updates and blind recall of core hash patterns.}%
-  {LEVEL: RETENTION \quad\textbullet\quad 2 LABS \quad\textbullet\quad BLIND RECALL}
+  {State tracing, EAFP input guards, decision guide for lists/dicts/sets, and blind recall.}%
+  {LEVEL: RETENTION \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 LABS + GUIDE}
 
 \clearpage
 \pagenumbering{roman}
@@ -15,9 +15,19 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{Light Simulation with Safe Error Guards}
+\section{State Tracing \& Narrow Exception Guards}
 
-Walk through statement strings updating \code{x} by \code{+1} or \code{-1}, and raise a clear \code{ValueError} on unrecognized input instead of silently skipping mistakes.
+In simulation problems, your code mimics a small machine step by step. Two habits prevent silent bugs: \textbf{trace a table on paper} (\code{step | input | state before | state after}), and \textbf{fail loudly} with narrow exceptions rather than silently ignoring bad input.
+
+\lessonfig[0.44\linewidth]{../../../../public/images/ref-try-except-else.png}{FIG 01 --- Keep try blocks narrow: guard only the risky call, catch the exact exception type, and place follow-up logic inside else.}
+
+\begin{tipbox}[EAFP VS LBYL]
+Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try the operation directly and handle \code{ValueError} or \code{KeyError}, rather than stacking fragile \code{if} pre-checks (\textbf{LBYL}).
+\end{tipbox}
+
+\section{Guarded State Simulation}
+
+Walk through statement strings updating \code{x} by \code{+1} or \code{-1}, and raise a clear \code{ValueError} on unrecognized input so typos never slip past silently.
 
 \begin{outcode}[Example Run --- projects/dsa-05/bit\_plus\_plus.py]
 === Bit++ Simulation (CF 282A) ===
@@ -28,6 +38,24 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'
 \pyfile{Reference Solution --- projects/dsa-05/bit\_plus\_plus.py}{../../../../projects/dsa-05/bit_plus_plus.py}
 
 \refbtn[Solve]{Practice}{Codeforces 282A --- Bit++ (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/282/A}
+
+\section{Week 2 Decision Guide: Picking the Right Structure}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{What the problem asks} & \textbf{Pick} & \textbf{Lookup} & \textbf{Key rule} \\
+    \midrule
+    Ordered sequence, index \code{k} & \code{list} & \code{O(1)} read & Convert 1-based \code{k} to \code{k - 1} \\
+    ``Any repeats?'' or ``unique?'' & \code{set} & \code{O(1)} avg & Empty set is \code{set()}, not \code{\{\}} \\
+    Counts or ``value -> index'' & \code{dict} & \code{O(1)} avg & Use \code{.get(k, 0)}; check first \\
+    Step-by-step state updates & Var + loop & \code{O(n)} total & Raise \code{ValueError} on bad ops \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
 
 \section{Retention Drill: Blind Recall (2 Core Patterns)}
 
@@ -41,7 +69,7 @@ Close all notes and AI tools, open a blank file, and re-solve both core Week 2 p
     \toprule
     \textbf{Pattern} & \textbf{Structure} & \textbf{Complexity} & \textbf{Key Invariant} \\
     \midrule
-    \textbf{Pair-Sum Complement Lookup} & \code{dict} (val to idx) & \code{O(n)} / \code{O(n)} & Check \code{target - value} before storing \code{index} \\
+    \textbf{Pair-Sum Complement Lookup} & \code{dict} (val -> idx) & \code{O(n)} / \code{O(n)} & Check \code{target - value} before storing \code{index} \\
     \textbf{Duplicate Detection} & \code{set} & \code{O(n)} / \code{O(n)} & Check \code{value in seen} before \code{seen.add(value)} \\
     \bottomrule
   \end{tabularx}
@@ -73,34 +101,43 @@ Anagram frequency checks (LC \#242) and 2D grid movement (CF 263A) are intention
   {Because Python requires an \code{else:} error in every \code{for} loop.}%
   {To convert negative numbers to positive.}
 
-\quizitem{2}{In blind recall, which data structure solves duplicate detection vs pair-sum index lookup?}%
-  {\code{set} for duplicate detection; \code{dict} (value to index) for pair-sum lookup.}%
+\quizitem{2}{In \code{try / except / else}, what belongs inside \code{try:} vs \code{else:}?}%
+  {Put only the minimal risky line inside \code{try:} and follow-up logic in \code{else:}.}%
+  {Put the entire script inside \code{try:} and leave \code{else:} empty.}%
+  {Put error handling code inside \code{else:}.}
+
+\quizitem{3}{In blind recall, which data structure solves duplicate detection vs pair-sum index lookup?}%
+  {\code{set} for duplicate detection; \code{dict} (value -> index) for pair-sum lookup.}%
   {Sorted tuple for both.}%
   {\code{list} for both in \code{O(1)} time.}
 
-\quizitem{3}{Which invariant guarantees \code{two\_sum([3, 3], 6)} returns \code{[0, 1]}?}%
+\quizitem{4}{Which invariant guarantees \code{two\_sum([3, 3], 6)} returns \code{[0, 1]}?}%
   {Look up \code{target - value} before inserting the current index into \code{seen\_index}.}%
   {Sort the array first.}%
   {Replace the dict with a set.}
 
 \begin{notebox}[ANSWER KEY]
 \textbf{1: A.} Failing loudly catches typos and bad test input immediately rather than masking bugs.\par
-\textbf{2: A.} Use a \code{set} when you only need presence, and a \code{dict} when you must attach extra data like an index.\par
-\textbf{3: A.} Checking first only matches strictly earlier elements, preventing index 0 from pairing with itself.
+\textbf{2: A.} Narrow \code{try} blocks stop \code{except} handlers from accidentally swallowing unrelated bugs in follow-up code.\par
+\textbf{3: A.} Use a \code{set} when you only need presence, and a \code{dict} when you must attach extra data like an index.\par
+\textbf{4: A.} Checking first only matches strictly earlier elements, preventing index 0 from pairing with itself.
 \end{notebox}
 
 \subsection{DSA 05 Checklist}
 \begin{itemize}
+  \checkrow{Hand-trace one simulation input table (step, command, x before, x after).}
   \checkrow{Solve CF 282A (Bit++, 800) with explicit \code{ValueError} validation.}
+  \checkrow{Use the list vs set vs dict decision guide to justify one optimization.}
   \checkrow{Blind re-solve LC \#1 (Two Sum) and LC \#217 (Contains Duplicate) from a blank file.}
   \checkrow{Pass \code{python projects/dsa-05/check\_dsa05.py} cleanly.}
 \end{itemize}
 
 \subsection{Quick Revision Summary}
 \begin{itemize}
-  \item \textbf{Guard Simulations:} Validate command strings explicitly and raise \code{ValueError} on unknown inputs.
-  \item \textbf{Retention First:} Closing the week by recalling two core patterns cold beats rushing new problems.
-  \item \textbf{Week 3 Queue:} 2D grid distance (CF 263A), frequency anagram checks (LC \#242), grouping, and top-K buckets start Week 3.
+  \item \textbf{Guard Simulations:} Trace state changes on paper, validate commands explicitly, and fail loudly on bad input.
+  \item \textbf{Narrow try / else:} Guard only the risky call inside \code{try:} and run clean follow-up code in \code{else:}.
+  \item \textbf{Choose by Question:} Ordered access -> \code{list}; presence/uniqueness -> \code{set}; key -> index/count -> \code{dict}.
+  \item \textbf{Week 3 Next:} 2D grid distance, anagram frequency checks, grouping, and top-K buckets start Week 3.
 \end{itemize}
 
 \modulefooterlink{End of DSA 05 --- Simulation \& Recall}{https://python.garrymarkus.xyz/days/dsa-05-light-simulation-blind-recall/}

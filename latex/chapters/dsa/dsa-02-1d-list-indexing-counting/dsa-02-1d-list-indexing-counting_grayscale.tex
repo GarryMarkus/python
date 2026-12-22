@@ -5,8 +5,8 @@
 
 \chaptercover{DSA 02}{TRACK 02 --- DSA}%
   {List Indexing}%
-  {1D row summing, 1-based cutoffs, and positive-value guards.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 2 LABS \quad\textbullet\quad 1D LISTS}
+  {Contiguous memory, O(1) read vs O(n) scan \& shift, 1-based cutoffs, and row counting.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -15,9 +15,43 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
+\section{Contiguous Memory \& Why Reading Is O(1)}
+
+Think of computer memory as a giant row of numbered mailboxes. When you create a list/array of 5 elements, the computer reserves \textbf{5 consecutive cells side by side} and remembers only the starting address (say \code{1010}).
+
+\lessonfig[0.78\linewidth]{../../../assets_grayscale/ref-array-memory-addresses.png}{FIG 01 --- Reading index 3 computes 1010 + 3 = 1013 in one addition and jumps straight to 'dates' --- O(1) no matter how huge the list grows.}
+
+\begin{itemize}
+  \item \textbf{Zero-based indexing:} Index \code{0} sits at offset \code{+0}, so the \code{k}-th item (1-based) always lives at \code{scores[k - 1]}.
+  \item \textbf{Constant-time random read:} Looking up \code{scores[999\_999]} takes the exact same 1 step as reading \code{scores[0]}.
+\end{itemize}
+
+\section{Searching, Inserting \& Deleting Costs}
+
+Reading jumps by \textbf{index}. \textbf{Searching} asks for a \textbf{value} whose index you do not know yet, so the computer must inspect cells one by one from index \code{0}.
+
+\lessonfig[0.74\linewidth]{../../../assets_grayscale/ref-linear-search-step.png}{FIG 02 --- Searching for 'dates' checks index 0 ('apples'), then index 1 ('bananas'), moving forward cell by cell up to n steps --- O(n).}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Operation (n = 100)} & \textbf{Worst-case} & \textbf{Big-O} & \textbf{Why} \\
+    \midrule
+    Read at index \code{i} & 1 step & \code{O(1)} & Direct address jump \\
+    Search (missing value) & 100 steps & \code{O(n)} & Checks every cell left to right \\
+    Insert at end (\code{.append}) & 1 step & \code{O(1)} avg & No shifting needed \\
+    Insert at start (\code{.insert(0)}) & 101 steps & \code{O(n)} & Shifts 100 items right + writes 1 \\
+    Delete at start (\code{.pop(0)}) & 100 steps & \code{O(n)} & Deletes 1 + shifts 99 items left \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 \section{Row Sums \& Counting}
 
-Each row holds three binary votes (\code{0} or \code{1}). Count how many rows have a sum of at least \code{2} using a readable generator expression in \code{O(n)} time.
+Each row holds three binary votes (\code{0} or \code{1}). Counting matching rows runs in \code{O(n)} time and \code{O(1)} extra space with a generator expression inside \code{sum()}.
 
 \begin{outcode}[Example Run --- projects/dsa-02/team.py]
 === Team (CF 231A · 1D List Counting) ===
@@ -31,7 +65,7 @@ Solvable: 2
 
 \section{1-Based Cutoff Indexing \& Positive Guard}
 
-Look up the \code{k}-th place cutoff carefully using \code{scores[k - 1]} (because Python lists are 0-indexed). Then count every entry that is both \code{>= cutoff} \textbf{and} strictly greater than \code{0} so zero scores never advance.
+Fetch the \code{k}-th place cutoff in \code{O(1)} using \code{scores[k - 1]}, then count every entry that is both \code{>= cutoff} \textbf{and} strictly greater than \code{0} so zero scores never advance.
 
 \begin{outcode}[Example Run --- projects/dsa-02/next\_round.py]
 === Next Round (CF 158A · 1D Indexing) ===
@@ -49,33 +83,55 @@ Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid di
 
 \refbtn[Solve]{Practice}{Codeforces 158A --- Next Round (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/158/A}
 
+\section{Extra Practice Drills: Count the Steps}
+
+\begin{enumerate}
+  \item If you want to count \textbf{every} occurrence of \code{"apple"} inside a list of \code{n} items (not just stop at the first), how many steps does it take?
+  \item On a 100-item list, compare steps for \code{.pop()} (end) vs \code{.pop(0)} (beginning).
+  \item Write a single-pass \code{O(n)} function \code{greatest\_number(nums)} without nested loops.
+\end{enumerate}
+
+\begin{notebox}[DRILL ANSWERS]
+\textbf{1. \code{n} steps (\code{O(n)}):} Even if \code{"apple"} is at index 0, another match might sit at the end, so you must check every cell.\par
+\textbf{2. \code{1} step vs \code{100} steps:} Removing from the end shifts nothing; removing index \code{0} shifts the other 99 elements left.\par
+\textbf{3. Running best:} Start \code{best = nums[0]}, loop once updating \code{if x > best: best = x}, then return \code{best}.
+\end{notebox}
+
 \section{Quiz, Checklist \& Recap}
 
 \subsection{Quick Quiz}
 
-\quizitem{1}{How do you access the \code{k}-th contestant's score (1-based) in a 0-indexed Python list \code{scores}?}%
+\quizitem{1}{Why can a computer read index \code{3} of an array in just \code{1} step?}%
+  {Cells sit in contiguous memory, so it jumps directly to \code{start\_address + 3}.}%
+  {It scans indexes 0, 1, 2 first in parallel using 3 CPUs.}%
+  {It sorts the array alphabetically every time you read.}
+
+\quizitem{2}{For an array of 100 elements, how many steps does inserting a new element at index \code{0} take vs appending at the end?}%
+  {101 steps at the beginning (shift 100 + insert 1) vs 1 step at the end.}%
+  {1 step at the beginning vs 100 steps at the end.}%
+  {Both always take 50 steps.}
+
+\quizitem{3}{How do you access the \code{k}-th contestant's score (1-based) in a 0-indexed Python list \code{scores}?}%
   {\code{scores[k - 1]}}%
   {\code{scores[k]}}%
   {\code{scores[k + 1]}}
 
-\quizitem{2}{In \code{count\_advancing([0, 0, 0, 0], 2)}, why is the answer \code{0} instead of \code{4}?}%
+\quizitem{4}{In \code{count\_advancing([0, 0, 0, 0], 2)}, why is the answer \code{0} instead of \code{4}?}%
   {Because advancing scores must be strictly positive (\code{score > 0}), not just \code{>= cutoff}.}%
   {Because zero cannot be compared with \code{>=} in Python.}%
   {Because \code{k = 2} skips the first two entries.}
 
-\quizitem{3}{Which one-line generator sums rows with at least 2 confident teammates?}%
-  {\code{sum(1 for votes in rows if sum(votes) >= 2)}}%
-  {\code{sum(votes for votes in rows)}}%
-  {\code{len(rows) // 2}}
-
 \begin{notebox}[ANSWER KEY]
-\textbf{1: A.} Python lists start at index 0, so the 1st item is \code{scores[0]} and the \code{k}-th item is \code{scores[k - 1]}.\par
-\textbf{2: A.} The positive guard prevents zero scores from advancing even when the \code{k}-th score itself is 0.\par
-\textbf{3: A.} Counting 1 for each row whose \code{sum(votes) >= 2} keeps the logic readable and \code{O(n)}.
+\textbf{1: A.} Knowing the starting address lets the computer compute any element's exact memory address with one addition.\par
+\textbf{2: A.} Inserting at index 0 forces every existing item to shift one cell right before writing the new item.\par
+\textbf{3: A.} Python lists start at index 0, so the 1st item is \code{scores[0]} and the \code{k}-th item is \code{scores[k - 1]}.\par
+\textbf{4: A.} The positive guard prevents zero scores from advancing even when the \code{k}-th score itself is 0.
 \end{notebox}
 
 \subsection{DSA 02 Checklist}
 \begin{itemize}
+  \checkrow{Trace how \code{start\_address + index} locates any cell in \code{O(1)}.}
+  \checkrow{Predict step counts for read, search, insert, and delete on a 100-item list.}
   \checkrow{Solve CF 231A (Team, 800) by summing each 3-vote row.}
   \checkrow{Solve CF 158A (Next Round, 800) with \code{scores[k - 1]} and \code{score > 0}.}
   \checkrow{Pass \code{python projects/dsa-02/check\_dsa02.py} cleanly.}
@@ -83,8 +139,9 @@ Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid di
 
 \subsection{Quick Revision Summary}
 \begin{itemize}
-  \item \textbf{Row Counting:} Use \code{sum(1 for row in rows if sum(row) >= 2)} to tally matching rows cleanly.
-  \item \textbf{1-Based Indexing:} Convert 1-based position \code{k} to \code{scores[k - 1]} and guard bounds.
+  \item \textbf{O(1) Reading:} Contiguous memory lets Python jump straight to index \code{i} via addition from the starting address.
+  \item \textbf{O(n) Scanning \& Shifting:} Linear search checks cells one by one; inserting/deleting at index 0 shifts remaining items.
+  \item \textbf{1-Based Cutoffs:} Convert 1-based position \code{k} to \code{scores[k - 1]} and add explicit guards like \code{score > 0}.
   \item \textbf{Recovery \& Week 3:} Thu 2026-12-24 is a full recovery day. 2D grid distance (CF 263A) is deferred to Week 3.
 \end{itemize}
 

@@ -5,8 +5,8 @@
 
 \chaptercover{DSA 03}{TRACK 02 --- DSA}%
   {Dictionary Lookup}%
-  {Character counting with dict.get() and O(n) complement maps.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 LABS}
+  {Hash functions, O(1) key lookup, dict as an index, counting, and complement maps.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -15,9 +15,22 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
+\section{How Hash Tables Jump in O(1)}
+
+A Python \textbf{dictionary} (hash table) stores \code{key: value} pairs and achieves \textbf{\code{O(1)} average lookup} using a \textbf{hash function}. Given a key, the hash function turns it into a cell number deterministically (e.g., \code{"cab" -> 6}, \code{"bad" -> 8}, \code{"ace" -> 15}).
+
+\lessonfig[0.82\linewidth]{../../../assets_grayscale/ref-hash-table-cells.png}{FIG 01 --- Instead of scanning cells 1..16, looking up 'ace' re-computes cell 15 and jumps straight to 'star' in one step.}
+
+\begin{itemize}
+  \item \textbf{One strict rule:} A valid hash function must return the \textbf{exact same number} for the same key every time (never random numbers or current time).
+  \item \textbf{Collisions:} When two keys hash to the same cell, Python resolves them inside that slot; worst-case lookup is \code{O(n)} if everything collides, but good distribution avoids that.
+  \item \textbf{Load factor rule of thumb:} Keep \code{items / cells <= 0.7} (about 7 elements per 10 cells) to balance fast \code{O(1)} reads against memory waste.
+  \item \textbf{``Dict as an index'' trick:} Even unpaired values can be stored as dict keys so \code{x in lookup} runs in \code{O(1)} instead of scanning an \code{O(n)} list.
+\end{itemize}
+
 \section{Character Counting with dict.get()}
 
-Tally uppercase vs lowercase characters in one \code{O(n)} pass, and convert to uppercase only when uppercase strictly wins (ties go lowercase).
+Use \code{counts.get(key, 0)} when tallying occurrences so missing keys return \code{0} cleanly instead of raising \code{KeyError}. Convert to uppercase only when uppercase \textbf{strictly} wins (ties go lowercase).
 
 \begin{outcode}[Example Run --- projects/dsa-03/word\_case.py]
 === Word Case (CF 59A · Counting Dict) ===
@@ -32,9 +45,9 @@ maTRIx -> matrix
 
 \section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
 
-First verify the problem with nested loops so you understand every pair check. Then trade \code{O(n)} memory for a dictionary storing \code{value -> index} so each step asks in \code{O(1)} average time: ``Have I already seen \code{target - value}?''
+Whenever you see a nested loop searching for a partner value, \textbf{\code{O(n\^{}2)} alarm bells} should ring. Store each seen number's index in a dict so every step asks in \code{O(1)} average time: ``Have I already seen \code{target - value}?''
 
-\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-has-duplicate-nested.png}{FIG 01 --- Nested loops inspect pairs repeatedly in O(n\^{}2) time; replacing the inner scan with a dict lookup cuts time to O(n).}
+\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-has-duplicate-nested.png}{FIG 02 --- Nested loops inspect pairs repeatedly in O(n\^{}2) time; replacing the inner scan with a dict lookup cuts time to O(n).}
 
 \begin{pycode}[Pattern --- Check Complement BEFORE Storing]
 seen_index: dict[int, int] = {}
@@ -58,43 +71,66 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]
 
 \refbtn[Solve]{Practice}{LeetCode \#1 --- Two Sum (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/two-sum/}
 
+\section{Extra Practice Drills: Think in O(n)}
+
+\begin{enumerate}
+  \item \textbf{Array intersection:} Return values shared by \code{[1, 2, 3, 4, 5]} and \code{[0, 2, 4, 6, 8]} (\code{[2, 4]}) in \code{O(n + m)} without nested loops.
+  \item \textbf{Missing letter:} Given a sentence with 25 of the 26 lowercase letters (like \code{"the quick brown box jumps over a lazy dog"}), return \code{"f"} in \code{O(n)}.
+  \item \textbf{First non-duplicated character:} In \code{"minimum"}, return \code{"n"} (appears once and comes before \code{"u"}) in \code{O(n)}.
+\end{enumerate}
+
+\begin{notebox}[DRILL HINTS]
+\textbf{Intersection:} Index the larger list in a dict (or set), then loop the smaller list keeping matches.\par
+\textbf{Missing letter:} Record seen letters in a dict, then loop over \code{"a..z"} returning the first absent key.\par
+\textbf{First unique char:} Pass 1 counts with \code{counts.get(ch, 0) + 1}; Pass 2 scans the string returning the first char with count \code{1}.
+\end{notebox}
+
 \section{Quiz, Checklist \& Recap}
 
 \subsection{Quick Quiz}
 
-\quizitem{1}{When uppercase and lowercase counts tie (like \code{"maTRIx"}), what case should be returned?}%
-  {Lowercase (only convert to upper if uppercase is strictly greater).}%
-  {Uppercase.}%
-  {Leave the word mixed-case.}
+\quizitem{1}{What single rule MUST a valid hash function always obey?}%
+  {It must return the exact same number every time it is given the same key.}%
+  {It must include a random number or the current clock time.}%
+  {It must only return digits from 1 to 9.}
 
-\quizitem{2}{In complement lookup, why check \code{if complement in seen\_index:} BEFORE storing \code{seen\_index[value] = index}?}%
+\quizitem{2}{Why do hash tables aim for a load factor near \code{0.7} (7 elements per 10 cells)?}%
+  {To keep collisions rare so lookups stay \code{O(1)} average without wasting excessive memory.}%
+  {Because Python dicts can only hold 70\% of RAM.}%
+  {To guarantee every key hashes into cell 0.}
+
+\quizitem{3}{In complement lookup, why check \code{if complement in seen\_index:} BEFORE storing \code{seen\_index[value] = index}?}%
   {So an element at \code{index} cannot pair with itself (e.g. \code{3 + 3 = 6} using one \code{3}).}%
   {Because Python forbids mutating a dict inside a loop.}%
   {To keep the dictionary sorted descending.}
 
-\quizitem{3}{What time complexity do nested loops vs a complement dict achieve on pair-sum search?}%
-  {\code{O(n\^{}2)} brute force vs \code{O(n)} complement map.}%
-  {\code{O(n log n)} brute force vs \code{O(1)} map.}%
-  {Both are always \code{O(n)}.}
+\quizitem{4}{When uppercase and lowercase counts tie (like \code{"maTRIx"}), what case should be returned?}%
+  {Lowercase (only convert to upper if uppercase is strictly greater).}%
+  {Uppercase.}%
+  {Leave the word mixed-case.}
 
 \begin{notebox}[ANSWER KEY]
-\textbf{1: A.} Using \code{>} (not \code{>=}) ensures ties default cleanly to \code{word.lower()}.\par
-\textbf{2: A.} Checking first guarantees we only match strictly earlier indices while still solving \code{[3, 3]} cleanly.\par
-\textbf{3: A.} Each dictionary lookup averages \code{O(1)}, turning \code{n(n-1)/2} pair checks into a single pass.
+\textbf{1: A.} If the same key hashed to different cells on different calls, lookups could never find where the value was stored.\par
+\textbf{2: A.} Too few cells cause long collision chains (degrading toward \code{O(n)}); too many empty cells waste memory.\par
+\textbf{3: A.} Checking first guarantees we only match strictly earlier indices while still solving \code{[3, 3]} cleanly.\par
+\textbf{4: A.} Using \code{>} (not \code{>=}) ensures ties default cleanly to \code{word.lower()}.
 \end{notebox}
 
 \subsection{DSA 03 Checklist}
 \begin{itemize}
+  \checkrow{Explain how hashing jumps to a cell in \code{O(1)} average time and why load factor stays \code{<= 0.7}.}
   \checkrow{Solve CF 59A (Word, 800) with \code{dict.get()} and strict \code{>} tie-break.}
   \checkrow{Solve LC \#1 (Two Sum, Easy) in both \code{O(n\^{}2)} brute force and \code{O(n)} dict.}
+  \checkrow{Pick one extra \code{O(n)} dict drill (intersection, missing letter, or first unique char).}
   \checkrow{Pass \code{python projects/dsa-03/check\_dsa03.py} cleanly.}
 \end{itemize}
 
 \subsection{Quick Revision Summary}
 \begin{itemize}
-  \item \textbf{Safe Counting:} Use \code{counts[k] = counts.get(k, 0) + 1} to tally categories without \code{KeyError}.
-  \item \textbf{Strict Tie-Break:} Test \code{upper > lower} so ties return \code{word.lower()}.
-  \item \textbf{Check Before Insert:} Store \code{value -> index} only after checking \code{target - value in seen\_index}.
+  \item \textbf{Hash Jump:} A deterministic hash function turns a key into a cell number so lookups average \code{O(1)}.
+  \item \textbf{Worst Case vs Rule of Thumb:} If every key collides into one cell, lookup drops to \code{O(n)}; load factor near \code{0.7} avoids crowding.
+  \item \textbf{Dict as an Index:} Even unpaired lists get faster as dict keys --- turning \code{O(n * m)} scans into \code{O(n + m)}.
+  \item \textbf{Check Before Insert:} Test \code{target - value in seen\_index} before inserting the current index.
 \end{itemize}
 
 \modulefooterlink{End of DSA 03 --- Dictionary Lookup}{https://python.garrymarkus.xyz/days/dsa-03-counting-dict-lookup/}
