@@ -66,9 +66,44 @@ export function CodeReveal({
   );
 }
 
-export function AlgoSteps({ title = "Algorithm", complexity, steps, trap }) {
+export function ProblemBrief({ tag = "QUESTION", title, prompt, samples = [], twist }) {
   return (
-    <div className="algo-card">
+    <div className="problem-brief">
+      <div className="problem-brief-head">
+        <span className="problem-brief-tag">{tag}</span>
+        {title ? <strong className="problem-brief-title">{title}</strong> : null}
+      </div>
+      <p className="problem-brief-prompt">{prompt}</p>
+      {samples.length > 0 ? (
+        <div className="problem-samples">
+          {samples.map((row, idx) => (
+            <div key={idx} className="problem-sample-row">
+              <span className="sample-in">{row.in}</span>
+              <span className="sample-arrow" aria-hidden="true">-&gt;</span>
+              <span className="sample-out">{row.out}</span>
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {twist ? (
+        <div className="problem-twist">
+          <strong>Twist:</strong> {twist}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+export function AlgoSteps({
+  title = "Algorithm",
+  complexity,
+  steps,
+  trap,
+  variant = "stamp",
+  verbs = [],
+}) {
+  return (
+    <div className={`algo-card algo-${variant}`}>
       <div className="algo-head">
         <span className="algo-title">{title}</span>
         {complexity ? <span className="algo-chip">{complexity}</span> : null}
@@ -76,7 +111,9 @@ export function AlgoSteps({ title = "Algorithm", complexity, steps, trap }) {
       <ol className="algo-list">
         {steps.map((step, idx) => (
           <li key={idx}>
-            <span className="algo-idx">{idx + 1}</span>
+            <span className="algo-idx">
+              {verbs[idx] ? verbs[idx] : String(idx + 1).padStart(2, "0")}
+            </span>
             <span className="algo-text">{step}</span>
           </li>
         ))}

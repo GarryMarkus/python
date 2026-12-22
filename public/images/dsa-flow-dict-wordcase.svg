@@ -1,56 +1,92 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
-  <title id="title">Word Case Counting and Tie-Break Flowchart</title>
-  <desc>Linear flowchart counting uppercase and lowercase letters in a dictionary and converting strictly to uppercase only when upper is greater than lower.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 278" width="840" height="278" role="img" aria-labelledby="title desc">
+  <title id="title">Twin-Bin Mailroom Letter Sorter and Tie-Break Scale</title>
+  <desc>Letters from maTRIx drop into UPPER and LOWER counting bins, then tip a strict balance scale where ties fall to lowercase.</desc>
 
-  <rect x="0" y="0" width="840" height="250" fill="#ffffff"/>
-  <rect x="16" y="14" width="808" height="222" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.4"/>
-  <text x="420" y="40" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1c1917">LAB 1 · CASE COUNT &amp; STRICT TIE-BREAK  (O(n) time · O(1) space)</text>
+  <rect x="0" y="0" width="840" height="278" fill="#f7f5f0"/>
 
-  <!-- Step 1 -->
-  <rect x="36" y="76" width="152" height="58" rx="8" fill="#1c1917"/>
-  <text x="112" y="101" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">Start</text>
-  <text x="112" y="119" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.8" fill="#d6d3d1">counts = {}</text>
+  <!-- Header bar -->
+  <rect x="28" y="18" width="784" height="28" rx="2" fill="#18181b"/>
+  <text x="42" y="36" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#faf8f3">MAILROOM SORTER · CASE COUNT &amp; STRICT TIE-BREAK</text>
+  <text x="798" y="36" text-anchor="end" font-family="Fira Code, Consolas, monospace" font-size="9.8" fill="#fde68a">O(n) time · O(1) space</text>
 
-  <line x1="188" y1="105" x2="212" y2="105" stroke="#1c1917" stroke-width="1.7"/>
-  <polygon points="208,100 208,110 217,105" fill="#1c1917"/>
+  <!-- Step 1: Letter tiles dropping -->
+  <text x="122" y="72" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10" font-weight="700" fill="#44403c">INPUT WORD: "maTRIx"</text>
+  <g font-family="Fira Code, Consolas, monospace" font-size="13" font-weight="700" text-anchor="middle">
+    <rect x="44" y="84" width="24" height="28" rx="2" fill="#e0e7ff" stroke="#18181b" stroke-width="1.5"/>
+    <text x="56" y="103" fill="#3730a3">m</text>
+    <rect x="72" y="84" width="24" height="28" rx="2" fill="#e0e7ff" stroke="#18181b" stroke-width="1.5"/>
+    <text x="84" y="103" fill="#3730a3">a</text>
+    <rect x="100" y="84" width="24" height="28" rx="2" fill="#dcfce7" stroke="#18181b" stroke-width="1.5"/>
+    <text x="112" y="103" fill="#166534">T</text>
+    <rect x="128" y="84" width="24" height="28" rx="2" fill="#dcfce7" stroke="#18181b" stroke-width="1.5"/>
+    <text x="140" y="103" fill="#166534">R</text>
+    <rect x="156" y="84" width="24" height="28" rx="2" fill="#dcfce7" stroke="#18181b" stroke-width="1.5"/>
+    <text x="168" y="103" fill="#166534">I</text>
+    <rect x="184" y="84" width="24" height="28" rx="2" fill="#e0e7ff" stroke="#18181b" stroke-width="1.5"/>
+    <text x="196" y="103" fill="#3730a3">x</text>
+  </g>
 
-  <!-- Step 2 -->
-  <rect x="218" y="68" width="214" height="74" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="325" y="92" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1d4ed8">For each char ch in word</text>
-  <text x="325" y="111" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.8" fill="#1c1917">bucket = "upper" or "lower"</text>
-  <text x="325" y="128" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" fill="#57534e">counts[b] = .get(b, 0) + 1</text>
+  <!-- Split chute arrow -->
+  <polyline points="126,116 126,136 78,136 78,154" fill="none" stroke="#3730a3" stroke-width="2"/>
+  <polygon points="73,149 83,149 78,158" fill="#3730a3"/>
 
-  <line x1="432" y1="105" x2="456" y2="105" stroke="#1c1917" stroke-width="1.7"/>
-  <polygon points="452,100 452,110 461,105" fill="#1c1917"/>
+  <polyline points="126,116 126,136 174,136 174,154" fill="none" stroke="#166534" stroke-width="2"/>
+  <polygon points="169,149 179,149 174,158" fill="#166534"/>
 
-  <!-- Step 3: Decision -->
-  <rect x="462" y="76" width="166" height="58" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
-  <text x="545" y="101" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#92400e">upper &gt; lower ?</text>
-  <text x="545" y="119" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" fill="#78350f">strictly greater</text>
+  <!-- Bin 1: lower -->
+  <rect x="36" y="162" width="88" height="62" rx="2" fill="#18181b"/>
+  <rect x="33" y="159" width="88" height="62" rx="2" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+  <text x="77" y="180" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#3730a3">"lower"</text>
+  <text x="77" y="207" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="21" font-weight="700" fill="#1e1b4b">3</text>
 
-  <!-- YES branch -->
-  <line x1="628" y1="90" x2="656" y2="90" stroke="#047857" stroke-width="1.7"/>
-  <line x1="656" y1="90" x2="656" y2="76" stroke="#047857" stroke-width="1.7"/>
-  <line x1="656" y1="76" x2="670" y2="76" stroke="#047857" stroke-width="1.7"/>
-  <polygon points="666,71 666,81 675,76" fill="#047857"/>
-  <text x="646" y="84" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.2" font-weight="700" fill="#047857">YES</text>
+  <!-- Bin 2: upper -->
+  <rect x="135" y="162" width="88" height="62" rx="2" fill="#18181b"/>
+  <rect x="132" y="159" width="88" height="62" rx="2" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+  <text x="176" y="180" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#166534">"upper"</text>
+  <text x="176" y="207" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="21" font-weight="700" fill="#14532d">3</text>
 
-  <rect x="676" y="54" width="130" height="44" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
-  <text x="741" y="74" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#047857">word.upper()</text>
-  <text x="741" y="89" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.2" fill="#065f46">ViP -&gt; VIP</text>
+  <text x="126" y="246" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.4" fill="#57534e">counts.get(bucket, 0) + 1</text>
 
-  <!-- NO branch -->
-  <line x1="628" y1="120" x2="656" y2="120" stroke="#1d4ed8" stroke-width="1.7"/>
-  <line x1="656" y1="120" x2="656" y2="136" stroke="#1d4ed8" stroke-width="1.7"/>
-  <line x1="656" y1="136" x2="670" y2="136" stroke="#1d4ed8" stroke-width="1.7"/>
-  <polygon points="666,131 666,141 675,136" fill="#1d4ed8"/>
-  <text x="646" y="135" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.2" font-weight="700" fill="#1d4ed8">NO</text>
+  <!-- Arrow to scale -->
+  <line x1="230" y1="190" x2="294" y2="190" stroke="#18181b" stroke-width="2.2"/>
+  <polygon points="288,184 288,196 298,190" fill="#18181b"/>
 
-  <rect x="676" y="114" width="130" height="44" rx="7" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
-  <text x="741" y="134" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#1d4ed8">word.lower()</text>
-  <text x="741" y="149" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.2" fill="#1e3a8a">ties go lower</text>
+  <!-- Step 2: Balance Scale (tilted slightly to emphasize tie wins lower!) -->
+  <rect x="306" y="72" width="268" height="178" rx="4" fill="#ffffff" stroke="#18181b" stroke-width="1.8"/>
+  <text x="440" y="96" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" font-weight="700" fill="#18181b">STRICT VERDICT SCALE</text>
 
-  <!-- Bottom example strip -->
-  <rect x="36" y="180" width="770" height="36" rx="6" fill="#f5f5f4" stroke="#e7e5e4" stroke-width="1"/>
-  <text x="421" y="202" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.2" fill="#44403c">Trace:  "maTRIx" -> upper=3, lower=3 -> tie -> not strictly greater -> "matrix"</text>
+  <!-- Fulcrum triangle -->
+  <polygon points="440,180 416,222 464,222" fill="#18181b"/>
+  <!-- Beam slightly tilted left (lower wins ties) -->
+  <line x1="340" y1="184" x2="540" y2="174" stroke="#18181b" stroke-width="4"/>
+  <circle cx="440" cy="179" r="6" fill="#fde68a" stroke="#18181b" stroke-width="2"/>
+
+  <!-- Left pan: lower (tie default) -->
+  <rect x="320" y="138" width="90" height="34" rx="2" fill="#e0e7ff" stroke="#3730a3" stroke-width="2"/>
+  <text x="365" y="159" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#3730a3">lower (3)</text>
+
+  <!-- Right pan: upper (needs strictly >) -->
+  <rect x="468" y="128" width="90" height="34" rx="2" fill="#dcfce7" stroke="#166534" stroke-width="2"/>
+  <text x="513" y="149" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#166534">upper (3)</text>
+
+  <text x="440" y="238" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#92400e">upper &gt; lower ? (tie -&gt; NO)</text>
+
+  <!-- Output stamp branches -->
+  <polyline points="574,132 612,132 612,108 634,108" fill="none" stroke="#166534" stroke-width="2.2"/>
+  <polygon points="629,102 629,114 638,108" fill="#166534"/>
+  <text x="598" y="102" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9" font-weight="700" fill="#166534">YES</text>
+
+  <rect x="644" y="82" width="166" height="54" rx="2" fill="#18181b"/>
+  <rect x="641" y="79" width="166" height="54" rx="2" fill="#dcfce7" stroke="#166534" stroke-width="2.2"/>
+  <text x="724" y="102" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#14532d">word.upper()</text>
+  <text x="724" y="120" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.2" fill="#166534">"ViP" -&gt; "VIP"</text>
+
+  <polyline points="574,192 612,192 612,212 634,212" fill="none" stroke="#3730a3" stroke-width="2.2"/>
+  <polygon points="629,206 629,218 638,212" fill="#3730a3"/>
+  <text x="608" y="229" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="8.6" font-weight="700" fill="#3730a3">NO / TIE</text>
+
+  <rect x="644" y="186" width="166" height="54" rx="2" fill="#18181b"/>
+  <rect x="641" y="183" width="166" height="54" rx="2" fill="#e0e7ff" stroke="#3730a3" stroke-width="2.2"/>
+  <text x="724" y="206" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#1e1b4b">word.lower()</text>
+  <text x="724" y="224" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.2" fill="#3730a3">"maTRIx" -&gt; "matrix"</text>
 </svg>
