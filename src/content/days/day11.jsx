@@ -1,6 +1,7 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
+  CodeReveal,
   ResourceRowsList,
   SleekDrawer,
 } from "@/components/LessonPrimitives";
@@ -81,7 +82,13 @@ Unique: 8 | Total: 11
           </SleekDrawer>
         </article>
 
-        <ProjectCode file="day-11/check_day11.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-11/check_day11.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-11/check_day11.py" />
+        </CodeReveal>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 03</strong>

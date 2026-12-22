@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -322,7 +323,13 @@ python projects/day-06/check_day06.py`}
           <code>All Day 6 checks passed.</code>, and avoid editing the test
           suite to match a bug.
         </p>
-        <ProjectCode file="day-06/check_day06.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-06/check_day06.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-06/check_day06.py" />
+        </CodeReveal>
         <div className="callout tip">
           <strong>What this review unlocks for Week 2</strong>
           If you can rebuild these three programs without notes, you have

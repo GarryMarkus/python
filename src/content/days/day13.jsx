@@ -2,6 +2,7 @@ import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -110,7 +111,13 @@ Invalid input: could not convert string to float: 'oops'`}</div>
           </SleekDrawer>
         </article>
 
-        <ProjectCode file="day-13/check_day13.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-13/check_day13.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-13/check_day13.py" />
+        </CodeReveal>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 05</strong>

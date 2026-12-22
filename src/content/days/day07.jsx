@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -266,7 +267,13 @@ Enter a year (e.g. 2024): 2024
           </SleekDrawer>
         </article>
 
-        <ProjectCode file="day-07/check_day07.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-07/check_day07.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-07/check_day07.py" />
+        </CodeReveal>
 
         <ResourceRowsList
           heading="Extra branching practice"

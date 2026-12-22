@@ -1,6 +1,7 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -72,7 +73,13 @@ Grace (1906) -> New York, Compilers`}</div>
           </SleekDrawer>
         </article>
 
-        <ProjectCode file="day-12/check_day12.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-12/check_day12.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-12/check_day12.py" />
+        </CodeReveal>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 04</strong>

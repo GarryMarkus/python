@@ -1,6 +1,7 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -96,7 +97,13 @@ Matches for 'dune': ['Dune']`}</div>
           </SleekDrawer>
         </article>
 
-        <ProjectCode file="day-10/check_day10.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-10/check_day10.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-10/check_day10.py" />
+        </CodeReveal>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 02</strong>

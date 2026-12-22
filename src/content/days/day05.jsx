@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -279,7 +280,13 @@ Total: $11.50
           then confirm that bad inputs raise errors. If a check fails, read the
           failing line, fix one function and run again.
         </p>
-        <ProjectCode file="day-05/check_day05.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-05/check_day05.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-05/check_day05.py" />
+        </CodeReveal>
         <h3>Review both files before committing</h3>
         <ul>
           <li><strong>Scope.</strong> Keep answers local. Use uppercase names for shared defaults such as <code>DEFAULT_TIP</code>.</li>

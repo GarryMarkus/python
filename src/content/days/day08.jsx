@@ -1,6 +1,7 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -206,7 +207,13 @@ Thanks for playing!`}</div>
           losing exits work.
         </p>
 
-        <ProjectCode file="day-08/check_day08.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/day-08/check_day08.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-08/check_day08.py" />
+        </CodeReveal>
 
         <div className="callout tip">
           <strong>Stretch upgrade</strong>
