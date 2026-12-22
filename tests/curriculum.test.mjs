@@ -49,15 +49,16 @@ test("search covers suggested terms, punctuation and section links", () => {
     item.href.endsWith("/#arithmetic")
   ));
   assert.ok(filterCommands(HUB_CMD_ITEMS, "two sum").some((item) =>
-    item.href.includes("dsa-03-two-sum-group-anagrams")
+    item.href.includes("dsa-03-counting-dict-lookup")
   ));
   for (const [track, number, query, href] of [
     ["python", 1, "quiz", "#practice"],
     ["python", 2, "modulo", "#arithmetic"],
     ["python", 4, "pep8", "#pep8"],
     ["python", 5, "tip", "#calculator"],
-    ["dsa", 1, "217", "#contains-duplicate"],
-    ["dsa", 5, "bucket", "#top-k-buckets"],
+    ["dsa", 1, "watermelon", "#parity-check"],
+    ["dsa", 4, "217", "#duplicate-detection"],
+    ["dsa", 5, "simulation", "#light-simulation"],
   ]) {
     const day = DAYS.find((d) => d.track === track && d.dayNumber === number);
     assert.ok(filterCommands(lessonCommands(day), query).some((item) => item.href === href));

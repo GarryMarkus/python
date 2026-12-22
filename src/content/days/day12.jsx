@@ -76,10 +76,9 @@ Grace (1906) -> New York, Compilers`}</div>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 04</strong>
-          The Arrays &amp; Hashing blind recall and Big-O &amp; Hashing
-          summary note now live in{" "}
-          <Link href="/days/dsa-04-blind-recall-big-o-summary/">
-            DSA 04: Blind Recall &amp; Big-O Summary
+          Set uniqueness, distinct parity, and duplicate detection are paired in{" "}
+          <Link href="/days/dsa-04-set-uniqueness-duplicates/">
+            DSA 04: Set Uniqueness &amp; Duplicate Detection
           </Link>
           .
         </div>

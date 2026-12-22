@@ -100,10 +100,9 @@ Matches for 'dune': ['Dune']`}</div>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 02</strong>
-          Building <code>SimpleHashMap</code> with buckets + separate chaining
-          and frequency counting for anagrams now live in{" "}
-          <Link href="/days/dsa-02-hash-map-valid-anagram/">
-            DSA 02: Hash Maps, Chaining &amp; Frequency Counting
+          1D list indexing, row summing, and threshold counting are paired in{" "}
+          <Link href="/days/dsa-02-1d-list-indexing-counting/">
+            DSA 02: 1D List Indexing &amp; Counting
           </Link>
           .
         </div>

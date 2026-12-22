@@ -85,9 +85,10 @@ Unique: 8 | Total: 11
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 03</strong>
-          One-pass complement lookup, hashable keys, and tuple-key grouping now live in{" "}
-          <Link href="/days/dsa-03-two-sum-group-anagrams/">
-            DSA 03: Complement Lookup &amp; Anagram Grouping
+          Character counting and <code>O(n^2)</code> vs <code>O(n)</code>{" "}
+          dictionary lookup are paired in{" "}
+          <Link href="/days/dsa-03-counting-dict-lookup/">
+            DSA 03: Counting &amp; Dictionary Lookup
           </Link>
           .
         </div>

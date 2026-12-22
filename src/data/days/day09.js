@@ -73,6 +73,6 @@ export default {
     { lead: [{ strong: "Half-Open Ranges" }], body: ["Both ", { code: "range(start, stop, step)" }, " and ", { code: "s[start:stop:step]" }, " include ", { code: "start" }, " and exclude ", { code: "stop" }, ", so slice length equals ", { code: "stop - start" }, "."] },
     { lead: [{ strong: "Direct Iteration" }], body: ["Loop with ", { code: "for ch in word:" }, " when you only need values; use ", { code: "range(len(word))" }, " only when you need numeric indices."] },
     { lead: [{ strong: "Palindrome Patterns" }], body: ["Clean input once with ", { code: ".casefold()" }, " and ", { code: ".isalnum()" }, "; compare ", { code: "s == s[::-1]" }, " against an early-exit index loop."] },
-    { lead: [{ strong: "Companion DSA Module" }], body: ["Big-O complexity, container lookup speed, and duplicate detection now live in Track 02 · DSA 01."] },
+    { lead: [{ strong: "Companion DSA Module" }], body: ["Plain-English reasoning and O(1) vs O(n) checks now live in Track 02 · DSA 01."] },
   ],
 };

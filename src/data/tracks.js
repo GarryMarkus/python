@@ -26,10 +26,10 @@ export const TRACKS = [
     id: "dsa",
     numLabel: "TRACK 02",
     roadmapTitle: "02 · Data Structures & Algos",
-    roadmapSub: "Big O, hash maps, frequency buckets · Core CS",
+    roadmapSub: "Complexity, 1D lists, dict lookup, sets, simulation · Core CS",
     roadmapTag: "ACTIVE",
     tagline:
-      "Understand how memory layout, Big O scaling, and core data structures turn slow brute-force scripts into fast algorithms.",
+      "Slow, habit-first problem solving: pair each Python topic with plain-English reasoning, O(1) vs O(n) checks, Codeforces 800 warm-ups, and core LeetCode Easy patterns.",
     coverSrc: "/images/ref-track-02-big-o.webp",
     coverAlt:
       "Coordinate graph comparing O(1), O(log n), and O(n) growth steps across input size",
@@ -39,10 +39,10 @@ export const TRACKS = [
     milestones: [
       {
         stepCode: "NEXT UP",
-        title: "Prefix Products & Consecutive Sequences",
+        title: "Week 3: 2D Grids & Frequency Counting",
         summary:
-          "Finish Arrays & Hashing with O(n) prefix/suffix products (no division) and set-based streak starts.",
-        topics: ["Prefix/Suffix", "Consecutive Sets", "Linear Passes"],
+          "Pick up the deferred Week 2 follow-ups: 2D grid distance, anagram frequency counting, grouping, and top-K buckets.",
+        topics: ["2D Indexing", "Frequency Counting", "Anagram Grouping"],
       },
       {
         stepCode: "PHASE 02",

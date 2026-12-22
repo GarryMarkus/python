@@ -114,10 +114,9 @@ Invalid input: could not convert string to float: 'oops'`}</div>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 05</strong>
-          Frequency buckets for top-K selection and next week&apos;s prefix
-          products &amp; consecutive sequences now live in{" "}
-          <Link href="/days/dsa-05-frequency-buckets-top-k/">
-            DSA 05: Frequency Buckets &amp; Top-K Selection
+          Light simulation with validation guards and blind recall are paired in{" "}
+          <Link href="/days/dsa-05-light-simulation-blind-recall/">
+            DSA 05: Light Simulation &amp; Blind Recall
           </Link>
           .
         </div>

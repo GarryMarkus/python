@@ -72,6 +72,6 @@ export default {
     { lead: [{ strong: "Safe Lookups" }], body: ["Use ", { code: "d.get(k, 0)" }, " when incrementing tallies so missing keys never raise ", { code: "KeyError" }, "."] },
     { lead: [{ strong: "Dict Views" }], body: [{ code: ".items()" }, " yields ", { code: "(key, value)" }, " pairs; ", { code: ".keys()" }, " gives unique labels; ", { code: ".values()" }, " powers totals like ", { code: "sum(d.values())" }, "."] },
     { lead: [{ strong: "Multi-Key Sorting" }], body: ["Sort frequency rankings cleanly with ", { code: "key=lambda p: (-p[1], p[0])" }, "."] },
-    { lead: [{ strong: "Companion DSA Module" }], body: ["One-pass complement lookup, hashable keys, and anagram grouping now live in Track 02 · DSA 03."] },
+    { lead: [{ strong: "Companion DSA Module" }], body: ["Character counting and O(n^2) vs O(n) dictionary lookup now live in Track 02 · DSA 03."] },
   ],
 };

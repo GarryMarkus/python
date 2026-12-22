@@ -114,11 +114,10 @@ Palindrome! Normalized: amanaplanacanalpanama`}</div>
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 01</strong>
-          Big-O complexity, <code>list</code> vs <code>set</code> vs{" "}
-          <code>dict</code> lookup speeds, and duplicate detection with sets
-          are now organized in{" "}
-          <Link href="/days/dsa-01-big-o-contains-duplicate/">
-            DSA 01: Big-O Complexity, Lookups &amp; Duplicate Detection
+          Plain-English approach, <code>O(1)</code> vs <code>O(n)</code> checks,
+          and slicing warm-ups are paired in{" "}
+          <Link href="/days/dsa-01-plain-english-complexity/">
+            DSA 01: Plain-English Approach &amp; O(1) vs O(n) Checks
           </Link>
           .
         </div>

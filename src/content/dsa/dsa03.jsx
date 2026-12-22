@@ -9,15 +9,56 @@ import {
 export default function Dsa03Content() {
   return (
     <>
-      <section id="two-sum" className="note-section">
-        <h2><span className="sec-num">01</span> One-Pass Complement Lookup</h2>
+      <section id="case-counting" className="note-section">
+        <h2><span className="sec-num">01</span> Character Counting with <code>dict.get()</code></h2>
         <p>
-          Given <code>nums</code> and <code>target</code>, return the indices of
-          two <strong>distinct</strong> elements that add up to{" "}
-          <code>target</code>. Instead of nested loops (<code>O(n^2)</code>),
-          store each seen number’s index in a dict and ask: “Have I already seen{" "}
-          <code>target - value</code>?”
+          Paired with Python Day 11 (dictionaries: <code>.get()</code>,{" "}
+          <code>.items()</code>) after Thursday&apos;s rest day. Tally uppercase
+          vs lowercase characters in one <code>O(n)</code> pass, and convert to
+          uppercase only when uppercase strictly wins (ties go lowercase).
         </p>
+        <article className="lab-card">
+          <div className="lab-head">
+            <h3>DSA Lab 1: Count &amp; Tie-Break</h3>
+            <span className="meta-chip blue">word_case.py</span>
+          </div>
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/word_case.py
+=== Word Case (CF 59A · Counting Dict) ===
+HoUse -> house
+ViP -> VIP
+maTRIx -> matrix`}</div>
+          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+            <ProjectCode file="dsa-03/word_case.py" />
+          </SleekDrawer>
+        </article>
+        <ResourceRowsList
+          heading="Warm-up practice"
+          items={[
+            {
+              badgeLabel: "Practice",
+              badgeVariant: "practice",
+              title: "Codeforces 59A · Word (800)",
+              meta: "Practice counting with dict.get() and strict tie-breaking",
+              href: "https://codeforces.com/problemset/problem/59/A",
+            },
+          ]}
+        />
+      </section>
+
+      <section id="complement-map" className="note-section">
+        <h2><span className="sec-num">02</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
+        <p>
+          First verify the problem with nested loops so you understand every
+          pair check. Then trade <code>O(n)</code> memory for a dictionary
+          storing <code>value -&gt; index</code> so each step asks in{" "}
+          <code>O(1)</code> average time: &ldquo;Have I already seen{" "}
+          <code>target - value</code>?&rdquo;
+        </p>
+        <SectionFigure
+          src="/images/ref-has-duplicate-nested.png"
+          alt="Nested for loops comparing array[i] and array[j] across every pair of indices."
+          caption="FIG 01 · Nested loops inspect pairs repeatedly in O(n^2) time; replacing the inner scan with a dict lookup cuts time to O(n)."
+        />
         <CodeBlock
           title="Pattern · Check Complement BEFORE Storing"
           code={`seen_index: dict[int, int] = {}
@@ -29,86 +70,28 @@ for index, value in enumerate(nums):
         />
         <article className="lab-card">
           <div className="lab-head">
-            <h3>DSA Lab 1: One-Pass Complement Lookup</h3>
+            <h3>DSA Lab 2: Pair-Sum Lookup Comparison</h3>
             <span className="meta-chip blue">two_sum.py</span>
           </div>
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/two_sum.py
-=== LeetCode #1 Two Sum ===
-nums=[2, 7, 11, 15], target=9 -> [0, 1]
-nums=[3, 2, 4], target=6 -> [1, 2]
-nums=[3, 3], target=6 -> [0, 1]`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Solving First!)" pill="SOLUTION">
+=== Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
+nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
+nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
+nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
+          <SleekDrawer title="Reveal Both Solutions (Try Solving First!)" pill="SOLUTION">
             <ProjectCode file="dsa-03/two_sum.py" />
-          </SleekDrawer>
-        </article>
-        <ResourceRowsList
-          heading="Practice #1 Two Sum"
-          items={[
-            {
-              badgeLabel: "Practice",
-              badgeVariant: "practice",
-              title: "LeetCode #1: Two Sum",
-              meta: "Submit your single-pass O(n) complement dict solution",
-              href: "https://leetcode.com/problems/two-sum/",
-            },
-            {
-              badgeLabel: "Roadmap",
-              badgeVariant: "article",
-              title: "NeetCode Roadmap",
-              meta: "Track Arrays & Hashing progress from #217 → #242 → #1 → #49",
-              href: "https://neetcode.io/roadmap",
-            },
-          ]}
-        />
-      </section>
-
-      <section id="group-anagrams" className="note-section">
-        <h2><span className="sec-num">02</span> Tuple Keys &amp; Anagram Grouping</h2>
-        <p>
-          Two lowercase words are anagrams iff their 26 letter counts match.
-          Because Python dict keys must be <strong>hashable</strong>, a mutable{" "}
-          <code>list</code> cannot be a key—convert it with{" "}
-          <code>tuple(counts)</code> first.
-        </p>
-        <SectionFigure
-          src="/images/ref-hashable-tuple-vs-list.png"
-          alt="REPL demonstrating hash((1, 2, (30, 40))) succeeding while hash((1, 2, [30, 40])) raises TypeError: unhashable type list."
-          caption="FIG 01 · Any list inside a key makes it unhashable (TypeError). Convert the 26-slot count list to a tuple of ints."
-        />
-        <SectionFigure
-          src="/images/python-group-anagrams-key.svg"
-          alt="Diagram showing eat, tea, and ate mapping to the same 26-char count tuple key and grouping into one bucket, while tan maps to a separate key."
-          caption="FIG 02 · Every word hashes in O(k) to its 26-int tuple signature, grouping anagrams together without sorting each word."
-        />
-        <article className="lab-card">
-          <div className="lab-head">
-            <h3>DSA Lab 2: Group Anagrams &amp; Verify</h3>
-            <span className="meta-chip blue">group_anagrams.py</span>
-          </div>
-          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/group_anagrams.py
-=== LeetCode #49 Group Anagrams ===
-[['eat', 'tea', 'ate'], ['tan', 'nat'], ['bat']]`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Solving First!)" pill="SOLUTION">
-            <ProjectCode file="dsa-03/group_anagrams.py" />
           </SleekDrawer>
         </article>
         <ProjectCode file="dsa-03/check_dsa03.py" />
         <ResourceRowsList
-          heading="Practice #49 & guided walkthrough"
+          heading="Core Easy practice"
           items={[
             {
               badgeLabel: "Practice",
               badgeVariant: "practice",
-              title: "LeetCode #49: Group Anagrams",
-              meta: "Submit your O(n * k) 26-char count tuple solution",
-              href: "https://leetcode.com/problems/group-anagrams/",
-            },
-            {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "Stoney Codes · 70 LeetCode Problems (Full Course)",
-              meta: "Walkthrough covering Two Sum (#1) and Group Anagrams (#49)",
-              href: "https://www.youtube.com/watch?v=pkYVOmU3MgA",
+              title: "LeetCode #1 · Two Sum (Easy)",
+              meta: "Compare brute force vs single-pass O(n) complement map",
+              href: "https://leetcode.com/problems/two-sum/",
             },
           ]}
         />

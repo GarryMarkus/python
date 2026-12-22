@@ -1,153 +1,85 @@
-import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
   ResourceRowsList,
-  SectionFigure,
   SleekDrawer,
 } from "@/components/LessonPrimitives";
 
 export default function Dsa02Content() {
   return (
     <>
-      <section id="hash-map" className="note-section">
-        <h2><span className="sec-num">01</span> Hash Maps &amp; Separate Chaining</h2>
+      <section id="row-counting" className="note-section">
+        <h2><span className="sec-num">01</span> Row Sums &amp; Counting</h2>
         <p>
-          Under the hood, a hash map allocates a list of <strong>buckets</strong>{" "}
-          and runs a hash function modulo <code>capacity</code> to pick a bucket
-          index. When two distinct keys land in the same bucket (a{" "}
-          <strong>collision</strong>), <strong>separate chaining</strong> stores
-          both <code>[key, value]</code> pairs inside that bucket’s list.
+          Paired with Python Day 10 (lists &amp; comprehensions). Each row holds
+          three binary votes (<code>0</code> or <code>1</code>). Count how many
+          rows have a sum of at least <code>2</code> using a readable generator
+          expression in <code>O(n)</code> time.
         </p>
-        <SectionFigure
-          src="/images/ref-hash-chaining-bucket.png"
-          alt="Hash table array showing cell 8 holding a nested list of two key-value pairs: bad->evil and dab->pat."
-          caption="FIG 01 · Separate chaining: when 'dab' collides with 'bad' at bucket 8, both [key, value] pairs sit inside bucket 8's list."
-        />
-        <SectionFigure
-          src="/images/ref-hash-chaining-lookup.png"
-          alt="Lookup diagram checking the first entry bad, skipping it, matching dab, and circling its value pat."
-          caption="FIG 02 · Looking up 'dab' hashes straight to bucket 8, then scans only that bucket's pairs linearly to return 'pat'."
-        />
-
-        <div className="callout tip">
-          <strong>Rule of thumb: Load factor &le; 0.7</strong>
-          If every key lands in one bucket, lookups degrade from{" "}
-          <code>O(1)</code> average to <code>O(n)</code> worst case. Real hash
-          tables resize when <code>size / capacity</code> grows past roughly{" "}
-          <code>0.7</code> (7 elements per 10 buckets) to keep chains short.
-        </div>
-
         <article className="lab-card">
           <div className="lab-head">
-            <h3>DSA Lab 1: Implement <code>SimpleHashMap</code> From Scratch</h3>
-            <span className="meta-chip blue">simple_hash_map.py</span>
+            <h3>DSA Lab 1: Count Solvable Rows</h3>
+            <span className="meta-chip blue">team.py</span>
           </div>
-          <ol className="lab-req-list">
-            <li>
-              Initialize <code>buckets = [[] for _ in range(capacity)]</code>{" "}
-              (never <code>[[]] * capacity</code>, which aliases one shared
-              list across every bucket!).
-            </li>
-            <li>
-              Implement <code>put(key, value)</code> (overwrite if key exists,
-              else append <code>[key, value]</code>), <code>get(key, default)</code>,
-              <code>delete(key)</code>, <code>load_factor()</code>,{" "}
-              <code>__len__</code>, and <code>__contains__</code>.
-            </li>
-            <li>
-              Verify forced collision handling with <code>&quot;ab&quot;</code>{" "}
-              and <code>&quot;ba&quot;</code> (same character-code sum).
-            </li>
-          </ol>
-          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/simple_hash_map.py
-=== SimpleHashMap (Day 10) ===
-size=3, load_factor=0.75
-get('ab')='first', get('ba')='second'
-bucket[0] -> [['cat', 'meow']]
-bucket[1] -> []
-bucket[2] -> []
-bucket[3] -> [['ab', 'first'], ['ba', 'second']]`}</div>
-          <SleekDrawer title="Reveal Reference Implementation (Try Building First!)" pill="SOLUTION">
-            <ProjectCode file="dsa-02/simple_hash_map.py" />
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/team.py
+=== Team (CF 231A · 1D List Counting) ===
+Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
+Solvable: 2`}</div>
+          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+            <ProjectCode file="dsa-02/team.py" />
           </SleekDrawer>
         </article>
-
         <ResourceRowsList
-          heading="DSA roadmap"
+          heading="Warm-up practice"
           items={[
             {
-              badgeLabel: "Roadmap",
-              badgeVariant: "article",
-              title: "NeetCode Roadmap",
-              meta: "Continue Arrays & Hashing after building your first hash map",
-              href: "https://neetcode.io/roadmap",
+              badgeLabel: "Practice",
+              badgeVariant: "practice",
+              title: "Codeforces 231A · Team (800)",
+              meta: "Practice summing small vote lists and counting matches",
+              href: "https://codeforces.com/problemset/problem/231/A",
             },
           ]}
         />
       </section>
 
-      <section id="valid-anagram" className="note-section">
-        <h2><span className="sec-num">02</span> Frequency Counting &amp; Anagrams</h2>
+      <section id="threshold-index" className="note-section">
+        <h2><span className="sec-num">02</span> 1-Based Cutoff Indexing &amp; Positive Guard</h2>
         <p>
-          Two strings <code>s</code> and <code>t</code> are anagrams when they
-          use the exact same characters with the exact same frequencies. Return{" "}
-          <code>False</code> immediately if <code>len(s) != len(t)</code>.
+          Look up the <code>k</code>-th place cutoff carefully using{" "}
+          <code>scores[k - 1]</code> (because Python lists are 0-indexed). Then
+          count every entry that is both <code>&gt;= cutoff</code>{" "}
+          <strong>and</strong> strictly greater than <code>0</code> so zero
+          scores never advance.
         </p>
-        <CodeBlock
-          title="Pattern · Frequency Counting with dict.get()"
-          code={`counts: dict[str, int] = {}
-for ch in s:
-    counts[ch] = counts.get(ch, 0) + 1
-
-for ch in t:
-    if ch not in counts:
-        return False
-    counts[ch] -= 1
-    if counts[ch] == 0:
-        del counts[ch]
-
-return not counts  # True iff every count balanced back to zero`}
-        />
-        <p>
-          Sorting both strings (<code>sorted(s) == sorted(t)</code>) is clean
-          and short, but runs in <code>O(n log n)</code> time. Counting with a
-          hash map runs in <code>O(n)</code> time using <code>O(k)</code> extra
-          space (where <code>k</code> is the number of distinct characters).
-        </p>
-
         <article className="lab-card">
           <div className="lab-head">
-            <h3>DSA Lab 2: Verify #242 Valid Anagram</h3>
-            <span className="meta-chip blue">valid_anagram.py</span>
+            <h3>DSA Lab 2: Threshold Cutoff Counting</h3>
+            <span className="meta-chip blue">next_round.py</span>
           </div>
-          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/valid_anagram.py
-=== LeetCode #242 Valid Anagram ===
-'anagram' vs 'nagaram' -> True
-'rat' vs 'car' -> False
-'aacc' vs 'ccac' -> False`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Solving First!)" pill="SOLUTION">
-            <ProjectCode file="dsa-02/valid_anagram.py" />
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/next_round.py
+=== Next Round (CF 158A · 1D Indexing) ===
+Ties example   : 6
+All-zero cutoff: 0`}</div>
+          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+            <ProjectCode file="dsa-02/next_round.py" />
           </SleekDrawer>
         </article>
-
         <ProjectCode file="dsa-02/check_dsa02.py" />
-
+        <div className="callout tip">
+          <strong>Pacing Note · Recovery &amp; Deferred Topic</strong>
+          Thu <code>2026-12-24</code> is a full recovery day (<code>0h</code> /{" "}
+          <code>0m</code>). 2D grid distance (Codeforces 263A) is intentionally
+          deferred to Week 3 so you keep 1D indexing rock-solid first.
+        </div>
         <ResourceRowsList
-          heading="Practice problem & walkthrough"
+          heading="Warm-up practice"
           items={[
             {
               badgeLabel: "Practice",
               badgeVariant: "practice",
-              title: "LeetCode #242: Valid Anagram",
-              meta: "Submit your O(n) frequency-count solution on LeetCode",
-              href: "https://leetcode.com/problems/valid-anagram/",
-            },
-            {
-              badgeLabel: "Video",
-              badgeVariant: "video",
-              title: "Stoney Codes · 70 LeetCode Problems (Full Course)",
-              meta: "Arrays & Hashing walkthrough covering frequency maps",
-              href: "https://www.youtube.com/watch?v=pkYVOmU3MgA",
+              title: "Codeforces 158A · Next Round (800)",
+              meta: "Test tie-breaking and the all-zero cutoff edge case",
+              href: "https://codeforces.com/problemset/problem/158/A",
             },
           ]}
         />
