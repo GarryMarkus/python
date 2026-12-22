@@ -9,7 +9,7 @@ export default function Dsa04Content() {
   return (
     <>
       <section id="blind-recall" className="note-section">
-        <h2><span className="sec-num">01</span> Blind Recall: Re-solve #217, #242, #1 &amp; #49</h2>
+        <h2><span className="sec-num">01</span> Blind Recall: 4 Core Hashing Patterns</h2>
         <p>
           Open one blank file, close all notes and AI tools, and write all four
           solutions from memory. Time yourself lightly (aim for ~12–15 min per

@@ -9,7 +9,7 @@ export default function Dsa01Content() {
   return (
     <>
       <section id="big-o" className="note-section">
-        <h2><span className="sec-num">01</span> Big-O Complexity &amp; <code>list</code> vs <code>set</code> vs <code>dict</code></h2>
+        <h2><span className="sec-num">01</span> Big-O Complexity &amp; Container Lookups</h2>
         <p>
           <strong>Big-O notation</strong> measures how an algorithm’s step count
           grows as input size <code>n</code> increases—ignoring constant factors
@@ -63,7 +63,7 @@ export default function Dsa01Content() {
       </section>
 
       <section id="contains-duplicate" className="note-section">
-        <h2><span className="sec-num">02</span> LeetCode #217: Contains Duplicate</h2>
+        <h2><span className="sec-num">02</span> Duplicate Detection with Hash Sets</h2>
         <p>
           Given an integer list <code>nums</code>, return <code>True</code> if
           any value appears at least twice, and <code>False</code> if every

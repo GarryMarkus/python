@@ -115,10 +115,10 @@ Palindrome! Normalized: amanaplanacanalpanama`}</div>
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 01</strong>
           Big-O complexity, <code>list</code> vs <code>set</code> vs{" "}
-          <code>dict</code> lookup speeds, and LeetCode #217 Contains Duplicate
+          <code>dict</code> lookup speeds, and duplicate detection with sets
           are now organized in{" "}
           <Link href="/days/dsa-01-big-o-contains-duplicate/">
-            DSA 01: Big-O &amp; #217 Contains Duplicate
+            DSA 01: Big-O Complexity, Lookups &amp; Duplicate Detection
           </Link>
           .
         </div>

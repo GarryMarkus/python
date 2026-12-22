@@ -10,7 +10,7 @@ export default function Dsa02Content() {
   return (
     <>
       <section id="hash-map" className="note-section">
-        <h2><span className="sec-num">01</span> Build <code>SimpleHashMap</code> (Buckets + Chaining)</h2>
+        <h2><span className="sec-num">01</span> Hash Maps &amp; Separate Chaining</h2>
         <p>
           Under the hood, a hash map allocates a list of <strong>buckets</strong>{" "}
           and runs a hash function modulo <code>capacity</code> to pick a bucket
@@ -87,7 +87,7 @@ bucket[3] -> [['ab', 'first'], ['ba', 'second']]`}</div>
       </section>
 
       <section id="valid-anagram" className="note-section">
-        <h2><span className="sec-num">02</span> LeetCode #242: Valid Anagram</h2>
+        <h2><span className="sec-num">02</span> Frequency Counting &amp; Anagrams</h2>
         <p>
           Two strings <code>s</code> and <code>t</code> are anagrams when they
           use the exact same characters with the exact same frequencies. Return{" "}

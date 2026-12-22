@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa01",
-  pageTitle: "DSA 01: Big-O Complexity, Lookups & #217 Contains Duplicate",
+  pageTitle: "DSA 01: Big-O Complexity, Lookups & Duplicate Detection",
   description:
-    "Measure step growth with Big-O notation (O(1), O(log n), O(n), O(n log n), O(n^2)), compare list vs set vs dict lookups, and solve LeetCode #217 Contains Duplicate.",
-  shortNavLabel: "01 · Big-O & #217 Duplicate",
-  hubTitle: "Big-O Complexity, Container Lookups & #217 Contains Duplicate",
+    "Measure step growth with Big-O notation (O(1), O(log n), O(n), O(n log n), O(n^2)), compare list vs set vs dict lookups, and detect duplicates in O(n) using hash sets.",
+  shortNavLabel: "01 · Big-O & Duplicate Detection",
+  hubTitle: "Big-O Complexity, Container Lookups & Duplicate Detection",
   hubSummary:
-    "Compare O(1) through O(n^2) growth curves, master list vs set vs dict lookup speeds, and turn #217 from O(n^2) brute force into O(n).",
+    "Compare O(1) through O(n^2) growth curves, master list vs set vs dict lookup speeds, and turn duplicate checks from O(n^2) into O(n) with a set.",
   keywords: [
     "DSA", "Big-O", "O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n^2)",
     "list", "set", "dict", "hash", "lookup", "leetcode", "217", "contains duplicate",
@@ -20,17 +20,17 @@ export default {
     { label: "~1.25H SESSION" },
     { label: "2 FIGURES · 1 LAB" },
   ],
-  heroHeading: ["Big-O Complexity & #217 Contains Duplicate"],
+  heroHeading: ["Big-O Complexity, Lookups & Duplicate Detection"],
   heroLead: [
-    "Measure how step counts scale as n grows, compare average-case Python list vs set vs dict lookup speed, and solve LeetCode #217 in O(n) time.",
+    "Measure how step counts scale as n grows, compare average-case Python list vs set vs dict lookup speed, and replace O(n^2) pair scans with O(n) hash-set detection.",
   ],
   dividerLabel: "ARRAYS & HASHING · MODULE 01",
   outline: [
-    { href: "#big-o", sideLabel: "01 · Big-O & list/set/dict", pillLabel: "01 Big-O", search: "complexity O(1) O(log n) O(n) O(n^2) hash lookup" },
-    { href: "#contains-duplicate", sideLabel: "02 · #217 Contains Duplicate", pillLabel: "02 #217", search: "leetcode 217 duplicate brute set" },
+    { href: "#big-o", sideLabel: "01 · Big-O & Container Lookups", pillLabel: "01 Big-O", search: "complexity O(1) O(log n) O(n) O(n^2) hash lookup" },
+    { href: "#contains-duplicate", sideLabel: "02 · Duplicate Detection with Sets", pillLabel: "02 Hash Sets", search: "leetcode 217 duplicate brute set" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
-  cmdPlaceholder: "Jump to Big-O, O(1), O(n^2), list vs set vs dict or #217",
+  cmdPlaceholder: "Jump to Big-O, O(1), O(n^2), list vs set vs dict or duplicate detection",
   quizTitle: "Quick Quiz & DSA 01 Checklist",
   quizSectionNum: "03",
   quizQuestions: [

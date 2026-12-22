@@ -72,6 +72,6 @@ export default {
     { lead: [{ strong: "In-Place vs New" }], body: [{ code: ".append()" }, " and ", { code: ".sort()" }, " mutate in place and return ", { code: "None" }, "; ", { code: "sorted()" }, " and listcomps return a new list."] },
     { lead: [{ strong: "Numbered Loops" }], body: ["Use ", { code: "enumerate(items, start=1)" }, " instead of maintaining a manual counter variable."] },
     { lead: [{ strong: "List Comprehensions" }], body: ["Reach for ", { code: "[expr for x in items if cond]" }, " when your explicit goal is producing a new list."] },
-    { lead: [{ strong: "Companion DSA Module" }], body: ["SimpleHashMap (separate chaining) and #242 Valid Anagram now live in Track 02 · DSA 02."] },
+    { lead: [{ strong: "Companion DSA Module" }], body: ["Hash maps (separate chaining) and frequency counting now live in Track 02 · DSA 02."] },
   ],
 };

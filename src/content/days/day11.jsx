@@ -85,9 +85,9 @@ Unique: 8 | Total: 11
 
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 03</strong>
-          LeetCode #1 Two Sum, hashable keys, and #49 Group Anagrams now live in{" "}
+          One-pass complement lookup, hashable keys, and tuple-key grouping now live in{" "}
           <Link href="/days/dsa-03-two-sum-group-anagrams/">
-            DSA 03: #1 Two Sum &amp; #49 Group Anagrams
+            DSA 03: Complement Lookup &amp; Anagram Grouping
           </Link>
           .
         </div>

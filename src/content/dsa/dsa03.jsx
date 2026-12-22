@@ -10,7 +10,7 @@ export default function Dsa03Content() {
   return (
     <>
       <section id="two-sum" className="note-section">
-        <h2><span className="sec-num">01</span> LeetCode #1: Two Sum (<code>O(n)</code> Complement Map)</h2>
+        <h2><span className="sec-num">01</span> One-Pass Complement Lookup</h2>
         <p>
           Given <code>nums</code> and <code>target</code>, return the indices of
           two <strong>distinct</strong> elements that add up to{" "}
@@ -63,7 +63,7 @@ nums=[3, 3], target=6 -> [0, 1]`}</div>
       </section>
 
       <section id="group-anagrams" className="note-section">
-        <h2><span className="sec-num">02</span> LeetCode #49: Group Anagrams (26-Char Tuple Key)</h2>
+        <h2><span className="sec-num">02</span> Tuple Keys &amp; Anagram Grouping</h2>
         <p>
           Two lowercase words are anagrams iff their 26 letter counts match.
           Because Python dict keys must be <strong>hashable</strong>, a mutable{" "}

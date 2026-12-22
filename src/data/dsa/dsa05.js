@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa05",
-  pageTitle: "DSA 05: Frequency Buckets (#347 Top K Frequent Elements)",
+  pageTitle: "DSA 05: Frequency Buckets & Top-K Selection",
   description:
-    "Solve LeetCode #347 Top K Frequent Elements in O(n) time using frequency bucket sort, compare with collections.Counter, and queue #238 & #128.",
-  shortNavLabel: "05 · #347 Frequency Buckets",
-  hubTitle: "Frequency Buckets · #347 Top K Frequent Elements & Next Queue",
+    "Select the K most frequent elements in O(n) time using frequency bucket sort, compare with collections.Counter, and preview prefix products and consecutive sequences.",
+  shortNavLabel: "05 · Frequency Buckets & Top-K",
+  hubTitle: "Frequency Buckets & Top-K Selection",
   hubSummary:
-    "Solve #347 in O(n) using frequency-indexed buckets, compare with Counter.most_common(), and preview #238 & #128.",
+    "Beat O(n log n) sorting with frequency-indexed buckets in O(n), compare with Counter.most_common(), and preview prefix products & streaks.",
   keywords: [
     "DSA", "Counter", "most_common", "frequency buckets", "bucket sort",
     "347", "top k frequent elements", "238", "128",
@@ -20,17 +20,17 @@ export default {
     { label: "~45M SESSION" },
     { label: "2 FIGURES · #347" },
   ],
-  heroHeading: ["Frequency Buckets: #347 Top K Frequent Elements"],
+  heroHeading: ["Frequency Buckets & Top-K Selection"],
   heroLead: [
-    "Beat O(n log n) sorting by indexing buckets directly by frequency to solve #347 Top K Frequent Elements in O(n) time, and preview #238 and #128 for next week.",
+    "Beat O(n log n) sorting by indexing buckets directly by frequency for O(n) top-K selection, and preview prefix products and consecutive sequence starts for next week.",
   ],
   dividerLabel: "ARRAYS & HASHING · MODULE 05",
   outline: [
-    { href: "#top-k-buckets", sideLabel: "01 · Frequency Buckets (#347)", pillLabel: "01 #347", search: "top k frequent elements counter bucket sort 347" },
-    { href: "#next-week-queue", sideLabel: "02 · Next Week Queue (#238 & #128)", pillLabel: "02 Queue", search: "238 128 product array except self longest consecutive sequence" },
+    { href: "#top-k-buckets", sideLabel: "01 · Frequency Bucket Sort", pillLabel: "01 Buckets", search: "top k frequent elements counter bucket sort 347" },
+    { href: "#next-week-queue", sideLabel: "02 · Prefix Products & Streaks", pillLabel: "02 Next Topics", search: "238 128 product array except self longest consecutive sequence" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
-  cmdPlaceholder: "Jump to Counter, bucket sort, #347, #238 or #128",
+  cmdPlaceholder: "Jump to Counter, bucket sort, top-K, prefix products or consecutive sets",
   quizTitle: "Quick Quiz & DSA 05 Checklist",
   quizSectionNum: "03",
   quizQuestions: [

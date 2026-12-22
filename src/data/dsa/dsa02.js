@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa02",
-  pageTitle: "DSA 02: SimpleHashMap (Chaining) & #242 Valid Anagram",
+  pageTitle: "DSA 02: Hash Maps, Chaining & Frequency Counting",
   description:
-    "Implement SimpleHashMap with buckets and separate chaining collision handling from scratch in Python, then solve LeetCode #242 Valid Anagram in O(n).",
-  shortNavLabel: "02 · HashMap & #242 Anagram",
-  hubTitle: "SimpleHashMap (Buckets + Chaining) & #242 Valid Anagram",
+    "Implement SimpleHashMap with buckets and separate chaining collision handling from scratch in Python, then verify anagrams in O(n) with frequency counting.",
+  shortNavLabel: "02 · Hash Maps & Frequency Counting",
+  hubTitle: "Hash Maps (Separate Chaining) & Frequency Counting",
   hubSummary:
-    "Build a hash map from scratch with separate chaining and load factor <= 0.7, then solve #242 Valid Anagram in O(n).",
+    "Build a hash map from scratch with buckets, chaining, and load factor <= 0.7, then compare strings in O(n) using frequency counts.",
   keywords: [
     "DSA", "hash map", "SimpleHashMap", "buckets", "chaining", "collision",
     "load factor", "anagram", "valid anagram", "leetcode", "242", "frequency count",
@@ -20,17 +20,17 @@ export default {
     { label: "~1.25H SESSION" },
     { label: "2 FIGURES · 2 LABS" },
   ],
-  heroHeading: ["SimpleHashMap (Chaining) & #242 Valid Anagram"],
+  heroHeading: ["Hash Maps, Chaining & Frequency Counting"],
   heroLead: [
-    "Look under the hood of Python dicts by building SimpleHashMap with buckets and separate chaining, then solve LeetCode #242 Valid Anagram in O(n) time.",
+    "Look under the hood of Python dicts by building SimpleHashMap with buckets and separate chaining, then apply O(n) frequency counting to anagram checks.",
   ],
   dividerLabel: "ARRAYS & HASHING · MODULE 02",
   outline: [
-    { href: "#hash-map", sideLabel: "01 · SimpleHashMap & Chaining", pillLabel: "01 HashMap", search: "bucket hash collision chaining load factor put get delete" },
-    { href: "#valid-anagram", sideLabel: "02 · #242 Valid Anagram", pillLabel: "02 #242", search: "leetcode 242 anagram frequency dict sorted O(n)" },
+    { href: "#hash-map", sideLabel: "01 · Hash Maps & Separate Chaining", pillLabel: "01 HashMap", search: "bucket hash collision chaining load factor put get delete" },
+    { href: "#valid-anagram", sideLabel: "02 · Frequency Counting & Anagrams", pillLabel: "02 Counting", search: "leetcode 242 anagram frequency dict sorted O(n)" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
-  cmdPlaceholder: "Jump to SimpleHashMap, buckets, chaining, load factor or #242",
+  cmdPlaceholder: "Jump to hash maps, buckets, chaining, load factor or frequency counting",
   quizTitle: "Quick Quiz & DSA 02 Checklist",
   quizSectionNum: "03",
   quizQuestions: [

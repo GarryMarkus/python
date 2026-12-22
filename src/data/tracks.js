@@ -39,10 +39,10 @@ export const TRACKS = [
     milestones: [
       {
         stepCode: "NEXT UP",
-        title: "Prefix Sums & Streaks (#238, #128)",
+        title: "Prefix Products & Consecutive Sequences",
         summary:
           "Finish Arrays & Hashing with O(n) prefix/suffix products (no division) and set-based streak starts.",
-        topics: ["#238", "#128", "Prefix/Suffix", "Sets"],
+        topics: ["Prefix/Suffix", "Consecutive Sets", "Linear Passes"],
       },
       {
         stepCode: "PHASE 02",

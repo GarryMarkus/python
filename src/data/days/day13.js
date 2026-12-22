@@ -73,6 +73,6 @@ export default {
     { lead: [{ strong: "Narrow Exceptions" }], body: ["Catch specific errors (", { code: "ValueError" }, ", ", { code: "ZeroDivisionError" }, ") instead of a bare ", { code: "except:" }, " that hides real bugs."] },
     { lead: [{ strong: "else vs finally" }], body: [{ code: "else:" }, " runs only when ", { code: "try:" }, " succeeded; ", { code: "finally:" }, " always runs for cleanup or logging."] },
     { lead: [{ strong: "EAFP Mindset" }], body: ["Try the direct conversion/lookup and handle the expected failure rather than writing fragile pre-checks."] },
-    { lead: [{ strong: "Companion DSA Module" }], body: ["#347 Top K Frequent Elements (frequency buckets) and next week's #238/#128 queue now live in Track 02 · DSA 05."] },
+    { lead: [{ strong: "Companion DSA Module" }], body: ["Frequency bucket sort, top-K selection, and upcoming prefix/sequence topics now live in Track 02 · DSA 05."] },
   ],
 };

@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa03",
-  pageTitle: "DSA 03: Hash Map Indexing & Grouping (#1 Two Sum & #49 Group Anagrams)",
+  pageTitle: "DSA 03: Complement Lookup & Anagram Grouping",
   description:
-    "Solve LeetCode #1 Two Sum with an O(n) complement map and #49 Group Anagrams with a hashable 26-char count tuple key.",
-  shortNavLabel: "03 · #1 Two Sum & #49",
-  hubTitle: "Hash Map Indexing & Grouping · #1 Two Sum & #49 Group Anagrams",
+    "Use one-pass complement hash maps for pair-sum indexing and immutable 26-char count tuples as dict keys for anagram grouping.",
+  shortNavLabel: "03 · Complement & Grouping",
+  hubTitle: "Complement Lookup & Tuple-Key Anagram Grouping",
   hubSummary:
-    "Solve Two Sum in one O(n) pass using a complement index map, and group anagrams using immutable 26-slot tuple keys.",
+    "Find matching pair indices in one O(n) pass using a complement map, and group words by immutable 26-slot count tuples.",
   keywords: [
     "DSA", "hashable", "tuple", "leetcode", "two sum", "1",
     "group anagrams", "49", "complement", "setdefault",
@@ -20,17 +20,17 @@ export default {
     { label: "~1.25H SESSION" },
     { label: "2 FIGURES · 2 LABS" },
   ],
-  heroHeading: ["Hash Map Indexing & Grouping: #1 & #49"],
+  heroHeading: ["Complement Lookup & Tuple-Key Grouping"],
   heroLead: [
-    "Apply hash maps to two foundational interview problems: one-pass complement lookup (#1 Two Sum) and hashable 26-slot count tuples (#49 Group Anagrams).",
+    "Apply hash maps to two core indexing patterns: one-pass complement lookup and grouping by hashable 26-slot count tuples.",
   ],
   dividerLabel: "ARRAYS & HASHING · MODULE 03",
   outline: [
-    { href: "#two-sum", sideLabel: "01 · #1 Two Sum", pillLabel: "01 #1", search: "two sum complement index hash map O(n)" },
-    { href: "#group-anagrams", sideLabel: "02 · #49 Group Anagrams", pillLabel: "02 #49", search: "group anagrams tuple hashable 26 count setdefault" },
+    { href: "#two-sum", sideLabel: "01 · One-Pass Complement Lookup", pillLabel: "01 Complement", search: "two sum complement index hash map O(n) 1" },
+    { href: "#group-anagrams", sideLabel: "02 · Tuple Keys & Anagram Grouping", pillLabel: "02 Grouping", search: "group anagrams tuple hashable 26 count setdefault 49" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
-  cmdPlaceholder: "Jump to Two Sum (#1), complement map, hashable or Group Anagrams (#49)",
+  cmdPlaceholder: "Jump to complement lookup, hashable keys, tuples or anagram grouping",
   quizTitle: "Quick Quiz & DSA 03 Checklist",
   quizSectionNum: "03",
   quizQuestions: [

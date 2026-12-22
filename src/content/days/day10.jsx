@@ -101,9 +101,9 @@ Matches for 'dune': ['Dune']`}</div>
         <div className="callout tip">
           <strong>Continue in Track 02 · DSA 02</strong>
           Building <code>SimpleHashMap</code> with buckets + separate chaining
-          and solving LeetCode #242 Valid Anagram now live in{" "}
+          and frequency counting for anagrams now live in{" "}
           <Link href="/days/dsa-02-hash-map-valid-anagram/">
-            DSA 02: SimpleHashMap &amp; #242 Valid Anagram
+            DSA 02: Hash Maps, Chaining &amp; Frequency Counting
           </Link>
           .
         </div>

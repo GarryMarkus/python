@@ -9,7 +9,7 @@ export default function Dsa05Content() {
   return (
     <>
       <section id="top-k-buckets" className="note-section">
-        <h2><span className="sec-num">01</span> Frequency Buckets: #347 Top K Frequent Elements</h2>
+        <h2><span className="sec-num">01</span> Frequency Bucket Sort (Top-K Selection)</h2>
         <p>
           First, Python&apos;s standard library already includes{" "}
           <code>collections.Counter</code> for fast tallying and{" "}
@@ -76,7 +76,7 @@ Negs   : [2, -1]`}</div>
       </section>
 
       <section id="next-week-queue" className="note-section">
-        <h2><span className="sec-num">02</span> Queued for Next Week (#238 &amp; #128)</h2>
+        <h2><span className="sec-num">02</span> Up Next: Prefix Products &amp; Consecutive Sequences</h2>
         <p>
           Two Arrays &amp; Hashing classics remain queued to kick off next week.
           Read the prompt for each problem briefly before then, without rushing to

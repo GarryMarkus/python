@@ -72,6 +72,6 @@ export default {
     { lead: [{ strong: "Set Operators" }], body: ["Use ", { code: "a | b" }, " (union), ", { code: "a & b" }, " (intersection), ", { code: "a - b" }, " (difference), and ", { code: "a ^ b" }, " (symmetric difference); create empty sets with ", { code: "set()" }, "."] },
     { lead: [{ strong: "Tuples as Records" }], body: ["Immutable fixed-length records; unpack directly (", { code: "lat, lon = coord" }, ") instead of repeating ", { code: "[0]" }, " and ", { code: "[1]" }, "."] },
     { lead: [{ strong: "Relative Immutability" }], body: ["A tuple's slots cannot be reassigned, but a mutable list inside a tuple can still mutate and break hashability."] },
-    { lead: [{ strong: "Companion DSA Module" }], body: ["Week 2 Blind Recall (#217, #242, #1, #49) and the Big-O & Hashing summary now live in Track 02 · DSA 04."] },
+    { lead: [{ strong: "Companion DSA Module" }], body: ["Arrays & Hashing blind recall and the Big-O & Hashing summary now live in Track 02 · DSA 04."] },
   ],
 };

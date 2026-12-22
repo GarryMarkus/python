@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa04",
-  pageTitle: "DSA 04: Blind Recall (#217, #242, #1, #49) & Big-O Summary",
+  pageTitle: "DSA 04: Arrays & Hashing Blind Recall & Big-O Summary",
   description:
-    "Re-solve #217, #242, #1, and #49 from a blank file without notes or AI, and lock in your one-page Big-O & Hashing summary sheet.",
+    "Re-solve all four core Arrays & Hashing patterns from a blank file without notes or AI, and lock in your one-page Big-O & Hashing summary sheet.",
   shortNavLabel: "04 · Blind Recall & Summary",
-  hubTitle: "Blind Recall (#217, #242, #1, #49) & Big-O Summary Sheet",
+  hubTitle: "Arrays & Hashing Blind Recall & Big-O Summary",
   hubSummary:
-    "Re-solve the first four Arrays & Hashing problems from memory and review your one-page Big-O & Hashing recall card.",
+    "Re-implement seen sets, frequency counts, complement maps, and tuple-key grouping from memory with a one-page Big-O recall card.",
   keywords: [
     "DSA", "blind recall", "Big-O", "hashing", "summary",
     "217", "242", "1", "49", "week 2 review", "load factor",
@@ -20,17 +20,17 @@ export default {
     { label: "~1.0H SESSION" },
     { label: "4 RECALLS · SUMMARY" },
   ],
-  heroHeading: ["Blind Recall (#217, #242, #1, #49) & Summary"],
+  heroHeading: ["Arrays & Hashing Blind Recall & Big-O Summary"],
   heroLead: [
-    "Close all notes and AI tools, re-solve your first four Arrays & Hashing problems from a blank file, and review the Big-O & Hashing summary sheet.",
+    "Close all notes and AI tools, re-implement all four core Arrays & Hashing patterns from a blank file, and review the Big-O & Hashing summary sheet.",
   ],
   dividerLabel: "ARRAYS & HASHING · REVIEW 04",
   outline: [
-    { href: "#blind-recall", sideLabel: "01 · Blind Recall (4 Problems)", pillLabel: "01 Recall", search: "217 242 1 49 blind recall blank file" },
+    { href: "#blind-recall", sideLabel: "01 · Blind Recall (4 Patterns)", pillLabel: "01 Recall", search: "217 242 1 49 blind recall blank file" },
     { href: "#summary-note", sideLabel: "02 · Big-O & Hashing Summary", pillLabel: "02 Summary", search: "big-o hashing summary note load factor chaining" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
-  cmdPlaceholder: "Jump to blind recall, #217, #242, #1, #49 or Big-O summary",
+  cmdPlaceholder: "Jump to blind recall, hashing patterns or Big-O summary",
   quizTitle: "Quick Quiz & DSA 04 Checklist",
   quizSectionNum: "03",
   quizQuestions: [
