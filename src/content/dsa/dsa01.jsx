@@ -92,8 +92,8 @@ export default function Dsa01Content() {
         />
         <SectionFigure
           src="/images/dsa-flow-parity-abbrev.svg"
-          alt="Left: railway gatehouse diamond switch checking w > 2 and w % 2 == 0 with a w=2 trap signpost. Right: paper word-slicer ruler splitting a word into first letter, middle count, and last letter."
-          caption="FIG 03 · Gatehouse switches for both Module 01 problems — trace the trap signpost before coding."
+          alt="Hand-drawn flowcharts: left checks w > 2 and w % 2 == 0 with a w=2 trap note; right slices a word into first letter, middle count, and last letter."
+          caption="FIG 03 · Sketch flowcharts for both problems — trace the w = 2 trap before coding."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -102,13 +102,13 @@ export default function Dsa01Content() {
           </div>
           <AlgoSteps
             variant="stamp"
-            title="Punch-Card Trace · Parity Switch"
+            title="Algorithm · Parity Split"
             complexity="O(1) time · O(1) space"
             steps={[
               <>Read integer weight <code>w</code>.</>,
-              <>Gate 1: verify <code>w &gt; 2</code> (smaller numbers cannot split into two positive evens).</>,
-              <>Gate 2: verify <code>w % 2 == 0</code>.</>,
-              <>Stamp <code>YES</code> if both gates pass; otherwise stamp <code>NO</code>.</>,
+              <>Check <code>w &gt; 2</code> (smaller numbers cannot split into two positive evens).</>,
+              <>Check <code>w % 2 == 0</code>.</>,
+              <>Return <code>YES</code> if both pass; otherwise return <code>NO</code>.</>,
             ]}
             trap="w = 2 passes the even test, yet its only positive split is 1 + 1 (both odd)."
           />
@@ -119,7 +119,7 @@ w=4   -> YES
 w=5   -> NO
 w=8   -> YES
 w=100 -> YES`}</div>
-          <CodeReveal label="Trace the gatehouse first, then write it yourself">
+          <CodeReveal label="Trace the flowchart first, then write it yourself">
             <ProjectCode file="dsa-01/watermelon.py" />
           </CodeReveal>
         </article>
@@ -162,13 +162,13 @@ w=100 -> YES`}</div>
           </div>
           <AlgoSteps
             variant="stamp"
-            title="Punch-Card Trace · Word Slicer"
+            title="Algorithm · Word Slicer"
             complexity="O(n) time · O(1) extra"
             steps={[
               <>Measure <code>n = len(word)</code>.</>,
-              <>If <code>n &lt;= 10</code>, stamp <strong>KEEP FULL</strong> and return <code>word</code>.</>,
-              <>Otherwise keep <code>word[0]</code>, compute <code>n - 2</code>, and grab <code>word[-1]</code>.</>,
-              <>Join those three tiles into one compact string.</>,
+              <>If <code>n &lt;= 10</code>, keep the full word unchanged.</>,
+              <>Otherwise take <code>word[0]</code>, compute <code>n - 2</code>, and grab <code>word[-1]</code>.</>,
+              <>Join those three parts into one compact string.</>,
             ]}
             trap="Double-check off-by-one: 'localization' has 12 letters -> 10 in the middle -> 'l10n'."
           />

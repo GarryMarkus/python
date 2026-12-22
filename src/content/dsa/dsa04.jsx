@@ -69,8 +69,8 @@ export default function Dsa04Content() {
         />
         <SectionFigure
           src="/images/dsa-flow-set-patterns.svg"
-          alt="Left: unique guestbook collapsing duplicates into 4 - k missing slots or even/odd turnstile. Right: bouncer loop checking clipboard seen set with emergency EXIT True hatch."
-          caption="FIG 03 · Guestbook passport (Labs 1 & 2) and bouncer exit hatch (Lab 3)."
+          alt="Hand-drawn flowcharts: left deduplicates items with set() into missing count 4 - k or even/odd parity; right checks a seen set and returns True immediately on repeat."
+          caption="FIG 03 · Set deduplication (Labs 1 & 2) and early-exit seen set loop (Lab 3)."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -79,10 +79,10 @@ export default function Dsa04Content() {
           </div>
           <AlgoSteps
             variant="ticket"
-            title="Ticket-Stub · Missing Slots"
+            title="Algorithm · Missing Count"
             complexity="O(1) for 4 · O(n) general"
             steps={[
-              <>Stamp all 4 colors into a <code>set</code> so duplicates bounce.</>,
+              <>Add all 4 colors into a <code>set</code> to drop duplicates.</>,
               <>Read <code>k = len(unique)</code> — how many distinct colors remain.</>,
               <>Return <code>4 - k</code> replacements needed.</>,
             ]}
@@ -103,7 +103,7 @@ export default function Dsa04Content() {
           </div>
           <AlgoSteps
             variant="ticket"
-            title="Ticket-Stub · Even/Odd Gate"
+            title="Algorithm · Distinct Parity"
             complexity="O(n) time · O(n) space"
             steps={[
               <>Convert the username string into a <code>set</code> of unique characters.</>,
@@ -167,13 +167,13 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
           </div>
           <AlgoSteps
             variant="ticket"
-            title="Ticket-Stub · Bouncer Exit Hatch"
+            title="Algorithm · Early-Exit Seen Set"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Start an empty clipboard: <code>seen = set()</code>.</>,
-              <>Check each arriving value against the clipboard in <code>O(1)</code> avg.</>,
-              <>If it is already stamped, pull the exit hatch and return <code>True</code> immediately.</>,
-              <>Otherwise stamp it in <code>seen</code>; finish with <code>False</code> only if zero repeats appeared.</>,
+              <>Start an empty set: <code>seen = set()</code>.</>,
+              <>Check each value against <code>seen</code> in <code>O(1)</code> avg.</>,
+              <>If already present, return <code>True</code> immediately.</>,
+              <>Otherwise call <code>seen.add(value)</code>; finish with <code>False</code> if zero repeats appeared.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/contains_duplicate.py

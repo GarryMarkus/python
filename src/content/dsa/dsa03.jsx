@@ -64,8 +64,8 @@ export default function Dsa03Content() {
         />
         <SectionFigure
           src="/images/dsa-flow-dict-wordcase.svg"
-          alt="Mailroom sorter dropping letters of maTRIx into lower (3) and upper (3) bins, tipping a strict verdict scale toward word.lower() on ties."
-          caption="FIG 02 · Twin-bin mailroom sorter: watch the verdict scale tip toward lowercase on a 3–3 tie."
+          alt="Hand-drawn diagram sorting letters of maTRIx into lower (3) and upper (3) bins, tipping a strict balance scale toward word.lower() on ties."
+          caption="FIG 02 · Case count & tie-break scale: ties always tip to lowercase."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -74,14 +74,14 @@ export default function Dsa03Content() {
           </div>
           <AlgoSteps
             variant="desk"
-            verbs={["OPEN", "SORT", "WEIGH", "STAMP"]}
-            title="Mailroom Desk Card · Case Sorter"
+            verbs={["INIT", "SORT", "WEIGH", "OUT"]}
+            title="Algorithm · Case Sorter"
             complexity="O(n) time · O(1) space"
             steps={[
               <>Start an empty counter dictionary for <code>&quot;upper&quot;</code> and <code>&quot;lower&quot;</code>.</>,
-              <>Drop each letter into its bin using <code>.get(bucket, 0) + 1</code>.</>,
-              <>Weigh counts on the scale: is <code>upper &gt; lower</code> strictly?</>,
-              <>Stamp <code>word.upper()</code> if yes; stamp <code>word.lower()</code> on loss or tie.</>,
+              <>Count each letter via <code>.get(bucket, 0) + 1</code>.</>,
+              <>Compare counts on the scale: is <code>upper &gt; lower</code> strictly?</>,
+              <>Return <code>word.upper()</code> if yes; <code>word.lower()</code> on loss or tie.</>,
             ]}
             trap="Using >= instead of > breaks the tie test case 'maTRIx'."
           />
@@ -90,7 +90,7 @@ export default function Dsa03Content() {
 HoUse -> house
 ViP -> VIP
 maTRIx -> matrix`}</div>
-          <CodeReveal label="Trace the mailroom scale first, then reveal Python">
+          <CodeReveal label="Trace the scale first, then reveal Python">
             <ProjectCode file="dsa-03/word_case.py" />
           </CodeReveal>
         </article>
@@ -134,7 +134,7 @@ maTRIx -> matrix`}</div>
           <AlgoSteps
             variant="desk"
             verbs={["INDEX", "NEED", "CHECK", "FILE"]}
-            title="Mailroom Desk Card · Complement Lookup"
+            title="Algorithm · Complement Map"
             complexity="O(n) time · O(n) space"
             steps={[
               <>Keep an open ledger mapping <code>seen_value → index</code>.</>,

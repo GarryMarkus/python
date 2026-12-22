@@ -62,8 +62,8 @@ export default function Dsa05Content() {
         />
         <SectionFigure
           src="/images/dsa-flow-state-sim.svg"
-          alt="Dark hardware console showing register x=0, raw.strip() decoder, green ++ switch, amber -- switch, and red ValueError circuit breaker."
-          caption="FIG 02 · Hardware control panel: green adds 1, amber subtracts 1, red trips ValueError."
+          alt="Hand-drawn diagram initializing x = 0, stripping each command, adding 1 for ++X/X++, subtracting 1 for --X/X--, and raising ValueError on unknown input."
+          caption="FIG 02 · Guarded state loop: green adds 1, amber subtracts 1, red raises ValueError."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -73,7 +73,7 @@ export default function Dsa05Content() {
           <AlgoSteps
             variant="panel"
             verbs={["INIT", "STRIP", "FLIP", "TRIP"]}
-            title="Control Console · Execution Checklist"
+            title="Algorithm · Guarded State Loop"
             complexity="O(n) time · O(1) space"
             steps={[
               <>Reset register <code>x = 0</code> before reading any command.</>,
@@ -86,7 +86,7 @@ export default function Dsa05Content() {
 === Bit++ Simulation (CF 282A) ===
 ['++X', 'X++', '--X'] -> 1
 Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
-          <CodeReveal label="Trace the console switches first, then reveal code">
+          <CodeReveal label="Trace the state loop first, then reveal code">
             <ProjectCode file="dsa-05/bit_plus_plus.py" />
           </CodeReveal>
         </article>
@@ -156,7 +156,7 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
           <AlgoSteps
             variant="panel"
             verbs={["DICT", "SET"]}
-            title="Recall Flight-Check · Core Invariants"
+            title="Recall Check · Core Invariants"
             complexity="Both O(n) time · O(n) space"
             steps={[
               <><strong>Pair-Sum:</strong> Compute <code>need = target - v</code> → check <code>need in seen</code> BEFORE storing <code>seen[v] = i</code>.</>,

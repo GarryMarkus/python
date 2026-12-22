@@ -93,8 +93,8 @@ export default function Dsa02Content() {
         />
         <SectionFigure
           src="/images/dsa-flow-list-counting.svg"
-          alt="Blueprint showing top 3-vote ballot conveyor feeding a sum >= 2 diamond into KEEP/SKIP bins, and bottom leaderboard strip locking cutoff at scores[k-1] with a zero blocker."
-          caption="FIG 04 · Ballot conveyor (Lab 1) and leaderboard cutoff laser (Lab 2) — trace both lanes."
+          alt="Hand-drawn flowcharts: top checks 3-vote row sums against 2; bottom pins cutoff at scores[k-1] and filters with score >= cutoff and score > 0."
+          caption="FIG 04 · Row counter (Lab 1) and cutoff qualifier (Lab 2) — trace both before coding."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -104,7 +104,7 @@ export default function Dsa02Content() {
           <AlgoSteps
             variant="ledger"
             verbs={["INIT", "SCAN", "KEEP", "OUT"]}
-            title="Blueprint Ledger · Ballot Conveyor"
+            title="Algorithm · Row Vote Counter"
             complexity="O(n) time · O(1) space"
             steps={[
               <>Set running counter <code>count = 0</code>.</>,
@@ -117,7 +117,7 @@ export default function Dsa02Content() {
 === Team (CF 231A · 1D List Counting) ===
 Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
 Solvable: 2`}</div>
-          <CodeReveal label="Try coding the conveyor loop first">
+          <CodeReveal label="Try coding the counting loop first">
             <ProjectCode file="dsa-02/team.py" />
           </CodeReveal>
         </article>
@@ -155,7 +155,7 @@ Solvable: 2`}</div>
           <AlgoSteps
             variant="ledger"
             verbs={["LOCK", "SCAN", "GUARD", "OUT"]}
-            title="Blueprint Ledger · Cutoff Laser"
+            title="Algorithm · Cutoff Qualifier"
             complexity="O(n) time · O(1) space"
             steps={[
               <>Convert 1-based <code>k</code> to 0-based index: pin <code>cutoff = scores[k - 1]</code> in <code>O(1)</code>.</>,

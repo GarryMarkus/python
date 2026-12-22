@@ -1055,12 +1055,12 @@ img {
 .side-step-dot {
   position: relative;
   z-index: 1;
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
   flex-shrink: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   background: var(--sidebar);
-  border: 2px solid var(--border-strong);
+  border: 1.5px solid var(--border-strong);
   transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
 }
 
@@ -2781,13 +2781,14 @@ details.code-reveal[open] .label-open {
 }
 
 .q-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
+  width: 14px;
+  height: 6px;
+  border-radius: 2px;
   background: var(--border);
   border: none;
   padding: 0;
   cursor: pointer;
+  transition: background-color 0.14s ease, transform 0.14s ease;
 }
 
 .q-dot.active {
@@ -3022,7 +3023,7 @@ details.code-reveal[open] .label-open {
 .track-overall-bar {
   flex: 1;
   height: 7px;
-  border-radius: 999px;
+  border-radius: var(--r-sm);
   background: var(--cp-bar-track);
   border: 1px solid var(--border);
   overflow: hidden;
