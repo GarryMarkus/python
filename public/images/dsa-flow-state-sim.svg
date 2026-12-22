@@ -1,64 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 278" width="840" height="278" role="img" aria-labelledby="title desc">
-  <title id="title">Control Panel State Simulation Console</title>
-  <desc>A hardware console diagram showing a live register x initialized to 0, feeding stripped commands into three physical switch paths: increment, decrement, and a red ValueError circuit breaker.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 264" width="840" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">Guarded State Simulation — Excalidraw Style</title>
+  <desc>Minimal hand-drawn Excalidraw diagram initializing x = 0, stripping each command, adding 1 on ++X/X++, subtracting 1 on --X/X--, and raising ValueError on unknown input.</desc>
 
-  <rect x="0" y="0" width="840" height="278" fill="#18181b"/>
+  <rect x="0" y="0" width="840" height="264" fill="#ffffff"/>
 
-  <!-- Outer faceplate -->
-  <rect x="18" y="16" width="804" height="246" rx="8" fill="#27272a" stroke="#52525b" stroke-width="2"/>
-  <!-- Corner bolts -->
-  <circle cx="34" cy="32" r="4" fill="#71717a"/>
-  <circle cx="806" cy="32" r="4" fill="#71717a"/>
-  <circle cx="34" cy="246" r="4" fill="#71717a"/>
-  <circle cx="806" cy="246" r="4" fill="#71717a"/>
+  <text x="420" y="32" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">Guarded State Loop  (O(n) time · O(1) space)</text>
 
-  <text x="420" y="42" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11.2" font-weight="700" fill="#fafaf9">BIT++ STATE CONSOLE · SINGLE-PASS REGISTER  (O(n) time · O(1) space)</text>
+  <!-- Start: x = 0 -->
+  <path d="M46,84 Q122,82 198,84 Q200,114 198,144 Q122,146 46,144 Q44,114 46,84 Z" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="122" y="109" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11" fill="#495057">start</text>
+  <text x="122" y="133" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="20" font-weight="700" fill="#1e1e1e">x = 0</text>
 
-  <!-- Live Register LCD -->
-  <rect x="44" y="66" width="166" height="90" rx="6" fill="#09090b" stroke="#71717a" stroke-width="2"/>
-  <text x="127" y="88" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9" font-weight="700" fill="#a1a1aa">REGISTER</text>
-  <text x="127" y="128" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="30" font-weight="700" fill="#4ade80">x = 0</text>
-  <text x="127" y="146" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="8.6" fill="#a1a1aa">reset before loop</text>
+  <!-- Arrow to decoder -->
+  <path d="M202,114 Q226,113 248,114" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M240,108 L249,114 L240,120" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- Wire to decoder -->
-  <line x1="210" y1="111" x2="246" y2="111" stroke="#e4e4e7" stroke-width="2.2"/>
-  <polygon points="241,105 241,117 251,111" fill="#e4e4e7"/>
+  <!-- Strip step -->
+  <path d="M254,84 Q338,82 422,84 Q424,114 422,144 Q338,146 254,144 Q252,114 254,84 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="338" y="109" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11" fill="#1971c2">each command</text>
+  <text x="338" y="131" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13" font-weight="700" fill="#1e1e1e">raw.strip()</text>
 
-  <!-- Command Decoder Strip -->
-  <rect x="252" y="76" width="166" height="70" rx="5" fill="#faf8f3" stroke="#e4e4e7" stroke-width="2"/>
-  <text x="335" y="100" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#52525b">DECODE EACH OP</text>
-  <text x="335" y="121" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#18181b">raw.strip()</text>
-  <text x="335" y="137" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="8.6" fill="#52525b">trim stray spaces</text>
+  <!-- 3 branch sketch arrows -->
+  <path d="M424,100 Q462,74 494,73" fill="none" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M486,67 L495,73 L486,79" fill="none" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <!-- 3 Bus Wires -->
-  <polyline points="418,92 456,92 456,82 484,82" fill="none" stroke="#4ade80" stroke-width="2.4"/>
-  <polygon points="479,76 479,88 489,82" fill="#4ade80"/>
+  <path d="M424,115 Q460,121 494,122" fill="none" stroke="#e67700" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M486,116 L495,122 L486,128" fill="none" stroke="#e67700" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <line x1="418" y1="111" x2="484" y2="132" stroke="#fbbf24" stroke-width="2.4"/>
-  <polygon points="477,125 480,137 490,134" fill="#fbbf24"/>
+  <path d="M424,132 Q462,172 494,173" fill="none" stroke="#c92a2a" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M486,167 L495,173 L486,179" fill="none" stroke="#c92a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
 
-  <polyline points="418,132 456,132 456,184 484,184" fill="none" stroke="#f87171" stroke-width="2.4"/>
-  <polygon points="479,178 479,190 489,184" fill="#f87171"/>
+  <!-- Branch 1 -->
+  <path d="M502,52 Q646,50 790,52 Q792,72 790,92 Q646,94 502,92 Q500,72 502,52 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="524" y="77" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" fill="#1e1e1e">"++X" or "X++"</text>
+  <text x="770" y="77" text-anchor="end" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13" font-weight="700" fill="#2b8a3e">x += 1</text>
 
-  <!-- Switch 1: ++ -->
-  <rect x="490" y="60" width="302" height="44" rx="4" fill="#052e16" stroke="#4ade80" stroke-width="2"/>
-  <circle cx="514" cy="82" r="7" fill="#4ade80"/>
-  <text x="534" y="86" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#dcfce7">"++X" | "X++"</text>
-  <text x="774" y="86" text-anchor="end" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#4ade80">x += 1</text>
+  <!-- Branch 2 -->
+  <path d="M502,102 Q646,100 790,102 Q792,122 790,142 Q646,144 502,142 Q500,122 502,102 Z" fill="#fff3bf" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
+  <text x="524" y="127" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" fill="#1e1e1e">"--X" or "X--"</text>
+  <text x="770" y="127" text-anchor="end" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13" font-weight="700" fill="#e67700">x -= 1</text>
 
-  <!-- Switch 2: -- -->
-  <rect x="490" y="112" width="302" height="44" rx="4" fill="#451a03" stroke="#fbbf24" stroke-width="2"/>
-  <circle cx="514" cy="134" r="7" fill="#fbbf24"/>
-  <text x="534" y="138" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#fef3c7">"--X" | "X--"</text>
-  <text x="774" y="138" text-anchor="end" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#fbbf24">x -= 1</text>
+  <!-- Branch 3 -->
+  <path d="M502,152 Q646,150 790,152 Q792,172 790,192 Q646,194 502,192 Q500,172 502,152 Z" fill="#ffe3e3" stroke="#c92a2a" stroke-width="1.8" stroke-dasharray="5 3" stroke-linejoin="round"/>
+  <text x="524" y="177" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" fill="#c92a2a">anything else</text>
+  <text x="770" y="177" text-anchor="end" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#c92a2a">raise ValueError</text>
 
-  <!-- Switch 3: Breaker -->
-  <rect x="490" y="164" width="302" height="44" rx="4" fill="#450a0a" stroke="#f87171" stroke-width="2.2" stroke-dasharray="6 3"/>
-  <circle cx="514" cy="186" r="7" fill="#f87171"/>
-  <text x="534" y="190" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#fee2e2">UNKNOWN TOKEN</text>
-  <text x="774" y="190" text-anchor="end" font-family="Fira Code, Consolas, monospace" font-size="10.5" font-weight="700" fill="#f87171">raise ValueError</text>
-
-  <!-- Bottom return readout -->
-  <rect x="44" y="216" width="748" height="30" rx="4" fill="#09090b" stroke="#52525b" stroke-width="1.5"/>
-  <text x="418" y="235" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.2" fill="#e4e4e7">SAMPLE TRACE:  ["++X", "X++", "--X"]  -&gt;  0 -&gt; 1 -&gt; 2 -&gt; 1   ·   "BAD" trips breaker loudly</text>
+  <!-- Bottom note -->
+  <text x="420" y="232" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.5" fill="#495057">trace:  ["++X", "X++", "--X"]  -&gt;  0 -&gt; 1 -&gt; 2 -&gt; 1  (and "BAD" stops loudly)</text>
 </svg>
