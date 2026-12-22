@@ -14,9 +14,10 @@ export default function Dsa03Content() {
       <section id="how-hashing-works" className="note-section">
         <h2><span className="sec-num">01</span> How Hash Tables Jump in <code>O(1)</code></h2>
         <p>
-          A Python <strong>dictionary</strong> is built on a data structure
-          called a <strong>hash table</strong>. Instead of scanning through
-          every stored item one by one, a dictionary feeds your key into a{" "}
+          Whenever you have thousands of items and need instant answers by name
+          or value, scanning a list from start to finish gets slow. A Python{" "}
+          <strong>dictionary</strong> solves this because it is built on a{" "}
+          <strong>hash table</strong>: it feeds your key into a{" "}
           <strong>hash function</strong>, which turns that key directly into a
           cell number so Python can jump straight to the answer in{" "}
           <code>O(1)</code> average time.
@@ -73,9 +74,11 @@ export default function Dsa03Content() {
         <h2><span className="sec-num">02</span> Character Counting with <code>dict.get()</code></h2>
         <p>
           Counting how often something appears is one of the most common uses of
-          a Python dictionary. Using <code>counts.get(key, 0)</code> safely
-          gives you <code>0</code> when a key has never been seen yet, which
-          prevents Python from crashing with a <code>KeyError</code>.
+          a Python dictionary, and a <strong>tie-break</strong> is simply the
+          rule that picks a winner when two counts are equal. Using{" "}
+          <code>counts.get(key, 0)</code> safely gives you <code>0</code> when a
+          key has never been seen yet, which prevents Python from crashing with
+          a <code>KeyError</code>.
         </p>
         <ProblemBrief
           tag="QUESTION 01"
@@ -137,12 +140,15 @@ maTRIx -> matrix`}</div>
       <section id="complement-map" className="note-section">
         <h2><span className="sec-num">03</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
         <p>
-          A first instinct for finding two numbers that add up to a target is to
-          compare every possible pair using nested loops, which takes{" "}
-          <code>O(n^2)</code> steps. By storing numbers we have already seen in
-          a dictionary, we only need one pass through the list: for each number,
-          we ask whether its missing partner (<code>target - value</code>) has
-          already appeared earlier.
+          <strong>Brute force</strong> means trying every possible pair or
+          combination one by one until something works—usually with nested
+          loops, which takes <code>O(n^2)</code> steps. A{" "}
+          <strong>complement</strong> is simply the exact missing partner number
+          that completes your target (for example, if your target is{" "}
+          <code>9</code> and you hold <code>2</code>, its complement is{" "}
+          <code>9 - 2 = 7</code>). By saving numbers you have already seen in a
+          dictionary, you can check whether the complement appeared earlier in
+          just one <code>O(n)</code> pass.
         </p>
         <ProblemBrief
           tag="QUESTION 02"
@@ -229,8 +235,10 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
       <section id="extra-practice" className="note-section">
         <h2><span className="sec-num">04</span> Quick Drills: Think in <code>O(n)</code></h2>
         <p>
-          Try planning a one-pass dictionary solution for each of these three
-          short puzzles before revealing the hints.
+          &ldquo;Thinking in <code>O(n)</code>&rdquo; means solving a puzzle in
+          one or two straight passes over the input instead of nesting one loop
+          inside another. Try planning a dictionary solution for each of these
+          three short puzzles before revealing the hints.
         </p>
         <ol className="lab-req-list">
           <li><strong>Array intersection:</strong> Return the numbers shared by both <code>[1, 2, 3, 4, 5]</code> and <code>[0, 2, 4, 6, 8]</code> (<code>[2, 4]</code>) in <code>O(n + m)</code> time without nested loops.</li>

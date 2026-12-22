@@ -13,10 +13,12 @@ export default function Dsa05Content() {
       <section id="state-validation" className="note-section">
         <h2><span className="sec-num">01</span> State Tracing &amp; Narrow Guards</h2>
         <p>
-          In simulation problems, your program acts like a small machine that
-          updates one or more variables step by step. Writing a quick trace
-          table on paper with columns for step number, operation, value before,
-          and value after makes it much easier to spot logic mistakes early.
+          In programming, <strong>state</strong> means the current values stored
+          in your variables at any moment while your code runs, and{" "}
+          <strong>state tracing</strong> means writing down how those values
+          change step by step in a small table on paper. A{" "}
+          <strong>guard</strong> is a safety check that catches bad input right
+          away so typos never slip past unnoticed.
         </p>
         <div className="table-wrap">
           <table>
@@ -75,9 +77,10 @@ export default function Dsa05Content() {
       <section id="light-simulation" className="note-section">
         <h2><span className="sec-num">02</span> Guarded State Simulation</h2>
         <p>
-          Now put state tracing and strict input validation together. Notice
-          that checking every command explicitly ensures an invalid token never
-          sneaks past silently.
+          A <strong>simulation</strong> simply means following a list of
+          instructions step by step, just like acting out a tiny machine. Here
+          you combine state tracing with a guard so any unrecognized command
+          raises an error loudly instead of being quietly skipped.
         </p>
         <ProblemBrief
           tag="QUESTION 01"
@@ -162,8 +165,11 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
       <section id="blind-recall" className="note-section">
         <h2><span className="sec-num">04</span> Blind Recall (2 Core Patterns)</h2>
         <p>
-          The best way to verify that you truly understand a pattern is to close
-          your notes and rewrite it from a blank file without looking for hints.
+          <strong>Blind recall</strong> means closing your notes and rewriting a
+          solution from a blank file with zero hints so you can be sure you
+          genuinely understand it. Rather than memorizing exact variable names,
+          focus on the <strong>invariant</strong>—the single rule inside the
+          loop that must stay true at every step for the algorithm to work.
         </p>
         <ProblemBrief
           tag="RECALL CHALLENGE"

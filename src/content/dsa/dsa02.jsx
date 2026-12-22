@@ -14,9 +14,10 @@ export default function Dsa02Content() {
       <section id="memory-reading" className="note-section">
         <h2><span className="sec-num">01</span> Contiguous Memory &amp; <code>O(1)</code> Reading</h2>
         <p>
-          When Python creates a list (also called an array), it reserves a row
-          of memory cells sitting right next to each other. The computer only
-          needs to remember the address of the very first cell, such as{" "}
+          The word <strong>contiguous</strong> simply means sitting right next
+          to each other with no gaps in between. When Python creates a list
+          (also called an array), it reserves a row of memory cells side by side
+          and only needs to remember the address of the very first cell, such as{" "}
           <code>1010</code> in the diagram below.
         </p>
         <SectionFigure
@@ -102,10 +103,11 @@ export default function Dsa02Content() {
       <section id="row-counting" className="note-section">
         <h2><span className="sec-num">03</span> Row Sums &amp; Counting</h2>
         <p>
-          Many beginner list problems ask you to walk through a list once and
-          count how many entries pass a simple rule. Doing that in a single pass
-          gives you <code>O(n)</code> time while only using one extra counter
-          variable (<code>O(1)</code> extra space).
+          <strong>Row sums</strong> simply mean adding up the numbers inside one
+          small inner list, or row, so you can test a group rule. Many beginner
+          problems ask you to walk through a list once and count how many rows
+          pass a rule, which runs in <code>O(n)</code> time while only using one
+          extra counter variable (<code>O(1)</code> extra space).
         </p>
         <ProblemBrief
           tag="QUESTION 01"
@@ -163,9 +165,13 @@ Solvable: 2`}</div>
       <section id="threshold-index" className="note-section">
         <h2><span className="sec-num">04</span> 1-Based Cutoff Indexing</h2>
         <p>
-          This problem combines both core list skills you just learned: jumping
-          straight to the cutoff value in <code>O(1)</code> time using{" "}
-          <code>scores[k - 1]</code>, and scanning every score in{" "}
+          In everyday life we use <strong>1-based</strong> counting (1st place,
+          2nd place, 3rd place), whereas Python lists start at <code>0</code>. A{" "}
+          <strong>cutoff</strong> (also called a <strong>threshold</strong>) is
+          simply the minimum score required to pass, and <strong>indexing</strong>{" "}
+          means reading that exact slot by its position number. This problem
+          teaches you how to jump to the cutoff in <code>O(1)</code> time with{" "}
+          <code>scores[k - 1]</code> and then scan all scores in{" "}
           <code>O(n)</code> time to count how many qualify.
         </p>
         <ProblemBrief

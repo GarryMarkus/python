@@ -15,8 +15,9 @@ export default function Dsa04Content() {
         <h2><span className="sec-num">01</span> How Sets Enforce Uniqueness</h2>
         <p>
           A <strong>set</strong> behaves like a collection with one strict rule:
-          duplicate values are never allowed. That simple rule changes how fast
-          insertions work depending on what sits underneath the set.
+          duplicate values are never allowed. That makes sets ideal whenever you
+          only care about which unique values exist instead of how many times
+          each one repeats.
         </p>
         <p>
           In a plain array-based set, adding a new item forces the computer to
@@ -66,10 +67,13 @@ export default function Dsa04Content() {
       <section id="distinct-counting" className="note-section">
         <h2><span className="sec-num">02</span> Deduplicating with <code>set()</code> &amp; Parity</h2>
         <p>
-          Whenever a problem asks how many unique items exist, wrapping your
-          list or string in <code>set()</code> removes every duplicate in a
-          single <code>O(n)</code> pass. After duplicates are removed, you can
-          simply measure the size with <code>len()</code>.
+          <strong>Deduplicating</strong> means stripping out repeated copies so
+          each value appears only once, <strong>distinct</strong> simply means
+          unique or different from one another, and <strong>parity</strong>{" "}
+          means whether a count is even or odd. Whenever a problem asks how many
+          unique items exist, wrapping your list or string in <code>set()</code>{" "}
+          removes every duplicate in a single <code>O(n)</code> pass so you can
+          measure the size with <code>len()</code>.
         </p>
         <ProblemBrief
           tag="QUESTIONS 01 & 02"
@@ -160,12 +164,14 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
       <section id="duplicate-detection" className="note-section">
         <h2><span className="sec-num">03</span> Duplicate Checks: Time vs Space</h2>
         <p>
-          Detecting duplicates is a classic example of a{" "}
-          <strong>time-versus-space trade-off</strong>. You can compare every
-          pair using no extra memory (<code>O(n^2)</code> time), sort the list
-          first so duplicates sit side by side (<code>O(n log n)</code> time),
-          or remember visited numbers in a hash set so you finish in a single{" "}
-          <code>O(n)</code> pass using <code>O(n)</code> extra memory.
+          Detecting duplicates teaches a core idea called a{" "}
+          <strong>time-versus-space trade-off</strong>: you can spend less
+          memory and take more time (nested loops in <code>O(n^2)</code>), take
+          a middle ground by sorting first (<code>O(n log n)</code>), or spend
+          extra memory on a hash set to finish in one <code>O(n)</code> pass.
+          You will also use an <strong>early exit</strong>, which means stopping
+          and returning <code>True</code> the instant you spot a repeat instead
+          of checking the rest of the list.
         </p>
         <ProblemBrief
           tag="QUESTION 03"

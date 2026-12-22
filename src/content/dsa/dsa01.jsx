@@ -110,9 +110,12 @@ export default function Dsa01Content() {
       <section id="parity-check" className="note-section">
         <h2><span className="sec-num">03</span> Parity &amp; Boundary Checks (<code>O(1)</code>)</h2>
         <p>
-          This first problem shows how a constant-time solution works. No matter
-          whether the input number is <code>8</code> or <code>100</code>, your
-          code runs the exact same two checks in <code>O(1)</code> time.
+          In plain English, <strong>parity</strong> simply means whether a whole
+          number is even or odd, and a <strong>boundary check</strong> tests the
+          smallest or trickiest edge input where a simple rule can break. This
+          first problem is called <strong>constant-time</strong> (<code>O(1)</code>)
+          because whether the input is <code>8</code> or <code>100</code>, your
+          code runs the exact same two checks and finishes immediately.
         </p>
         <ProblemBrief
           tag="QUESTION 01"
@@ -175,10 +178,12 @@ w=100 -> YES`}</div>
       <section id="string-abbrev" className="note-section">
         <h2><span className="sec-num">04</span> Length Check &amp; String Slicing (<code>O(n)</code>)</h2>
         <p>
-          Unlike a single number check, working with a word depends on how many
-          letters it holds. As a word of length <code>n</code> gets longer, the
-          work required to read it grows linearly, which is why we describe
-          string handling as <code>O(n)</code>.
+          <strong>String slicing and indexing</strong> simply mean picking out
+          specific letters from a piece of text using their position numbers,
+          such as the first letter or the last letter. We practice this here
+          because handling text depends on how many letters a word holds: as a
+          word of length <code>n</code> grows longer, the work required to read
+          it grows linearly, which is why we describe it as <code>O(n)</code>.
         </p>
         <ProblemBrief
           tag="QUESTION 02"
@@ -248,6 +253,7 @@ pneumonoultramicroscopicsilicovolcanoconiosis -> p43s`}</div>
       <section id="extra-practice" className="note-section">
         <h2><span className="sec-num">05</span> Quick Drills: Name the Big-O</h2>
         <p>
+          Recognizing Big-O speed on sight is a skill you build with repetition.
           Read each plain-English description below and try to predict its Big-O
           category before you open the code or the answers.
         </p>
