@@ -49,6 +49,10 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-try-except-else.png": { width: 351, height: 210 },
   "/images/ref-counter-most-common.png": { width: 786, height: 273 },
   "/images/python-frequency-buckets.svg": { width: 840, height: 310 },
+  "/images/ref-array-memory-addresses.png": { width: 1155, height: 330 },
+  "/images/ref-linear-search-step.png": { width: 1155, height: 335 },
+  "/images/ref-set-check-before-insert.png": { width: 1155, height: 300 },
+  "/images/ref-hash-table-cells.png": { width: 1155, height: 168 },
 };
 
 export function assetUrl(path) {
