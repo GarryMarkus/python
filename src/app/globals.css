@@ -2434,47 +2434,47 @@ details[open] > summary .drawer-chevron {
   margin-bottom: 0;
 }
 
-/* --- Question-First Problem Brief --- */
+/* --- Question-First Problem Brief (minimal, subtle, flat) --- */
 .problem-brief {
-  position: relative;
-  border: 2px solid var(--ink-900);
-  border-radius: var(--r-sm);
-  background: #faf8f3;
-  box-shadow: 4px 4px 0 var(--ink-900);
-  padding: 0.9rem 1rem;
-  margin: 0.55rem 0 1rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  padding: 0.85rem 0.95rem;
+  margin: 0.55rem 0 0.95rem;
 }
 
 .problem-brief-head {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.55rem;
-  margin-bottom: 0.45rem;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .problem-brief-tag {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  padding: 0.16rem 0.5rem;
-  border-radius: 2px;
-  background: var(--ink-900);
-  color: #faf8f3;
+  padding: 0.14rem 0.45rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--fg2);
 }
 
 .problem-brief-title {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 700;
   color: var(--ink-900);
 }
 
 .problem-brief-prompt {
-  margin: 0 0 0.6rem;
-  font-size: 0.95rem;
+  margin: 0 0 0.55rem;
+  font-size: 0.94rem;
   line-height: 1.5;
   color: var(--fg1);
 }
@@ -2482,51 +2482,47 @@ details[open] > summary .drawer-chevron {
 .problem-samples {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 0.15rem;
+  gap: 0.4rem;
 }
 
 .problem-sample-row {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.55rem;
-  border: 1.5px solid var(--ink-900);
-  border-radius: 2px;
-  background: #ffffff;
+  gap: 0.35rem;
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-sm);
+  background: var(--elevated);
   font-family: var(--font-code);
-  font-size: 0.78rem;
+  font-size: 0.77rem;
   color: var(--ink-900);
 }
 
 .sample-arrow {
-  color: #b45309;
-  font-weight: 700;
+  color: var(--fg2);
 }
 
 .sample-out {
   font-weight: 700;
-  color: #065f46;
+  color: #0f766e;
 }
 
 .problem-twist {
   margin-top: 0.55rem;
-  padding: 0.4rem 0.6rem;
-  border-left: 3px solid #b91c1c;
-  background: #fee2e2;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
   font-size: 0.84rem;
-  line-height: 1.42;
-  color: #7f1d1d;
+  line-height: 1.44;
+  color: var(--fg2);
 }
 
-/* --- Algorithm Steps Cards (5 Distinct Module Skins) --- */
+/* --- Algorithm Steps Cards (subtle, distinct, no heavy left bars or pills) --- */
 .algo-card {
-  border: 1.8px solid var(--ink-900);
-  border-radius: var(--r-sm);
-  background: #fafaf9;
-  box-shadow: 3px 3px 0 var(--ink-900);
-  padding: 0.82rem 0.95rem;
-  margin: 0.65rem 0 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: 0.78rem 0.92rem;
+  margin: 0.6rem 0 0.75rem;
 }
 
 .algo-head {
@@ -2535,28 +2531,29 @@ details[open] > summary .drawer-chevron {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.45rem;
-  padding-bottom: 0.48rem;
-  margin-bottom: 0.58rem;
-  border-bottom: 1.5px solid var(--ink-900);
+  padding-bottom: 0.42rem;
+  margin-bottom: 0.52rem;
+  border-bottom: 1px solid var(--divider);
 }
 
 .algo-title {
   font-family: var(--font-mono);
-  font-size: 0.73rem;
+  font-size: 0.71rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-900);
+  color: var(--fg2);
 }
 
 .algo-chip {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  padding: 0.14rem 0.48rem;
-  border-radius: 2px;
-  background: var(--ink-900);
-  color: #faf8f3;
+  font-size: 0.67rem;
+  font-weight: 600;
+  padding: 0.1rem 0.42rem;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--elevated);
+  color: var(--fg2);
 }
 
 .algo-list {
@@ -2564,14 +2561,14 @@ details[open] > summary .drawer-chevron {
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.44rem;
+  gap: 0.38rem;
 }
 
 .algo-list li {
   display: flex;
   align-items: flex-start;
-  gap: 0.55rem;
-  font-size: 0.91rem;
+  gap: 0.5rem;
+  font-size: 0.9rem;
   line-height: 1.48;
   color: var(--fg1);
 }
@@ -2580,127 +2577,85 @@ details[open] > summary .drawer-chevron {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 28px;
-  height: 22px;
-  padding: 0 0.35rem;
-  margin-top: 0.08rem;
+  min-width: 24px;
+  height: 20px;
+  padding: 0 0.3rem;
+  margin-top: 0.1rem;
   flex-shrink: 0;
-  border-radius: 2px;
-  border: 1.5px solid var(--ink-900);
-  background: #fde68a;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--border);
+  background: var(--elevated);
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.66rem;
   font-weight: 700;
-  letter-spacing: 0.03em;
-  color: var(--ink-900);
+  letter-spacing: 0.02em;
+  color: var(--fg2);
 }
 
-/* Skin 1: Stamp Punch-Card (DSA 01 — Warm paper + teal/amber stamps) */
+/* Skin 1: Stamp Punch-Card (DSA 01 — Warm subtle tint + square teal tags) */
 .algo-stamp {
-  background: #faf8f3;
-  border-left: 5px solid #0f766e;
+  background: #faf9f6;
 }
 .algo-stamp .algo-idx {
-  background: #ccfbf1;
-  border-color: #0f766e;
+  background: #f0fdfa;
+  border-color: #99f6e4;
   color: #0f766e;
-  border-radius: 999px;
 }
 
-/* Skin 2: Blueprint Ledger (DSA 02 — Cool drafting paper + cobalt verb gutter) */
+/* Skin 2: Blueprint Ledger (DSA 02 — Cool subtle tint + verb markers) */
 .algo-ledger {
-  background: #f4f6f9;
-  border-color: #1e3a8a;
-  box-shadow: 3px 3px 0 #1e3a8a;
-}
-.algo-ledger .algo-head {
-  border-bottom-color: #1e3a8a;
-}
-.algo-ledger .algo-title {
-  color: #1e3a8a;
-}
-.algo-ledger .algo-chip {
-  background: #1e3a8a;
+  background: #f7f9fc;
 }
 .algo-ledger .algo-idx {
-  min-width: 56px;
-  background: #dbeafe;
-  border-color: #1e3a8a;
-  color: #1e3a8a;
+  min-width: 48px;
+  background: #eff6ff;
+  border-color: #bfdbfe;
+  color: #1e40af;
 }
 
-/* Skin 3: Mailroom Desk Card (DSA 03 — Warm stone + indigo/forest split) */
+/* Skin 3: Mailroom Desk Card (DSA 03 — Neutral stone + dashed divider + verb markers) */
 .algo-desk {
-  background: #f7f5f0;
-  border-top: 5px solid #3730a3;
+  background: #f9f8f5;
 }
 .algo-desk .algo-head {
   border-bottom-style: dashed;
 }
 .algo-desk .algo-idx {
-  min-width: 58px;
-  background: #3730a3;
-  border-color: #3730a3;
-  color: #faf8f3;
+  min-width: 50px;
+  background: #eef2ff;
+  border-color: #c7d2fe;
+  color: #3730a3;
 }
 
-/* Skin 4: Perforated Ticket-Stub (DSA 04 — Mint stock + dashed top seam) */
+/* Skin 4: Ticket-Stub (DSA 04 — Subtle mint tint + dashed top rule) */
 .algo-ticket {
   background: #f6faf7;
-  border-color: #065f46;
-  border-top: 3px dashed #065f46;
-  box-shadow: 3px 3px 0 #065f46;
+  border-top-style: dashed;
 }
 .algo-ticket .algo-head {
-  border-bottom: 1.5px dashed #065f46;
-}
-.algo-ticket .algo-title {
-  color: #065f46;
-}
-.algo-ticket .algo-chip {
-  background: #065f46;
+  border-bottom-style: dashed;
 }
 .algo-ticket .algo-idx {
-  background: #d1fae5;
-  border-color: #065f46;
+  background: #ecfdf5;
+  border-color: #a7f3d0;
   color: #065f46;
 }
 
-/* Skin 5: Hardware Console Flight-Deck (DSA 05 — Dark bezel + amber/green LED badges) */
+/* Skin 5: Console Checklist (DSA 05 — Quiet slate tint + crisp verb tags) */
 .algo-panel {
-  background: #18181b;
-  border-color: #18181b;
-  box-shadow: 3px 3px 0 #52525b;
-  color: #fafaf9;
+  background: #f4f4f5;
 }
 .algo-panel .algo-head {
-  border-bottom-color: #3f3f46;
-}
-.algo-panel .algo-title {
-  color: #4ade80;
-}
-.algo-panel .algo-chip {
-  background: #27272a;
-  border: 1px solid #52525b;
-  color: #fbbf24;
-}
-.algo-panel .algo-list li {
-  color: #e4e4e7;
-}
-.algo-panel .algo-text code {
-  background: #27272a;
-  color: #fde68a;
-  border-color: #3f3f46;
+  border-bottom-color: #d4d4d8;
 }
 .algo-panel .algo-idx {
-  min-width: 60px;
-  background: #052e16;
-  border-color: #4ade80;
-  color: #4ade80;
+  min-width: 48px;
+  background: #18181b;
+  border-color: #18181b;
+  color: #fafaf9;
 }
 .algo-panel .algo-trap {
-  border-top-color: #3f3f46;
-  color: #fca5a5;
+  border-top-color: #d4d4d8;
 }
 
 .algo-text {
@@ -2709,11 +2664,11 @@ details[open] > summary .drawer-chevron {
 }
 
 .algo-trap {
-  margin-top: 0.6rem;
-  padding-top: 0.45rem;
-  border-top: 1px dashed var(--ink-900);
-  font-size: 0.84rem;
-  line-height: 1.45;
+  margin-top: 0.55rem;
+  padding-top: 0.42rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.83rem;
+  line-height: 1.44;
   color: var(--fg2);
 }
 
