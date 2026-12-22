@@ -9,7 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "python -m http.server 3000 --bind 127.0.0.1 --directory out",
-    "test": "node --test && python projects/day-05/check_day05.py",
+    "test": "node --test && python projects/day-05/check_day05.py && python projects/day-06/check_day06.py",
     "check": "npm test && npm run build"
   },
   "dependencies": {
