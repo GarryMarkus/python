@@ -1,0 +1,192 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 10}{TRACK 01 + DSA DAY 02}%
+  {Lists, SimpleHashMap \& \\ DSA Day 2: \#242 Valid Anagram}%
+  {Master Python lists (.append, .pop, .sort, enumerate, list comprehensions) with a Watchlist helper --- then build SimpleHashMap with separate chaining and solve LeetCode \#242 Valid Anagram.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 3 LABS + TEST SUITE}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Lists, Methods, Comprehensions \& Watchlist}
+
+A Python \code{list} is an ordered, mutable container. Remember the mutability signal: methods that change a list in place (like \code{.append()} and \code{.sort()}) return \code{None}, whereas \code{sorted()} and list comprehensions build and return a brand-new list.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Operation} & \textbf{What it does} & \textbf{Return value} \\
+    \midrule
+    \code{items.append(x)} & Adds \code{x} to the end & \code{None} (in place) \\
+    \code{items.pop(i)} & Removes item at index \code{i} (default last) & The removed item \\
+    \code{items.sort(key=str.casefold)} & Sorts in place (case-insensitive) & \code{None} (in place) \\
+    \code{enumerate(items, start=1)} & Yields \code{(number, item)} pairs & Iterator of tuples \\
+    \code{[expr for x in items if cond]} & Builds a transformed or filtered list & New \code{list} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\lessonfig[0.64\linewidth]{../../../assets_grayscale/ref-listcomp-codes.png}{FIG 01 --- A list comprehension makes intent explicit: its sole job is building a new list without manual .append() boilerplate.}
+
+\begin{labcard}{Python Lab: Minimal In-Memory Watchlist}{watchlist.py}
+  \begin{enumerate}
+    \item \code{add\_title(watchlist, title)} cleans spaces and appends via \code{.append()} (raising \code{ValueError} on blanks).
+    \item \code{remove\_at(watchlist, position)} pops a 1-based item via \code{.pop(position - 1)}.
+    \item \code{sort\_titles} sorts in place with \code{key=str.casefold}; \code{filter\_titles} matches queries with a list comprehension; \code{format\_watchlist} numbers entries using \code{enumerate(..., start=1)}.
+  \end{enumerate}
+\end{labcard}
+
+\begin{outcode}[Example Run --- projects/day-10/watchlist.py]
+=== Watchlist Helper (Day 10) ===
+1. Arrival
+2. Blade Runner 2049
+3. Dune
+4. Interstellar
+
+Watched & popped: Blade Runner 2049
+Matches for 'dune': ['Dune']
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-10/watchlist.py}{../../../../projects/day-10/watchlist.py}
+
+\refbtn[Watch]{Video}{CS50P Lecture 2: Loops \& Lists}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/-7xg8pGcP6w}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures (Lists)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
+
+\clearpage
+\section{Build \texttt{SimpleHashMap} (Buckets + Chaining)}
+
+Under the hood, a hash map allocates a list of \textbf{buckets} and runs a hash function modulo \code{capacity} to pick a bucket index. When two distinct keys land in the same bucket (a \textbf{collision}), \textbf{separate chaining} stores both \code{[key, value]} pairs inside that bucket's list.
+
+\lessonfig[0.54\linewidth]{../../../assets_grayscale/ref-hash-chaining-bucket.png}{FIG 02 --- Separate chaining: when 'dab' collides with 'bad' at bucket 8, both [key, value] pairs sit inside bucket 8's list.}
+
+\lessonfig[0.54\linewidth]{../../../assets_grayscale/ref-hash-chaining-lookup.png}{FIG 03 --- Looking up 'dab' hashes straight to bucket 8, then scans only that bucket's pairs linearly to return 'pat'.}
+
+\begin{tipbox}[RULE OF THUMB --- LOAD FACTOR <= 0.7]
+If every key lands in one bucket, lookups degrade from \code{O(1)} average to \code{O(n)} worst case. Real hash tables resize when \code{size / capacity} grows past roughly \code{0.7} (7 elements per 10 buckets) to keep chains short.
+\end{tipbox}
+
+\begin{labcard}{DSA Lab 1: Implement SimpleHashMap From Scratch}{simple\_hash\_map.py}
+  \begin{enumerate}
+    \item Initialize \code{buckets = [[] for \_ in range(capacity)]} (never \code{[[]] * capacity}, which aliases one shared list across every bucket).
+    \item Implement \code{put(key, value)} (overwrite if key exists, else append \code{[key, value]}), \code{get(key, default)}, \code{delete(key)}, \code{load\_factor()}, \code{\_\_len\_\_}, and \code{\_\_contains\_\_}.
+    \item Verify forced collision handling with \code{"ab"} and \code{"ba"} (same character-code sum).
+  \end{enumerate}
+\end{labcard}
+
+\begin{outcode}[Example Run --- projects/day-10/simple\_hash\_map.py]
+=== SimpleHashMap (Day 10) ===
+size=3, load_factor=0.75
+get('ab')='first', get('ba')='second'
+bucket[0] -> [['cat', 'meow']]
+bucket[1] -> []
+bucket[2] -> []
+bucket[3] -> [['ab', 'first'], ['ba', 'second']]
+\end{outcode}
+
+\pyfile{Reference Implementation --- projects/day-10/simple\_hash\_map.py}{../../../../projects/day-10/simple_hash_map.py}
+
+\refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
+
+\clearpage
+\section{LeetCode \#242: Valid Anagram}
+
+Two strings \code{s} and \code{t} are anagrams when they use the exact same characters with the exact same frequencies. Return \code{False} immediately if \code{len(s) != len(t)}.
+
+\begin{pycode}[Python --- Frequency Counting with dict.get()]
+counts: dict[str, int] = {}
+for ch in s:
+    counts[ch] = counts.get(ch, 0) + 1
+
+for ch in t:
+    if ch not in counts:
+        return False
+    counts[ch] -= 1
+    if counts[ch] == 0:
+        del counts[ch]
+
+return not counts  # True iff every count balanced back to zero
+\end{pycode}
+
+Sorting both strings (\code{sorted(s) == sorted(t)}) is clean and short, but runs in \code{O(n log n)} time. Counting with a hash map runs in \code{O(n)} time using \code{O(k)} extra space (where \code{k} is the number of distinct characters).
+
+\begin{outcode}[Example Run --- projects/day-10/valid\_anagram.py]
+=== LeetCode #242 Valid Anagram ===
+'anagram' vs 'nagaram' -> True
+'rat' vs 'car' -> False
+'aacc' vs 'ccac' -> False
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-10/valid\_anagram.py}{../../../../projects/day-10/valid_anagram.py}
+
+\pyfile{Test Suite --- projects/day-10/check\_day10.py}{../../../../projects/day-10/check_day10.py}
+
+\refbtn[Solve]{Practice}{LeetCode \#242: Valid Anagram}{LeetCode (leetcode.com)}{https://leetcode.com/problems/valid-anagram/}
+\refbtn[Watch]{Video}{70 LeetCode Problems (Full Course)}{Stoney Codes on YouTube (youtube.com)}{https://www.youtube.com/watch?v=pkYVOmU3MgA}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{What is the key difference between \code{items.sort()} and \code{sorted(items)}?}%
+  {\code{items.sort()} mutates the list in place and returns \code{None}; \code{sorted(items)} returns a new list.}%
+  {\code{sorted(items)} mutates the list in place and only works on strings.}%
+  {Both return a new sorted tuple.}
+
+\quizitem{2}{Why use \code{enumerate(items, start=1)} when printing a numbered Watchlist?}%
+  {It pairs each item with a 1-based counter cleanly without managing a manual index variable.}%
+  {It sorts the list alphabetically before printing.}%
+  {It converts the list into a dictionary automatically.}
+
+\quizitem{3}{In \code{SimpleHashMap}, what happens when two different keys hash to the same bucket index?}%
+  {The second key overwrites the first key immediately.}%
+  {Separate chaining appends both \code{[key, value]} pairs to that bucket's list and matches by key equality.}%
+  {Python raises \code{KeyError} until the table is emptied.}
+
+\quizitem{4}{Why does a hash table aim to keep its load factor (items / buckets) around \code{0.7} or lower?}%
+  {To keep bucket chains short so lookups stay \code{O(1)} on average without wasting excessive memory.}%
+  {Because Python lists cannot hold more than 7 items.}%
+  {To force every key into bucket index 0.}
+
+\quizitem{5}{What is the time complexity of the frequency-count solution for \#242 Valid Anagram vs sorting both strings?}%
+  {\code{O(n)} frequency count vs \code{O(n log n)} sorting.}%
+  {\code{O(n\^{}2)} frequency count vs \code{O(1)} sorting.}%
+  {Both are always \code{O(log n)}.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Python signals in-place mutation by returning \code{None} from \code{list.sort()}, whereas \code{sorted()} leaves the original iterable untouched.\par
+\textbf{2: A.} \code{enumerate(iterable, start=1)} yields \code{(1, item0)}, \code{(2, item1)}, ... cleanly in one readable loop header.\par
+\textbf{3: B.} Each bucket holds a list of \code{[key, value]} pairs. Lookup hashes to the bucket, then checks \code{pair[0] == key} linearly inside that bucket.\par
+\textbf{4: A.} A crowded table creates long collision chains and degrades toward \code{O(n)}; around \code{0.7} balances memory against fast \code{O(1)} average lookup.\par
+\textbf{5: A.} Counting characters makes one pass over \code{s} and one pass over \code{t} (\code{O(n)} time), beating \code{O(n log n)} sorting on large strings.
+\end{notebox}
+
+\subsection{Day 10 Checklist}
+\begin{itemize}
+  \checkrow{Practice \code{.append()}, \code{.pop()}, \code{.sort()}, \code{enumerate()}, and a one-line list comprehension.}
+  \checkrow{Run \code{watchlist.py} and confirm case-insensitive sort and filtering work.}
+  \checkrow{Build \code{SimpleHashMap} with buckets + chaining and inspect colliding keys (\code{'ab'} and \code{'ba'}).}
+  \checkrow{Solve \#242 Valid Anagram using an \code{O(n)} character frequency dictionary.}
+  \checkrow{Pass \code{python projects/day-10/check\_day10.py} and commit Day 10 scripts.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{List Toolkit:} Use \code{.append()} / \code{.pop()} to update ends, \code{.sort(key=str.casefold)} to sort in place, \code{enumerate()} for numbering, and listcomps when your explicit goal is building a new list.
+  \item \textbf{Separate Chaining:} A hash map maps keys to bucket indices with \code{hash \% capacity} and stores colliding \code{[key, value]} pairs in the bucket list (worst-case \code{O(n)}, average \code{O(1)}).
+  \item \textbf{Load Factor:} Keeping \code{size / capacity <= 0.7} keeps collision chains tiny while avoiding excessive empty buckets.
+  \item \textbf{\#242 Valid Anagram:} Short-circuit when \code{len(s) != len(t)}, then count frequencies in a \code{dict} for clean \code{O(n)} verification.
+\end{itemize}
+
+\modulefooterlink{End of Day 10 --- Lists, SimpleHashMap \& DSA Day 2: \#242}{https://python.garrymarkus.xyz/days/day-10-lists-hashmap-valid-anagram/}
+
+\end{document}
