@@ -1,25 +1,30 @@
-"""Self-checks for DSA 04 (Blind Recall: #217, #242, #1, #49) + doctests."""
+"""Self-checks for DSA 04 (horseshoe.py, boy_or_girl.py, contains_duplicate.py)."""
 
 import doctest
 
-import blind_recall_dsa
-from blind_recall_dsa import (
-    contains_duplicate,
-    group_anagrams,
-    is_anagram,
-    two_sum,
-)
+import boy_or_girl
+import contains_duplicate
+import horseshoe
+from boy_or_girl import classify_username
+from contains_duplicate import contains_duplicate as has_duplicate
+from horseshoe import horseshoes_to_buy
 
-result = doctest.testmod(blind_recall_dsa)
-assert result.failed == 0, "Doctest failed in blind_recall_dsa"
+for module in (horseshoe, boy_or_girl, contains_duplicate):
+    result = doctest.testmod(module)
+    assert result.failed == 0, f"Doctest failed in {module.__name__}"
 
-assert contains_duplicate([]) is False
-assert contains_duplicate([1, 2, 3, 1]) is True
-assert is_anagram("aacc", "ccac") is False
-assert is_anagram("listen", "silent") is True
-assert two_sum([3, 2, 4], 6) == [1, 2]
-assert two_sum([1, 2], 9) == []
-grouped = sorted(sorted(g) for g in group_anagrams(["eat", "tea", "tan", "bat"]))
-assert grouped == [["bat"], ["eat", "tea"], ["tan"]]
+assert horseshoes_to_buy([1, 7, 3, 3]) == 1
+assert horseshoes_to_buy([7, 7, 7, 7]) == 3
+assert horseshoes_to_buy([1, 2, 3, 4]) == 0
+
+assert classify_username("wjmzbmr") == "CHAT WITH HER!"
+assert classify_username("xiaodao") == "IGNORE HIM!"
+assert classify_username("sevenkplus") == "CHAT WITH HER!"
+
+assert has_duplicate([]) is False
+assert has_duplicate([42]) is False
+assert has_duplicate([1, 2, 3, 4]) is False
+assert has_duplicate([1, 2, 3, 1]) is True
+assert has_duplicate([-5, 0, 5, -5]) is True
 
 print("All DSA 04 checks passed.")

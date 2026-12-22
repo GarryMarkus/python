@@ -1,32 +1,28 @@
-"""Self-checks for DSA 01 (#217 Contains Duplicate) + doctests."""
+"""Self-checks for DSA 01 (watermelon.py and way_too_long_words.py)."""
 
 import doctest
 
-import contains_duplicate
-from contains_duplicate import (
-    compare_step_counts,
-    contains_duplicate_brute,
-    contains_duplicate_set,
-)
+import watermelon
+import way_too_long_words
+from watermelon import can_split_watermelon, format_answer
+from way_too_long_words import abbreviate_word
 
-result = doctest.testmod(contains_duplicate)
-assert result.failed == 0, "Doctest failed in contains_duplicate"
+for module in (watermelon, way_too_long_words):
+    result = doctest.testmod(module)
+    assert result.failed == 0, f"Doctest failed in {module.__name__}"
 
-cases = [
-    ([], False),
-    ([42], False),
-    ([1, 2, 3, 4], False),
-    ([1, 2, 3, 1], True),
-    ([1, 1, 1, 3, 3, 4, 3, 2, 4, 2], True),
-    ([-5, 0, 5, -5], True),
-]
-for nums, expected in cases:
-    assert contains_duplicate_brute(nums) is expected, nums
-    assert contains_duplicate_set(nums) is expected, nums
+assert can_split_watermelon(2) is False
+assert can_split_watermelon(0) is False
+assert can_split_watermelon(3) is False
+assert can_split_watermelon(4) is True
+assert can_split_watermelon(8) is True
+assert format_answer(2) == "NO"
+assert format_answer(10) == "YES"
 
-brute_100, set_100 = compare_step_counts(100)
-assert brute_100 == 4950
-assert set_100 == 100
-assert set_100 < brute_100
+assert abbreviate_word("word") == "word"
+assert abbreviate_word("abcdefghij") == "abcdefghij"
+assert abbreviate_word("abcdefghijk") == "a9k"
+assert abbreviate_word("localization") == "l10n"
+assert abbreviate_word("internationalization") == "i18n"
 
 print("All DSA 01 checks passed.")

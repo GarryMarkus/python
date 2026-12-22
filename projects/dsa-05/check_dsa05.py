@@ -1,30 +1,35 @@
-"""Self-checks for DSA 05 (#347 Top K Frequent Elements) + doctests."""
+"""Self-checks for DSA 05 (bit_plus_plus.py and blind_recall_dsa.py)."""
 
 import doctest
-import sys
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
+import bit_plus_plus
+import blind_recall_dsa
+from bit_plus_plus import execute_statements
+from blind_recall_dsa import contains_duplicate, two_sum
 
-import top_k_frequent as tkf
+for module in (bit_plus_plus, blind_recall_dsa):
+    result = doctest.testmod(module)
+    assert result.failed == 0, f"Doctest failed in {module.__name__}"
 
+assert execute_statements([]) == 0
+assert execute_statements(["++X", "X++", "--X"]) == 1
+assert execute_statements(["--X", "X--", "X--"]) == -3
+assert execute_statements([" X++ ", " --X "]) == 0
 
-def main() -> None:
-    result = doctest.testmod(tkf)
-    assert result.failed == 0, "Doctest failed in top_k_frequent"
-    assert tkf.top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
-    assert tkf.top_k_via_counter([1, 1, 1, 2, 2, 3], 2) == [1, 2]
-    assert tkf.top_k_frequent([1], 1) == [1]
-    assert tkf.top_k_frequent([-1, -1, 2, 2, 2, 3], 2) == [2, -1]
-    assert tkf.top_k_frequent([], 2) == []
-    assert tkf.top_k_frequent([1, 2, 2], 0) == []
+try:
+    execute_statements(["X++", "INVALID"])
+except ValueError:
+    pass
+else:
+    raise AssertionError("execute_statements accepted invalid command")
 
-    tied = tkf.top_k_frequent([4, 4, 5, 5, 6], 2)
-    assert set(tied) == {4, 5}
-    all_distinct = tkf.top_k_frequent([1, 2, 3], 5)
-    assert set(all_distinct) == {1, 2, 3}
-    print("All DSA 05 checks passed.")
+assert two_sum([2, 7, 11, 15], 9) == [0, 1]
+assert two_sum([3, 2, 4], 6) == [1, 2]
+assert two_sum([3, 3], 6) == [0, 1]
+assert two_sum([1, 2], 9) == []
 
+assert contains_duplicate([]) is False
+assert contains_duplicate([1, 2, 3]) is False
+assert contains_duplicate([1, 2, 3, 1]) is True
 
-if __name__ == "__main__":
-    main()
+print("All DSA 05 checks passed.")

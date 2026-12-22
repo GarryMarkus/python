@@ -1,12 +1,22 @@
-"""Day 11 DSA Lab 1: LeetCode #1 Two Sum (O(n) complement hash map).
+"""DSA 03 (Fri 2026-12-25): LC #1 - Two Sum (O(n^2) brute vs O(n) dict).
 
-Stores each visited number's index inside a dict so checking whether
-(target - num) already appeared runs in O(1) average time.
+Shows why replacing a nested pair loop with a complement index dictionary
+cuts worst-case comparisons from n(n-1)/2 down to n.
 """
 
 
+def two_sum_brute(nums: list[int], target: int) -> list[int]:
+    """Return matching indices using nested loops in O(n^2) time."""
+    n = len(nums)
+    for i in range(n):
+        for j in range(i + 1, n):
+            if nums[i] + nums[j] == target:
+                return [i, j]
+    return []
+
+
 def two_sum(nums: list[int], target: int) -> list[int]:
-    """Return indices [i, j] with nums[i] + nums[j] == target, or [].
+    """Return matching indices in one O(n) pass using a complement dict.
 
     >>> two_sum([2, 7, 11, 15], 9)
     [0, 1]
@@ -23,10 +33,10 @@ def two_sum(nums: list[int], target: int) -> list[int]:
 
 
 def main() -> None:
-    """Print sample Two Sum results from the terminal."""
-    print("=== LeetCode #1 Two Sum ===")
+    """Compare brute-force and dictionary solutions on sample cases."""
+    print("=== Two Sum (LC #1 · O(n^2) vs O(n) Map) ===")
     for nums, target in [([2, 7, 11, 15], 9), ([3, 2, 4], 6), ([3, 3], 6)]:
-        print(f"nums={nums}, target={target} -> {two_sum(nums, target)}")
+        print(f"nums={nums}, target={target} -> brute={two_sum_brute(nums, target)} | map={two_sum(nums, target)}")
 
 
 if __name__ == "__main__":
