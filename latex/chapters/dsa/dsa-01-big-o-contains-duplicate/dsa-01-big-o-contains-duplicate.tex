@@ -1,0 +1,122 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DSA 01}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
+  {Big-O Complexity, Lookups \\ \& \#217 Contains Duplicate}%
+  {Measure how step counts scale as n grows, compare average-case Python list vs set vs dict lookup speed, and solve LeetCode \#217 in O(n) time.}%
+  {LEVEL: CORE CS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 1 LAB}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Big-O Complexity \& list vs set vs dict}
+
+\textbf{Big-O notation} measures how an algorithm's step count grows as input size \code{n} increases---ignoring constant factors and focusing on long-term shape. An \code{O(n\^{}2)} algorithm eventually falls behind even \code{100 * n} work.
+
+\lessonfig[0.64\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 01 --- Even 4n stays straight while n\^{}2 curves sharply upward---why dropping constants still separates O(n) from O(n\^{}2).}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Big-O} & \textbf{Name} & \textbf{Steps (n = 1,000)} & \textbf{Typical example} \\
+    \midrule
+    \code{O(1)} & Constant & \textasciitilde 1 & \code{nums[i]}, \code{x in my\_set}, \code{my\_dict[k]} \\
+    \code{O(log n)} & Logarithmic & \textasciitilde 10 & Binary search / 7-guess game on 1--100 \\
+    \code{O(n)} & Linear & 1,000 & Single \code{for} loop, \code{x in my\_list} \\
+    \code{O(n log n)} & Linearithmic & \textasciitilde 10,000 & Python's built-in \code{sorted()} \\
+    \code{O(n\^{}2)} & Quadratic & 1,000,000 & Nested loops checking all pairs \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Python Container Lookup Speed (Average Case)}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Container} & \textbf{\code{x in c}} & \textbf{Insert} & \textbf{Key property} \\
+    \midrule
+    \code{list} & \code{O(n)} & \code{O(1)} append / \code{O(n)} front & Ordered, allows duplicates, indexable \\
+    \code{set} & \code{O(1)} & \code{O(1)} average & Hash-based, unique items only \\
+    \code{dict} & \code{O(1)} (keys) & \code{O(1)} average & Hash-based key to value mapping \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
+
+\clearpage
+\section{LeetCode \#217: Contains Duplicate}
+
+Given an integer list \code{nums}, return \code{True} if any value appears at least twice, and \code{False} if every element is distinct.
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-has-duplicate-nested.png}{FIG 02 --- Nested loops compare pairs repeatedly (O(n\^{}2) time, O(1) space). Replacing the inner loop with a set drops time to O(n).}
+
+\begin{outcode}[Example Run --- projects/dsa-01/contains\_duplicate.py]
+=== LeetCode #217 Contains Duplicate: Step Growth ===
+n=10   -> brute: 45     checks | set: 10 checks
+n=50   -> brute: 1225   checks | set: 50 checks
+n=200  -> brute: 19900  checks | set: 200 checks
+\end{outcode}
+
+\pyfile{Both Solutions --- projects/dsa-01/contains\_duplicate.py}{../../../../projects/dsa-01/contains_duplicate.py}
+
+\pyfile{Test Suite --- projects/dsa-01/check\_dsa01.py}{../../../../projects/dsa-01/check_dsa01.py}
+
+\refbtn[Solve]{Practice}{LeetCode \#217: Contains Duplicate}{LeetCode (leetcode.com)}{https://leetcode.com/problems/contains-duplicate/}
+\refbtn[Watch]{Video}{70 LeetCode Problems (Full Course)}{Stoney Codes on YouTube (youtube.com)}{https://www.youtube.com/watch?v=pkYVOmU3MgA}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{What is the average-case membership check (\code{x in container}) complexity for a Python \code{set} or \code{dict}?}%
+  {\code{O(1)} average (hash lookup)}%
+  {\code{O(n)} linear scan}%
+  {\code{O(n\^{}2)} nested scan}
+
+\quizitem{2}{If \code{contains\_duplicate\_brute} checks \code{i < j} pairs on a unique list of length \code{100}, how many comparisons does it perform?}%
+  {\code{100} comparisons}%
+  {\code{4,950} comparisons (still \code{O(n\^{}2)})}%
+  {\code{7} comparisons (\code{O(log n)})}
+
+\quizitem{3}{What trade-off makes the \code{O(n)} \code{set} solution for \#217 faster than brute force?}%
+  {It uses \code{O(n)} extra memory (\code{seen}) to avoid re-scanning earlier elements.}%
+  {It sorts the list in place in \code{O(1)} time.}%
+  {It stops halfway through the list even when there are no duplicates.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Sets and dicts use hash tables, jumping straight to a bucket in \code{O(1)} average time instead of scanning every item like a list.\par
+\textbf{2: B.} \code{n(n - 1) / 2 = 100 * 99 / 2 = 4,950}. Dropping constants and lower-order terms still leaves \code{O(n\^{}2)}.\par
+\textbf{3: A.} Storing visited numbers in a hash set trades \code{O(n)} space for \code{O(1)} average lookups, turning \code{O(n\^{}2)} time into \code{O(n)}.
+\end{notebox}
+
+\subsection{DSA 01 Checklist}
+\begin{itemize}
+  \checkrow{Explain \code{O(1)}, \code{O(log n)}, \code{O(n)}, \code{O(n log n)}, \code{O(n\^{}2)} with concrete examples.}
+  \checkrow{Compare \code{list} vs \code{set} vs \code{dict} lookup and insertion speeds.}
+  \checkrow{Solve \#217 Contains Duplicate with brute force + set and pass \code{check\_dsa01.py}.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Big-O Growth:} Big-O tracks growth trajectory as \code{n} scales, dropping constant factors (\code{2n} and \code{4n} are both \code{O(n)}).
+  \item \textbf{Lookup Speed:} \code{list} scans in \code{O(n)}; \code{set} and \code{dict} keys hash in \code{O(1)} average time.
+  \item \textbf{\#217 Trade-off:} Trading \code{O(n)} space for a Python \code{set} cuts worst-case duplicate checks at \code{n=100} from 4,950 down to 100.
+\end{itemize}
+
+\modulefooterlink{End of DSA 01 --- Big-O Complexity \& \#217 Contains Duplicate}{https://python.garrymarkus.xyz/days/dsa-01-big-o-contains-duplicate/}
+
+\end{document}

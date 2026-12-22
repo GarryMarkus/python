@@ -1,0 +1,107 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 10}{TRACK 01 --- PYTHON}%
+  {Lists, Methods, Comprehensions \\ \& Watchlist Helper}%
+  {Learn Python's core list methods (.append, .pop, .sort), enumerate(), and list comprehensions --- then build a minimal in-memory Watchlist helper.}%
+  {LEVEL: FUNDAMENTALS \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 1 LAB}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Lists, Methods \& Comprehensions}
+
+A Python \code{list} is an ordered, mutable container. Remember the mutability signal: methods that change a list in place (like \code{.append()} and \code{.sort()}) return \code{None}, whereas \code{sorted()} and list comprehensions build and return a brand-new list.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X l @{}}
+    \toprule
+    \textbf{Operation} & \textbf{What it does} & \textbf{Return value} \\
+    \midrule
+    \code{items.append(x)} & Adds \code{x} to the end & \code{None} (in place) \\
+    \code{items.pop(i)} & Removes item at index \code{i} (default last) & Removed item \\
+    \code{items.sort(key=str.casefold)} & Sorts in place (case-insensitive) & \code{None} (in place) \\
+    \code{enumerate(items, start=1)} & Yields \code{(number, item)} pairs & Iterator of tuples \\
+    \code{[expr for x in items if cond]} & Builds a transformed/filtered list & New \code{list} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-listcomp-codes.png}{FIG 01 --- A list comprehension makes intent explicit: its sole job is building a new list (codes) without manual .append() boilerplate.}
+
+\refbtn[Watch]{Video}{CS50P Lecture 2: Loops \& Lists}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/-7xg8pGcP6w}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures (Lists)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
+
+\section{Watchlist Helper Lab}
+
+\begin{outcode}[Example Run --- projects/day-10/watchlist.py]
+=== Watchlist Helper (Day 10) ===
+1. Arrival
+2. Blade Runner 2049
+3. Dune
+4. Interstellar
+
+Watched & popped: Blade Runner 2049
+Matches for 'dune': ['Dune']
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-10/watchlist.py}{../../../../projects/day-10/watchlist.py}
+
+\pyfile{Test Suite --- projects/day-10/check\_day10.py}{../../../../projects/day-10/check_day10.py}
+
+\begin{tipbox}[COMPANION DSA MODULE]
+Building \code{SimpleHashMap} (buckets + separate chaining) and solving LeetCode \#242 Valid Anagram now live in Track 02 as \textbf{DSA 02}.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{What is the key difference between \code{items.sort()} and \code{sorted(items)}?}%
+  {\code{items.sort()} mutates the list in place and returns \code{None}; \code{sorted(items)} returns a new list.}%
+  {\code{sorted(items)} mutates the list in place and only works on strings.}%
+  {Both return a new sorted tuple.}
+
+\quizitem{2}{Why use \code{enumerate(items, start=1)} when printing a numbered Watchlist?}%
+  {It pairs each item with a 1-based counter cleanly without managing a manual index variable.}%
+  {It sorts the list alphabetically before printing.}%
+  {It converts the list into a dictionary automatically.}
+
+\quizitem{3}{When is a list comprehension preferable to a manual \code{for} loop calling \code{.append()}?}%
+  {When your sole goal is building a new transformed or filtered list.}%
+  {When you only want to print values and discard them.}%
+  {When the loop body needs nested error handling and side effects.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Python signals in-place mutation by returning \code{None} from \code{list.sort()}, whereas \code{sorted()} leaves the original iterable untouched.\par
+\textbf{2: A.} \code{enumerate(iterable, start=1)} yields \code{(1, item0), (2, item1), ...} cleanly in one readable loop header.\par
+\textbf{3: A.} A list comprehension makes intent explicit: build a new list directly without boilerplate.
+\end{notebox}
+
+\subsection{Day 10 Checklist}
+\begin{itemize}
+  \checkrow{Practice \code{.append()}, \code{.pop()}, \code{.sort()}, \code{enumerate()}, and a one-line list comprehension.}
+  \checkrow{Run \code{watchlist.py} and confirm case-insensitive sort and filtering work.}
+  \checkrow{Pass \code{python projects/day-10/check\_day10.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{In-Place vs New:} \code{.append()} and \code{.sort()} mutate in place and return \code{None}; \code{sorted()} and listcomps return a new list.
+  \item \textbf{Numbered Loops:} Use \code{enumerate(items, start=1)} instead of maintaining a manual counter variable.
+  \item \textbf{List Comprehensions:} Reach for \code{[expr for x in items if cond]} when your explicit goal is producing a new list.
+  \item \textbf{Companion DSA Module:} \code{SimpleHashMap} and \#242 now live in Track 02 --- DSA 02.
+\end{itemize}
+
+\modulefooterlink{End of Day 10 --- Lists, Comprehensions \& Watchlist}{https://python.garrymarkus.xyz/days/day-10-lists-watchlist/}
+
+\end{document}

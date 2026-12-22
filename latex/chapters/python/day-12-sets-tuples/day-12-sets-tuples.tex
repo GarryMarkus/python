@@ -1,0 +1,95 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 12}{TRACK 01 --- PYTHON}%
+  {Sets \& Tuples: Operators, \\ Immutability \& Unpacking}%
+  {Use set math operators (|, \&, -, \^{}) for fast unique-item comparisons, and unpack immutable tuple records directly into named variables.}%
+  {LEVEL: FUNDAMENTALS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 1 LAB}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Sets \& Math Operators}
+
+\textbf{Sets} store unique hashable elements with \code{O(1)} average membership tests and mathematical set operators. Write \code{set()} for an empty set because \code{\{\}} creates an empty dictionary.
+
+\lessonfig{../../../assets/python-set-operations.png}{FIG 01 --- Visual map of Python's four infix set operators: | union, \& intersection, - only in A, \^{} in either but not both.}
+
+\refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures (Tuples \& Sets)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
+
+\section{Tuples, Immutability \& Unpacking}
+
+\textbf{Tuples} are immutable, fixed-length sequences ideal for records (coordinates, database rows, multi-value returns). Use \textbf{unpacking} instead of magic numeric indexes---and capture leftover elements into a list with \code{*rest}.
+
+\lessonfig[0.52\linewidth]{../../../../public/images/ref-tuple-unpacking.png}{FIG 02 --- Parallel assignment unpacks a 2-tuple directly into named variables without writing [0] and [1].}
+
+\begin{warnbox}[RELATIVE IMMUTABILITY OF TUPLES]
+A tuple's slots can never be reassigned, but if a slot holds a mutable list (like \code{t = (1, [2, 3])}), that inner list can still be mutated---making \code{t} unhashable (\code{TypeError}).
+\end{warnbox}
+
+\begin{outcode}[Example Run --- projects/day-12/sets\_and\_tuples.py]
+=== Sets & Tuples (Day 12) ===
+Union       : ['dicts', 'functions', 'git', 'lists', 'loops', 'sets', 'strings', 'venv']
+Intersection: ['functions']
+Only Week 1 : ['git', 'strings', 'venv']
+Either only : ['dicts', 'git', 'lists', 'loops', 'sets', 'strings', 'venv']
+Grace (1906) -> New York, Compilers
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-12/sets\_and\_tuples.py}{../../../../projects/day-12/sets_and_tuples.py}
+
+\pyfile{Test Suite --- projects/day-12/check\_day12.py}{../../../../projects/day-12/check_day12.py}
+
+\begin{tipbox}[COMPANION DSA MODULE]
+Week 2 blind recall (\#217, \#242, \#1, \#49) and the Big-O \& Hashing summary note now live in Track 02 as \textbf{DSA 04}.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{Given \code{a = \{1, 2, 3\}} and \code{b = \{3, 4\}}, what does \code{a - b} return?}%
+  {\code{\{1, 2\}}}%
+  {\code{\{3\}}}%
+  {\code{\{1, 2, 4\}}}
+
+\quizitem{2}{How do you create an empty Python \code{set} (not an empty dict)?}%
+  {\code{\{\}}}%
+  {\code{set()}}%
+  {\code{()}}
+
+\quizitem{3}{With \code{head, *rest = (10, 20, 30, 40)}, what are \code{head} and \code{rest}?}%
+  {\code{head = 10} and \code{rest = [20, 30, 40]}}%
+  {\code{head = 10} and \code{rest = (20, 30, 40)}}%
+  {Raises \code{ValueError}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Set difference (\code{a - b}) keeps elements that belong to \code{a} and do NOT appear in \code{b}.\par
+\textbf{2: B.} \code{\{\}} creates an empty dict and \code{()} creates an empty tuple. Always call \code{set()} for an empty set.\par
+\textbf{3: A.} Starred unpacking (\code{*rest}) always collects remaining items into a list, even when unpacking a tuple.
+\end{notebox}
+
+\subsection{Day 12 Checklist}
+\begin{itemize}
+  \checkrow{Practice \code{|}, \code{\&}, \code{-}, and \code{\^{}} set operators and remember \code{set()} vs \code{\{\}}.}
+  \checkrow{Unpack a fixed record tuple and capture excess values with \code{*rest}.}
+  \checkrow{Pass \code{python projects/day-12/check\_day12.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Set Operators:} Use \code{a | b} (union), \code{a \& b} (intersection), \code{a - b} (difference), and \code{a \^{} b} (symmetric difference); create empty sets with \code{set()}.
+  \item \textbf{Tuples as Records:} Immutable fixed-length records; unpack directly (\code{lat, lon = coord}) instead of repeating \code{[0]} and \code{[1]}.
+  \item \textbf{Relative Immutability:} A tuple's slots cannot be reassigned, but a mutable list inside a tuple can still mutate and break hashability.
+  \item \textbf{Companion DSA Module:} Blind recall (\#217, \#242, \#1, \#49) and summary note now live in Track 02 --- DSA 04.
+\end{itemize}
+
+\modulefooterlink{End of Day 12 --- Sets \& Tuples}{https://python.garrymarkus.xyz/days/day-12-sets-tuples/}
+
+\end{document}

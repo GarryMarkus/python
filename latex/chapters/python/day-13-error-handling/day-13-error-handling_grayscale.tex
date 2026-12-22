@@ -1,0 +1,132 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 13}{TRACK 01 --- PYTHON}%
+  {Error Handling: try, except, \\ ValueError, ZeroDivisionError, else, finally}%
+  {Catch narrow runtime exceptions (ValueError, ZeroDivisionError), separate clean follow-up logic into else, keep cleanup in finally, and harden earlier CLI scripts.}%
+  {LEVEL: INTERMEDIATE \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 1 LAB}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Error Handling: try, except, else \& finally}
+
+Runtime errors happen even when syntax is valid---bad user text triggers \code{ValueError}, and dividing by zero triggers \code{ZeroDivisionError}. Catch specific exception types instead of a bare \code{except:} so unexpected bugs still surface loudly.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Clause} & \textbf{When it runs} & \textbf{Best used for} \\
+    \midrule
+    \code{try:} & Always starts here & Only the minimal risky line(s) that might fail \\
+    \code{except ValueError:} & Only on that error & Recovering or showing a helpful input message \\
+    \code{else:} & Only if \code{try} succeeded & Follow-up work that should not be shielded by \code{except} \\
+    \code{finally:} & Always (pass, fail, return) & Cleanup, closing resources, or audit logging \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\lessonfig[0.42\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep try narrow: only dangerous\_call() is guarded by except OSError; after\_call() runs in else only when no error occurred.}
+
+\begin{tipbox}[EAFP VS LBYL]
+Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try parsing or looking up directly and catch \code{ValueError} or \code{KeyError}, instead of stacking fragile \code{if} pre-checks (\textbf{LBYL} --- Look Before You Leap).
+\end{tipbox}
+
+\refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Errors and Exceptions}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/errors.html}
+
+\section{Hardening Earlier CLI Scripts}
+
+Take the calculators and prompts from Week 1 and make them crash-proof: catch \code{ValueError} when converting text to numbers, catch \code{ZeroDivisionError} when splitting a bill by \code{0}, and wrap interactive prompts in a \code{while True} loop that only returns inside \code{else:}.
+
+\begin{pycode}[Before vs After --- Hardening a Division Helper]
+# Fragile: crashes on "abc" or 0
+share = float(bill) / int(people)
+
+# Hardened: narrow handlers + else + finally
+try:
+    share = float(bill) / int(people)
+except ValueError:
+    print("Enter valid numbers.")
+except ZeroDivisionError:
+    print("Need at least 1 person.")
+else:
+    print(f"Each pays {share:.2f}")
+finally:
+    attempts += 1
+\end{pycode}
+
+\begin{outcode}[Example Run --- projects/day-13/safe\_inputs.py]
+=== Hardened Input & Error Handling (Day 13) ===
+OK: 100 / 4 = 25.0
+Error: cannot divide by zero (ZeroDivisionError).
+Error: enter valid numbers (ValueError).
+Audit entries recorded via finally: 3
+$45.00 / 3 = $15.00 each
+Invalid input: need at least 1 person to split the bill.
+Invalid input: could not convert string to float: 'oops'
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-13/safe\_inputs.py}{../../../../projects/day-13/safe_inputs.py}
+
+\pyfile{Test Suite --- projects/day-13/check\_day13.py}{../../../../projects/day-13/check_day13.py}
+
+\begin{tipbox}[COMPANION DSA MODULE]
+Frequency buckets for \#347 Top K Frequent Elements and next week's \#238 \& \#128 queue now live in Track 02 as \textbf{DSA 05}.
+\end{tipbox}
+
+\refbtn[Read]{Notes}{CS50P Week 3 Notes: Exceptions}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/weeks/3/}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{When does the \code{else} block of a \code{try / except / else / finally} statement run?}%
+  {Only when the \code{try} block finishes without raising an exception.}%
+  {Only when an \code{except} block catches an error.}%
+  {Always, even if a \code{return} ran inside \code{try}.}
+
+\quizitem{2}{Why put follow-up code like \code{after\_call()} inside \code{else:} instead of at the bottom of \code{try:}?}%
+  {So \code{except} only guards the risky call and never swallows unrelated bugs in \code{after\_call()}.}%
+  {Because Python forbids more than one line inside \code{try:}.}%
+  {To make \code{after\_call()} run twice when an error occurs.}
+
+\quizitem{3}{Which exception does \code{100 / 0} raise vs \code{int("abc")}?}%
+  {\code{ZeroDivisionError} vs \code{ValueError}}%
+  {\code{ValueError} vs \code{KeyError}}%
+  {\code{TypeError} vs \code{ZeroDivisionError}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} \code{else} runs only on the clean path with no exception; \code{finally} is the block that always runs.\par
+\textbf{2: A.} Narrow \code{try} blocks prevent hiding real bugs in code that should not have been caught by that \code{except} handler.\par
+\textbf{3: A.} Dividing by zero raises \code{ZeroDivisionError}; passing non-numeric text to \code{int()} or \code{float()} raises \code{ValueError}.
+\end{notebox}
+
+\subsection{Day 13 Checklist}
+\begin{itemize}
+  \checkrow{Keep \code{try} blocks narrow and handle \code{ValueError} and \code{ZeroDivisionError} separately.}
+  \checkrow{Trace when \code{else} vs \code{finally} executes on both valid input and zero division.}
+  \checkrow{Harden one earlier CLI script (split bill or converter) with a retry loop.}
+  \checkrow{Pass \code{python projects/day-13/check\_day13.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Narrow Exceptions:} Catch specific errors (\code{ValueError}, \code{ZeroDivisionError}) instead of a bare \code{except:} that hides real bugs.
+  \item \textbf{else vs finally:} \code{else:} runs only when \code{try:} succeeded; \code{finally:} always runs for cleanup or logging.
+  \item \textbf{EAFP Mindset:} Try the direct conversion/lookup and handle the expected failure rather than writing fragile pre-checks.
+  \item \textbf{Companion DSA Module:} \#347 Frequency Buckets and next week's \#238/\#128 queue now live in Track 02 --- DSA 05.
+\end{itemize}
+
+\modulefooterlink{End of Day 13 --- Error Handling}{https://python.garrymarkus.xyz/days/day-13-error-handling/}
+
+\end{document}

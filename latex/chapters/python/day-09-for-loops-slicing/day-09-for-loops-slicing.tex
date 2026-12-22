@@ -1,0 +1,121 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 09}{TRACK 01 --- PYTHON}%
+  {for Loops, range() \& Slicing \\ ([start:stop:step])}%
+  {Use for loops and range() for predictable iteration, slice strings cleanly using half-open [start:stop:step] bounds, and build a Palindrome Checker script.}%
+  {LEVEL: FUNDAMENTALS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 1 LAB}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{for Loops, range() \& String Iteration}
+
+Use a \code{for} loop when you know what sequence you are walking through. Unlike \code{while}, Python advances the loop variable automatically---no manual counter to forget.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Expression} & \textbf{Generated values} & \textbf{Note} \\
+    \midrule
+    \code{range(5)} & \code{0, 1, 2, 3, 4} & Stops before \code{5} (count is \code{5}) \\
+    \code{range(2, 6)} & \code{2, 3, 4, 5} & \code{start} included, \code{stop} excluded \\
+    \code{range(0, 10, 2)} & \code{0, 2, 4, 6, 8} & Steps forward by \code{2} \\
+    \code{range(5, 0, -1)} & \code{5, 4, 3, 2, 1} & Negative step counts down \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{pycode}[Python --- Direct Character Iteration vs Index Loop]
+word = "python"
+
+# Preferred when you only need each character:
+for ch in word:
+    print(ch, end=" ")       # p y t h o n
+
+print()
+
+# Use range(len(word)) when you need numeric positions:
+for i in range(len(word)):
+    print(f"{i}:{word[i]}", end=" ")  # 0:p 1:y 2:t 3:h 4:o 5:n
+\end{pycode}
+
+\refbtn[Watch]{Video}{CS50P Lecture 2: Loops}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/-7xg8pGcP6w}
+\refbtn[Read]{Notes}{CS50P Week 2 Notes: Loops}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/weeks/2/}
+
+\section{Slicing ([start:stop:step]) \& Palindrome Checker}
+
+Slices follow the same half-open rule as \code{range()}: \code{start} is included and \code{stop} is excluded. That makes slice length easy to compute (\code{stop - start}) and lets you split a string cleanly at any index \code{x} with \code{s[:x]} and \code{s[x:]} without overlapping.
+
+\lessonfig{../../../assets/python-slice-ruler.png}{FIG 01 --- stop=5 is excluded so s[1:5] yields 'icyc' (length 4). Omitting start and stop with step=-1 reverses the string.}
+
+\lessonfig[0.5\linewidth]{../../../../public/images/ref-slice-step-bicycle.png}{FIG 02 --- Predict s[::3] by picking indices 0, 3, 6 ('b', 'y', 'e'). Then trace s[::-2] walking backward from index 6.}
+
+\begin{outcode}[Example Run --- projects/day-09/palindrome\_checker.py]
+Enter a word or phrase: A man, a plan, a canal: Panama!
+Palindrome! Normalized: amanaplanacanalpanama
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-09/palindrome\_checker.py}{../../../../projects/day-09/palindrome_checker.py}
+
+\pyfile{Test Suite --- projects/day-09/check\_day09.py}{../../../../projects/day-09/check_day09.py}
+
+\begin{tipbox}[COMPANION DSA MODULE]
+Big-O complexity, \code{list} vs \code{set} vs \code{dict} lookup speeds, and LeetCode \#217 Contains Duplicate are now organized under Track 02 as \textbf{DSA 01}.
+\end{tipbox}
+
+\refbtn[Read]{Docs}{Python 3 Tutorial: Introduction (Strings \& Slicing)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/introduction.html}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{What sequence does \code{list(range(2, 10, 3))} produce?}%
+  {\code{[2, 5, 8]}}%
+  {\code{[2, 5, 8, 10]}}%
+  {\code{[3, 6, 9]}}
+
+\quizitem{2}{For \code{s = "bicycle"}, what does \code{s[::-2]} evaluate to?}%
+  {\code{'elcycib'}}%
+  {\code{'eccb'}}%
+  {\code{'bcl'}}
+
+\quizitem{3}{Why does \code{s[:3] + s[3:]} always reconstruct \code{s} without duplicating or skipping a character?}%
+  {Because slices are half-open: \code{stop} is excluded from the first half and included as \code{start} in the second.}%
+  {Because Python automatically deduplicates overlapping characters.}%
+  {Because index 3 is skipped in both halves.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} \code{range(start, stop, step)} starts at 2, steps by 3, and excludes \code{stop} (10), yielding 2, 5, and 8.\par
+\textbf{2: B.} A step of \code{-2} starts at the end (\code{'e'}) and walks left taking every second character: \code{e, c, c, b}.\par
+\textbf{3: A.} Half-open intervals \code{[0, 3)} and \code{[3, len(s))} partition any sequence cleanly at index 3.
+\end{notebox}
+
+\subsection{Day 9 Checklist}
+\begin{itemize}
+  \checkrow{Write \code{for} loops with \code{range(start, stop, step)} and direct string iteration.}
+  \checkrow{Predict positive, negative, and step slices \code{[start:stop:step]} on \code{'bicycle'}.}
+  \checkrow{Run \code{palindrome\_checker.py} comparing \code{[::-1]} slicing vs half-length loop.}
+  \checkrow{Pass \code{python projects/day-09/check\_day09.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Half-Open Ranges:} Both \code{range(start, stop, step)} and \code{s[start:stop:step]} include \code{start} and exclude \code{stop}.
+  \item \textbf{Direct Iteration:} Loop with \code{for ch in word:} when you only need values; use \code{range(len(word))} only for numeric indices.
+  \item \textbf{Palindrome Patterns:} Clean input once with \code{.casefold()} and \code{.isalnum()}; compare \code{s == s[::-1]} vs an early-exit index loop.
+  \item \textbf{Companion DSA Module:} Big-O complexity and \#217 now live in Track 02 --- DSA 01.
+\end{itemize}
+
+\modulefooterlink{End of Day 09 --- for Loops, range() \& Slicing}{https://python.garrymarkus.xyz/days/day-09-for-loops-slicing/}
+
+\end{document}

@@ -1,0 +1,106 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DSA 05}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
+  {Frequency Buckets: \\ \#347 Top K Frequent Elements}%
+  {Beat O(n log n) sorting by indexing buckets directly by frequency to solve \#347 Top K Frequent Elements in O(n) time, and preview \#238 and \#128 for next week.}%
+  {LEVEL: CORE CS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad \#347 + QUEUE}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Frequency Buckets: \#347 Top K Frequent Elements}
+
+First, Python's standard library already includes \code{collections.Counter} for fast tallying and \code{most\_common(k)}---handy in everyday scripts. Notice in the output below that \code{'b'} and \code{'r'} tie at count \code{2}, yet \code{most\_common(3)} returns exactly three tuples.
+
+\lessonfig[0.72\linewidth]{../../../../public/images/ref-counter-most-common.png}{FIG 01 --- collections.Counter tallies hashable items, supports update() to add more, and returns the top n (item, count) pairs.}
+
+In interviews, sorting counts takes \code{O(n log n)}, whereas \textbf{frequency bucket sort} solves \#347 in \textbf{\code{O(n)} time}. Because no value can appear more than \code{n = len(nums)} times, allocate \code{n + 1} empty bucket lists indexed by frequency, drop each unique number into \code{buckets[freq]}, and walk backward from \code{n} down to \code{1} until you collect \code{k} values.
+
+\lessonfig{../../../assets/python-frequency-buckets.png}{FIG 02 --- Buckets are indexed by frequency (0..n), so negative or arbitrarily large values still run in O(n) time and space.}
+
+\begin{outcode}[Example Run --- projects/dsa-05/top\_k\_frequent.py]
+=== #347 Top K Frequent Elements (Day 13) ===
+Input  : nums=[1, 1, 1, 2, 2, 3], k=2
+Buckets: [1, 2]
+Counter: [1, 2]
+Negs   : [2, -1]
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-05/top\_k\_frequent.py}{../../../../projects/dsa-05/top_k_frequent.py}
+
+\pyfile{Test Suite --- projects/dsa-05/check\_dsa05.py}{../../../../projects/dsa-05/check_dsa05.py}
+
+\refbtn[Solve]{Practice}{LeetCode \#347 --- Top K Frequent Elements}{LeetCode (leetcode.com)}{https://leetcode.com/problems/top-k-frequent-elements/}
+\refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
+
+\clearpage
+\section{Queued for Next Week (\#238 \& \#128)}
+
+Two Arrays \& Hashing classics remain queued to kick off next week. Read the prompt for each problem briefly before then, without rushing to solve them today.
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X l @{}}
+    \toprule
+    \textbf{Problem} & \textbf{Core Idea to Preview} & \textbf{Target} \\
+    \midrule
+    \textbf{\#238 Product of Array Except Self} & Left-prefix and right-suffix products in two passes (no division) & \code{O(n)} \\
+    \textbf{\#128 Longest Consecutive Sequence} & Convert to a \code{set}; only start counting when \code{x - 1} is absent & \code{O(n)} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\refbtn[Preview]{Queue}{LeetCode \#238 --- Product of Array Except Self}{LeetCode (leetcode.com)}{https://leetcode.com/problems/product-of-array-except-self/}
+\refbtn[Preview]{Queue}{LeetCode \#128 --- Longest Consecutive Sequence}{LeetCode (leetcode.com)}{https://leetcode.com/problems/longest-consecutive-sequence/}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{In \#347 bucket sort, why does \code{buckets} have exactly \code{len(nums) + 1} slots?}%
+  {Because no element can appear more than \code{len(nums)} times, so frequencies fit in indexes \code{0..n}.}%
+  {Because the values inside \code{nums} are always between 0 and \code{n}.}%
+  {To reserve extra room for sorting negative numbers.}
+
+\quizitem{2}{What is the time complexity of the frequency-bucket solution for \#347 Top K Frequent Elements?}%
+  {\code{O(n)}}%
+  {\code{O(n log n)}}%
+  {\code{O(n\^{}2)}}
+
+\quizitem{3}{In \code{collections.Counter}, what does \code{ct.most\_common(3)} return?}%
+  {A list of up to 3 \code{(item, count)} tuples ordered from highest count.}%
+  {A single integer sum of the top 3 counts.}%
+  {Every key tied in the top 3 counts, even if that exceeds 3 items.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Buckets are indexed by frequency (\code{0} through \code{n}), not by element value, so negative or huge values work cleanly.\par
+\textbf{2: A.} Counting takes \code{O(n)}, filling \code{n + 1} buckets takes \code{O(n)}, and scanning backward once takes \code{O(n)} total.\par
+\textbf{3: A.} \code{most\_common(k)} always caps its list of \code{(item, count)} tuples at \code{k} entries even when counts tie.
+\end{notebox}
+
+\subsection{DSA 05 Checklist}
+\begin{itemize}
+  \checkrow{Solve \#347 Top K Frequent Elements in \code{O(n)} using frequency buckets.}
+  \checkrow{Bookmark \#238 and \#128 to preview for next week.}
+  \checkrow{Pass \code{python projects/dsa-05/check\_dsa05.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Counter Shortcut:} Use \code{collections.Counter(nums).most\_common(k)} in everyday scripts for quick tallying.
+  \item \textbf{\#347 Bucket Sort:} Count frequencies in a dict, place values in \code{buckets[freq]}, and scan backward from \code{n} to \code{1} in \code{O(n)} time.
+  \item \textbf{Next Queue:} Preview \#238 (prefix/suffix products without division) and \#128 (set streak starts).
+\end{itemize}
+
+\modulefooterlink{End of DSA 05 --- Frequency Buckets (\#347)}{https://python.garrymarkus.xyz/days/dsa-05-frequency-buckets-top-k/}
+
+\end{document}

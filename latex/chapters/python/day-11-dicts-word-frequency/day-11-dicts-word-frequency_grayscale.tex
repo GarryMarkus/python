@@ -1,0 +1,105 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 11}{TRACK 01 --- PYTHON}%
+  {Dictionaries (.get, .items, \\ .keys, .values) \& Word Frequency}%
+  {Learn Python's core dict methods (.get, .items, .keys, .values) and build a clean Word-Frequency counter sorted by highest count.}%
+  {LEVEL: FUNDAMENTALS \quad\textbullet\quad 1 LAB \quad\textbullet\quad 4 METHODS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Dictionary Views \& .get()}
+
+A Python \code{dict} maps unique hashable keys to values in \code{O(1)} average time. Four view and lookup methods power almost every real script:
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Method} & \textbf{What it returns} & \textbf{Everyday use} \\
+    \midrule
+    \code{d.get(k, 0)} & \code{d[k]} if present, else \code{0} & Increment counts without \code{KeyError} \\
+    \code{d.items()} & View of \code{(key, value)} pairs & Loop over or sort entries by count \\
+    \code{d.keys()} & View of keys & Count unique words (\code{len(d.keys())}) \\
+    \code{d.values()} & View of values & Total words (\code{sum(d.values())}) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\refbtn[Watch]{Video}{CS50P Lecture 2: Loops \& Dictionaries}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/-7xg8pGcP6w}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures (Dictionaries)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
+
+\section{Compact Word-Frequency Lab}
+
+Normalize text with \code{text.casefold().split()}, strip punctuation keeping \code{ch.isalnum()}, accumulate via \code{counts[word] = counts.get(word, 0) + 1}, and rank with \code{key=lambda pair: (-pair[1], pair[0])}.
+
+\begin{outcode}[Example Run --- projects/day-11/word\_frequency.py]
+=== Word-Frequency Counter (Day 11) ===
+Unique: 8 | Total: 11
+  code: 3
+  fast: 2
+  data: 1
+  into: 1
+  scales: 1
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/day-11/word\_frequency.py}{../../../../projects/day-11/word_frequency.py}
+
+\pyfile{Test Suite --- projects/day-11/check\_day11.py}{../../../../projects/day-11/check_day11.py}
+
+\begin{tipbox}[COMPANION DSA MODULE]
+LeetCode \#1 Two Sum, hashable keys, and \#49 Group Anagrams now live in Track 02 as \textbf{DSA 03}.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{What does \code{counts.get(word, 0)} return when \code{word} is not yet in \code{counts}?}%
+  {Raises \code{KeyError}}%
+  {Returns \code{0} without inserting the key.}%
+  {Inserts \code{word: 0} and returns \code{None}.}
+
+\quizitem{2}{Which expression loops over both keys and values of a dictionary \code{counts} cleanly?}%
+  {\code{for word, freq in counts.items():}}%
+  {\code{for word, freq in counts.keys():}}%
+  {\code{for word, freq in counts.values():}}
+
+\quizitem{3}{In \code{sorted(counts.items(), key=lambda pair: (-pair[1], pair[0]))}, why negate \code{pair[1]}?}%
+  {To sort counts descending while keeping alphabetical ties ascending.}%
+  {To remove negative counts from the dictionary.}%
+  {To reverse the entire dictionary in place.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} \code{dict.get(k, default)} returns \code{default} safely when \code{k} is missing and leaves the dict unchanged.\par
+\textbf{2: A.} \code{.items()} yields \code{(key, value)} pairs; \code{.keys()} yields only keys and \code{.values()} yields only values.\par
+\textbf{3: A.} Negating the integer count sorts highest frequency first while \code{pair[0]} breaks ties A to Z.
+\end{notebox}
+
+\subsection{Day 11 Checklist}
+\begin{itemize}
+  \checkrow{Practice \code{.get()}, \code{.items()}, \code{.keys()}, and \code{.values()} on a frequency dict.}
+  \checkrow{Run \code{word\_frequency.py} and trace the descending count sort key \code{(-pair[1], pair[0])}.}
+  \checkrow{Pass \code{python projects/day-11/check\_day11.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Safe Lookups:} Use \code{d.get(k, 0)} when incrementing tallies so missing keys never raise \code{KeyError}.
+  \item \textbf{Dict Views:} \code{.items()} yields pairs; \code{.keys()} gives unique labels; \code{.values()} powers totals like \code{sum(d.values())}.
+  \item \textbf{Multi-Key Sorting:} Sort frequency rankings cleanly with \code{key=lambda p: (-p[1], p[0])}.
+  \item \textbf{Companion DSA Module:} \#1 Two Sum and \#49 Group Anagrams now live in Track 02 --- DSA 03.
+\end{itemize}
+
+\modulefooterlink{End of Day 11 --- Dictionaries \& Word Frequency}{https://python.garrymarkus.xyz/days/day-11-dicts-word-frequency/}
+
+\end{document}
