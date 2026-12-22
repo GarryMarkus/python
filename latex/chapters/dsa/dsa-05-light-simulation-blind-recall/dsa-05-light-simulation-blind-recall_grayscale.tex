@@ -1,0 +1,109 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DSA 05}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
+  {Light Simulation \\ \& Blind Recall}%
+  {Paired with Python Day 13 (try/except error handling) for Sun 2026-12-27. Simulate statement updates with strict validation, then blind re-solve complement lookup and duplicate detection from memory.}%
+  {LEVEL: RETENTION \quad\textbullet\quad 2 LABS \quad\textbullet\quad BLIND RECALL}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Light Simulation with Safe Error Guards}
+
+Walk through statement strings updating \code{x} by \code{+1} or \code{-1}, and raise a clear \code{ValueError} on unrecognized input instead of silently skipping mistakes.
+
+\begin{outcode}[Example Run --- projects/dsa-05/bit\_plus\_plus.py]
+=== Bit++ Simulation (CF 282A) ===
+['++X', 'X++', '--X'] -> 1
+Caught invalid op cleanly: Unsupported statement: 'BAD'
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-05/bit\_plus\_plus.py}{../../../../projects/dsa-05/bit_plus_plus.py}
+
+\refbtn[Solve]{Practice}{Codeforces 282A --- Bit++ (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/282/A}
+
+\clearpage
+\section{Retention Drill: Blind Recall (2 Core Patterns)}
+
+Close all notes and AI tools, open a blank file, and re-solve both core Week 2 patterns cold:
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Pattern} & \textbf{Structure} & \textbf{Complexity} & \textbf{Key Invariant} \\
+    \midrule
+    \textbf{Pair-Sum Complement Lookup} & \code{dict} (val to idx) & \code{O(n)} / \code{O(n)} & Check \code{target - value} before storing \code{index} \\
+    \textbf{Duplicate Detection} & \code{set} & \code{O(n)} / \code{O(n)} & Check \code{value in seen} before \code{seen.add(value)} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{outcode}[Example Run --- projects/dsa-05/blind\_recall\_dsa.py]
+=== Blind Recall Check (Day 5) ===
+Two Sum           : [0, 1]
+Contains Duplicate: True
+\end{outcode}
+
+\pyfile{Reference Solutions --- projects/dsa-05/blind\_recall\_dsa.py}{../../../../projects/dsa-05/blind_recall_dsa.py}
+
+\pyfile{Test Suite --- projects/dsa-05/check\_dsa05.py}{../../../../projects/dsa-05/check_dsa05.py}
+
+\begin{tipbox}[DEFERRED TO WEEK 3]
+Anagram frequency checks (LC \#242) and 2D grid movement (CF 263A) are intentionally deferred to Week 3 so you cement these fundamentals with high retention and zero burnout.
+\end{tipbox}
+
+\refbtn[Recall]{Practice}{LeetCode \#1 --- Two Sum (Blind Re-solve)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/two-sum/}
+\refbtn[Recall]{Practice}{LeetCode \#217 --- Contains Duplicate (Blind Re-solve)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/contains-duplicate/}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{Why raise \code{ValueError} in the \code{else:} branch when simulating \code{++X / X++ / --X / X--}?}%
+  {So unexpected commands fail loudly instead of silently leaving \code{x} unchanged.}%
+  {Because Python requires an \code{else:} error in every \code{for} loop.}%
+  {To convert negative numbers to positive.}
+
+\quizitem{2}{In blind recall, which data structure solves duplicate detection vs pair-sum index lookup?}%
+  {\code{set} for duplicate detection; \code{dict} (value to index) for pair-sum lookup.}%
+  {Sorted tuple for both.}%
+  {\code{list} for both in \code{O(1)} time.}
+
+\quizitem{3}{Which invariant guarantees \code{two\_sum([3, 3], 6)} returns \code{[0, 1]}?}%
+  {Look up \code{target - value} before inserting the current index into \code{seen\_index}.}%
+  {Sort the array first.}%
+  {Replace the dict with a set.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Failing loudly catches typos and bad test input immediately rather than masking bugs.\par
+\textbf{2: A.} Use a \code{set} when you only need presence, and a \code{dict} when you must attach extra data like an index.\par
+\textbf{3: A.} Checking first only matches strictly earlier elements, preventing index 0 from pairing with itself.
+\end{notebox}
+
+\subsection{DSA 05 Checklist}
+\begin{itemize}
+  \checkrow{Solve CF 282A (Bit++, 800) with explicit \code{ValueError} validation.}
+  \checkrow{Blind re-solve LC \#1 (Two Sum) and LC \#217 (Contains Duplicate) from a blank file.}
+  \checkrow{Pass \code{python projects/dsa-05/check\_dsa05.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Guard Simulations:} Validate command strings explicitly and raise \code{ValueError} on unknown inputs.
+  \item \textbf{Retention First:} Closing the week by recalling two core patterns cold beats rushing new problems.
+  \item \textbf{Week 3 Queue:} 2D grid distance (CF 263A), frequency anagram checks (LC \#242), grouping, and top-K buckets start Week 3.
+\end{itemize}
+
+\modulefooterlink{End of DSA 05 --- Light Simulation \& Blind Recall}{https://python.garrymarkus.xyz/days/dsa-05-light-simulation-blind-recall/}
+
+\end{document}

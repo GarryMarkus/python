@@ -1,0 +1,103 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DSA 03}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
+  {Counting \& Dictionary Lookup \\ (Brute vs Map)}%
+  {Paired with Python Day 11 (dictionaries: .get(), .items()) for Fri 2026-12-25. Practice counting buckets and replace O(n\^{}2) nested loops with an O(n) complement map.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 LABS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Character Counting with dict.get()}
+
+Tally uppercase vs lowercase characters in one \code{O(n)} pass, and convert to uppercase only when uppercase strictly wins (ties go lowercase).
+
+\begin{outcode}[Example Run --- projects/dsa-03/word\_case.py]
+=== Word Case (CF 59A · Counting Dict) ===
+HoUse -> house
+ViP -> VIP
+maTRIx -> matrix
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-03/word\_case.py}{../../../../projects/dsa-03/word_case.py}
+
+\refbtn[Solve]{Practice}{Codeforces 59A --- Word (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/59/A}
+
+\clearpage
+\section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
+
+First verify the problem with nested loops so you understand every pair check. Then trade \code{O(n)} memory for a dictionary storing \code{value -> index} so each step asks in \code{O(1)} average time: ``Have I already seen \code{target - value}?''
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-has-duplicate-nested.png}{FIG 01 --- Nested loops inspect pairs repeatedly in O(n\^{}2) time; replacing the inner scan with a dict lookup cuts time to O(n).}
+
+\begin{pycode}[Pattern --- Check Complement BEFORE Storing]
+seen_index: dict[int, int] = {}
+for index, value in enumerate(nums):
+    complement = target - value
+    if complement in seen_index:
+        return [seen_index[complement], index]
+    seen_index[value] = index
+\end{pycode}
+
+\begin{outcode}[Example Run --- projects/dsa-03/two\_sum.py]
+=== Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
+nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
+nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
+nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]
+\end{outcode}
+
+\pyfile{Both Solutions --- projects/dsa-03/two\_sum.py}{../../../../projects/dsa-03/two_sum.py}
+
+\pyfile{Test Suite --- projects/dsa-03/check\_dsa03.py}{../../../../projects/dsa-03/check_dsa03.py}
+
+\refbtn[Solve]{Practice}{LeetCode \#1 --- Two Sum (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/two-sum/}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{When uppercase and lowercase counts tie (like \code{"maTRIx"}), what case should be returned?}%
+  {Lowercase (only convert to upper if uppercase is strictly greater).}%
+  {Uppercase.}%
+  {Leave the word mixed-case.}
+
+\quizitem{2}{In complement lookup, why check \code{if complement in seen\_index:} BEFORE storing \code{seen\_index[value] = index}?}%
+  {So an element at \code{index} cannot pair with itself (e.g. \code{3 + 3 = 6} using one \code{3}).}%
+  {Because Python forbids mutating a dict inside a loop.}%
+  {To keep the dictionary sorted descending.}
+
+\quizitem{3}{What time complexity do nested loops vs a complement dict achieve on pair-sum search?}%
+  {\code{O(n\^{}2)} brute force vs \code{O(n)} complement map.}%
+  {\code{O(n log n)} brute force vs \code{O(1)} map.}%
+  {Both are always \code{O(n)}.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Using \code{>} (not \code{>=}) ensures ties default cleanly to \code{word.lower()}.\par
+\textbf{2: A.} Checking first guarantees we only match strictly earlier indices while still solving \code{[3, 3]} cleanly.\par
+\textbf{3: A.} Each dictionary lookup averages \code{O(1)}, turning \code{n(n-1)/2} pair checks into a single pass.
+\end{notebox}
+
+\subsection{DSA 03 Checklist}
+\begin{itemize}
+  \checkrow{Solve CF 59A (Word, 800) with \code{dict.get()} and strict \code{>} tie-break.}
+  \checkrow{Solve LC \#1 (Two Sum, Easy) in both \code{O(n\^{}2)} brute force and \code{O(n)} dict.}
+  \checkrow{Pass \code{python projects/dsa-03/check\_dsa03.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Safe Counting:} Use \code{counts[k] = counts.get(k, 0) + 1} to tally categories without \code{KeyError}.
+  \item \textbf{Strict Tie-Break:} Test \code{upper > lower} so ties return \code{word.lower()}.
+  \item \textbf{Check Before Insert:} Store \code{value -> index} only after checking \code{target - value in seen\_index}.
+\end{itemize}
+
+\modulefooterlink{End of DSA 03 --- Counting \& Dictionary Lookup}{https://python.garrymarkus.xyz/days/dsa-03-counting-dict-lookup/}
+
+\end{document}

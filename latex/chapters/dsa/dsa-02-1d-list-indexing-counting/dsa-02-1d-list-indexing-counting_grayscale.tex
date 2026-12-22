@@ -1,0 +1,93 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DSA 02}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
+  {1D List Indexing \\ \& Counting}%
+  {Paired with Python Day 10 (lists \& comprehensions) for Wed 2026-12-23. Focus cleanly on 1D list indexing, row summing, and threshold guards --- with 2D grid distance deferred to Week 3.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 2 LABS \quad\textbullet\quad 1D LISTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Row Sums \& Counting}
+
+Each row holds three binary votes (\code{0} or \code{1}). Count how many rows have a sum of at least \code{2} using a readable generator expression in \code{O(n)} time.
+
+\begin{outcode}[Example Run --- projects/dsa-02/team.py]
+=== Team (CF 231A · 1D List Counting) ===
+Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
+Solvable: 2
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-02/team.py}{../../../../projects/dsa-02/team.py}
+
+\refbtn[Solve]{Practice}{Codeforces 231A --- Team (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/231/A}
+
+\section{1-Based Cutoff Indexing \& Positive Guard}
+
+Look up the \code{k}-th place cutoff carefully using \code{scores[k - 1]} (because Python lists are 0-indexed). Then count every entry that is both \code{>= cutoff} \textbf{and} strictly greater than \code{0} so zero scores never advance.
+
+\begin{outcode}[Example Run --- projects/dsa-02/next\_round.py]
+=== Next Round (CF 158A · 1D Indexing) ===
+Ties example   : 6
+All-zero cutoff: 0
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-02/next\_round.py}{../../../../projects/dsa-02/next_round.py}
+
+\pyfile{Test Suite --- projects/dsa-02/check\_dsa02.py}{../../../../projects/dsa-02/check_dsa02.py}
+
+\begin{tipbox}[PACING NOTE --- RECOVERY \& DEFERRED TOPIC]
+Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid distance (Codeforces 263A) is intentionally deferred to Week 3 so you keep 1D indexing rock-solid first.
+\end{tipbox}
+
+\refbtn[Solve]{Practice}{Codeforces 158A --- Next Round (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/158/A}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{How do you access the \code{k}-th contestant's score (1-based) in a 0-indexed Python list \code{scores}?}%
+  {\code{scores[k - 1]}}%
+  {\code{scores[k]}}%
+  {\code{scores[k + 1]}}
+
+\quizitem{2}{In \code{count\_advancing([0, 0, 0, 0], 2)}, why is the answer \code{0} instead of \code{4}?}%
+  {Because advancing scores must be strictly positive (\code{score > 0}), not just \code{>= cutoff}.}%
+  {Because zero cannot be compared with \code{>=} in Python.}%
+  {Because \code{k = 2} skips the first two entries.}
+
+\quizitem{3}{Which one-line generator sums rows with at least 2 confident teammates?}%
+  {\code{sum(1 for votes in rows if sum(votes) >= 2)}}%
+  {\code{sum(votes for votes in rows)}}%
+  {\code{len(rows) // 2}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Python lists start at index 0, so the 1st item is \code{scores[0]} and the \code{k}-th item is \code{scores[k - 1]}.\par
+\textbf{2: A.} The positive guard prevents zero scores from advancing even when the \code{k}-th score itself is 0.\par
+\textbf{3: A.} Counting 1 for each row whose \code{sum(votes) >= 2} keeps the logic readable and \code{O(n)}.
+\end{notebox}
+
+\subsection{DSA 02 Checklist}
+\begin{itemize}
+  \checkrow{Solve CF 231A (Team, 800) by summing each 3-vote row.}
+  \checkrow{Solve CF 158A (Next Round, 800) with \code{scores[k - 1]} and \code{score > 0}.}
+  \checkrow{Pass \code{python projects/dsa-02/check\_dsa02.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Row Counting:} Use \code{sum(1 for row in rows if sum(row) >= 2)} to tally matching rows cleanly.
+  \item \textbf{1-Based Indexing:} Convert 1-based position \code{k} to \code{scores[k - 1]} and guard bounds.
+  \item \textbf{Recovery \& Week 3:} Thu 2026-12-24 is a full recovery day. 2D grid distance (CF 263A) is deferred to Week 3.
+\end{itemize}
+
+\modulefooterlink{End of DSA 02 --- 1D List Indexing \& Counting}{https://python.garrymarkus.xyz/days/dsa-02-1d-list-indexing-counting/}
+
+\end{document}

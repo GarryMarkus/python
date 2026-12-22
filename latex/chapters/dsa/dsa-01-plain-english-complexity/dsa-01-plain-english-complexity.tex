@@ -1,0 +1,121 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DSA 01}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
+  {Plain-English Approach \\ \& O(1) vs O(n) Checks}%
+  {Paired with Python Day 09 (for loops \& slicing) for Tue 2026-12-22. Write the approach in plain English first, identify edge cases, and spot O(1) math checks vs O(n) string scans.}%
+  {LEVEL: WARM-UP \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 LABS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Plain-English Approach \& O(1) vs O(n)}
+
+Before writing a single line of Python, write a \textbf{2-sentence plain-English rule} and test the smallest tricky input on paper. Then ask: does this run in constant steps (\code{O(1)}) or scale with the length of the input (\code{O(n)})?
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 01 --- Keep complexity concrete first: O(1) runs a fixed formula, O(n) reads the input linearly, and O(n\^{}2) explodes on nested scans.}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X l @{}}
+    \toprule
+    \textbf{Day} & \textbf{Python Pair} & \textbf{DSA Focus} & \textbf{Schedule} \\
+    \midrule
+    Tue Dec 22 & \code{for} loops \& slicing & Plain-English + \code{O(1)} vs \code{O(n)} & Half-day \\
+    Wed Dec 23 & Lists \& comprehensions & 1D list indexing \& counting & Half-day \\
+    Thu Dec 24 & Rest (\code{0h}) & Full recovery (\code{0m}) & Coaching/Rest \\
+    Fri Dec 25 & Dicts (\code{.get()}, \code{.items()}) & Counting \& dict lookup & Half-day \\
+    Sat Dec 26 & Sets \& Tuples & Set uniqueness \& duplicates & AM only \\
+    Sun Dec 27 & Error handling & Light simulation \& blind recall & AM only \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Parity \& Boundary Checks (O(1))}
+
+\textbf{Plain-English rule:} split a weight into two positive even integers only when it is even \textbf{and} strictly greater than \code{2}. Test the trap case \code{w = 2} first: \code{2 = 1 + 1} (both odd), so the answer is \code{NO}.
+
+\begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
+=== Watermelon (CF 4A · O(1)) ===
+w=2   -> NO
+w=4   -> YES
+w=5   -> NO
+w=8   -> YES
+w=100 -> YES
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-01/watermelon.py}{../../../../projects/dsa-01/watermelon.py}
+
+\refbtn[Solve]{Practice}{Codeforces 4A --- Watermelon (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/4/A}
+
+\clearpage
+\section{Length Check \& String Abbreviation (O(n))}
+
+\textbf{Plain-English rule:} keep any word of length \code{10} or less untouched. For longer words, glue together the first character (\code{w[0]}), the count of middle characters (\code{len(w) - 2}), and the last character (\code{w[-1]}).
+
+\begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]
+=== Way Too Long Words (CF 71A · O(n)) ===
+word -> word
+characters -> characters
+localization -> l10n
+internationalization -> i18n
+pneumonoultramicroscopicsilicovolcanoconiosis -> p43s
+\end{outcode}
+
+\pyfile{Reference Solution --- projects/dsa-01/way\_too\_long\_words.py}{../../../../projects/dsa-01/way_too_long_words.py}
+
+\pyfile{Test Suite --- projects/dsa-01/check\_dsa01.py}{../../../../projects/dsa-01/check_dsa01.py}
+
+\refbtn[Solve]{Practice}{Codeforces 71A --- Way Too Long Words (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/71/A}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+
+\quizitem{1}{Why does \code{can\_split\_watermelon(2)} return \code{False} even though \code{2 \% 2 == 0}?}%
+  {Because the only positive split is \code{1 + 1}, and neither part is even.}%
+  {Because Python treats \code{2} as an odd integer.}%
+  {Because modulo \code{\%} fails on numbers below 4.}
+
+\quizitem{2}{For a word of length \code{10}, what should the abbreviation rule return?}%
+  {The original word unchanged (only strictly longer than 10 is shortened).}%
+  {First letter + \code{8} + last letter.}%
+  {An empty string.}
+
+\quizitem{3}{How do the time complexities of parity checking vs abbreviating a word of length \code{n} compare?}%
+  {\code{O(1)} math check vs \code{O(n)} string read/length/slice work.}%
+  {Both are always \code{O(n\^{}2)}.}%
+  {Both are \code{O(log n)}.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} Checking \code{weight > 2} catches the smallest even boundary before testing \code{weight \% 2 == 0}.\par
+\textbf{2: A.} Boundary check: \code{len(word) <= 10} keeps the word intact; length 11 becomes first + \code{'9'} + last.\par
+\textbf{3: A.} A single comparison and modulo runs in constant \code{O(1)} time; reading a word scales linearly with its length \code{n}.
+\end{notebox}
+
+\subsection{DSA 01 Checklist}
+\begin{itemize}
+  \checkrow{Write a 2-sentence plain-English plan and one edge case before coding each problem.}
+  \checkrow{Solve CF 4A (Watermelon, 800) with the \code{w > 2} guard.}
+  \checkrow{Solve CF 71A (Way Too Long Words, 800) using indexing and \code{len()}.}
+  \checkrow{Pass \code{python projects/dsa-01/check\_dsa01.py} cleanly.}
+\end{itemize}
+
+\subsection{Quick Revision Summary}
+\begin{itemize}
+  \item \textbf{Plain English First:} State the rule and test the smallest tricky input before touching the keyboard.
+  \item \textbf{O(1) Parity:} Check \code{weight > 2 and weight \% 2 == 0} to avoid the \code{w = 2} trap.
+  \item \textbf{O(n) String Check:} Keep words with \code{len(w) <= 10}; otherwise format \code{f'\{w[0]\}\{len(w)-2\}\{w[-1]\}'}.
+\end{itemize}
+
+\modulefooterlink{End of DSA 01 --- Plain-English Approach \& O(1) vs O(n)}{https://python.garrymarkus.xyz/days/dsa-01-plain-english-complexity/}
+
+\end{document}
