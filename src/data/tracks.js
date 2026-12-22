@@ -15,10 +15,10 @@ export const TRACKS = [
     milestones: [
       {
         stepCode: "NEXT UP",
-        title: "Conditionals, Loops & Collections",
+        title: "Loops & Collections",
         summary:
-          "Branch logic with if/elif/else, iterate with for/while, and structure data using lists and dictionaries.",
-        topics: ["Control Flow", "Lists", "Dicts", "Iteration"],
+          "Iterate with for/while loops, manage state cleanly, and structure data using lists, tuples, and dictionaries.",
+        topics: ["for & while", "Lists", "Dicts", "Iteration"],
       },
     ],
   },
