@@ -155,9 +155,9 @@ Contains Duplicate: True`}</div>
           <ProjectCode file="dsa-05/check_dsa05.py" />
         </CodeReveal>
         <div className="callout tip">
-          <strong>Deferred to Week 3</strong>
-          Anagram frequency checks (LC #242) and 2D grid movement (CF 263A)
-          start Week 3 so retention stays high with zero burnout.
+          <strong>Next Up</strong>
+          Once you can write both patterns cleanly from memory, move on to
+          2D grid indexing and anagram frequency counting.
         </div>
         <ResourceRowsList
           heading="Recall targets"

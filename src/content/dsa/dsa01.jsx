@@ -78,21 +78,6 @@ export default function Dsa01Content() {
           alt="Side-by-side flowcharts for Lab 1 parity split (checking w > 2 and w % 2 == 0) and Lab 2 word abbreviation (checking len(w) <= 10)."
           caption="FIG 03 · Map both Module 01 problems visually before writing a single line of Python."
         />
-        <div className="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Day</th><th>Python Pair</th><th>DSA Focus</th><th>Schedule</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Tue Dec 22</strong></td><td><code>for</code> loops &amp; slicing</td><td>Complexity basics</td><td>Half-day</td></tr>
-              <tr><td><strong>Wed Dec 23</strong></td><td>Lists &amp; comprehensions</td><td>List indexing</td><td>Half-day</td></tr>
-              <tr><td><strong>Thu Dec 24</strong></td><td>Rest (<code>0h</code>)</td><td>Recovery (<code>0m</code>)</td><td>Coaching / Rest</td></tr>
-              <tr><td><strong>Fri Dec 25</strong></td><td>Dicts (<code>.get()</code>, <code>.items()</code>)</td><td>Dictionary lookup</td><td>Half-day</td></tr>
-              <tr><td><strong>Sat Dec 26</strong></td><td>Sets &amp; Tuples</td><td>Sets &amp; duplicates</td><td>AM only</td></tr>
-              <tr><td><strong>Sun Dec 27</strong></td><td>Error handling</td><td>Simulation &amp; recall</td><td>AM only</td></tr>
-            </tbody>
-          </table>
-        </div>
       </section>
 
       <section id="parity-check" className="note-section">

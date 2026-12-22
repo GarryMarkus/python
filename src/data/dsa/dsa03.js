@@ -14,7 +14,7 @@ export default {
   keywords: [
     "DSA", "hash table", "hash function", "collision", "load factor", "index",
     "counting", "dict", "get", "complement", "O(n^2)", "O(n)",
-    "codeforces", "59A", "word", "leetcode", "1", "two sum", "2026-12-25",
+    "codeforces", "59A", "word", "leetcode", "1", "two sum",
   ],
   metaChips: [
     { label: "DSA 03 · HASH MAPS", tone: "blue" },
@@ -23,7 +23,7 @@ export default {
   ],
   heroHeading: ["Dictionary Lookup"],
   heroLead: [
-    "Paired with Day 11 (dictionaries) · Fri Dec 25. Learn why Python dicts find keys in O(1) average time, how to use a dict as a fast index or counter, and how to turn O(n^2) pair scans into one O(n) pass.",
+    "Learn why Python dicts find keys in O(1) average time, how to use a dict as a fast index or counter, and how to turn O(n^2) pair scans into one O(n) pass.",
   ],
   dividerLabel: "DSA · MODULE 03",
   outline: [

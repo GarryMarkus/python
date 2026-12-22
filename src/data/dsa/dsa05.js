@@ -6,7 +6,7 @@ export default {
   contentFile: "dsa05",
   pageTitle: "DSA 05: Simulation & Recall",
   description:
-    "Trace state changes cleanly, guard invalid commands with narrow exceptions (EAFP vs LBYL), and blind-recall both core Week 2 hash patterns from memory.",
+    "Trace state changes cleanly, guard invalid commands with narrow exceptions (EAFP vs LBYL), and blind-recall both core hash patterns from memory.",
   shortNavLabel: "05 · Simulation & Recall",
   hubTitle: "Simulation & Recall",
   hubSummary:
@@ -15,7 +15,7 @@ export default {
     "DSA", "simulation", "state trace", "blind recall", "retention",
     "try", "except", "ValueError", "EAFP", "LBYL",
     "codeforces", "282A", "bit++", "leetcode", "1", "two sum", "217",
-    "contains duplicate", "242", "deferred", "2026-12-27",
+    "contains duplicate",
   ],
   metaChips: [
     { label: "DSA 05 · RETENTION", tone: "blue" },
@@ -24,7 +24,7 @@ export default {
   ],
   heroHeading: ["Simulation & Recall"],
   heroLead: [
-    "Paired with Day 13 (error handling) · Sun Dec 27. Trace state safely, fail loudly on invalid inputs, review which data structure fits each problem, and blind-recall pair-sum lookup and duplicate checks.",
+    "Trace state safely, fail loudly on invalid inputs, review which data structure fits each problem, and blind-recall pair-sum lookup and duplicate checks.",
   ],
   dividerLabel: "DSA · MODULE 05",
   outline: [
@@ -90,6 +90,6 @@ export default {
     { lead: [{ strong: "Guard Simulations" }], body: ["Trace state changes on paper, validate commands explicitly, and fail loudly on bad input."] },
     { lead: [{ strong: "Narrow try / else" }], body: ["Guard only the risky call inside ", { code: "try:" }, " and run clean follow-up code in ", { code: "else:" }, "."] },
     { lead: [{ strong: "Choose by Question" }], body: ["Ordered access -> list; presence/uniqueness -> set; key -> index/count -> dict."] },
-    { lead: [{ strong: "Week 3 Next" }], body: ["2D grid distance, anagram frequency checks, grouping, and top-K buckets start Week 3."] },
+    { lead: [{ strong: "Next Up" }], body: ["2D grid indexing, anagram frequency checks, grouping, and top-K buckets build directly on these patterns."] },
   ],
 };

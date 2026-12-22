@@ -156,11 +156,6 @@ All-zero cutoff: 0`}</div>
         >
           <ProjectCode file="dsa-02/check_dsa02.py" />
         </CodeReveal>
-        <div className="callout tip">
-          <strong>Pacing Note</strong>
-          Thu <code>2026-12-24</code> is a full recovery day. 2D grid distance
-          (CF 263A) is deferred to Week 3.
-        </div>
         <ResourceRowsList
           heading="Practice problem"
           items={[

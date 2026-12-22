@@ -14,7 +14,7 @@ export default {
   keywords: [
     "DSA", "array", "list", "memory address", "contiguous", "0-based", "1-based",
     "linear search", "insertion", "deletion", "counting", "threshold", "row sum",
-    "codeforces", "231A", "team", "158A", "next round", "263A", "deferred", "2026-12-23",
+    "codeforces", "231A", "team", "158A", "next round",
   ],
   metaChips: [
     { label: "DSA 02 · LISTS", tone: "blue" },
@@ -23,7 +23,7 @@ export default {
   ],
   heroHeading: ["List Indexing"],
   heroLead: [
-    "Paired with Day 10 (lists & comprehensions) · Wed Dec 23. See why arrays read any index in one step, why searching and shifting cost O(n), and apply those rules to 1D row counting and cutoff problems.",
+    "See why lists read any index in one step, why searching and shifting cost O(n), and apply those rules to 1D row counting and cutoff problems.",
   ],
   dividerLabel: "DSA · MODULE 02",
   outline: [
@@ -90,6 +90,6 @@ export default {
     { lead: [{ strong: "O(1) Reading" }], body: ["Contiguous memory lets Python jump straight to index i via simple addition from the starting address."] },
     { lead: [{ strong: "O(n) Scanning & Shifting" }], body: ["Linear search checks cells one by one; inserting/deleting at index 0 shifts remaining items."] },
     { lead: [{ strong: "1-Based Cutoffs" }], body: ["Convert 1-based position k to ", { code: "scores[k - 1]" }, " and add explicit guards like ", { code: "score > 0" }, "."] },
-    { lead: [{ strong: "Recovery & Week 3" }], body: ["Thu 2026-12-24 is a full recovery day (0h / 0m). 2D grid distance (CF 263A) is deferred to Week 3."] },
+    { lead: [{ strong: "End vs Front" }], body: ["Use ", { code: ".append()" }, " and ", { code: ".pop()" }, " at the end in O(1); avoid front inserts and pops that shift every remaining item."] },
   ],
 };

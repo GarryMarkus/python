@@ -14,7 +14,7 @@ export default {
   keywords: [
     "DSA", "Big-O", "steps", "time complexity", "plain English", "O(1)", "O(log n)", "O(n)", "O(n^2)",
     "constants", "parity", "edge cases", "string slicing",
-    "codeforces", "4A", "watermelon", "71A", "way too long words", "2026-12-22",
+    "codeforces", "4A", "watermelon", "71A", "way too long words",
   ],
   metaChips: [
     { label: "DSA 01 · COMPLEXITY", tone: "blue" },
@@ -23,12 +23,12 @@ export default {
   ],
   heroHeading: ["Complexity Basics"],
   heroLead: [
-    "Paired with Day 09 (for loops & slicing) · Tue Dec 22. Learn how to measure code speed in computational steps, read core Big-O categories, plan in plain English, and solve O(1) and O(n) warm-ups.",
+    "Learn how to measure code speed in computational steps, read core Big-O categories, plan in plain English, and solve O(1) and O(n) warm-ups.",
   ],
   dividerLabel: "DSA · MODULE 01",
   outline: [
     { href: "#steps-big-o", sideLabel: "01 · Steps & Big-O", pillLabel: "01 Big-O", search: "steps seconds big-o O(1) O(log n) O(n) O(n^2) constants" },
-    { href: "#approach", sideLabel: "02 · Plain-English Planning", pillLabel: "02 Approach", search: "plain english edge cases boundary schedule" },
+    { href: "#approach", sideLabel: "02 · Plain-English Planning", pillLabel: "02 Approach", search: "plain english edge cases boundary flowchart" },
     { href: "#parity-check", sideLabel: "03 · Parity Checks (O(1))", pillLabel: "03 Parity", search: "4A watermelon even edge case 2" },
     { href: "#string-abbrev", sideLabel: "04 · String Slicing (O(n))", pillLabel: "04 Strings", search: "71A way too long words slicing abbreviate" },
     { href: "#extra-practice", sideLabel: "05 · Practice Drills", pillLabel: "05 Drills", search: "leap year array sum median chessboard exercises" },

@@ -14,7 +14,7 @@ export default {
   keywords: [
     "DSA", "set", "uniqueness", "distinct", "parity", "duplicate", "time vs space",
     "codeforces", "228A", "horseshoe", "236A", "boy or girl",
-    "leetcode", "217", "contains duplicate", "2026-12-26",
+    "leetcode", "217", "contains duplicate",
   ],
   metaChips: [
     { label: "DSA 04 · SETS", tone: "blue" },
@@ -23,7 +23,7 @@ export default {
   ],
   heroHeading: ["Sets & Duplicates"],
   heroLead: [
-    "Paired with Day 12 (sets & tuples) · Sat Dec 26. Understand why banning duplicates changes insertion cost, how Python hash sets keep lookups O(1) average, and compare three ways to detect duplicates.",
+    "Understand why banning duplicates changes insertion cost, how Python hash sets keep lookups O(1) average, and compare three ways to detect duplicates.",
   ],
   dividerLabel: "DSA · MODULE 04",
   outline: [
