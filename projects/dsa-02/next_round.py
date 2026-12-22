@@ -1,4 +1,4 @@
-"""DSA 02 (Wed 2026-12-23): CF 158A - Next Round (800).
+"""DSA 02: CF 158A - Next Round (800).
 
 1D list indexing & threshold guard:
 Advance contestants whose score is >= the k-th place score (1-based) AND > 0.

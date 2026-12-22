@@ -1,4 +1,4 @@
-"""DSA 02 (Wed 2026-12-23): CF 231A - Team (800).
+"""DSA 02: CF 231A - Team (800).
 
 1D list row summing & counting:
 Each problem has 3 confidence flags (0 or 1). Count rows whose sum is >= 2.

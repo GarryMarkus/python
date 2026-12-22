@@ -1,4 +1,4 @@
-"""DSA 03 (Fri 2026-12-25): CF 59A - Word (800).
+"""DSA 03: CF 59A - Word (800).
 
 Counting with dict.get():
 Count uppercase vs lowercase letters in one O(n) pass.

@@ -1,4 +1,4 @@
-"""DSA 04 (Sat 2026-12-26): LC #217 - Contains Duplicate (O(n) set).
+"""DSA 04: LC #217 - Contains Duplicate (O(n) set).
 
 Check whether any integer repeats by trading O(n) space for O(1) average
 membership checks in a Python set.

@@ -1,4 +1,4 @@
-"""DSA 05 (Sun 2026-12-27): CF 282A - Bit++ (800).
+"""DSA 05: CF 282A - Bit++ (800).
 
 Light simulation paired with safe error handling:
 Start x = 0; apply each statement ('++X', 'X++', '--X', 'X--'), and raise

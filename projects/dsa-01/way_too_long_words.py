@@ -1,4 +1,4 @@
-"""DSA 01 (Tue 2026-12-22): CF 71A - Way Too Long Words (800).
+"""DSA 01: CF 71A - Way Too Long Words (800).
 
 Plain-English check in O(n) time (where n is the word length):
 If len(word) <= 10, keep it unchanged. Otherwise return

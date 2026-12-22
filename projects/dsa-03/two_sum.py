@@ -1,4 +1,4 @@
-"""DSA 03 (Fri 2026-12-25): LC #1 - Two Sum (O(n^2) brute vs O(n) dict).
+"""DSA 03: LC #1 - Two Sum (O(n^2) brute vs O(n) dict).
 
 Shows why replacing a nested pair loop with a complement index dictionary
 cuts worst-case comparisons from n(n-1)/2 down to n.

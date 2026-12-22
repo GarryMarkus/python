@@ -1,4 +1,4 @@
-"""DSA 04 (Sat 2026-12-26): CF 236A - Boy or Girl (800).
+"""DSA 04: CF 236A - Boy or Girl (800).
 
 Count distinct characters in a username with len(set(username)).
 Even distinct count -> 'CHAT WITH HER!'; odd -> 'IGNORE HIM!'.

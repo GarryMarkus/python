@@ -1,4 +1,4 @@
-"""DSA 04 (Sat 2026-12-26): CF 228A - Is your horseshoe on the other hoof? (800).
+"""DSA 04: CF 228A - Is your horseshoe on the other hoof? (800).
 
 Given 4 horseshoe colors, return how many new colors are needed so all 4
 are distinct: 4 - len(set(colors)).

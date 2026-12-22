@@ -1,4 +1,4 @@
-"""DSA 01 (Tue 2026-12-22): CF 4A - Watermelon (800).
+"""DSA 01: CF 4A - Watermelon (800).
 
 Plain-English check in O(1) time and O(1) space:
 Split weight w into two positive even integers iff w is even AND w > 2.

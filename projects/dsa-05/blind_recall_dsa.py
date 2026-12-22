@@ -1,4 +1,4 @@
-"""DSA 05 (Sun 2026-12-27): Blind Recall — Complement Lookup & Duplicate Detection.
+"""DSA 05: Blind Recall — Complement Lookup & Duplicate Detection.
 
 Re-solve both core Week 2 LeetCode Easy patterns from a blank file with zero
 notes:
@@ -38,7 +38,7 @@ def contains_duplicate(nums: list[int]) -> bool:
 
 def main() -> None:
     """Quick smoke run for both blind-recall solutions."""
-    print("=== Blind Recall Check (Day 5) ===")
+    print("=== Blind Recall Check ===")
     print(f"Two Sum           : {two_sum([2, 7, 11, 15], 9)}")
     print(f"Contains Duplicate: {contains_duplicate([1, 2, 3, 1])}")
 
