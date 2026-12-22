@@ -1299,11 +1299,11 @@ img {
   color: var(--ink-900);
 }
 
-/* Wavy Section Divider (fanout.sh signature) */
+/* Section Divider Label (no horizontal bars) */
 .wavy-divider {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  justify-content: center;
   margin: 1.5rem 0 1.25rem;
   color: var(--fg3);
   font-family: var(--font-mono);
@@ -1311,16 +1311,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-}
-
-.wavy-divider::before,
-.wavy-divider::after {
-  content: "";
-  flex: 1;
-  height: 6px;
-  background-image: radial-gradient(circle at 3px 3px, var(--border-strong) 1.2px, transparent 1.3px);
-  background-size: 10px 6px;
-  background-repeat: repeat-x;
+  text-align: center;
 }
 
 /* Content Cards */
