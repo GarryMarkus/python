@@ -54,15 +54,19 @@ Unlike index reads, \textbf{searching by value} checks cells one by one from \co
   \end{tabularx}
 \end{table}
 
-\lessonfig{../../../assets/dsa-flow-list-counting.png}{FIG 04 --- Follow the exact loop and guard steps for both 1D list labs before peeking at code.}
-
 \section{Row Sums \& Counting}
 
-\begin{notebox}[ALGORITHM --- ROW VOTE COUNTER (O(n) TIME, O(1) SPACE)]
-1. Start a counter at \code{0}.\par
-2. Visit each 3-vote row \code{[a, b, c]} once.\par
-3. Add the three votes; if total is \code{>= 2}, increment counter by \code{1}.\par
-4. Return the final counter.
+\begin{tipbox}[QUESTION 01 --- HOW MANY PROBLEMS WILL THE TEAM SOLVE?]
+Each row holds 3 friends voting \code{1} (sure) or \code{0} (unsure). A problem is solved only if at least \code{2} friends are sure. Samples: \code{[[1,1,0], [1,1,1], [1,0,0]] -> 2}, \code{[[0,0,0], [1,0,1]] -> 1}.
+\end{tipbox}
+
+\lessonfig{../../../assets/dsa-flow-list-counting.png}{FIG 04 --- Ballot conveyor (Lab 1) and leaderboard cutoff laser (Lab 2) --- trace both lanes.}
+
+\begin{notebox}[BLUEPRINT LEDGER --- BALLOT CONVEYOR (O(n) TIME, O(1) SPACE)]
+\textbf{INIT:} Set running counter \code{count = 0}.\par
+\textbf{SCAN:} Roll each 3-vote row \code{[a, b, c]} through the sum check.\par
+\textbf{KEEP:} If \code{a + b + c >= 2}, tick \code{count += 1}; else drop the card.\par
+\textbf{OUT:} Return the final tally after the belt finishes.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-02/team.py]
@@ -75,11 +79,15 @@ Solvable: 2
 
 \section{1-Based Cutoff Indexing \& Positive Guard}
 
-\begin{notebox}[ALGORITHM --- CUTOFF QUALIFIER (O(n) TIME, O(1) SPACE)]
-1. Convert 1-based place \code{k} to 0-based index: fetch \code{cutoff = scores[k - 1]} in \code{O(1)}.\par
-2. Loop over every score once.\par
-3. Count a score only if \code{score >= cutoff} AND \code{score > 0}.\par
-\textbf{Edge case:} when all scores are \code{0}, the positive guard keeps the count \code{0}.
+\begin{tipbox}[QUESTION 02 --- WHO ADVANCES PAST THE k-TH PLACE CUTOFF?]
+Given descending scores and a 1-based place \code{k}, count every contestant scoring at least as high as the \code{k}-th finisher AND strictly above \code{0}. Samples: \code{[10,9,8,7,7,7,5,5], k=5 -> 6}; \code{[0,0,0,0], k=2 -> 0}.
+\end{tipbox}
+
+\begin{notebox}[BLUEPRINT LEDGER --- CUTOFF LASER (O(n) TIME, O(1) SPACE)]
+\textbf{LOCK:} Pin \code{cutoff = scores[k - 1]} in \code{O(1)}.\par
+\textbf{SCAN:} Walk across every entry in \code{scores} once.\par
+\textbf{GUARD:} Pass only entries with \code{score >= cutoff} AND \code{score > 0}.\par
+\textbf{OUT:} Return the qualifying count. \textbf{Edge case:} forgetting \code{k - 1} shifts one spot right.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-02/next\_round.py]

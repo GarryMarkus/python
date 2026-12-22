@@ -32,11 +32,15 @@ Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
 
 \section{Deduplicating with set() \& Distinct Parity}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-set-patterns.png}{FIG 03 --- All three Module 04 problems follow one of these two set flows.}
+\begin{tipbox}[QUESTIONS 01 \& 02 --- COLLAPSE DUPLICATES FIRST]
+(1) Given 4 horseshoe colors, how many must be replaced so all 4 are distinct? (\code{[1,7,3,3] -> 1}). (2) Given a username, check if the count of \textbf{distinct} letters is even (\code{CHAT WITH HER!}) or odd (\code{IGNORE HIM!}).
+\end{tipbox}
 
-\begin{notebox}[ALGORITHM --- MISSING UNIQUE COUNT \& DISTINCT PARITY]
-\textbf{Lab 1 (Missing Count):} Build \code{unique = set(colors)}, measure \code{k = len(unique)}, return \code{4 - k}.\par
-\textbf{Lab 2 (Distinct Parity):} Convert username to \code{set()}, test \code{len(unique) \% 2 == 0}. Even -> \code{CHAT WITH HER!}, odd -> \code{IGNORE HIM!}.
+\lessonfig{../../../assets_grayscale/dsa-flow-set-patterns.png}{FIG 03 --- Guestbook passport (Labs 1 \& 2) and bouncer exit hatch (Lab 3).}
+
+\begin{notebox}[TICKET-STUB --- MISSING SLOTS \& EVEN/ODD GATE]
+\textbf{Lab 1 (Missing Slots):} Stamp all 4 colors into \code{set()}, read \code{k = len(unique)}, return \code{4 - k}.\par
+\textbf{Lab 2 (Even/Odd Gate):} Convert username to \code{set()}, test \code{len(unique) \% 2 == 0}. \textbf{Edge case:} \code{"xiaodao"} has 7 letters total, yet only 5 unique.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/horseshoe.py]
@@ -58,13 +62,17 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
 
 \section{Duplicate Checks: Time vs Space}
 
+\begin{tipbox}[QUESTION 03 --- DOES ANY NUMBER APPEAR AT LEAST TWICE?]
+Given an integer list \code{nums}, return \code{True} on the first repeat and \code{False} only if every value is unique. Samples: \code{[1,2,3,1] -> True}, \code{[1,2,3,4] -> False}.
+\end{tipbox}
+
 \lessonfig{../../../assets_grayscale/dsa-duplicate-tradeoffs.png}{FIG 04 --- Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed.}
 
-\begin{notebox}[ALGORITHM --- EARLY-EXIT SEEN SET (O(n) TIME, O(n) SPACE)]
-1. Start an empty set \code{seen = set()}.\par
-2. For each \code{value} in \code{nums}, check if \code{value in seen} (\code{O(1)} avg).\par
-3. If found, return \code{True} immediately (early exit).\par
-4. Otherwise add \code{value} to \code{seen}; return \code{False} if the loop finishes.
+\begin{notebox}[TICKET-STUB --- BOUNCER EXIT HATCH (O(n) TIME, O(n) SPACE)]
+01. Start an empty clipboard \code{seen = set()}.\par
+02. Check each arriving \code{value} against \code{seen} (\code{O(1)} avg).\par
+03. Already stamped? Pull the exit hatch and return \code{True} immediately.\par
+04. Otherwise stamp it; return \code{False} only if zero repeats appeared.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/contains\_duplicate.py]

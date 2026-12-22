@@ -39,15 +39,19 @@ Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 
   \item \textbf{Estimate steps:} Fixed math (\code{O(1)}), one pass (\code{O(n)}), or nested loops (\code{O(n\^{}2)})?
 \end{enumerate}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Map both Module 01 problems visually before writing a single line of Python.}
-
 \section{Parity \& Boundary Checks (O(1))}
 
-\begin{notebox}[ALGORITHM --- PARITY SPLIT (O(1) TIME, O(1) SPACE)]
+\begin{tipbox}[QUESTION 01 --- CAN YOU SPLIT THE WEIGHT INTO TWO POSITIVE EVENS?]
+Given a whole-number weight \code{w}, decide whether it can be divided into two strictly positive even integers (not necessarily equal). Samples: \code{8 -> YES (2 + 6)}, \code{5 -> NO}, \code{2 -> NO}. \textbf{Twist:} check the smallest even number before coding!
+\end{tipbox}
+
+\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Gatehouse switches for both Module 01 problems --- trace the trap signpost before coding.}
+
+\begin{notebox}[PUNCH-CARD TRACE --- PARITY SWITCH (O(1) TIME, O(1) SPACE)]
 1. Read integer weight \code{w}.\par
-2. Check whether \code{w > 2} (smaller values cannot split into two positive even numbers).\par
-3. Check whether \code{w \% 2 == 0}.\par
-4. Output \code{YES} if both hold, otherwise \code{NO}. \textbf{Edge case:} \code{w = 2} is even, but \code{1 + 1} uses odd parts --- \code{NO}.
+2. Gate 1: verify \code{w > 2} (smaller numbers cannot split into two positive evens).\par
+3. Gate 2: verify \code{w \% 2 == 0}.\par
+4. Stamp \code{YES} if both gates pass; otherwise stamp \code{NO}. \textbf{Edge case:} \code{w = 2} gives \code{1 + 1} (odd).
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
@@ -63,13 +67,17 @@ w=100 -> YES
 
 \section{Length Check \& String Slicing (O(n))}
 
+\begin{tipbox}[QUESTION 02 --- SHORTEN ONLY STRICTLY TOO-LONG WORDS]
+Leave any word of length \code{10} or fewer untouched. If strictly longer than \code{10}, compress it into first letter + count of middle letters + last letter. Samples: \code{characters -> characters}, \code{localization -> l10n}.
+\end{tipbox}
+
 \lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 04 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
 
-\begin{notebox}[ALGORITHM --- WORD ABBREVIATION (O(n) TIME, O(1) EXTRA)]
+\begin{notebox}[PUNCH-CARD TRACE --- WORD SLICER (O(n) TIME, O(1) EXTRA)]
 1. Measure \code{n = len(word)}.\par
-2. If \code{n <= 10}, return the original word unchanged.\par
-3. Otherwise join the first letter, \code{n - 2}, and the last letter.\par
-\textbf{Edge case:} length \code{10} stays full (\code{characters}); length \code{11} shrinks.
+2. If \code{n <= 10}, stamp \textbf{KEEP FULL} and return \code{word}.\par
+3. Otherwise join \code{word[0]}, \code{n - 2}, and \code{word[-1]}.\par
+\textbf{Edge case:} \code{localization} has 12 letters -> 10 in the middle -> \code{l10n}.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]
