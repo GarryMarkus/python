@@ -140,7 +140,7 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/blind_recall_dsa.py
-=== Blind Recall Check (Day 5) ===
+=== Blind Recall Check ===
 Two Sum           : [0, 1]
 Contains Duplicate: True`}</div>
           <CodeReveal label="Only peek after finishing both from a blank file!">
