@@ -88,7 +88,7 @@ Unique: 8 | Total: 11
           Character counting and <code>O(n^2)</code> vs <code>O(n)</code>{" "}
           dictionary lookup are paired in{" "}
           <Link href="/days/dsa-03-counting-dict-lookup/">
-            DSA 03: Counting &amp; Dictionary Lookup
+            DSA 03: Dictionary Lookup
           </Link>
           .
         </div>

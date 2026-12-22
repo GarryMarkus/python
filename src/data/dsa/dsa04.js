@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa04",
-  pageTitle: "DSA 04: Set Uniqueness & Duplicate Detection",
+  pageTitle: "DSA 04: Sets & Duplicates",
   description:
     "Use Python sets to deduplicate values, check parity of distinct characters, and detect duplicate integers in O(n) average time.",
-  shortNavLabel: "04 · Set Uniqueness & Duplicates",
-  hubTitle: "Set Uniqueness & Duplicate Detection",
+  shortNavLabel: "04 · Sets & Duplicates",
+  hubTitle: "Sets & Duplicates",
   hubSummary:
-    "Paired with Python Day 12 (sets & tuples) · Sat 2026-12-26 AM: deduplicate items with set(), test distinct-count parity, and detect duplicates in O(n).",
+    "Deduplication, distinct-count parity, and O(n) duplicate checks.",
   keywords: [
     "DSA", "set", "uniqueness", "distinct", "parity", "duplicate",
     "codeforces", "228A", "horseshoe", "236A", "boy or girl",
@@ -21,14 +21,14 @@ export default {
     { label: "~45M–1H · AM ONLY" },
     { label: "PAIRED: DAY 12" },
   ],
-  heroHeading: ["Set Uniqueness & Duplicate Detection"],
+  heroHeading: ["Sets & Duplicates"],
   heroLead: [
-    "Paired with Python Day 12 (sets & tuples) for Sat 2026-12-26 (AM only). Turn duplicates and distinct-item counting into crisp O(n) solutions using Python sets.",
+    "Paired with Day 12 (sets & tuples) · Sat Dec 26. Deduplicate with set(), check distinct parity, and catch duplicates in O(n).",
   ],
-  dividerLabel: "HABIT-FIRST DSA · SAT 2026-12-26",
+  dividerLabel: "DSA · MODULE 04",
   outline: [
-    { href: "#distinct-counting", sideLabel: "01 · Deduplicating with set()", pillLabel: "01 Unique Sets", search: "228A horseshoe 236A boy or girl distinct set parity" },
-    { href: "#duplicate-detection", sideLabel: "02 · Duplicate Detection (O(n))", pillLabel: "02 Duplicates", search: "217 contains duplicate seen set" },
+    { href: "#distinct-counting", sideLabel: "01 · Uniqueness", pillLabel: "01 Uniqueness", search: "228A horseshoe 236A boy or girl distinct set parity" },
+    { href: "#duplicate-detection", sideLabel: "02 · Duplicates", pillLabel: "02 Duplicates", search: "217 contains duplicate seen set" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
   cmdPlaceholder: "Jump to set uniqueness, distinct count, parity or duplicate detection",

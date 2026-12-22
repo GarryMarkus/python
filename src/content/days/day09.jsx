@@ -117,7 +117,7 @@ Palindrome! Normalized: amanaplanacanalpanama`}</div>
           Plain-English approach, <code>O(1)</code> vs <code>O(n)</code> checks,
           and slicing warm-ups are paired in{" "}
           <Link href="/days/dsa-01-plain-english-complexity/">
-            DSA 01: Plain-English Approach &amp; O(1) vs O(n) Checks
+            DSA 01: Complexity Basics
           </Link>
           .
         </div>

@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa05",
-  pageTitle: "DSA 05: Light Simulation & Blind Recall",
+  pageTitle: "DSA 05: Simulation & Recall",
   description:
     "Practice safe state simulation with explicit error checks, then blind re-solve complement lookup and duplicate detection from a blank file.",
-  shortNavLabel: "05 · Simulation & Blind Recall",
-  hubTitle: "Light Simulation & Blind Recall",
+  shortNavLabel: "05 · Simulation & Recall",
+  hubTitle: "Simulation & Recall",
   hubSummary:
-    "Paired with Python Day 13 (error handling: try/except) · Sun 2026-12-27 AM: simulate +/- statements safely and blind re-solve core hash patterns (anagrams deferred to Week 3).",
+    "Guarded state updates and blind recall of core hash patterns.",
   keywords: [
     "DSA", "simulation", "blind recall", "retention", "try", "except", "ValueError",
     "codeforces", "282A", "bit++", "leetcode", "1", "two sum", "217",
@@ -21,14 +21,14 @@ export default {
     { label: "~45M–1H · AM ONLY" },
     { label: "PAIRED: DAY 13" },
   ],
-  heroHeading: ["Light Simulation & Blind Recall"],
+  heroHeading: ["Simulation & Recall"],
   heroLead: [
-    "Paired with Python Day 13 (try/except error handling) for Sun 2026-12-27 (AM only). Simulate statement updates with strict validation, then blind re-solve complement lookup and duplicate detection from memory (frequency anagram checks deferred to Week 3).",
+    "Paired with Day 13 (error handling) · Sun Dec 27. Guard state updates with ValueError and blind re-solve complement lookup and duplicate checks.",
   ],
-  dividerLabel: "HABIT-FIRST DSA · SUN 2026-12-27",
+  dividerLabel: "DSA · MODULE 05",
   outline: [
-    { href: "#light-simulation", sideLabel: "01 · Safe State Simulation", pillLabel: "01 Simulation", search: "282A bit++ increment decrement ValueError" },
-    { href: "#blind-recall", sideLabel: "02 · Blind Recall (2 Patterns)", pillLabel: "02 Recall", search: "blind recall two sum 1 contains duplicate 217 blank file" },
+    { href: "#light-simulation", sideLabel: "01 · Simulation", pillLabel: "01 Simulation", search: "282A bit++ increment decrement ValueError" },
+    { href: "#blind-recall", sideLabel: "02 · Blind Recall", pillLabel: "02 Recall", search: "blind recall two sum 1 contains duplicate 217 blank file" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
   cmdPlaceholder: "Jump to simulation, ValueError guard, blind recall or Week 3 note",

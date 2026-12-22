@@ -102,7 +102,7 @@ Matches for 'dune': ['Dune']`}</div>
           <strong>Continue in Track 02 · DSA 02</strong>
           1D list indexing, row summing, and threshold counting are paired in{" "}
           <Link href="/days/dsa-02-1d-list-indexing-counting/">
-            DSA 02: 1D List Indexing &amp; Counting
+            DSA 02: List Indexing
           </Link>
           .
         </div>

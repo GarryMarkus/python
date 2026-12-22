@@ -26,10 +26,10 @@ export const TRACKS = [
     id: "dsa",
     numLabel: "TRACK 02",
     roadmapTitle: "02 · Data Structures & Algos",
-    roadmapSub: "Complexity, 1D lists, dict lookup, sets, simulation · Core CS",
+    roadmapSub: "Complexity, lists, dicts, sets, simulation",
     roadmapTag: "ACTIVE",
     tagline:
-      "Slow, habit-first problem solving: pair each Python topic with plain-English reasoning, O(1) vs O(n) checks, Codeforces 800 warm-ups, and core LeetCode Easy patterns.",
+      "Habit-first problem solving paired with Python: complexity checks, lists, dictionaries, sets, and simulation.",
     coverSrc: "/images/ref-track-02-big-o.webp",
     coverAlt:
       "Coordinate graph comparing O(1), O(log n), and O(n) growth steps across input size",
@@ -39,10 +39,10 @@ export const TRACKS = [
     milestones: [
       {
         stepCode: "NEXT UP",
-        title: "Week 3: 2D Grids & Frequency Counting",
+        title: "2D Grids & Frequency",
         summary:
-          "Pick up the deferred Week 2 follow-ups: 2D grid distance, anagram frequency counting, grouping, and top-K buckets.",
-        topics: ["2D Indexing", "Frequency Counting", "Anagram Grouping"],
+          "2D grid indexing, anagram frequency counting, grouping, and top-K selection.",
+        topics: ["2D Grids", "Frequency", "Anagrams"],
       },
       {
         stepCode: "PHASE 02",

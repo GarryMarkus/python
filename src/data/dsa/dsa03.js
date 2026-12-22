@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa03",
-  pageTitle: "DSA 03: Counting & Dictionary Lookup (Brute vs Map)",
+  pageTitle: "DSA 03: Dictionary Lookup",
   description:
     "Count characters safely with dict.get(), then compare O(n^2) brute-force pair scanning against O(n) complement dictionary lookup.",
-  shortNavLabel: "03 · Counting & Dict Lookup",
-  hubTitle: "Counting & Dictionary Lookup (Brute vs Map)",
+  shortNavLabel: "03 · Dictionary Lookup",
+  hubTitle: "Dictionary Lookup",
   hubSummary:
-    "Paired with Python Day 11 (dicts: .get(), .items()) · Fri 2026-12-25 half-day: tally cases with dict.get() and speed up pair lookup from O(n^2) to O(n).",
+    "Character counting with dict.get() and O(n) complement maps.",
   keywords: [
     "DSA", "counting", "dict", "get", "complement", "O(n^2)", "O(n)",
     "codeforces", "59A", "word", "leetcode", "1", "two sum", "2026-12-25",
@@ -20,14 +20,14 @@ export default {
     { label: "~45M–1H · HALF-DAY" },
     { label: "PAIRED: DAY 11" },
   ],
-  heroHeading: ["Counting & Dictionary Lookup (Brute vs Map)"],
+  heroHeading: ["Dictionary Lookup"],
   heroLead: [
-    "Paired with Python Day 11 (dictionaries: .get(), .items()) for Fri 2026-12-25 (following Thu 2026-12-24 recovery day). Practice counting buckets and replace O(n^2) nested loops with an O(n) complement map.",
+    "Paired with Day 11 (dictionaries) · Fri Dec 25. Tally with dict.get() and replace O(n^2) nested loops with an O(n) complement map.",
   ],
-  dividerLabel: "HABIT-FIRST DSA · FRI 2026-12-25",
+  dividerLabel: "DSA · MODULE 03",
   outline: [
-    { href: "#case-counting", sideLabel: "01 · Counting with dict.get()", pillLabel: "01 Counting", search: "59A word upper lower count tie dict.get" },
-    { href: "#complement-map", sideLabel: "02 · Brute vs Complement Map", pillLabel: "02 Dict Lookup", search: "1 two sum brute force complement O(n)" },
+    { href: "#case-counting", sideLabel: "01 · Counting", pillLabel: "01 Counting", search: "59A word upper lower count tie dict.get" },
+    { href: "#complement-map", sideLabel: "02 · Complement Lookup", pillLabel: "02 Lookup", search: "1 two sum brute force complement O(n)" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
   cmdPlaceholder: "Jump to counting, tie-breaking, brute force vs complement map or Two Sum",

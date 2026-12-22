@@ -116,7 +116,7 @@ Invalid input: could not convert string to float: 'oops'`}</div>
           <strong>Continue in Track 02 · DSA 05</strong>
           Light simulation with validation guards and blind recall are paired in{" "}
           <Link href="/days/dsa-05-light-simulation-blind-recall/">
-            DSA 05: Light Simulation &amp; Blind Recall
+            DSA 05: Simulation &amp; Recall
           </Link>
           .
         </div>

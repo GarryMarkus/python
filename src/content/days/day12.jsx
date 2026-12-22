@@ -78,7 +78,7 @@ Grace (1906) -> New York, Compilers`}</div>
           <strong>Continue in Track 02 · DSA 04</strong>
           Set uniqueness, distinct parity, and duplicate detection are paired in{" "}
           <Link href="/days/dsa-04-set-uniqueness-duplicates/">
-            DSA 04: Set Uniqueness &amp; Duplicate Detection
+            DSA 04: Sets &amp; Duplicates
           </Link>
           .
         </div>

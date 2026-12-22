@@ -4,13 +4,13 @@ export default {
   track: "dsa",
   contentFolder: "dsa",
   contentFile: "dsa02",
-  pageTitle: "DSA 02: 1D List Indexing & Counting",
+  pageTitle: "DSA 02: List Indexing",
   description:
-    "Practice 1D list row summing, threshold comparisons, 1-based cutoff indexing, and positive-value guards. (2D grid movement deferred to Week 3.)",
-  shortNavLabel: "02 · 1D Indexing & Counting",
-  hubTitle: "1D List Indexing & Counting",
+    "Practice 1D list row summing, threshold comparisons, 1-based cutoff indexing, and positive-value guards.",
+  shortNavLabel: "02 · List Indexing",
+  hubTitle: "List Indexing",
   hubSummary:
-    "Paired with Python Day 10 (lists & comprehensions) · Wed 2026-12-23 half-day: row sums, 1-based threshold indexing, and positive guards (2D grids deferred to Week 3).",
+    "1D row summing, 1-based cutoffs, and positive-value guards.",
   keywords: [
     "DSA", "1D list", "indexing", "counting", "threshold", "row sum",
     "codeforces", "231A", "team", "158A", "next round", "263A", "deferred",
@@ -21,14 +21,14 @@ export default {
     { label: "~45M–1H · HALF-DAY" },
     { label: "PAIRED: DAY 10" },
   ],
-  heroHeading: ["1D List Indexing & Counting"],
+  heroHeading: ["List Indexing"],
   heroLead: [
-    "Paired with Python Day 10 (lists & comprehensions) for Wed 2026-12-23. Focus cleanly on 1D list indexing, row summing, and threshold guards — with 2D grid distance deferred to Week 3.",
+    "Paired with Day 10 (lists & comprehensions) · Wed Dec 23. Row sums, 1-based cutoffs, and threshold guards (2D grids deferred to Week 3).",
   ],
-  dividerLabel: "HABIT-FIRST DSA · WED 2026-12-23",
+  dividerLabel: "DSA · MODULE 02",
   outline: [
-    { href: "#row-counting", sideLabel: "01 · Row Sums & Counting", pillLabel: "01 Counting", search: "231A team sum votes list comprehension" },
-    { href: "#threshold-index", sideLabel: "02 · 1-Based Cutoff Indexing", pillLabel: "02 Indexing", search: "158A next round cutoff k-1 positive guard" },
+    { href: "#row-counting", sideLabel: "01 · Row Counting", pillLabel: "01 Counting", search: "231A team sum votes list comprehension" },
+    { href: "#threshold-index", sideLabel: "02 · Cutoff Indexing", pillLabel: "02 Cutoffs", search: "158A next round cutoff k-1 positive guard" },
     { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
   ],
   cmdPlaceholder: "Jump to row summing, 1-based indexing, cutoff guard or deferred 2D notes",
