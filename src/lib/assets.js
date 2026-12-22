@@ -39,6 +39,9 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-slice-step-bicycle.png": { width: 429, height: 240 },
   "/images/ref-big-o-quadratic-vs-linear.png": { width: 1152, height: 732 },
   "/images/ref-has-duplicate-nested.png": { width: 966, height: 354 },
+  "/images/ref-listcomp-codes.png": { width: 705, height: 180 },
+  "/images/ref-hash-chaining-bucket.png": { width: 1140, height: 540 },
+  "/images/ref-hash-chaining-lookup.png": { width: 1140, height: 555 },
 };
 
 export function assetUrl(path) {
