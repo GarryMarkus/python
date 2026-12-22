@@ -44,6 +44,8 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-hash-chaining-lookup.png": { width: 1140, height: 555 },
   "/images/ref-hashable-tuple-vs-list.png": { width: 699, height: 354 },
   "/images/python-group-anagrams-key.svg": { width: 840, height: 300 },
+  "/images/python-set-operations.svg": { width: 840, height: 230 },
+  "/images/ref-tuple-unpacking.png": { width: 600, height: 90 },
 };
 
 export function assetUrl(path) {
