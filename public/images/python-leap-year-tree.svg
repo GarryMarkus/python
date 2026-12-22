@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="330" viewBox="0 0 840 330" role="img" aria-labelledby="title">
+  <title id="title">Leap year decision tree for 400, 100, and 4</title>
+  <rect width="840" height="330" fill="#ffffff"/>
+  <g stroke="#20304c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- Check 1: % 400 -->
+    <rect x="28" y="34" width="214" height="58" rx="9" fill="#eef4fc"/>
+    <!-- Check 2: % 100 -->
+    <rect x="302" y="34" width="214" height="58" rx="9" fill="#eef4fc"/>
+    <!-- Check 3: % 4 -->
+    <rect x="576" y="34" width="214" height="58" rx="9" fill="#eef4fc"/>
+
+    <!-- Outcome boxes -->
+    <rect x="46" y="182" width="178" height="66" rx="9" fill="#baded1"/>
+    <rect x="320" y="182" width="178" height="66" rx="9" fill="#fde4e4"/>
+    <rect x="556" y="182" width="126" height="66" rx="9" fill="#baded1"/>
+    <rect x="702" y="182" width="118" height="66" rx="9" fill="#fde4e4"/>
+
+    <!-- Horizontal False arrows -->
+    <path stroke="#3762af" d="M242 63H298M290 56L299 63 290 70"/>
+    <path stroke="#3762af" d="M516 63H572M564 56L573 63 564 70"/>
+
+    <!-- Vertical True arrows -->
+    <path stroke="#20304c" d="M135 92V178M128 170L135 179 142 170"/>
+    <path stroke="#20304c" d="M409 92V178M402 170L409 179 416 170"/>
+
+    <!-- Split from % 4 -->
+    <path stroke="#20304c" d="M645 92L619 178M614 169L619 179 628 173"/>
+    <path stroke="#3762af" d="M722 92L758 178M749 173L758 179 762 169"/>
+
+    <!-- Subtle dashed divider above example row -->
+    <path stroke="#cbd5e1" stroke-width="1.6" stroke-dasharray="6 6" d="M28 274H820"/>
+  </g>
+
+  <g fill="#20304c" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace" font-weight="700" text-anchor="middle">
+    <!-- Questions -->
+    <text x="135" y="70" font-size="18">year % 400 == 0</text>
+    <text x="409" y="70" font-size="18">year % 100 == 0</text>
+    <text x="683" y="70" font-size="18">year % 4 == 0</text>
+
+    <!-- Branch labels -->
+    <text x="270" y="51" font-size="14" fill="#3762af">No</text>
+    <text x="544" y="51" font-size="14" fill="#3762af">No</text>
+    <text x="114" y="139" font-size="14">Yes</text>
+    <text x="388" y="139" font-size="14">Yes</text>
+    <text x="606" y="139" font-size="14">Yes</text>
+    <text x="760" y="139" font-size="14" fill="#3762af">No</text>
+
+    <!-- Outcomes -->
+    <text x="135" y="211" font-size="18">Leap Year</text>
+    <text x="135" y="233" font-size="14" font-weight="400">return True</text>
+
+    <text x="409" y="211" font-size="18">Common Year</text>
+    <text x="409" y="233" font-size="14" font-weight="400">return False</text>
+
+    <text x="619" y="211" font-size="16">Leap Year</text>
+    <text x="619" y="233" font-size="13" font-weight="400">return True</text>
+
+    <text x="761" y="211" font-size="15">Common</text>
+    <text x="761" y="233" font-size="13" font-weight="400">return False</text>
+
+    <!-- Concrete test years -->
+    <text x="135" y="303" font-size="15" fill="#047857">e.g. 2000</text>
+    <text x="409" y="303" font-size="15" fill="#9a3412">e.g. 1900</text>
+    <text x="619" y="303" font-size="15" fill="#047857">e.g. 2024</text>
+    <text x="761" y="303" font-size="15" fill="#9a3412">e.g. 2025</text>
+  </g>
+</svg>

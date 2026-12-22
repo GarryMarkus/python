@@ -30,6 +30,9 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-casefold-unicode.png": { width: 642, height: 453 },
   "/images/ref-keyword-only-signature.png": { width: 975, height: 306 },
   "/images/ref-divmod-unpacking.png": { width: 660, height: 273 },
+  "/images/ref-if-elif-branching.png": { width: 801, height: 276 },
+  "/images/ref-is-none-check.png": { width: 615, height: 159 },
+  "/images/python-leap-year-tree.svg": { width: 840, height: 330 },
 };
 
 export function assetUrl(path) {
