@@ -11,14 +11,16 @@ function unique(values) {
 
 test("published days have unique routes, quiz ids and storage keys", () => {
   unique(DAYS.map((day) => day.slug));
-  unique(DAYS.map((day) => day.dayNumber));
+  unique(DAYS.map((day) => `${day.track}-${day.dayNumber}`));
   unique(DAYS.flatMap((day) => day.checklistIds));
   unique(DAYS.flatMap((day) => day.quizQuestions.map((q) => q.id)));
   for (const day of DAYS) {
     assert.ok(TRACKS.some((track) => track.id === day.track));
     assert.ok(day.checklistIds.length && day.quizQuestions.length);
-    const num = String(day.dayNumber).padStart(2, "0");
-    const content = readFileSync(`src/content/days/day${num}.jsx`, "utf8");
+    const content = readFileSync(
+      `src/content/${day.contentFolder}/${day.contentFile}.jsx`,
+      "utf8"
+    );
     for (const { href } of day.outline) {
       if (href !== "#practice") assert.ok(content.includes(`id="${href.slice(1)}"`), href);
       assert.ok(lessonCommands(day).some((item) => item.href === href));
@@ -46,13 +48,18 @@ test("search covers suggested terms, punctuation and section links", () => {
   assert.ok(filterCommands(HUB_CMD_ITEMS, "modulo").some((item) =>
     item.href.endsWith("/#arithmetic")
   ));
-  for (const [number, query, href] of [
-    [1, "quiz", "#practice"],
-    [2, "modulo", "#arithmetic"],
-    [4, "pep8", "#pep8"],
-    [5, "tip", "#calculator"],
+  assert.ok(filterCommands(HUB_CMD_ITEMS, "two sum").some((item) =>
+    item.href.includes("dsa-03-two-sum-group-anagrams")
+  ));
+  for (const [track, number, query, href] of [
+    ["python", 1, "quiz", "#practice"],
+    ["python", 2, "modulo", "#arithmetic"],
+    ["python", 4, "pep8", "#pep8"],
+    ["python", 5, "tip", "#calculator"],
+    ["dsa", 1, "217", "#contains-duplicate"],
+    ["dsa", 5, "bucket", "#top-k-buckets"],
   ]) {
-    const day = DAYS.find((d) => d.dayNumber === number);
+    const day = DAYS.find((d) => d.track === track && d.dayNumber === number);
     assert.ok(filterCommands(lessonCommands(day), query).some((item) => item.href === href));
   }
 });

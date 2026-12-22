@@ -12,13 +12,25 @@ import day10 from "./days/day10.js";
 import day11 from "./days/day11.js";
 import day12 from "./days/day12.js";
 import day13 from "./days/day13.js";
+import dsa01 from "./dsa/dsa01.js";
+import dsa02 from "./dsa/dsa02.js";
+import dsa03 from "./dsa/dsa03.js";
+import dsa04 from "./dsa/dsa04.js";
+import dsa05 from "./dsa/dsa05.js";
 
-const lessons = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13];
+const lessons = [
+  day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13,
+  dsa01, dsa02, dsa03, dsa04, dsa05,
+];
 
 export const TRACKS = tracks.map((track) => {
   const count = lessons.filter((day) => day.track === track.id).length;
   if (!count) return track;
-  const status = `${count} ${count === 1 ? "Day" : "Days"} Open`;
+  const unitLabel =
+    track.id === "python"
+      ? count === 1 ? "Day" : "Days"
+      : count === 1 ? "Module" : "Modules";
+  const status = `${count} ${unitLabel} Open`;
   return {
     ...track,
     roadmapTag: "ACTIVE",
@@ -37,9 +49,14 @@ export const DAYS = lessons.map((day) => {
   const peers = lessons.filter((item) => item.track === day.track);
   const index = peers.indexOf(day);
   const num = String(day.dayNumber).padStart(2, "0");
+  const isDsa = day.track === "dsa";
+  const contentFolder = day.contentFolder ?? "days";
+  const contentFile = day.contentFile ?? `day${num}`;
   return {
     ...day,
-    dayCode: `DAY ${num}`,
+    contentFolder,
+    contentFile,
+    dayCode: isDsa ? `DSA ${num}` : `DAY ${num}`,
     pillCode: `${track.numLabel} · D${num}`,
     pdfHref: `/module-pdfs/${day.track}/${day.slug}.pdf`,
     pdfGrayscaleHref: `/module-pdfs/${day.track}/${day.slug}_grayscale.pdf`,
