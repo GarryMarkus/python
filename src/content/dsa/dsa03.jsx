@@ -14,20 +14,35 @@ export default function Dsa03Content() {
       <section id="how-hashing-works" className="note-section">
         <h2><span className="sec-num">01</span> How Hash Tables Jump in <code>O(1)</code></h2>
         <p>
-          A <strong>hash function</strong> converts a key straight into a cell
-          number (<code>&quot;ace&quot; → 15</code>), skipping linear scans
-          for <strong><code>O(1)</code> average lookup</strong>.
+          A Python <strong>dictionary</strong> is built on a data structure
+          called a <strong>hash table</strong>. Instead of scanning through
+          every stored item one by one, a dictionary feeds your key into a{" "}
+          <strong>hash function</strong>, which turns that key directly into a
+          cell number so Python can jump straight to the answer in{" "}
+          <code>O(1)</code> average time.
         </p>
         <SectionFigure
           src="/images/ref-hash-table-cells.png"
           alt="Sixteen numbered hash table cells showing taxi stored at cell 6, evil at cell 8, and star at cell 15."
-          caption="FIG 01 · Looking up 'ace' re-computes cell 15 and jumps straight to 'star' in one step."
+          caption="FIG 01 · Looking up 'ace' re-computes cell 15 and jumps straight to 'star' without checking cells 1 through 14."
         />
-        <ul className="lab-req-list">
-          <li><strong>Deterministic rule:</strong> Same key must always produce the same number.</li>
-          <li><strong>Load factor <code>&lt;= 0.7</code>:</strong> ~7 items per 10 cells keeps collisions rare without wasting RAM.</li>
-          <li><strong>Dict as an index:</strong> Store unpaired list items as keys to turn <code>O(n)</code> checks into <code>O(1)</code>.</li>
-        </ul>
+        <p>
+          For a hash table to work reliably, its hash function must always obey
+          one strict rule: it must return the exact same number every single
+          time you give it the same key. If it ever returned a different number,
+          Python would look in the wrong cell and lose your data.
+        </p>
+        <p>
+          Sometimes two different keys happen to land on the same cell, which
+          is called a <strong>collision</strong>. To keep collisions rare without
+          wasting too much memory, hash tables aim for a{" "}
+          <strong>load factor</strong> near <code>0.7</code>, meaning roughly 7
+          stored items for every 10 available cells. You can also treat a
+          dictionary like a fast index: whenever you need to check if something
+          exists repeatedly, store those items as dictionary keys so lookups
+          take <code>O(1)</code> average time instead of scanning a list in{" "}
+          <code>O(n)</code>.
+        </p>
         <ResourceRowsList
           heading="Learn the concept"
           items={[
@@ -51,21 +66,27 @@ export default function Dsa03Content() {
 
       <section id="case-counting" className="note-section">
         <h2><span className="sec-num">02</span> Character Counting with <code>dict.get()</code></h2>
+        <p>
+          Counting how often something appears is one of the most common uses of
+          a Python dictionary. Using <code>counts.get(key, 0)</code> safely
+          gives you <code>0</code> when a key has never been seen yet, which
+          prevents Python from crashing with a <code>KeyError</code>.
+        </p>
         <ProblemBrief
           tag="QUESTION 01"
           title="Convert the Whole Word to One Consistent Case"
-          prompt="Given a mixed-case word, turn the entire word uppercase if it has more uppercase letters than lowercase letters. Otherwise convert the entire word to lowercase."
+          prompt="You are given a word that mixes uppercase and lowercase letters. If the word contains strictly more uppercase letters than lowercase letters, convert the whole word to uppercase. Otherwise, convert the whole word to lowercase."
           samples={[
             { in: "HoUse", out: "house (2 vs 3)" },
             { in: "ViP", out: "VIP (2 vs 1)" },
             { in: "maTRIx", out: "matrix (3 vs 3)" },
           ]}
-          twist="Exact ties ALWAYS fall to lowercase — use strictly greater (>)."
+          twist="When uppercase and lowercase tie exactly, the answer must always be lowercase, so use > rather than >=."
         />
         <SectionFigure
           src="/images/dsa-flow-dict-wordcase.svg"
           alt="Hand-drawn diagram sorting letters of maTRIx into lower (3) and upper (3) bins, tipping a strict balance scale toward word.lower() on ties."
-          caption="FIG 02 · Case count & tie-break scale: ties always tip to lowercase."
+          caption="FIG 02 · Every character updates its bucket count, and a 3-to-3 tie tips the scale toward lowercase."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -78,19 +99,19 @@ export default function Dsa03Content() {
             title="Algorithm · Case Sorter"
             complexity="O(n) time · O(1) space"
             steps={[
-              <>Start an empty counter dictionary for <code>&quot;upper&quot;</code> and <code>&quot;lower&quot;</code>.</>,
-              <>Count each letter via <code>.get(bucket, 0) + 1</code>.</>,
-              <>Compare counts on the scale: is <code>upper &gt; lower</code> strictly?</>,
-              <>Return <code>word.upper()</code> if yes; <code>word.lower()</code> on loss or tie.</>,
+              <>Create an empty dictionary that will store counts for the keys <code>&quot;upper&quot;</code> and <code>&quot;lower&quot;</code>.</>,
+              <>Loop through each character in the word and add <code>1</code> to its matching bucket using <code>counts.get(bucket, 0) + 1</code>.</>,
+              <>Compare the two totals to see whether the uppercase count is strictly greater than the lowercase count.</>,
+              <>Return <code>word.upper()</code> if uppercase wins, and return <code>word.lower()</code> if lowercase wins or if there is a tie.</>,
             ]}
-            trap="Using >= instead of > breaks the tie test case 'maTRIx'."
+            trap="If you accidentally write >= instead of >, equal words like 'maTRIx' will come out uppercase instead of lowercase."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/word_case.py
 === Word Case (CF 59A · Counting Dict) ===
 HoUse -> house
 ViP -> VIP
 maTRIx -> matrix`}</div>
-          <CodeReveal label="Trace the scale first, then reveal Python">
+          <CodeReveal label="Trace the scale diagram first, then reveal the Python solution.">
             <ProjectCode file="dsa-03/word_case.py" />
           </CodeReveal>
         </article>
@@ -110,21 +131,29 @@ maTRIx -> matrix`}</div>
 
       <section id="complement-map" className="note-section">
         <h2><span className="sec-num">03</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
+        <p>
+          A first instinct for finding two numbers that add up to a target is to
+          compare every possible pair using nested loops, which takes{" "}
+          <code>O(n^2)</code> steps. By storing numbers we have already seen in
+          a dictionary, we only need one pass through the list: for each number,
+          we ask whether its missing partner (<code>target - value</code>) has
+          already appeared earlier.
+        </p>
         <ProblemBrief
           tag="QUESTION 02"
           title="Find Two Different Indices That Add Up to Target"
-          prompt="Given a list of numbers and a target sum, return the indices [i, j] of the two distinct elements whose values sum to target. Can you beat checking every pair?"
+          prompt="You are given a list of numbers and a target sum. Return the indices [i, j] of two different elements in the list whose values add up to target. Try solving it first with nested loops, then speed it up to a single O(n) pass using a dictionary."
           samples={[
             { in: "[2,7,11,15], target=9", out: "[0, 1]" },
             { in: "[3,2,4], target=6", out: "[1, 2]" },
             { in: "[3,3], target=6", out: "[0, 1]" },
           ]}
-          twist="You may NEVER reuse the exact same index twice — watch [3, 2, 4] with target 6!"
+          twist="You are never allowed to add an element to itself, so watch out for the value 3 when the target is 6."
         />
         <SectionFigure
           src="/images/dsa-two-sum-trace.svg"
           alt="Step-by-step trace of nums = [2, 7, 11, 15], target = 9 returning [0, 1] in one pass."
-          caption="FIG 03 · Check the dict BEFORE inserting the current index so an element can never pair with itself."
+          caption="FIG 03 · Always check whether the missing partner is in the dictionary before you insert the current number."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -137,35 +166,35 @@ maTRIx -> matrix`}</div>
             title="Algorithm · Complement Map"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Keep an open ledger mapping <code>seen_value → index</code>.</>,
-              <>For each <code>(index, value)</code>, calculate the missing partner: <code>need = target - value</code>.</>,
-              <><strong>Check BEFORE filing:</strong> if <code>need</code> is already on file, return <code>[seen[need], index]</code>.</>,
-              <>Only after checking, file <code>seen[value] = index</code> and advance.</>,
+              <>Start with an empty dictionary that maps each value you have already visited to its list index.</>,
+              <>As you visit each <code>(index, value)</code> pair, calculate the missing partner you need: <code>need = target - value</code>.</>,
+              <>Check whether <code>need</code> is already stored in the dictionary before saving the current number; if it is, return <code>[seen[need], index]</code> right away.</>,
+              <>Only after that check fails, save <code>seen[value] = index</code> and move on to the next item.</>,
             ]}
-            trap="Duplicate pair [3, 3] with target 6 succeeds cleanly because index 0 is checked before index 1 is filed."
+            trap="For [3, 3] with target 6, checking before inserting ensures index 0 is already saved when you visit index 1, so the function returns [0, 1] without reusing an index."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/two_sum.py
 === Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
 nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
 nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
 nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
-          <CodeReveal label="Implement both brute force & dict first, then compare">
+          <CodeReveal label="Try implementing both the nested-loop version and the dictionary version before comparing.">
             <ProjectCode file="dsa-03/two_sum.py" />
           </CodeReveal>
           <CodeReveal
-            label="Want to see why nested loops hit O(n^2) in code?"
+            label="Click here if you want to see a small example of why nested loops take O(n^2) steps."
             revealText="Reveal Contrast"
             hideText="Hide Contrast"
           >
             <SectionFigure
               src="/images/ref-has-duplicate-nested.png"
               alt="Nested for loops comparing array[i] and array[j] across every pair of indices."
-              caption="FIG 04 · Nested loops trigger O(n^2) growth because the inner loop re-scans the array every step."
+              caption="FIG 04 · Because the inner loop re-scans the entire array on every step of the outer loop, the total steps grow like n * n."
             />
           </CodeReveal>
         </article>
         <CodeReveal
-          label="Local test suite — run python projects/dsa-03/check_dsa03.py"
+          label="Run the local test suite when you are ready to verify both solutions."
           revealText="Reveal Tests"
           hideText="Hide Tests"
         >
@@ -194,16 +223,20 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
 
       <section id="extra-practice" className="note-section">
         <h2><span className="sec-num">04</span> Quick Drills: Think in <code>O(n)</code></h2>
+        <p>
+          Try planning a one-pass dictionary solution for each of these three
+          short puzzles before revealing the hints.
+        </p>
         <ol className="lab-req-list">
-          <li><strong>Intersection:</strong> Common items of <code>[1,2,3,4,5]</code> and <code>[0,2,4,6,8]</code> → <code>[2,4]</code> in <code>O(n + m)</code>.</li>
-          <li><strong>Missing letter:</strong> Find the single absent letter in <code>&quot;the quick brown box jumps over a lazy dog&quot;</code> (<code>&quot;f&quot;</code>).</li>
-          <li><strong>First unique char:</strong> In <code>&quot;minimum&quot;</code>, return <code>&quot;n&quot;</code> (before <code>&quot;u&quot;</code>) in <code>O(n)</code>.</li>
+          <li><strong>Array intersection:</strong> Return the numbers shared by both <code>[1, 2, 3, 4, 5]</code> and <code>[0, 2, 4, 6, 8]</code> (<code>[2, 4]</code>) in <code>O(n + m)</code> time without nested loops.</li>
+          <li><strong>Missing letter:</strong> Given a sentence containing 25 of the 26 English letters, such as <code>&quot;the quick brown box jumps over a lazy dog&quot;</code>, find the missing letter (<code>&quot;f&quot;</code>) in <code>O(n)</code> time.</li>
+          <li><strong>First unique character:</strong> In the word <code>&quot;minimum&quot;</code>, find the first character that only appears once (<code>&quot;n&quot;</code>, because it comes before <code>&quot;u&quot;</code>) in <code>O(n)</code> time.</li>
         </ol>
         <SleekDrawer title="Reveal Hints (Try First!)" pill="HINTS">
           <ul className="lab-req-list">
-            <li><strong>Intersection:</strong> Index the larger list in a dict/set, scan the smaller keeping hits.</li>
-            <li><strong>Missing letter:</strong> Mark seen letters, then check <code>a..z</code> for the absent key.</li>
-            <li><strong>First unique:</strong> Pass 1 counts frequencies; Pass 2 returns the first char with count <code>1</code>.</li>
+            <li><strong>Intersection:</strong> Store the larger list inside a dictionary or set so lookups take <code>O(1)</code>, then loop through the smaller list and keep every match.</li>
+            <li><strong>Missing letter:</strong> Record every letter from the sentence in a dictionary, then loop through <code>a</code> to <code>z</code> and return the first letter that is absent.</li>
+            <li><strong>First unique character:</strong> Make one pass to count every letter with <code>counts.get(ch, 0) + 1</code>, then make a second pass through the original string and return the first letter with a count of <code>1</code>.</li>
           </ul>
         </SleekDrawer>
       </section>

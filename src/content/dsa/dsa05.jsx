@@ -13,19 +13,31 @@ export default function Dsa05Content() {
       <section id="state-validation" className="note-section">
         <h2><span className="sec-num">01</span> State Tracing &amp; Narrow Guards</h2>
         <p>
-          Trace a quick table on paper (<code>step | op | before | after</code>),
-          and <strong>fail loudly</strong> on invalid inputs using narrow{" "}
-          <code>try / except / else</code> blocks.
+          In simulation problems, your program acts like a small machine that
+          updates one or more variables step by step. Writing a quick trace
+          table on paper with columns for step number, operation, value before,
+          and value after makes it much easier to spot logic mistakes early.
+        </p>
+        <p>
+          Just as important, your code should fail loudly when it encounters
+          unexpected input instead of quietly ignoring typos. In Python, you do
+          that with narrow <code>try / except / else</code> blocks that wrap
+          only the single risky line inside <code>try</code> and place clean
+          follow-up work inside <code>else</code>.
         </p>
         <SectionFigure
           src="/images/ref-try-except-else.png"
           alt="Python try, except OSError, and else block isolating dangerous_call inside try and follow-up work in else."
-          caption="FIG 01 · Keep try narrow: guard only the risky call and run clean follow-up code in else."
+          caption="FIG 01 · Keep your try block narrow so the except handler only catches the specific failure you actually expect."
         />
         <div className="callout tip">
-          <strong>EAFP mindset</strong>
-          Try the direct operation and catch <code>ValueError</code> or{" "}
-          <code>KeyError</code> instead of stacking fragile pre-checks.
+          <strong>The EAFP style in Python</strong>
+          Python encourages a style called <strong>EAFP</strong>, which stands
+          for &ldquo;easier to ask for forgiveness than permission.&rdquo;
+          Instead of writing long chains of pre-checks, you try the operation
+          directly and catch specific exceptions such as{" "}
+          <code>ValueError</code> or <code>KeyError</code> if anything goes
+          wrong.
         </div>
         <ResourceRowsList
           heading="Learn the concept"
@@ -50,20 +62,25 @@ export default function Dsa05Content() {
 
       <section id="light-simulation" className="note-section">
         <h2><span className="sec-num">02</span> Guarded State Simulation</h2>
+        <p>
+          Now put state tracing and strict input validation together. Notice
+          that checking every command explicitly ensures an invalid token never
+          sneaks past silently.
+        </p>
         <ProblemBrief
           tag="QUESTION 01"
           title="Execute a Tiny Increment / Decrement Machine Safely"
-          prompt="Start a variable x at 0. Given a sequence of operations (++X, X++, --X, X--), compute the final value of x — and refuse any unknown command loudly instead of silently ignoring it."
+          prompt="Start a variable named x at 0. You are given a list of operation strings where '++X' and 'X++' add 1 to x, and '--X' and 'X--' subtract 1 from x. Compute the final value of x, and raise a clear ValueError if any string is not one of those four valid commands."
           samples={[
             { in: "['++X', 'X++', '--X']", out: "1" },
             { in: "['X++', 'BAD']", out: "ValueError" },
           ]}
-          twist="Silent skips turn typos into invisible bugs — trip a ValueError breaker."
+          twist="Silently skipping an unknown string hides bugs and typos, so your else branch should fail loudly with ValueError."
         />
         <SectionFigure
           src="/images/dsa-flow-state-sim.svg"
           alt="Hand-drawn diagram initializing x = 0, stripping each command, adding 1 for ++X/X++, subtracting 1 for --X/X--, and raising ValueError on unknown input."
-          caption="FIG 02 · Guarded state loop: green adds 1, amber subtracts 1, red raises ValueError."
+          caption="FIG 02 · Every command is cleaned with strip(), routed to increment or decrement, or stopped immediately with a ValueError."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -76,17 +93,17 @@ export default function Dsa05Content() {
             title="Algorithm · Guarded State Loop"
             complexity="O(n) time · O(1) space"
             steps={[
-              <>Reset register <code>x = 0</code> before reading any command.</>,
-              <>Trim stray whitespace with <code>raw.strip()</code>.</>,
-              <>Green switch (<code>&quot;++X&quot;</code>, <code>&quot;X++&quot;</code>) adds <code>1</code>; amber switch (<code>&quot;--X&quot;</code>, <code>&quot;X--&quot;</code>) subtracts <code>1</code>.</>,
-              <>Unknown token trips the breaker: raise <code>ValueError</code> immediately.</>,
+              <>Start by initializing the state variable <code>x = 0</code> before reading any commands.</>,
+              <>For each command string in the input list, remove any stray spaces using <code>raw.strip()</code>.</>,
+              <>If the cleaned command is <code>&quot;++X&quot;</code> or <code>&quot;X++&quot;</code>, add <code>1</code> to <code>x</code>; if it is <code>&quot;--X&quot;</code> or <code>&quot;X--&quot;</code>, subtract <code>1</code> from <code>x</code>.</>,
+              <>If the command matches anything else, raise a <code>ValueError</code> immediately so invalid input can never hide silently.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/bit_plus_plus.py
 === Bit++ Simulation (CF 282A) ===
 ['++X', 'X++', '--X'] -> 1
 Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
-          <CodeReveal label="Trace the state loop first, then reveal code">
+          <CodeReveal label="Trace the state loop on paper first, then reveal the Python solution.">
             <ProjectCode file="dsa-05/bit_plus_plus.py" />
           </CodeReveal>
         </article>
@@ -106,10 +123,15 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
 
       <section id="decision-guide" className="note-section">
         <h2><span className="sec-num">03</span> Pick the Right Structure</h2>
+        <p>
+          Before solving any new problem, pause and pick the simplest tool that
+          matches the question being asked. Choosing the right data structure at
+          the start often turns a slow nested loop into a clean single pass.
+        </p>
         <SectionFigure
           src="/images/dsa-structure-picker.svg"
           alt="Decision flowchart mapping problem questions to list, set, dict, or guarded state loop."
-          caption="FIG 03 · Start every problem here: match the question type to the simplest O(1)/O(n) tool."
+          caption="FIG 03 · Start every problem by asking what the question needs: order (list), uniqueness (set), lookup or counts (dict), or step-by-step updates (state loop)."
         />
         <ResourceRowsList
           heading="Visual roadmap"
@@ -127,24 +149,28 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
 
       <section id="blind-recall" className="note-section">
         <h2><span className="sec-num">04</span> Blind Recall (2 Core Patterns)</h2>
+        <p>
+          The best way to verify that you truly understand a pattern is to close
+          your notes and rewrite it from a blank file without looking for hints.
+        </p>
         <ProblemBrief
           tag="RECALL CHALLENGE"
           title="Rebuild Both Core Patterns Cold From a Blank File"
-          prompt="Close all notes and hints. Re-implement: (1) Two Sum in one O(n) pass using a complement dictionary, and (2) Contains Duplicate with an early-exit seen set."
+          prompt="Close all notes and hints, then write both solutions from memory. First, implement Two Sum in a single O(n) pass using a complement dictionary. Second, implement Contains Duplicate using an early-exit seen set."
           samples={[
             { in: "two_sum([2,7,11,15], 9)", out: "[0, 1]" },
             { in: "contains_duplicate([1,2,3,1])", out: "True" },
           ]}
-          twist="If you pause for more than 2 minutes, re-check the invariant — not the syntax."
+          twist="If you get stuck for more than two minutes, focus on recalling the key rule inside the loop rather than memorizing exact variable names."
         />
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>Pattern</th><th>Pick</th><th>Speed</th><th>Invariant</th></tr>
+              <tr><th>Pattern</th><th>Structure</th><th>Speed</th><th>Core Rule to Remember</th></tr>
             </thead>
             <tbody>
-              <tr><td><strong>Pair-Sum Lookup</strong></td><td><code>dict</code></td><td><code>O(n)</code></td><td>Check <code>target - value</code> before inserting</td></tr>
-              <tr><td><strong>Duplicate Check</strong></td><td><code>set</code></td><td><code>O(n)</code></td><td>Check <code>value in seen</code> before <code>.add()</code></td></tr>
+              <tr><td><strong>Pair-Sum Lookup</strong></td><td><code>dict</code></td><td><code>O(n)</code></td><td>Check whether <code>target - value</code> is already stored before inserting the current index.</td></tr>
+              <tr><td><strong>Duplicate Check</strong></td><td><code>set</code></td><td><code>O(n)</code></td><td>Check whether <code>value</code> is already in <code>seen</code> before calling <code>.add(value)</code>.</td></tr>
             </tbody>
           </table>
         </div>
@@ -159,29 +185,30 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
             title="Recall Check · Core Invariants"
             complexity="Both O(n) time · O(n) space"
             steps={[
-              <><strong>Pair-Sum:</strong> Compute <code>need = target - v</code> → check <code>need in seen</code> BEFORE storing <code>seen[v] = i</code>.</>,
-              <><strong>Duplicate Check:</strong> Check <code>v in seen</code> → return <code>True</code> immediately → else <code>seen.add(v)</code>; end with <code>False</code>.</>,
+              <>For Pair-Sum Lookup, compute <code>need = target - v</code> and check whether <code>need</code> is already in your dictionary before saving <code>seen[v] = i</code>.</>,
+              <>For Duplicate Check, verify whether <code>v</code> is already inside your set so you can return <code>True</code> immediately; otherwise add <code>v</code> and return <code>False</code> only after the loop ends.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/blind_recall_dsa.py
 === Blind Recall Check ===
 Two Sum           : [0, 1]
 Contains Duplicate: True`}</div>
-          <CodeReveal label="Only peek after finishing both from a blank file!">
+          <CodeReveal label="Only peek at the solutions after you have attempted both from a blank file.">
             <ProjectCode file="dsa-05/blind_recall_dsa.py" />
           </CodeReveal>
         </article>
         <CodeReveal
-          label="Local test suite — run python projects/dsa-05/check_dsa05.py"
+          label="Run the local test suite once both recall functions are written."
           revealText="Reveal Tests"
           hideText="Hide Tests"
         >
           <ProjectCode file="dsa-05/check_dsa05.py" />
         </CodeReveal>
         <div className="callout tip">
-          <strong>Next Up</strong>
-          Once you can write both patterns cleanly from memory, move on to
-          2D grid indexing and anagram frequency counting.
+          <strong>What to explore next</strong>
+          Once you can write both of these patterns smoothly from memory, you
+          are ready to move on to 2D grid indexing and anagram frequency
+          counting.
         </div>
         <ResourceRowsList
           heading="Recall targets"

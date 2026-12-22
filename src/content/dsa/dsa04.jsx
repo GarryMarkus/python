@@ -14,24 +14,33 @@ export default function Dsa04Content() {
       <section id="why-sets" className="note-section">
         <h2><span className="sec-num">01</span> How Sets Enforce Uniqueness</h2>
         <p>
-          A <strong>set</strong> enforces one rule: <strong>no duplicates</strong>.
-          Array-based sets scan all <code>n</code> items before inserting (
-          <code>n + 1</code> steps). Python backs its <code>set</code> with a
-          hash table for <strong><code>O(1)</code> average checks</strong>.
+          A <strong>set</strong> behaves like a collection with one strict rule:
+          duplicate values are never allowed. That simple rule changes how fast
+          insertions work depending on what sits underneath the set.
+        </p>
+        <p>
+          In a plain array-based set, adding a new item forces the computer to
+          scan every existing cell first to confirm the value is not already
+          present, which costs <code>n + 1</code> steps. Fortunately, Python
+          backs its built-in <code>set</code> with a hash table, so checking
+          whether an item is already inside takes <code>O(1)</code> average
+          time.
         </p>
         <SectionFigure
           src="/images/ref-set-check-before-insert.png"
           alt="Set containing apples, bananas, cucumbers, dates, and elderberries with an arrow checking index 0 before allowing figs to be inserted."
-          caption="FIG 01 · Without hashing, every insert scans existing items first (O(n)) to stop duplicates."
+          caption="FIG 01 · Without hashing, adding a new value requires scanning existing items from left to right to prevent duplicates."
         />
         <SectionFigure
           src="/images/python-set-operations.svg"
           alt="Four Venn diagrams comparing union, intersection, difference, and symmetric difference on sets A and B."
-          caption="FIG 02 · Python's four infix operators: | union, & intersection, - only in A, ^ either only."
+          caption="FIG 02 · Python also gives you four operators to combine unique groups: | for union, & for intersection, - for difference, and ^ for symmetric difference."
         />
         <div className="callout tip">
-          <strong>Empty set gotcha</strong>
-          Write <code>set()</code> — <code>&#123;&#125;</code> creates an empty dict!
+          <strong>Remember how to create an empty set</strong>
+          Always write <code>set()</code> when you want an empty set, because
+          empty curly braces <code>&#123;&#125;</code> create an empty
+          dictionary in Python instead.
         </div>
         <ResourceRowsList
           heading="Learn the concept"
@@ -56,21 +65,27 @@ export default function Dsa04Content() {
 
       <section id="distinct-counting" className="note-section">
         <h2><span className="sec-num">02</span> Deduplicating with <code>set()</code> &amp; Parity</h2>
+        <p>
+          Whenever a problem asks how many unique items exist, wrapping your
+          list or string in <code>set()</code> removes every duplicate in a
+          single <code>O(n)</code> pass. After duplicates are removed, you can
+          simply measure the size with <code>len()</code>.
+        </p>
         <ProblemBrief
           tag="QUESTIONS 01 & 02"
           title="Collapse Duplicates, Then Count What Matters"
-          prompt="Two quick puzzles: (1) Given 4 horseshoe colors, how many must be replaced so all 4 are distinct? (2) Given a username string, decide whether the count of DISTINCT letters is even (CHAT) or odd (IGNORE)."
+          prompt="Try solving two short set puzzles. In the first puzzle, you are given four horseshoe color numbers and must find how many new colors to buy so all four are different. In the second puzzle, you are given a username string and must return 'CHAT WITH HER!' if the number of distinct letters is even, or 'IGNORE HIM!' if it is odd."
           samples={[
             { in: "[1,7,3,3]", out: "buy 1" },
             { in: "[7,7,7,7]", out: "buy 3" },
             { in: "xiaodao (5 unique)", out: "IGNORE HIM!" },
           ]}
-          twist="Total length lies whenever letters repeat — deduplicate FIRST."
+          twist="Total string length can mislead you whenever letters repeat, so always convert to a set before counting."
         />
         <SectionFigure
           src="/images/dsa-flow-set-patterns.svg"
           alt="Hand-drawn flowcharts: left deduplicates items with set() into missing count 4 - k or even/odd parity; right checks a seen set and returns True immediately on repeat."
-          caption="FIG 03 · Set deduplication (Labs 1 & 2) and early-exit seen set loop (Lab 3)."
+          caption="FIG 03 · The left diagram shows how set() simplifies Labs 1 and 2, while the right diagram maps the early-exit loop for Lab 3."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -82,9 +97,9 @@ export default function Dsa04Content() {
             title="Algorithm · Missing Count"
             complexity="O(1) for 4 · O(n) general"
             steps={[
-              <>Add all 4 colors into a <code>set</code> to drop duplicates.</>,
-              <>Read <code>k = len(unique)</code> — how many distinct colors remain.</>,
-              <>Return <code>4 - k</code> replacements needed.</>,
+              <>Pass the four color numbers into <code>set()</code> so any repeated colors are dropped automatically.</>,
+              <>Measure how many unique colors remain by computing <code>k = len(unique)</code>.</>,
+              <>Subtract that count from <code>4</code> to find how many new colors must be purchased.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/horseshoe.py
@@ -92,7 +107,7 @@ export default function Dsa04Content() {
 [1, 7, 3, 3] -> buy 1
 [7, 7, 7, 7] -> buy 3
 [1, 2, 3, 4] -> buy 0`}</div>
-          <CodeReveal label="Try the one-line formula before peeking">
+          <CodeReveal label="Try writing the one-line formula yourself before peeking at the solution.">
             <ProjectCode file="dsa-04/horseshoe.py" />
           </CodeReveal>
         </article>
@@ -106,18 +121,18 @@ export default function Dsa04Content() {
             title="Algorithm · Distinct Parity"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Convert the username string into a <code>set</code> of unique characters.</>,
-              <>Send <code>len(unique)</code> through the parity gate (<code>% 2 == 0</code>).</>,
-              <>Even returns <code>CHAT WITH HER!</code>; odd returns <code>IGNORE HIM!</code>.</>,
+              <>Convert the username string into a <code>set</code> so only unique characters are kept.</>,
+              <>Check whether <code>len(unique) % 2 == 0</code> to test if the unique count is even or odd.</>,
+              <>Return <code>CHAT WITH HER!</code> when the count is even, and return <code>IGNORE HIM!</code> when it is odd.</>,
             ]}
-            trap="'xiaodao' has 7 characters total, yet only 5 unique -> IGNORE HIM!"
+            trap="The username 'xiaodao' contains 7 letters overall, yet it only has 5 distinct letters, so the answer is 'IGNORE HIM!'."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/boy_or_girl.py
 === Boy or Girl (CF 236A · Distinct Parity) ===
 wjmzbmr      (6 distinct) -> CHAT WITH HER!
 xiaodao      (5 distinct) -> IGNORE HIM!
 sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
-          <CodeReveal label="Trace with 'xiaodao' first, then reveal code">
+          <CodeReveal label="Trace 'xiaodao' by hand first, then reveal the Python code.">
             <ProjectCode file="dsa-04/boy_or_girl.py" />
           </CodeReveal>
         </article>
@@ -144,21 +159,29 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
 
       <section id="duplicate-detection" className="note-section">
         <h2><span className="sec-num">03</span> Duplicate Checks: Time vs Space</h2>
+        <p>
+          Detecting duplicates is a classic example of a{" "}
+          <strong>time-versus-space trade-off</strong>. You can compare every
+          pair using no extra memory (<code>O(n^2)</code> time), sort the list
+          first so duplicates sit side by side (<code>O(n log n)</code> time),
+          or remember visited numbers in a hash set so you finish in a single{" "}
+          <code>O(n)</code> pass using <code>O(n)</code> extra memory.
+        </p>
         <ProblemBrief
           tag="QUESTION 03"
           title="Does Any Number Appear at Least Twice?"
-          prompt="Given an integer list nums, return True as soon as you spot any repeated value, and False only if every single item is unique."
+          prompt="You are given a list of integers called nums. Return True as soon as you find any number that appears at least twice, and return False only after confirming that every single number is unique."
           samples={[
             { in: "[1,2,3,1]", out: "True" },
             { in: "[1,2,3,4]", out: "False" },
             { in: "[1,1,1,3,3,4]", out: "True" },
           ]}
-          twist="Decide whether you want to spend extra RAM for O(n) speed — or sort to save memory."
+          twist="If you stop the loop the moment you see a repeat, you avoid wasting steps on the rest of the list."
         />
         <SectionFigure
           src="/images/dsa-duplicate-tradeoffs.svg"
           alt="Three cards comparing Nested Loops (O(n^2) time, O(1) space), Sort + Neighbors (O(n log n) time, O(log n) space), and Seen Hash Set (O(n) time, O(n) space)."
-          caption="FIG 04 · Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed."
+          caption="FIG 04 · Every optimization trades one resource for another: a hash set spends extra memory to achieve linear O(n) speed."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -170,10 +193,10 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
             title="Algorithm · Early-Exit Seen Set"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Start an empty set: <code>seen = set()</code>.</>,
-              <>Check each value against <code>seen</code> in <code>O(1)</code> avg.</>,
-              <>If already present, return <code>True</code> immediately.</>,
-              <>Otherwise call <code>seen.add(value)</code>; finish with <code>False</code> if zero repeats appeared.</>,
+              <>Start with an empty set named <code>seen = set()</code> to remember values you have already visited.</>,
+              <>Loop through each value in <code>nums</code> and check whether it is already inside <code>seen</code> in <code>O(1)</code> average time.</>,
+              <>As soon as you find a value that is already in <code>seen</code>, return <code>True</code> immediately without checking the remaining items.</>,
+              <>If the value is new, call <code>seen.add(value)</code>; only return <code>False</code> after the entire loop finishes without finding any repeat.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/contains_duplicate.py
@@ -181,12 +204,12 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
 [1, 2, 3, 1] -> True
 [1, 2, 3, 4] -> False
 [1, 1, 1, 3, 3, 4] -> True`}</div>
-          <CodeReveal label="Write the early-exit loop before revealing">
+          <CodeReveal label="Try writing the early-exit loop yourself before revealing the reference code.">
             <ProjectCode file="dsa-04/contains_duplicate.py" />
           </CodeReveal>
         </article>
         <CodeReveal
-          label="Local test suite — run python projects/dsa-04/check_dsa04.py"
+          label="Run the local test suite when you are ready to check all three set solutions."
           revealText="Reveal Tests"
           hideText="Hide Tests"
         >
@@ -208,14 +231,17 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
 
       <section id="extra-practice" className="note-section">
         <h2><span className="sec-num">04</span> Quick Drills: Sets in Action</h2>
+        <p>
+          Think through both questions below before opening the answer drawer.
+        </p>
         <ol className="lab-req-list">
-          <li><strong>First duplicate:</strong> Return <code>&quot;c&quot;</code> from <code>[&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;,&quot;c&quot;,&quot;e&quot;,&quot;f&quot;]</code> in <code>O(n)</code>.</li>
-          <li><strong>Array-based set cost:</strong> How many steps to insert at index <code>0</code> of a 100-item array-based set?</li>
+          <li><strong>First duplicate:</strong> Given the list <code>[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;c&quot;, &quot;e&quot;, &quot;f&quot;]</code>, how can you return the first repeated string (<code>&quot;c&quot;</code>) in <code>O(n)</code> time?</li>
+          <li><strong>Array-based set cost:</strong> On a 100-item array-based set (with no hash table), how many total steps does inserting a brand-new item at index <code>0</code> take?</li>
         </ol>
         <SleekDrawer title="Reveal Drill Answers" pill="ANSWERS">
           <ul className="lab-req-list">
-            <li><strong>1. First duplicate:</strong> Use <code>seen = set()</code>; return on the first <code>item in seen</code>.</li>
-            <li><strong>2. <code>201</code> steps:</strong> Scan 100 + shift 100 right + write 1.</li>
+            <li><strong>First duplicate:</strong> Keep a <code>seen = set()</code> as you scan left to right, and return the very first item that is already inside <code>seen</code>.</li>
+            <li><strong>201 total steps:</strong> The computer must scan all 100 items to confirm uniqueness, shift all 100 items right to open index <code>0</code>, and write the 1 new item into place.</li>
           </ul>
         </SleekDrawer>
       </section>
