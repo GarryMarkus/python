@@ -3,10 +3,10 @@ export const TRACKS = [
     id: "python",
     numLabel: "TRACK 01",
     roadmapTitle: "01 · Python Foundations",
-    roadmapSub: "Terminal, Git, venv, strings, functions, PEP 8",
+    roadmapSub: "Terminal, Git, venv, loops, collections, errors",
     roadmapTag: "ACTIVE",
     tagline:
-      "Master your daily developer workflow from scratch: terminal navigation, Git & GitHub, isolated virtual environments, data types, clean functions, scope, type hints, and PEP 8.",
+      "Master your daily developer workflow from scratch: terminal navigation, Git & GitHub, isolated virtual environments, data types, functions, control flow, collections, and error handling.",
     coverSrc: "/images/ref-track-01-python-memory.webp",
     coverAlt:
       "Memory layout comparing a Python tuple of object references with a flat array of floats",
@@ -15,10 +15,10 @@ export const TRACKS = [
     milestones: [
       {
         stepCode: "NEXT UP",
-        title: "Loops & Collections",
+        title: "Files, CSV, JSON & APIs",
         summary:
-          "Iterate with for/while loops, manage state cleanly, and structure data using lists, tuples, and dictionaries.",
-        topics: ["for & while", "Lists", "Dicts", "Iteration"],
+          "Read and write structured files cleanly with context managers, parse CSV/JSON payloads, and consume HTTP APIs safely.",
+        topics: ["Files & with", "CSV / JSON", "requests", "CLI Tools"],
       },
     ],
   },
@@ -26,8 +26,8 @@ export const TRACKS = [
     id: "dsa",
     numLabel: "TRACK 02",
     roadmapTitle: "02 · Data Structures & Algos",
-    roadmapSub: "Big O, hash tables, trees, graphs · Core CS",
-    roadmapTag: "NEXT",
+    roadmapSub: "Big O, hash maps, frequency buckets · Core CS",
+    roadmapTag: "ACTIVE",
     tagline:
       "Understand how memory layout, Big O scaling, and core data structures turn slow brute-force scripts into fast algorithms.",
     coverSrc: "/images/ref-track-02-big-o.webp",
@@ -35,28 +35,28 @@ export const TRACKS = [
       "Coordinate graph comparing O(1), O(log n), and O(n) growth steps across input size",
     filterTabLabel: "02 DSA",
     moduleTitle: "Data Structures & Algorithms in Python",
-    moduleMeta: "COMING NEXT",
+    moduleMeta: "5 MODULES OPEN",
     milestones: [
       {
-        stepCode: "PHASE 01",
-        title: "Big O Notation & Ordered Arrays",
+        stepCode: "NEXT UP",
+        title: "Prefix Sums & Streaks (#238, #128)",
         summary:
-          "Measure step count vs input growth, compare O(1), O(log N), and O(N), and trace binary search.",
-        topics: ["Big O", "Arrays", "Binary Search"],
+          "Finish Arrays & Hashing with O(n) prefix/suffix products (no division) and set-based streak starts.",
+        topics: ["#238", "#128", "Prefix/Suffix", "Sets"],
       },
       {
         stepCode: "PHASE 02",
-        title: "Sorting, Hash Tables & Stacks/Queues",
+        title: "Two Pointers, Sliding Window & Stacks",
         summary:
-          "Replace quadratic loops with O(1) dictionary lookups, and use LIFO/FIFO structures cleanly.",
-        topics: ["Hash Tables", "Sorting", "Stacks & Queues"],
+          "Eliminate inner loops on sorted arrays and substrings, and manage LIFO/FIFO problems cleanly.",
+        topics: ["Two Pointers", "Sliding Window", "Stacks & Queues"],
       },
       {
         stepCode: "PHASE 03",
-        title: "Recursion, Trees & Priority Heaps",
+        title: "Binary Search, Recursion, Trees & Heaps",
         summary:
-          "Trace call stacks visually, navigate binary search trees, and extract min/max in logarithmic time.",
-        topics: ["Recursion", "BST", "Heaps"],
+          "Cut search spaces in half, trace call stacks visually, navigate BSTs, and extract min/max in O(log n).",
+        topics: ["Binary Search", "Recursion", "BST & Heaps"],
       },
       {
         stepCode: "PHASE 04",

@@ -21,10 +21,10 @@ export default async function DayPage({ params }) {
   if (!day) notFound();
 
   const pdfStat = getDayPdfStat(day);
-  const number = String(day.dayNumber).padStart(2, "0");
-  const { default: Content } = await import(
-    `../../../content/days/day${number}.jsx`
-  );
+  const { default: Content } =
+    day.contentFolder === "dsa"
+      ? await import(`../../../content/dsa/${day.contentFile}.jsx`)
+      : await import(`../../../content/days/${day.contentFile}.jsx`);
 
   return (
     <LessonShell day={day} pdfSizeBytes={pdfStat?.sizeBytes ?? null}>

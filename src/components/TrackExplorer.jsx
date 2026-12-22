@@ -41,7 +41,12 @@ export function HomeInteractiveHub() {
               </div>
               <div className="roadmap-foot">
                 <div className="roadmap-foot-copy">
-                  <span className="roadmap-num">{track.numLabel}</span>
+                  <span className="roadmap-num">
+                    {track.numLabel}
+                    {isActive && track.moduleMeta
+                      ? ` · ${track.moduleMeta.replace(" OPEN", "")}`
+                      : ""}
+                  </span>
                   <h3 className="roadmap-title">
                     {track.roadmapTitle.replace(/^\d+\s*·\s*/, "")}
                   </h3>

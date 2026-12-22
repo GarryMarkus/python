@@ -62,7 +62,7 @@ export function TrackRoadmapView({ track, days, tracks }) {
                   href={`/days/${nextDay.slug}/`}
                 >
                   <span>
-                    Continue {nextDay.dayCode.replace("DAY ", "D")}
+                    Continue {nextDay.dayCode.startsWith("DAY ") ? nextDay.dayCode.replace("DAY ", "D") : nextDay.dayCode}
                   </span>
                   <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 12h14m-6-6 6 6-6 6" />
@@ -73,7 +73,9 @@ export function TrackRoadmapView({ track, days, tracks }) {
                     className="btn-secondary"
                     href={`/days/${firstDay.slug}/`}
                   >
-                    <span>D01</span>
+                    <span>
+                      {firstDay.dayCode.startsWith("DAY ") ? firstDay.dayCode.replace("DAY ", "D") : firstDay.dayCode}
+                    </span>
                   </Link>
                 )}
               </>
@@ -108,7 +110,9 @@ export function TrackRoadmapView({ track, days, tracks }) {
           <span>Roadmap</span>
         </h2>
         <span className="section-count-pill">
-          {isLive ? `${days.length} DAYS` : `${track.milestones.length} PLANNED`}
+          {isLive
+            ? `${days.length} ${track.id === "python" ? "DAYS" : "MODULES"}`
+            : `${track.milestones.length} PLANNED`}
         </span>
       </div>
 
