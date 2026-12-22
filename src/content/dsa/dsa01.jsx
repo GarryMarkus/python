@@ -55,6 +55,11 @@ export default function Dsa01Content() {
           <code>1</code>, which takes just 3 steps. That is why doubling your
           input size only adds one single extra step.
         </div>
+        <SectionFigure
+          src="/images/dsa-log-n-halving.svg"
+          alt="Hand-drawn halving diagram comparing n = 8 reaching 1 in 3 steps versus n = 16 reaching 1 in 4 steps."
+          caption="FIG 03 · Halving 8 takes 3 steps and halving 16 takes 4 steps, so doubling the input size adds only one extra step."
+        />
         <ResourceRowsList
           heading="Learn the concept"
           items={[
@@ -123,7 +128,7 @@ export default function Dsa01Content() {
         <SectionFigure
           src="/images/dsa-flow-parity-abbrev.svg"
           alt="Hand-drawn flowcharts: left checks w > 2 and w % 2 == 0 with a w=2 trap note; right slices a word into first letter, middle count, and last letter."
-          caption="FIG 03 · Sketch flowcharts for both problems. Follow the w = 2 trap path on the left before writing code."
+          caption="FIG 04 · Sketch flowcharts for both problems. Follow the w = 2 trap path on the left before writing code."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -189,7 +194,7 @@ w=100 -> YES`}</div>
         <SectionFigure
           src="/images/python-slice-ruler.svg"
           alt="String bicycle aligned with positive indices 0 through 6 and negative indices -7 through -1."
-          caption="FIG 04 · Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1."
+          caption="FIG 05 · Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1."
         />
         <article className="lab-card">
           <div className="lab-head">

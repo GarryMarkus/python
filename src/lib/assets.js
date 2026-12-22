@@ -63,6 +63,8 @@ export const IMAGE_DIMENSIONS = {
   "/images/dsa-flow-dict-wordcase.svg": { width: 840, height: 272 },
   "/images/dsa-flow-set-patterns.svg": { width: 840, height: 296 },
   "/images/dsa-flow-state-sim.svg": { width: 840, height: 264 },
+  "/images/dsa-log-n-halving.svg": { width: 840, height: 176 },
+  "/images/dsa-load-factor.svg": { width: 840, height: 184 },
 };
 
 export function assetUrl(path) {

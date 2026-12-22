@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 184" width="840" height="184" role="img" aria-labelledby="title desc">
+  <title id="title">Hash Table Load Factor 0.7 vs Overcrowded — Excalidraw Style</title>
+  <desc>Hand-drawn comparison showing a healthy 10-cell hash table with 7 items (load factor 0.7, fast O(1)) next to a crowded 10-cell table causing collisions.</desc>
+
+  <rect x="0" y="0" width="840" height="184" fill="#ffffff"/>
+
+  <text x="420" y="28" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">Hash Table Load Factor:  items / cells</text>
+
+  <!-- Subtle center divider -->
+  <path d="M420,46 Q418,112 421,168" fill="none" stroke="#dee2e6" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+  <!-- Left: 7/10 healthy -->
+  <text x="210" y="58" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#2b8a3e">7 / 10 = 0.7  (ideal balance)</text>
+  <g stroke="#1e1e1e" stroke-width="1.5">
+    <path d="M35,74 L67,73 L67,108 L35,108 Z" fill="#d3f9d8"/>
+    <path d="M70,74 L102,73 L102,108 L70,108 Z" fill="#d3f9d8"/>
+    <path d="M105,74 L137,73 L137,108 L105,108 Z" fill="#f8f9fa"/>
+    <path d="M140,74 L172,73 L172,108 L140,108 Z" fill="#d3f9d8"/>
+    <path d="M175,74 L207,73 L207,108 L175,108 Z" fill="#d3f9d8"/>
+    <path d="M210,74 L242,73 L242,108 L210,108 Z" fill="#f8f9fa"/>
+    <path d="M245,74 L277,73 L277,108 L245,108 Z" fill="#d3f9d8"/>
+    <path d="M280,74 L312,73 L312,108 L280,108 Z" fill="#d3f9d8"/>
+    <path d="M315,74 L347,73 L347,108 L315,108 Z" fill="#f8f9fa"/>
+    <path d="M350,74 L382,73 L382,108 L350,108 Z" fill="#d3f9d8"/>
+  </g>
+  <text x="210" y="132" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.2" fill="#495057">3 empty slots leave breathing room</text>
+  <text x="210" y="152" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.2" font-weight="700" fill="#2b8a3e">few collisions · fast O(1) avg lookup</text>
+
+  <!-- Right: overcrowded -->
+  <text x="630" y="58" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#c92a2a">overcrowded  (resize needed!)</text>
+  <g stroke="#1e1e1e" stroke-width="1.5">
+    <path d="M455,74 L487,73 L487,108 L455,108 Z" fill="#fff3bf"/>
+    <path d="M490,74 L522,73 L522,108 L490,108 Z" fill="#ffe3e3"/>
+    <path d="M525,74 L557,73 L557,108 L525,108 Z" fill="#fff3bf"/>
+    <path d="M560,74 L592,73 L592,108 L560,108 Z" fill="#ffe3e3"/>
+    <path d="M595,74 L627,73 L627,108 L595,108 Z" fill="#fff3bf"/>
+    <path d="M630,74 L662,73 L662,108 L630,108 Z" fill="#ffe3e3"/>
+    <path d="M665,74 L697,73 L697,108 L665,108 Z" fill="#fff3bf"/>
+    <path d="M700,74 L732,73 L732,108 L700,108 Z" fill="#ffe3e3"/>
+    <path d="M735,74 L767,73 L767,108 L735,108 Z" fill="#fff3bf"/>
+    <path d="M770,74 L802,73 L802,108 L770,108 Z" fill="#ffe3e3"/>
+  </g>
+  <g font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10" font-weight="700" fill="#c92a2a" text-anchor="middle">
+    <text x="506" y="95">2x</text>
+    <text x="576" y="95">3x</text>
+    <text x="646" y="95">2x</text>
+    <text x="716" y="95">2x</text>
+    <text x="786" y="95">2x</text>
+  </g>
+  <text x="630" y="132" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.2" fill="#495057">multiple keys collide in the same slot</text>
+  <text x="630" y="152" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.2" font-weight="700" fill="#c92a2a">Python expands cells to stay fast</text>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 176" width="840" height="176" role="img" aria-labelledby="title desc">
+  <title id="title">O(log n) Halving Steps — Excalidraw Style</title>
+  <desc>Hand-drawn diagram comparing halving 8 to 1 in 3 steps versus halving 16 to 1 in 4 steps, showing that doubling n adds only one extra step.</desc>
+
+  <rect x="0" y="0" width="840" height="176" fill="#ffffff"/>
+
+  <text x="420" y="28" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">Why Doubling n Adds Only 1 Extra Step  (O(log n))</text>
+
+  <!-- Row 1: n = 8 -->
+  <text x="44" y="75" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#495057">n = 8</text>
+
+  <path d="M114,52 Q144,50 174,52 Q176,69 174,85 Q144,87 114,85 Q112,69 114,52 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="144" y="74" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">8</text>
+
+  <path d="M180,69 Q202,68 224,69" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M217,63 L225,69 L217,75" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="202" y="60" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10" fill="#868e96">/ 2</text>
+
+  <path d="M232,52 Q262,50 292,52 Q294,69 292,85 Q262,87 232,85 Q230,69 232,52 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="262" y="74" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">4</text>
+
+  <path d="M298,69 Q320,68 342,69" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M335,63 L343,69 L335,75" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="320" y="60" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10" fill="#868e96">/ 2</text>
+
+  <path d="M350,52 Q380,50 410,52 Q412,69 410,85 Q380,87 350,85 Q348,69 350,52 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="380" y="74" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">2</text>
+
+  <path d="M416,69 Q438,68 460,69" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M453,63 L461,69 L453,75" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="438" y="60" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10" fill="#868e96">/ 2</text>
+
+  <path d="M468,52 Q498,50 528,52 Q530,69 528,85 Q498,87 468,85 Q466,69 468,52 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="498" y="74" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#2b8a3e">1</text>
+
+  <text x="688" y="74" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#2b8a3e">= 3 steps</text>
+
+  <!-- Row 2: n = 16 -->
+  <text x="44" y="135" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#495057">n = 16</text>
+
+  <path d="M114,112 Q144,110 174,112 Q176,129 174,145 Q144,147 114,145 Q112,129 114,112 Z" fill="#fff3bf" stroke="#e67700" stroke-width="1.9"/>
+  <text x="144" y="134" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">16</text>
+
+  <path d="M180,129 Q202,128 224,129" fill="none" stroke="#e67700" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M217,123 L225,129 L217,135" fill="none" stroke="#e67700" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="202" y="120" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10" fill="#e67700">+1 step</text>
+
+  <path d="M232,112 Q262,110 292,112 Q294,129 292,145 Q262,147 232,145 Q230,129 232,112 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="262" y="134" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">8</text>
+
+  <path d="M298,129 Q320,128 342,129" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M335,123 L343,129 L335,135" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M350,112 Q380,110 410,112 Q412,129 410,145 Q380,147 350,145 Q348,129 350,112 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="380" y="134" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">4</text>
+
+  <path d="M416,129 Q438,128 460,129" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M453,123 L461,129 L453,135" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M468,112 Q498,110 528,112 Q530,129 528,145 Q498,147 468,145 Q466,129 468,112 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="498" y="134" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">2</text>
+
+  <path d="M534,129 Q556,128 578,129" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round"/>
+  <path d="M571,123 L579,129 L571,135" fill="none" stroke="#1e1e1e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M586,112 Q616,110 646,112 Q648,129 646,145 Q616,147 586,145 Q584,129 586,112 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.7"/>
+  <text x="616" y="134" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#2b8a3e">1</text>
+
+  <text x="728" y="134" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#e67700">= 4 steps!</text>
+</svg>

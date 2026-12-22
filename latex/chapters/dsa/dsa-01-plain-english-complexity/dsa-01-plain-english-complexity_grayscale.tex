@@ -6,7 +6,7 @@
 \chaptercover{DSA 01}{TRACK 02 --- DSA}%
   {Complexity Basics}%
   {Steps vs seconds, Big-O growth classes, plain-English planning, and O(1) vs O(n) warm-ups.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 5 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -31,6 +31,8 @@ You might wonder why Big-O ignores numbers like \code{2} or \code{4} in front of
 To picture \code{O(log n)}, count how many times you can cut \code{n} in half until you reach \code{1}. For example, \code{8} becomes \code{4}, then \code{2}, then \code{1}, which takes just 3 steps. That is why doubling your input size only adds one single extra step.
 \end{tipbox}
 
+\lessonfig{../../../assets_grayscale/dsa-log-n-halving.png}{FIG 03 --- Halving 8 takes 3 steps and halving 16 takes 4 steps, so doubling the input size adds only one extra step.}
+
 \refbtn[Watch]{Video}{Big-O Notation for Coding Interviews}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=BgLTDT03QtU}
 \refbtn[Open]{Reference}{Big-O Cheat Sheet}{bigocheatsheet.com}{https://www.bigocheatsheet.com/}
 \refbtn[Read]{Docs}{Python Time Complexity Wiki}{Python Wiki (wiki.python.org)}{https://wiki.python.org/moin/TimeComplexity}
@@ -51,7 +53,7 @@ Beginners often jump straight into typing Python before they fully understand th
 You are given a whole-number weight \code{w}. Decide whether you can split \code{w} into two strictly positive integers that are both even numbers (they do not have to be equal). For example, \code{8} returns \code{YES (2 + 6)}, while \code{5} and \code{2} return \code{NO}.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Sketch flowcharts for both problems. Follow the w = 2 trap path on the left before writing code.}
+\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 04 --- Sketch flowcharts for both problems. Follow the w = 2 trap path on the left before writing code.}
 
 \begin{notebox}[ALGORITHM --- PARITY SPLIT (O(1) TIME, O(1) SPACE)]
 1. Start by reading the whole-number weight \code{w} that you want to split.\par
@@ -77,7 +79,7 @@ w=100 -> YES
 You are given a single word \code{w}. Leave it unchanged if it has \code{10} or fewer letters. If it has more than \code{10} letters, replace all the middle letters with the count of removed letters, keeping only the first letter and the last letter around that number (so \code{localization} becomes \code{l10n}).
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 04 --- Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1.}
+\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 05 --- Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1.}
 
 \begin{notebox}[ALGORITHM --- WORD SLICER (O(n) TIME, O(1) EXTRA)]
 1. Measure the total number of letters in the word and store it as \code{n = len(word)}.\par

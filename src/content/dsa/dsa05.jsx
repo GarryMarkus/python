@@ -18,6 +18,18 @@ export default function Dsa05Content() {
           table on paper with columns for step number, operation, value before,
           and value after makes it much easier to spot logic mistakes early.
         </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Step</th><th>Operation</th><th>x before</th><th>x after</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td><code>++X</code></td><td><code>0</code></td><td><code>1</code></td></tr>
+              <tr><td>2</td><td><code>X++</code></td><td><code>1</code></td><td><code>2</code></td></tr>
+              <tr><td>3</td><td><code>--X</code></td><td><code>2</code></td><td><code>1</code></td></tr>
+            </tbody>
+          </table>
+        </div>
         <p>
           Just as important, your code should fail loudly when it encounters
           unexpected input instead of quietly ignoring typos. In Python, you do

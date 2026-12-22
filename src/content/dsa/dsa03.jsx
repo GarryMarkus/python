@@ -43,6 +43,11 @@ export default function Dsa03Content() {
           take <code>O(1)</code> average time instead of scanning a list in{" "}
           <code>O(n)</code>.
         </p>
+        <SectionFigure
+          src="/images/dsa-load-factor.svg"
+          alt="Hand-drawn comparison of a 10-cell hash table holding 7 items (0.7 load factor, healthy) versus an overcrowded table with collisions."
+          caption="FIG 02 · Keeping the load factor near 0.7 leaves empty slots for breathing room, so Python avoids frequent collisions."
+        />
         <ResourceRowsList
           heading="Learn the concept"
           items={[
@@ -86,7 +91,7 @@ export default function Dsa03Content() {
         <SectionFigure
           src="/images/dsa-flow-dict-wordcase.svg"
           alt="Hand-drawn diagram sorting letters of maTRIx into lower (3) and upper (3) bins, tipping a strict balance scale toward word.lower() on ties."
-          caption="FIG 02 · Every character updates its bucket count, and a 3-to-3 tie tips the scale toward lowercase."
+          caption="FIG 03 · Every character updates its bucket count, and a 3-to-3 tie tips the scale toward lowercase."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -153,7 +158,7 @@ maTRIx -> matrix`}</div>
         <SectionFigure
           src="/images/dsa-two-sum-trace.svg"
           alt="Step-by-step trace of nums = [2, 7, 11, 15], target = 9 returning [0, 1] in one pass."
-          caption="FIG 03 · Always check whether the missing partner is in the dictionary before you insert the current number."
+          caption="FIG 04 · Always check whether the missing partner is in the dictionary before you insert the current number."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -189,7 +194,7 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
             <SectionFigure
               src="/images/ref-has-duplicate-nested.png"
               alt="Nested for loops comparing array[i] and array[j] across every pair of indices."
-              caption="FIG 04 · Because the inner loop re-scans the entire array on every step of the outer loop, the total steps grow like n * n."
+              caption="FIG 05 · Because the inner loop re-scans the entire array on every step of the outer loop, the total steps grow like n * n."
             />
           </CodeReveal>
         </article>

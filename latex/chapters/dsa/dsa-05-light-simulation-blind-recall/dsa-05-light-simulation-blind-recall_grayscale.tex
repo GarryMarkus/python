@@ -19,6 +19,21 @@
 
 In simulation problems, your program acts like a small machine that updates one or more variables step by step. Writing a quick trace table on paper with columns for step number, operation, value before, and value after makes it much easier to spot mistakes early. Just as important, your code should fail loudly when it encounters unexpected input by wrapping only the single risky line inside \code{try} and placing clean follow-up logic inside \code{else}.
 
+\begin{table}[htbp]
+  \centering
+  \small
+  \renewcommand{\arraystretch}{1.28}
+  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
+    \toprule
+    \textbf{Step} & \textbf{Operation} & \textbf{x before} & \textbf{x after} \\
+    \midrule
+    1 & \code{++X} & \code{0} & \code{1} \\
+    2 & \code{X++} & \code{1} & \code{2} \\
+    3 & \code{-{}-X} & \code{2} & \code{1} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
 \lessonfig[0.44\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep your try block narrow so the except handler only catches the specific failure you actually expect.}
 
 \begin{tipbox}[THE EAFP STYLE IN PYTHON]
