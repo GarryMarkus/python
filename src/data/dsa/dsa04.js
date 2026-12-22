@@ -6,38 +6,60 @@ export default {
   contentFile: "dsa04",
   pageTitle: "DSA 04: Sets & Duplicates",
   description:
-    "Use Python sets to deduplicate values, check parity of distinct characters, and detect duplicate integers in O(n) average time.",
+    "Understand the uniqueness rule of sets, contrast array-based sets with Python's hash-backed set, compare time vs space trade-offs, and detect duplicates in O(n).",
   shortNavLabel: "04 · Sets & Duplicates",
   hubTitle: "Sets & Duplicates",
   hubSummary:
-    "Deduplication, distinct-count parity, and O(n) duplicate checks.",
+    "Set uniqueness, hash-set speed vs array-set cost, time-space trade-offs, and duplicate checks.",
   keywords: [
-    "DSA", "set", "uniqueness", "distinct", "parity", "duplicate",
+    "DSA", "set", "uniqueness", "distinct", "parity", "duplicate", "time vs space",
     "codeforces", "228A", "horseshoe", "236A", "boy or girl",
     "leetcode", "217", "contains duplicate", "2026-12-26",
   ],
   metaChips: [
-    { label: "DSA 04 · SAT DEC 26", tone: "blue" },
-    { label: "~45M–1H · AM ONLY" },
-    { label: "PAIRED: DAY 12" },
+    { label: "DSA 04 · SETS", tone: "blue" },
+    { label: "~45M–1H SESSION" },
+    { label: "2 FIGURES · 3 LABS" },
   ],
   heroHeading: ["Sets & Duplicates"],
   heroLead: [
-    "Paired with Day 12 (sets & tuples) · Sat Dec 26. Deduplicate with set(), check distinct parity, and catch duplicates in O(n).",
+    "Paired with Day 12 (sets & tuples) · Sat Dec 26. Understand why banning duplicates changes insertion cost, how Python hash sets keep lookups O(1) average, and compare three ways to detect duplicates.",
   ],
   dividerLabel: "DSA · MODULE 04",
   outline: [
-    { href: "#distinct-counting", sideLabel: "01 · Uniqueness", pillLabel: "01 Uniqueness", search: "228A horseshoe 236A boy or girl distinct set parity" },
-    { href: "#duplicate-detection", sideLabel: "02 · Duplicates", pillLabel: "02 Duplicates", search: "217 contains duplicate seen set" },
-    { href: "#practice", sideLabel: "03 · Quiz & Checklist", pillLabel: "03 Quiz" },
+    { href: "#why-sets", sideLabel: "01 · How Sets Enforce Uniqueness", pillLabel: "01 Sets", search: "set duplicate insert search array-based hash-based N+1" },
+    { href: "#distinct-counting", sideLabel: "02 · Deduplication & Parity", pillLabel: "02 Uniqueness", search: "228A horseshoe 236A boy or girl distinct set parity" },
+    { href: "#duplicate-detection", sideLabel: "03 · Duplicate Trade-Offs", pillLabel: "03 Duplicates", search: "217 contains duplicate time space sort O(n log n) O(n^2) O(n)" },
+    { href: "#extra-practice", sideLabel: "04 · Practice Drills", pillLabel: "04 Drills", search: "first duplicate missing letter set operations exercises" },
+    { href: "#practice", sideLabel: "05 · Quiz & Checklist", pillLabel: "05 Quiz" },
   ],
-  cmdPlaceholder: "Jump to set uniqueness, distinct count, parity or duplicate detection",
+  cmdPlaceholder: "Jump to set rules, uniqueness, time-space trade-offs, duplicates or drills",
   quizTitle: "Quick Quiz & DSA 04 Checklist",
-  quizSectionNum: "03",
+  quizSectionNum: "05",
   quizQuestions: [
     {
       id: "dsa4-q1",
-      question: ["1. With 4 horseshoe colors ", { code: "[1, 7, 3, 3]" }, ", what does ", { code: "4 - len(set(colors))" }, " return?"],
+      question: ["1. Why is inserting at the END of an array-based set slower than inserting at the end of a plain array?"],
+      options: [
+        { label: ["The set must first scan all N items to confirm the value is not already present (N + 1 steps)."], correct: true },
+        { label: ["Because sets sort every item from largest to smallest on every insert."], correct: false },
+        { label: ["Because sets copy all items to disk before adding one."], correct: false },
+      ],
+      explanation: "A single extra rule (no duplicates) forces a uniqueness check before every insert; Python uses hashing to make that check O(1) average.",
+    },
+    {
+      id: "dsa4-q2",
+      question: ["2. Compare the three duplicate-check strategies: nested loops vs sorting vs hash set."],
+      options: [
+        { label: ["O(n^2) time / O(1) space · O(n log n) time / O(log n) space · O(n) time / O(n) space."], correct: true },
+        { label: ["All three use O(n) time and O(1) space."], correct: false },
+        { label: ["Sorting is O(1) time and hash sets are O(n^2) time."], correct: false },
+      ],
+      explanation: "Hash sets trade extra memory for O(n) speed; sorting balances both; nested loops save memory at O(n^2) time cost.",
+    },
+    {
+      id: "dsa4-q3",
+      question: ["3. With 4 horseshoe colors ", { code: "[1, 7, 3, 3]" }, ", what does ", { code: "4 - len(set(colors))" }, " return?"],
       options: [
         { label: [{ code: "1" }, " (3 unique colors, so 1 replacement needed)."], correct: true },
         { label: [{ code: "3" }], correct: false },
@@ -46,8 +68,8 @@ export default {
       explanation: "set([1, 7, 3, 3]) has length 3, so 4 - 3 = 1 new color is required.",
     },
     {
-      id: "dsa4-q2",
-      question: ["2. For distinct-character parity, what does ", { code: "len(set(username)) % 2 == 0" }, " test?"],
+      id: "dsa4-q4",
+      question: ["4. For distinct-character parity, what does ", { code: "len(set(username)) % 2 == 0" }, " test?"],
       options: [
         { label: ["Whether the number of UNIQUE characters is even."], correct: true },
         { label: ["Whether the total length of the string is even."], correct: false },
@@ -55,25 +77,18 @@ export default {
       ],
       explanation: "Converting to a set removes duplicate letters before checking % 2 == 0.",
     },
-    {
-      id: "dsa4-q3",
-      question: ["3. Why use a ", { code: "set" }, " instead of a ", { code: "dict" }, " when checking for any duplicate integer?"],
-      options: [
-        { label: ["We only need O(1) membership (seen or not), not an index or count."], correct: true },
-        { label: ["Because sets use less code than lists and sort numbers automatically."], correct: false },
-        { label: ["Because dicts cannot store integers as keys."], correct: false },
-      ],
-      explanation: "A seen set tracks presence cleanly in O(1) average lookup and O(n) space.",
-    },
   ],
   checklistItems: [
+    { id: "dsa4-rule", label: ["Compare array-based set insertion (N + 1) vs Python hash-set lookup (O(1) avg)."] },
     { id: "dsa4-228a", label: ["Solve CF 228A (Horseshoe, 800) using 4 - len(set(colors))."] },
     { id: "dsa4-236a", label: ["Solve CF 236A (Boy or Girl, 800) using distinct character parity."] },
-    { id: "dsa4-217", label: ["Solve LC #217 (Contains Duplicate, Easy) with a seen set and pass check_dsa04.py."] },
+    { id: "dsa4-217", label: ["Solve LC #217 (Contains Duplicate, Easy) and compare its time/space trade-off."] },
+    { id: "dsa4-tests", label: ["Pass python projects/dsa-04/check_dsa04.py cleanly."] },
   ],
   recapBullets: [
+    { lead: [{ strong: "Uniqueness Has a Cost" }], body: ["An array-based set takes N + 1 steps to append because it searches first. Python's hash set makes that check O(1) average."] },
+    { lead: [{ strong: "Time vs Space" }], body: ["Pick O(n) / O(n) seen set for speed, O(n log n) sort for balance, or O(n^2) nested loops when memory is tiny."] },
     { lead: [{ strong: "Deduplication" }], body: ["Use ", { code: "len(set(items))" }, " whenever you only care how many distinct values exist."] },
-    { lead: [{ strong: "Early Exit" }], body: ["Loop and check ", { code: "if x in seen: return True" }, " so duplicates stop as early as possible."] },
-    { lead: [{ strong: "Space Trade-off" }], body: ["Storing visited elements trades ", { code: "O(n)" }, " memory for ", { code: "O(1)" }, " average membership tests."] },
+    { lead: [{ strong: "Early Exit" }], body: ["Check ", { code: "if value in seen: return True" }, " so duplicate checks stop on the first repeat."] },
   ],
 };

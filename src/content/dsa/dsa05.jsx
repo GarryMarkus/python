@@ -1,20 +1,43 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import {
   ResourceRowsList,
+  SectionFigure,
   SleekDrawer,
 } from "@/components/LessonPrimitives";
 
 export default function Dsa05Content() {
   return (
     <>
-      <section id="light-simulation" className="note-section">
-        <h2><span className="sec-num">01</span> Light Simulation with Safe Error Guards</h2>
+      <section id="state-validation" className="note-section">
+        <h2><span className="sec-num">01</span> State Tracing &amp; Narrow Exception Guards</h2>
         <p>
-          Paired with Python Day 13 (<code>try</code> / <code>except</code> error
-          handling). Walk through statement strings updating <code>x</code> by{" "}
+          In simulation problems, your code mimics a small machine step by step.
+          Two habits prevent silent bugs: <strong>trace a table on paper</strong>{" "}
+          (<code>step | input | state before | state after</code>), and{" "}
+          <strong>fail loudly</strong> with narrow exceptions rather than
+          silently ignoring bad input.
+        </p>
+        <SectionFigure
+          src="/images/ref-try-except-else.png"
+          alt="Python try, except OSError, and else block isolating dangerous_call inside try and follow-up work in else."
+          caption="FIG 01 · Keep try blocks narrow: guard only the risky call, catch the exact exception type, and place follow-up logic inside else."
+        />
+        <div className="callout tip">
+          <strong>EAFP vs LBYL</strong>
+          Python favors <strong>EAFP</strong> (Easier to Ask for Forgiveness than
+          Permission): try the operation directly and handle{" "}
+          <code>ValueError</code> or <code>KeyError</code>, rather than stacking
+          fragile <code>if</code> pre-checks (<strong>LBYL</strong>).
+        </div>
+      </section>
+
+      <section id="light-simulation" className="note-section">
+        <h2><span className="sec-num">02</span> Guarded State Simulation</h2>
+        <p>
+          Walk through statement strings updating <code>x</code> by{" "}
           <code>+1</code> or <code>-1</code>, and raise a clear{" "}
-          <code>ValueError</code> on unrecognized input instead of silently
-          skipping mistakes.
+          <code>ValueError</code> on unrecognized commands so typos never slip
+          past silently.
         </p>
         <article className="lab-card">
           <div className="lab-head">
@@ -30,7 +53,7 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
           </SleekDrawer>
         </article>
         <ResourceRowsList
-          heading="Warm-up practice"
+          heading="Practice problem"
           items={[
             {
               badgeLabel: "Practice",
@@ -43,8 +66,26 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
         />
       </section>
 
+      <section id="decision-guide" className="note-section">
+        <h2><span className="sec-num">03</span> Week 2 Decision Guide: Picking the Right Structure</h2>
+        <p>Use this one-glance table before starting any new problem:</p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>What the problem asks</th><th>Pick</th><th>Lookup / Update</th><th>Key rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Ordered sequence, index by position <code>k</code></td><td><code>list</code></td><td><code>O(1)</code> read / <code>O(n)</code> search</td><td>Convert 1-based <code>k</code> to <code>k - 1</code></td></tr>
+              <tr><td>&ldquo;Any repeats?&rdquo; or &ldquo;how many unique?&rdquo;</td><td><code>set</code></td><td><code>O(1)</code> average</td><td>Empty set is <code>set()</code>, not <code>&#123;&#125;</code></td></tr>
+              <tr><td>Counts, pairing, or &ldquo;value → index&rdquo;</td><td><code>dict</code></td><td><code>O(1)</code> average</td><td>Use <code>.get(k, 0)</code>; check before storing</td></tr>
+              <tr><td>Step-by-step state updates</td><td>Variable + loop</td><td><code>O(n)</code> total</td><td>Raise <code>ValueError</code> on invalid ops</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       <section id="blind-recall" className="note-section">
-        <h2><span className="sec-num">02</span> Retention Drill: Blind Recall (2 Core Patterns)</h2>
+        <h2><span className="sec-num">04</span> Retention Drill: Blind Recall (2 Core Patterns)</h2>
         <p>
           Close all notes and AI tools, open a blank file, and re-solve both
           core Week 2 patterns cold:

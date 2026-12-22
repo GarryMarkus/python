@@ -9,13 +9,37 @@ import {
 export default function Dsa03Content() {
   return (
     <>
-      <section id="case-counting" className="note-section">
-        <h2><span className="sec-num">01</span> Character Counting with <code>dict.get()</code></h2>
+      <section id="how-hashing-works" className="note-section">
+        <h2><span className="sec-num">01</span> How Hash Tables Jump in <code>O(1)</code></h2>
         <p>
-          Paired with Python Day 11 (dictionaries: <code>.get()</code>,{" "}
-          <code>.items()</code>) after Thursday&apos;s rest day. Tally uppercase
-          vs lowercase characters in one <code>O(n)</code> pass, and convert to
-          uppercase only when uppercase strictly wins (ties go lowercase).
+          A Python <strong>dictionary</strong> (hash table) stores{" "}
+          <code>key: value</code> pairs and achieves <strong><code>O(1)</code>{" "}
+          average lookup</strong> using a secret weapon: a{" "}
+          <strong>hash function</strong>. Given a key, the hash function turns
+          it into a cell number deterministically (e.g., <code>&quot;cab&quot; → 6</code>,{" "}
+          <code>&quot;bad&quot; → 8</code>, <code>&quot;ace&quot; → 15</code>).
+        </p>
+        <SectionFigure
+          src="/images/ref-hash-table-cells.png"
+          alt="Sixteen numbered hash table cells showing taxi stored at cell 6, evil at cell 8, and star at cell 15."
+          caption="FIG 01 · Instead of scanning cells 1..16, looking up 'ace' re-computes cell 15 and jumps straight to 'star' in one step."
+        />
+        <ul className="lab-req-list">
+          <li><strong>One strict rule:</strong> A valid hash function must return the <strong>exact same number</strong> for the same key every single time (never random numbers or current time).</li>
+          <li><strong>Collisions:</strong> When two keys hash to the same cell, Python resolves them cleanly inside that slot; worst-case lookup is <code>O(n)</code> if everything collides, but good distribution avoids that.</li>
+          <li><strong>Load factor rule of thumb:</strong> Keep <code>items / cells &lt;= 0.7</code> (about 7 elements per 10 cells) to balance fast <code>O(1)</code> reads against memory waste. Python resizes dicts automatically when they fill up.</li>
+          <li><strong>&ldquo;Dict as an index&rdquo; trick:</strong> Even if your data has no natural pairs (just a list of values), placing items as keys lets you ask <code>x in lookup</code> in <code>O(1)</code> instead of scanning an <code>O(n)</code> list!</li>
+        </ul>
+      </section>
+
+      <section id="case-counting" className="note-section">
+        <h2><span className="sec-num">02</span> Character Counting with <code>dict.get()</code></h2>
+        <p>
+          Use <code>counts.get(key, 0)</code> whenever you tally occurrences so
+          missing keys return <code>0</code> cleanly instead of raising{" "}
+          <code>KeyError</code>. For uppercase vs lowercase counts, convert to{" "}
+          <code>.upper()</code> only when uppercase <strong>strictly</strong>{" "}
+          wins (ties go <code>.lower()</code>).
         </p>
         <article className="lab-card">
           <div className="lab-head">
@@ -32,7 +56,7 @@ maTRIx -> matrix`}</div>
           </SleekDrawer>
         </article>
         <ResourceRowsList
-          heading="Warm-up practice"
+          heading="Practice problem"
           items={[
             {
               badgeLabel: "Practice",
@@ -46,18 +70,18 @@ maTRIx -> matrix`}</div>
       </section>
 
       <section id="complement-map" className="note-section">
-        <h2><span className="sec-num">02</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
+        <h2><span className="sec-num">03</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
         <p>
-          First verify the problem with nested loops so you understand every
-          pair check. Then trade <code>O(n)</code> memory for a dictionary
-          storing <code>value -&gt; index</code> so each step asks in{" "}
-          <code>O(1)</code> average time: &ldquo;Have I already seen{" "}
-          <code>target - value</code>?&rdquo;
+          Whenever you see a nested loop searching for a partner value,{" "}
+          <strong><code>O(n^2)</code> alarm bells</strong> should ring. Here
+          is the classic upgrade: store each seen number&apos;s index in a dict
+          so every step asks in <code>O(1)</code> average time, &ldquo;Have I
+          already seen <code>target - value</code>?&rdquo;
         </p>
         <SectionFigure
           src="/images/ref-has-duplicate-nested.png"
           alt="Nested for loops comparing array[i] and array[j] across every pair of indices."
-          caption="FIG 01 · Nested loops inspect pairs repeatedly in O(n^2) time; replacing the inner scan with a dict lookup cuts time to O(n)."
+          caption="FIG 02 · Nested loops inspect pairs repeatedly in O(n^2) time; replacing the inner scan with a dict lookup cuts time to O(n)."
         />
         <CodeBlock
           title="Pattern · Check Complement BEFORE Storing"
@@ -84,7 +108,7 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
         </article>
         <ProjectCode file="dsa-03/check_dsa03.py" />
         <ResourceRowsList
-          heading="Core Easy practice"
+          heading="Practice problem"
           items={[
             {
               badgeLabel: "Practice",
@@ -95,6 +119,23 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
             },
           ]}
         />
+      </section>
+
+      <section id="extra-practice" className="note-section">
+        <h2><span className="sec-num">04</span> Extra Practice Drills: Think in <code>O(n)</code></h2>
+        <p>Pick one or two of these classic hash-table exercises to stretch after completing the main labs:</p>
+        <ol className="lab-req-list">
+          <li><strong>Array intersection:</strong> Return values shared by two lists (e.g. <code>[1, 2, 3, 4, 5]</code> and <code>[0, 2, 4, 6, 8]</code> → <code>[2, 4]</code>) in <code>O(n + m)</code> without nested loops.</li>
+          <li><strong>Missing letter:</strong> Given a sentence containing 25 of the 26 lowercase letters (like <code>&quot;the quick brown box jumps over a lazy dog&quot;</code>), return the missing letter (<code>&quot;f&quot;</code>) in <code>O(n)</code>.</li>
+          <li><strong>First non-duplicated character:</strong> In <code>&quot;minimum&quot;</code>, both <code>&quot;n&quot;</code> and <code>&quot;u&quot;</code> appear once — return <code>&quot;n&quot;</code> because it comes first (<code>O(n)</code>).</li>
+        </ol>
+        <SleekDrawer title="Reveal Hints (Try First!)" pill="HINTS">
+          <ul className="lab-req-list">
+            <li><strong>Intersection:</strong> Index the larger list in a dict (or set), then loop the smaller list keeping matches.</li>
+            <li><strong>Missing letter:</strong> Record every seen letter in a dict, then loop over <code>&quot;abcdefghijklmnopqrstuvwxyz&quot;</code> returning the first absent key.</li>
+            <li><strong>First unique char:</strong> Pass 1 counts every character with <code>counts.get(ch, 0) + 1</code>. Pass 2 walks the original string returning the first char with count <code>1</code>.</li>
+          </ul>
+        </SleekDrawer>
       </section>
     </>
   );

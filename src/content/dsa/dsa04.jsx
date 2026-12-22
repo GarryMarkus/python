@@ -1,19 +1,47 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import {
   ResourceRowsList,
+  SectionFigure,
   SleekDrawer,
 } from "@/components/LessonPrimitives";
 
 export default function Dsa04Content() {
   return (
     <>
-      <section id="distinct-counting" className="note-section">
-        <h2><span className="sec-num">01</span> Deduplicating with <code>set()</code> &amp; Distinct Parity</h2>
+      <section id="why-sets" className="note-section">
+        <h2><span className="sec-num">01</span> How Sets Enforce Uniqueness</h2>
         <p>
-          Paired with Python Day 12 (sets &amp; tuples). Whenever a problem asks
-          &ldquo;how many unique items exist?&rdquo; or &ldquo;are there any
-          repeats?&rdquo;, converting to a <code>set</code> collapses duplicates
-          in one line at <code>O(n)</code> average cost.
+          A <strong>set</strong> adds one simple rule to a collection:{" "}
+          <strong>no duplicates allowed</strong>. That single rule changes how
+          insertion works. In an array-based set, appending <code>&quot;figs&quot;</code>{" "}
+          cannot jump straight to the end — it must first scan every existing
+          cell to prove <code>&quot;figs&quot;</code> is not already there (
+          <code>n + 1</code> steps!).
+        </p>
+        <SectionFigure
+          src="/images/ref-set-check-before-insert.png"
+          alt="Set containing apples, bananas, cucumbers, dates, and elderberries with an arrow checking index 0 before allowing figs to be inserted."
+          caption="FIG 01 · In an array-based set, every insert first checks for duplicates linearly (O(n)). Python backs its set with a hash table so that check drops to O(1) average."
+        />
+        <SectionFigure
+          src="/images/python-set-operations.svg"
+          alt="Four Venn diagrams comparing union, intersection, difference, and symmetric difference on sets A and B."
+          caption="FIG 02 · Python's built-in set operators combine unique groups declaratively: | union, & intersection, - only in A, ^ in either only."
+        />
+        <div className="callout tip">
+          <strong>Empty set gotcha</strong>
+          Write <code>set()</code> for an empty set — <code>&#123;&#125;</code>{" "}
+          creates an empty dictionary!
+        </div>
+      </section>
+
+      <section id="distinct-counting" className="note-section">
+        <h2><span className="sec-num">02</span> Deduplicating with <code>set()</code> &amp; Distinct Parity</h2>
+        <p>
+          Whenever a problem asks &ldquo;how many unique items exist?&rdquo; or
+          &ldquo;is the number of distinct characters even?&rdquo;, converting
+          with <code>set()</code> removes all duplicates in one clear{" "}
+          <code>O(n)</code> pass.
         </p>
         <article className="lab-card">
           <div className="lab-head">
@@ -65,12 +93,24 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
       </section>
 
       <section id="duplicate-detection" className="note-section">
-        <h2><span className="sec-num">02</span> Duplicate Detection with a Seen Set (<code>O(n)</code>)</h2>
+        <h2><span className="sec-num">03</span> Duplicate Detection: Time vs Space Trade-Offs</h2>
         <p>
-          Unlike pair-sum lookup (which needs indices), duplicate detection only
-          needs yes/no membership. Check <code>if value in seen: return True</code>{" "}
-          to exit early on the very first repeat.
+          Checking whether a list has any duplicate value is the textbook
+          example of choosing between <strong>speed</strong> and{" "}
+          <strong>memory</strong>:
         </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Strategy</th><th>Time</th><th>Extra Space</th><th>Best when</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Nested loops</strong> (check all pairs)</td><td><code>O(n^2)</code></td><td><code>O(1)</code></td><td>Tiny inputs or near-zero extra RAM</td></tr>
+              <tr><td><strong>Sort + check neighbors</strong></td><td><code>O(n log n)</code></td><td><code>O(log n)</code></td><td>Balanced speed and memory</td></tr>
+              <tr><td><strong>Seen hash set</strong> (early exit)</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td>Fastest runtime — standard default</td></tr>
+            </tbody>
+          </table>
+        </div>
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 3: Early-Exit Seen Set</h3>
@@ -87,7 +127,7 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
         </article>
         <ProjectCode file="dsa-04/check_dsa04.py" />
         <ResourceRowsList
-          heading="Core Easy practice"
+          heading="Practice problem"
           items={[
             {
               badgeLabel: "Practice",
@@ -98,6 +138,20 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
             },
           ]}
         />
+      </section>
+
+      <section id="extra-practice" className="note-section">
+        <h2><span className="sec-num">04</span> Extra Practice Drills: Sets in Action</h2>
+        <ol className="lab-req-list">
+          <li><strong>First duplicate value:</strong> Given <code>[&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;c&quot;, &quot;e&quot;, &quot;f&quot;]</code>, return <code>&quot;c&quot;</code> (the first string seen twice) in <code>O(n)</code>.</li>
+          <li><strong>Array-based set math:</strong> On a 100-item <strong>array-based</strong> set (no hashing), how many steps take place to insert a new item at index <code>0</code>?</li>
+        </ol>
+        <SleekDrawer title="Reveal Drill Answers" pill="ANSWERS">
+          <ul className="lab-req-list">
+            <li><strong>1. First duplicate:</strong> Maintain <code>seen = set()</code>; on the first <code>if item in seen: return item</code>. Stops immediately at the second <code>&quot;c&quot;</code>.</li>
+            <li><strong>2. <code>201</code> steps:</strong> Scan <code>100</code> cells to confirm uniqueness, shift <code>100</code> cells right, then write <code>1</code> new value.</li>
+          </ul>
+        </SleekDrawer>
       </section>
     </>
   );
