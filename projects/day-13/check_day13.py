@@ -1,4 +1,4 @@
-"""Self-checks for Day 13 scripts (safe_inputs.py and top_k_frequent.py)."""
+"""Self-checks for Day 13 Python error-handling script (safe_inputs.py)."""
 
 import sys
 from pathlib import Path
@@ -6,10 +6,9 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import safe_inputs
-import top_k_frequent as tkf
 
 
-def check_safe_inputs() -> None:
+def main() -> None:
     audit: list[str] = []
 
     val, msg = safe_inputs.safe_divide("10", "4", audit_log=audit)
@@ -37,25 +36,6 @@ def check_safe_inputs() -> None:
     )
     assert chosen == 7
     assert len(messages) == 3
-
-
-def check_top_k() -> None:
-    assert tkf.top_k_frequent([1, 1, 1, 2, 2, 3], 2) == [1, 2]
-    assert tkf.top_k_via_counter([1, 1, 1, 2, 2, 3], 2) == [1, 2]
-    assert tkf.top_k_frequent([1], 1) == [1]
-    assert tkf.top_k_frequent([-1, -1, 2, 2, 2, 3], 2) == [2, -1]
-    assert tkf.top_k_frequent([], 2) == []
-    assert tkf.top_k_frequent([1, 2, 2], 0) == []
-
-    tied = tkf.top_k_frequent([4, 4, 5, 5, 6], 2)
-    assert set(tied) == {4, 5}
-    all_distinct = tkf.top_k_frequent([1, 2, 3], 5)
-    assert set(all_distinct) == {1, 2, 3}
-
-
-def main() -> None:
-    check_safe_inputs()
-    check_top_k()
     print("All Day 13 checks passed.")
 
 

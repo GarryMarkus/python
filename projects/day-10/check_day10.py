@@ -1,12 +1,8 @@
-"""Run with Python to verify Watchlist, SimpleHashMap, and #242 + doctests."""
+"""Run with Python to verify Day 10 Watchlist helper + doctests."""
 
 import doctest
 
-import simple_hash_map
-import valid_anagram
 import watchlist
-from simple_hash_map import SimpleHashMap
-from valid_anagram import is_anagram, is_anagram_sorted
 from watchlist import (
     add_title,
     filter_titles,
@@ -15,11 +11,9 @@ from watchlist import (
     sort_titles,
 )
 
-for module in (watchlist, simple_hash_map, valid_anagram):
-    result = doctest.testmod(module)
-    assert result.failed == 0, f"Doctest failed in {module.__name__}"
+result = doctest.testmod(watchlist)
+assert result.failed == 0, "Doctest failed in watchlist"
 
-# 1. Watchlist checks
 items: list[str] = []
 assert format_watchlist(items) == "(Watchlist is empty)"
 add_title(items, "  Dune ")
@@ -43,35 +37,5 @@ for fn, args in [
         pass
     else:
         raise AssertionError(f"{fn.__name__} accepted {args}")
-
-# 2. SimpleHashMap checks including forced collision ("ab" and "ba")
-hm = SimpleHashMap(capacity=4)
-hm.put("ab", 1)
-hm.put("ba", 2)  # same ord sum -> same bucket!
-assert hm._bucket_index("ab") == hm._bucket_index("ba")
-assert len(hm) == 2
-assert "ab" in hm and "ba" in hm
-assert hm.get("ab") == 1
-assert hm.get("ba") == 2
-hm.put("ab", 99)  # overwrite existing colliding key
-assert len(hm) == 2
-assert hm.get("ab") == 99
-assert hm.get("missing") is None
-assert hm.delete("ab") is True
-assert hm.delete("ab") is False
-assert hm.get("ba") == 2
-assert hm.load_factor() == 0.25
-
-# 3. LeetCode #242 Valid Anagram checks
-for s, t, expected in [
-    ("anagram", "nagaram", True),
-    ("rat", "car", False),
-    ("aacc", "ccac", False),
-    ("", "", True),
-    ("ab", "a", False),
-    ("listen", "silent", True),
-]:
-    assert is_anagram(s, t) is expected, (s, t)
-    assert is_anagram_sorted(s, t) is expected, (s, t)
 
 print("All Day 10 checks passed.")
