@@ -17,21 +17,35 @@
 
 \section{Sets \& Math Operators}
 
-\textbf{Sets} store unique hashable elements with \code{O(1)} average membership tests and mathematical set operators. Write \code{set()} for an empty set because \code{\{\}} creates an empty dictionary.
+A Python \textbf{set} is an unordered collection that never allows duplicate items. That makes sets ideal whenever you want to remove repeats, test whether an item is present in \code{O(1)} average time, or compare two groups using familiar math operators like union (everything in either group) and intersection (only items in both groups).
 
-\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 01 --- Visual map of Python's four infix set operators: | union, \& intersection, - only in A, \^{} in either but not both.}
+Be careful when creating an empty set: always write \code{set()}, because writing empty curly braces \code{\{\}} creates an empty dictionary in Python instead.
+
+\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 01 --- Use | for union (all items), \& for intersection (shared items), - for difference (only in A), and \^{} for items in either group but not both.}
 
 \refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures (Tuples \& Sets)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
 
 \section{Tuples, Immutability \& Unpacking}
 
-\textbf{Tuples} are immutable, fixed-length sequences ideal for records (coordinates, database rows, multi-value returns). Use \textbf{unpacking} instead of magic numeric indexes---and capture leftover elements into a list with \code{*rest}.
+A \textbf{tuple} is an ordered collection that cannot be changed once created---a property called \textbf{immutability}. Because their contents stay fixed, tuples are perfect for small records whose fields belong together, such as GPS coordinates, database rows, or returning multiple values from a function.
 
-\lessonfig[0.52\linewidth]{../../../assets_grayscale/ref-tuple-unpacking.png}{FIG 02 --- Parallel assignment unpacks a 2-tuple directly into named variables without writing [0] and [1].}
+\textbf{Unpacking} means assigning every item in a tuple straight into clearly named variables on a single line instead of writing cryptic index numbers like \code{point[0]} and \code{point[1]}. If a tuple has extra items at the end, you can capture them cleanly into a list using a starred name such as \code{*rest}.
 
-\begin{warnbox}[RELATIVE IMMUTABILITY OF TUPLES]
-A tuple's slots can never be reassigned, but if a slot holds a mutable list (like \code{t = (1, [2, 3])}), that inner list can still be mutated---making \code{t} unhashable (\code{TypeError}).
+\lessonfig[0.52\linewidth]{../../../assets_grayscale/ref-tuple-unpacking.png}{FIG 02 --- Unpacking assigns both values from the tuple directly into readable variable names in one single line.}
+
+\begin{warnbox}[A SUBTLE DETAIL ABOUT TUPLE IMMUTABILITY]
+A tuple's own slots can never be reassigned to different objects. However, if one of those slots holds a mutable list---such as \code{t = (1, [2, 3])}---the inner list can still be modified, which makes that tuple unhashable and triggers a \code{TypeError} if you try to put it inside a set or use it as a dictionary key.
 \end{warnbox}
+
+\begin{tipbox}[LAB CHALLENGE --- COMPARE TOPIC SETS \& UNPACK RECORD TUPLES]
+Given two sets of study topics, compute their union, intersection, difference, and symmetric difference. Then unpack a record tuple containing a person's name, birth year, city, and specialty into a clean summary line such as \code{Grace (1906) -> New York, Compilers}.
+\end{tipbox}
+
+\begin{notebox}[ALGORITHM --- SET COMPARISON \& RECORD UNPACKING]
+1. Store both topic groups inside Python \code{set} objects so duplicates disappear automatically.\par
+2. Compute union (\code{|}), intersection (\code{\&}), difference (\code{-}), and symmetric difference (\code{\^{}}), sorting the results when displaying them.\par
+3. Unpack each record tuple straight into named variables (\code{name, year, city, field}) instead of indexing with \code{[0]} and \code{[1]}.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/day-12/sets\_and\_tuples.py]
 === Sets & Tuples (Day 12) ===
@@ -42,12 +56,8 @@ Either only : ['dicts', 'git', 'lists', 'loops', 'sets', 'strings', 'venv']
 Grace (1906) -> New York, Compilers
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/day-12/sets\_and\_tuples.py}{../../../../projects/day-12/sets_and_tuples.py}
-
-\pyfile{Test Suite --- projects/day-12/check\_day12.py}{../../../../projects/day-12/check_day12.py}
-
 \begin{tipbox}[COMPANION DSA MODULE]
-Set uniqueness, distinct-count parity, and duplicate detection are paired in Track 02 as \textbf{DSA 04}.
+Next, practice applying sets to uniqueness counting and fast duplicate detection in \textbf{DSA 04: Sets \& Duplicates} in Track 02.
 \end{tipbox}
 
 \section{Quiz, Checklist \& Recap}
@@ -89,6 +99,14 @@ Set uniqueness, distinct-count parity, and duplicate detection are paired in Tra
   \item \textbf{Relative Immutability:} A tuple's slots cannot be reassigned, but a mutable list inside a tuple can still mutate and break hashability.
   \item \textbf{Companion DSA Module:} Set uniqueness and duplicate detection are paired in Track 02 --- DSA 04.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try writing the set comparisons and tuple unpacking yourself before checking the reference code below.
+
+\pyfile{Reference Solution --- projects/day-12/sets\_and\_tuples.py}{../../../../projects/day-12/sets_and_tuples.py}
+
+\pyfile{Test Suite --- projects/day-12/check\_day12.py}{../../../../projects/day-12/check_day12.py}
 
 \modulefooterlink{End of Day 12 --- Sets \& Tuples}{https://python.garrymarkus.xyz/days/day-12-sets-tuples/}
 

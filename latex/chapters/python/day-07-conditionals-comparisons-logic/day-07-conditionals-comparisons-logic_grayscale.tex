@@ -17,7 +17,7 @@
 
 \section{Branching with \texttt{if}, \texttt{elif} \& \texttt{else}}
 
-Week 2 begins with control flow---teaching a script to pick one path over another based on data. Python evaluates an \code{if} / \code{elif} / \code{else} chain from top to bottom, executes the \textbf{first} branch whose condition is truthy, and skips the rest.
+\textbf{Branching} (also called control flow) simply means teaching your script to choose one path over another based on a true or false condition. Python evaluates an \code{if} / \code{elif} / \code{else} chain from top to bottom, executes the \textbf{first} branch whose condition is truthy, and skips the rest.
 
 Because Python stops at the first match, branch order changes behavior. Always test the most specific condition (such as \code{score >= 90}) before broader ones (such as \code{score >= 60}).
 
@@ -46,7 +46,7 @@ Using three separate \code{if} statements checks every condition even after find
 
 \section{Comparison Operators \& Chaining}
 
-Comparison operators test relationships between values and produce \code{True} or \code{False}. Never confuse \code{=} (binding a label) with \code{==} (comparing two values).
+\textbf{Comparison operators} test relationships between values (such as smaller, larger, or equal) and produce \code{True} or \code{False}. \textbf{Chaining} means linking two comparisons together in one readable expression like \code{0 <= score <= 100}. Never confuse \code{=} (binding a label) with \code{==} (comparing two values).
 
 \begin{table}[htbp]
   \centering
@@ -73,7 +73,7 @@ Python also lets you chain comparisons just like math notation: write \code{0 <=
 
 \section{Logical Operators (\texttt{and}, \texttt{or}, \texttt{not}) \& Truthiness}
 
-Combine multiple tests with \code{and}, \code{or}, and \code{not}. Precedence runs \code{not} $\rightarrow$ \code{and} $\rightarrow$ \code{or}, so add parentheses whenever mixing \code{and} with \code{or} so readers never have to guess.
+\textbf{Logical operators} combine multiple true-or-false tests using \code{and}, \code{or}, and \code{not}, while \textbf{truthiness} describes how Python treats non-boolean values like empty strings or \code{0} as \code{False} inside an \code{if} check. Precedence runs \code{not} $\rightarrow$ \code{and} $\rightarrow$ \code{or}, so add parentheses whenever mixing \code{and} with \code{or} so readers never have to guess.
 
 \begin{table}[htbp]
   \centering

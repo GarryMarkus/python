@@ -17,28 +17,30 @@
 
 \section{Error Handling: try, except, else \& finally}
 
-Runtime errors happen even when syntax is valid---bad user text triggers \code{ValueError}, and dividing by zero triggers \code{ZeroDivisionError}. Catch specific exception types instead of a bare \code{except:} so unexpected bugs still surface loudly.
+Even when your Python syntax is completely correct, unexpected input can still crash a program while it runs---these are called \textbf{runtime errors} or \textbf{exceptions}. For example, converting \code{"abc"} into a number raises a \code{ValueError}, and dividing by zero raises a \code{ZeroDivisionError}.
+
+\textbf{Error handling} lets you catch specific exceptions gracefully and respond with a clear message instead of crashing. Always name the exact exception type you expect rather than using a bare \code{except:}, because catching everything hides real bugs that you actually need to see and fix.
 
 \begin{table}[htbp]
   \centering
   \small
   \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
     \toprule
     \textbf{Clause} & \textbf{When it runs} & \textbf{Best used for} \\
     \midrule
-    \code{try:} & Always starts here & Only the minimal risky line(s) that might fail \\
-    \code{except ValueError:} & Only on that error & Recovering or showing a helpful input message \\
-    \code{else:} & Only if \code{try} succeeded & Follow-up work that should not be shielded by \code{except} \\
-    \code{finally:} & Always (pass, fail, return) & Cleanup, closing resources, or audit logging \\
+    \code{try:} & Python always runs this block first. & Only the single risky line that might raise an error. \\
+    \code{except ValueError:} & Runs only if that exact error occurs. & Recovering safely or printing a helpful message. \\
+    \code{else:} & Runs only if \code{try} succeeded without error. & Follow-up logic that should not be hidden by \code{except}. \\
+    \code{finally:} & Runs every time, whether it passed or failed. & Cleanup tasks, closing files, or recording an audit log. \\
     \bottomrule
   \end{tabularx}
 \end{table}
 
-\lessonfig[0.42\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep try narrow: only dangerous\_call() is guarded by except OSError; after\_call() runs in else only when no error occurred.}
+\lessonfig[0.42\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep your try block narrow so except only guards the risky call and after\_call() runs cleanly inside else.}
 
-\begin{tipbox}[EAFP VS LBYL]
-Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try parsing or looking up directly and catch \code{ValueError} or \code{KeyError}, instead of stacking fragile \code{if} pre-checks (\textbf{LBYL} --- Look Before You Leap).
+\begin{tipbox}[EAFP VS LBYL: PYTHON'S PREFERRED STYLE]
+Python encourages a mindset called \textbf{EAFP} (``easier to ask for forgiveness than permission''), where you try an operation directly and catch a specific error like \code{ValueError} if it fails. That is usually cleaner and less fragile than stacking many \code{if} pre-checks ahead of time (\textbf{LBYL} --- ``look before you leap'').
 \end{tipbox}
 
 \refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
@@ -46,7 +48,7 @@ Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try
 
 \section{Hardening Earlier CLI Scripts}
 
-Take the calculators and prompts from Week 1 and make them crash-proof: catch \code{ValueError} when converting text to numbers, catch \code{ZeroDivisionError} when splitting a bill by \code{0}, and wrap interactive prompts in a \code{while True} loop that only returns inside \code{else:}.
+\textbf{Hardening} a command-line script simply means testing it against messy, real-world user input and protecting every weak spot so it never crashes unexpectedly. Here you take division and bill-splitting logic from earlier days and guard both text conversion (\code{ValueError}) and dividing by zero (\code{ZeroDivisionError}).
 
 \begin{pycode}[Before vs After --- Hardening a Division Helper]
 # Fragile: crashes on "abc" or 0
@@ -65,6 +67,17 @@ finally:
     attempts += 1
 \end{pycode}
 
+\begin{tipbox}[LAB CHALLENGE --- CRASH-PROOF DIVISION \& BILL SPLITTING]
+Write safe helper functions that accept raw user text, catch \code{ValueError} when text cannot convert to a number, catch \code{ZeroDivisionError} when dividing by zero, and log every attempt inside \code{finally}. Put follow-up formatting inside \code{else} so your \code{except} block only catches errors from the actual conversion and division.
+\end{tipbox}
+
+\begin{notebox}[ALGORITHM --- SAFE DIVISION \& SPLIT BILL (TRY, CATCH, ELSE, LOG)]
+1. Put only the risky conversion and division lines inside the \code{try:} block.\par
+2. Catch \code{ValueError} for invalid numbers and \code{ZeroDivisionError} for zero denominators, returning a clear message for each.\par
+3. Format and return the successful result inside \code{else:} so unexpected bugs are never accidentally swallowed.\par
+4. Record the attempt count inside \code{finally:} so logging runs whether the call succeeded or failed.
+\end{notebox}
+
 \begin{outcode}[Example Run --- projects/day-13/safe\_inputs.py]
 === Hardened Input & Error Handling (Day 13) ===
 OK: 100 / 4 = 25.0
@@ -76,12 +89,8 @@ Invalid input: need at least 1 person to split the bill.
 Invalid input: could not convert string to float: 'oops'
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/day-13/safe\_inputs.py}{../../../../projects/day-13/safe_inputs.py}
-
-\pyfile{Test Suite --- projects/day-13/check\_day13.py}{../../../../projects/day-13/check_day13.py}
-
 \begin{tipbox}[COMPANION DSA MODULE]
-Light simulation with validation guards and blind recall are paired in Track 02 as \textbf{DSA 05}.
+Finish this foundation by practicing state tracing, guarded simulation, and blind recall inside \textbf{DSA 05: Simulation \& Recall} in Track 02.
 \end{tipbox}
 
 \refbtn[Read]{Notes}{CS50P Week 3 Notes: Exceptions}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/weeks/3/}
@@ -126,6 +135,14 @@ Light simulation with validation guards and blind recall are paired in Track 02 
   \item \textbf{EAFP Mindset:} Try the direct conversion/lookup and handle the expected failure rather than writing fragile pre-checks.
   \item \textbf{Companion DSA Module:} Light simulation and blind recall are paired in Track 02 --- DSA 05.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try hardening the functions in \code{safe\_inputs.py} yourself before checking the reference code below.
+
+\pyfile{Reference Solution --- projects/day-13/safe\_inputs.py}{../../../../projects/day-13/safe_inputs.py}
+
+\pyfile{Test Suite --- projects/day-13/check\_day13.py}{../../../../projects/day-13/check_day13.py}
 
 \modulefooterlink{End of Day 13 --- Error Handling}{https://python.garrymarkus.xyz/days/day-13-error-handling/}
 

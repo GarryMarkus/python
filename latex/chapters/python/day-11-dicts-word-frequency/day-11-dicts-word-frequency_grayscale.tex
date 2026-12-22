@@ -17,20 +17,22 @@
 
 \section{Dictionary Views \& .get()}
 
-A Python \code{dict} maps unique hashable keys to values in \code{O(1)} average time. Four view and lookup methods power almost every real script:
+A Python \textbf{dictionary} (\code{dict}) stores pairs of information as \code{key: value} entries---just like a real word dictionary pairs each word with its meaning. Because keys must be \textbf{hashable} (unchanging values such as strings, numbers, or tuples), Python can jump straight to any key's value in \code{O(1)} average time without scanning everything inside.
+
+When you want to inspect what is inside a dictionary, Python gives you three live \textbf{view} methods---\code{.keys()}, \code{.values()}, and \code{.items()}---plus a safe lookup method called \code{.get()} that returns a default value instead of crashing with a \code{KeyError} when a key is missing.
 
 \begin{table}[htbp]
   \centering
   \small
   \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
+  \begin{tabularx}{\linewidth}{@{} l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X @{}}
     \toprule
-    \textbf{Method} & \textbf{What it returns} & \textbf{Everyday use} \\
+    \textbf{Method} & \textbf{What it gives you} & \textbf{Everyday beginner use} \\
     \midrule
-    \code{d.get(k, 0)} & \code{d[k]} if present, else \code{0} & Increment counts without \code{KeyError} \\
-    \code{d.items()} & View of \code{(key, value)} pairs & Loop over or sort entries by count \\
-    \code{d.keys()} & View of keys & Count unique words (\code{len(d.keys())}) \\
-    \code{d.values()} & View of values & Total words (\code{sum(d.values())}) \\
+    \code{d.get(k, 0)} & Returns \code{d[k]} if present, or \code{0} if missing. & Count items safely without crashing on a new key. \\
+    \code{d.items()} & A view of all \code{(key, value)} pairs together. & Loop over or sort entries by their counts. \\
+    \code{d.keys()} & A view containing every unique key in the dict. & Count unique words with \code{len(d.keys())}. \\
+    \code{d.values()} & A view containing every stored value. & Add up all counts using \code{sum(d.values())}. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -40,7 +42,18 @@ A Python \code{dict} maps unique hashable keys to values in \code{O(1)} average 
 
 \section{Compact Word-Frequency Lab}
 
-Normalize text with \code{text.casefold().split()}, strip punctuation keeping \code{ch.isalnum()}, accumulate via \code{counts[word] = counts.get(word, 0) + 1}, and rank with \code{key=lambda pair: (-pair[1], pair[0])}.
+\textbf{Word frequency} simply means counting how many times each distinct word appears inside a piece of text. This classic beginner project puts \code{.get()}, \code{.items()}, and custom sorting together in one clean script.
+
+\begin{tipbox}[LAB CHALLENGE --- COUNT AND RANK WORDS BY FREQUENCY]
+Given a sentence that may contain punctuation and mixed capitalization, count how often each word appears, ignore punctuation marks, and return the results sorted from highest count to lowest count (breaking ties alphabetically). Sorting by \code{(-count, word)} places larger counts first while keeping equal-count words in A-to-Z order.
+\end{tipbox}
+
+\begin{notebox}[ALGORITHM --- WORD FREQUENCY (SPLIT, CLEAN, COUNT, RANK)]
+1. Lowercase the text with \code{text.casefold()} and split it into raw words using \code{.split()}.\par
+2. For each raw token, keep only letters and digits (\code{ch.isalnum()}) so commas and periods do not create duplicate words.\par
+3. Update the dictionary safely using \code{counts[word] = counts.get(word, 0) + 1}.\par
+4. Sort \code{counts.items()} by \code{(-pair[1], pair[0])} so the highest counts appear first and ties are ordered alphabetically.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/day-11/word\_frequency.py]
 === Word-Frequency Counter (Day 11) ===
@@ -52,12 +65,8 @@ Unique: 8 | Total: 11
   scales: 1
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/day-11/word\_frequency.py}{../../../../projects/day-11/word_frequency.py}
-
-\pyfile{Test Suite --- projects/day-11/check\_day11.py}{../../../../projects/day-11/check_day11.py}
-
 \begin{tipbox}[COMPANION DSA MODULE]
-Character counting and \code{O(n\^{}2)} vs \code{O(n)} dictionary lookup are paired in Track 02 as \textbf{DSA 03}.
+When you are comfortable using dictionaries, visit \textbf{DSA 03: Dictionary Lookup} in Track 02 to see how hashing achieves \code{O(1)} lookups and solves Two Sum in a single pass.
 \end{tipbox}
 
 \section{Quiz, Checklist \& Recap}
@@ -99,6 +108,14 @@ Character counting and \code{O(n\^{}2)} vs \code{O(n)} dictionary lookup are pai
   \item \textbf{Multi-Key Sorting:} Sort frequency rankings cleanly with \code{key=lambda p: (-p[1], p[0])}.
   \item \textbf{Companion DSA Module:} Counting and O(n\^{}2) vs O(n) dict lookup are paired in Track 02 --- DSA 03.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try writing the word-frequency counter yourself using the algorithm steps above before checking the reference code.
+
+\pyfile{Reference Solution --- projects/day-11/word\_frequency.py}{../../../../projects/day-11/word_frequency.py}
+
+\pyfile{Test Suite --- projects/day-11/check\_day11.py}{../../../../projects/day-11/check_day11.py}
 
 \modulefooterlink{End of Day 11 --- Dictionaries \& Word Frequency}{https://python.garrymarkus.xyz/days/day-11-dicts-word-frequency/}
 

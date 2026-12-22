@@ -17,7 +17,9 @@
 
 \section{for Loops, range() \& String Iteration}
 
-Use a \code{for} loop when you know what sequence you are walking through. Unlike \code{while}, Python advances the loop variable automatically---no manual counter to forget.
+\textbf{Iteration} simply means stepping through items in a sequence one at a time, such as reading each letter of a word or each number in a count. You use a \code{for} loop when you already know what sequence you want to walk through. Unlike a \code{while} loop, Python moves on to the next item automatically, so you never have to update a counter variable by hand or worry about forgetting to stop.
+
+When you want a loop to repeat a specific number of times, Python gives you the built-in \code{range()} function. It generates a sequence of whole numbers using a simple rule called \textbf{half-open} counting: the starting number is included, and the stopping number is always excluded. That way, \code{range(5)} produces five numbers (\code{0} through \code{4}), which lines up naturally with Python's \code{0}-based list indexes.
 
 \begin{table}[htbp]
   \centering
@@ -25,12 +27,12 @@ Use a \code{for} loop when you know what sequence you are walking through. Unlik
   \renewcommand{\arraystretch}{1.28}
   \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X @{}}
     \toprule
-    \textbf{Expression} & \textbf{Generated values} & \textbf{Note} \\
+    \textbf{Expression} & \textbf{Generated values} & \textbf{What it means} \\
     \midrule
-    \code{range(5)} & \code{0, 1, 2, 3, 4} & Stops before \code{5} (count is \code{5}) \\
-    \code{range(2, 6)} & \code{2, 3, 4, 5} & \code{start} included, \code{stop} excluded \\
-    \code{range(0, 10, 2)} & \code{0, 2, 4, 6, 8} & Steps forward by \code{2} \\
-    \code{range(5, 0, -1)} & \code{5, 4, 3, 2, 1} & Negative step counts down \\
+    \code{range(5)} & \code{0, 1, 2, 3, 4} & Starts at \code{0} and stops before \code{5}, giving 5 numbers. \\
+    \code{range(2, 6)} & \code{2, 3, 4, 5} & Includes the start (\code{2}) and stops before the end (\code{6}). \\
+    \code{range(0, 10, 2)} & \code{0, 2, 4, 6, 8} & Steps forward by \code{2} each time instead of \code{1}. \\
+    \code{range(5, 0, -1)} & \code{5, 4, 3, 2, 1} & A negative step lets you count downward cleanly. \\
     \bottomrule
   \end{tabularx}
 \end{table}
@@ -54,23 +56,32 @@ for i in range(len(word)):
 
 \section{Slicing ([start:stop:step]) \& Palindrome Checker}
 
-Slices follow the same half-open rule as \code{range()}: \code{start} is included and \code{stop} is excluded. That makes slice length easy to compute (\code{stop - start}) and lets you split a string cleanly at any index \code{x} with \code{s[:x]} and \code{s[x:]} without overlapping.
+\textbf{Slicing} means cutting out a smaller piece of a string or list using three optional numbers: where to \code{start}, where to \code{stop}, and how big a \code{step} to jump. Slices follow the exact same half-open rule as \code{range()}: the \code{start} position is included and the \code{stop} position is excluded. That makes the length of any slice easy to find with \code{stop - start}, and it lets you split a word cleanly at index \code{x} using \code{s[:x]} and \code{s[x:]} without repeating the middle letter.
 
-\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 01 --- stop=5 is excluded so s[1:5] yields 'icyc' (length 4). Omitting start and stop with step=-1 reverses the string.}
+\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 01 --- Because stop=5 is excluded, s[1:5] produces 'icyc' (4 letters). Leaving start and stop blank with step=-1 reverses the whole string.}
 
-\lessonfig[0.5\linewidth]{../../../assets_grayscale/ref-slice-step-bicycle.png}{FIG 02 --- Predict s[::3] by picking indices 0, 3, 6 ('b', 'y', 'e'). Then trace s[::-2] walking backward from index 6.}
+\lessonfig[0.5\linewidth]{../../../assets_grayscale/ref-slice-step-bicycle.png}{FIG 02 --- Try predicting s[::3] by picking positions 0, 3, and 6 ('b', 'y', 'e'), then trace s[::-2] stepping backward from index 6.}
+
+A \textbf{palindrome} is a word or phrase that reads the exact same forward and backward once you ignore spaces, punctuation, and capitalization---like \code{"racecar"} or \code{"A man, a plan, a canal: Panama!"}. Building a palindrome checker gives you practice combining a \code{for} loop, string cleanup, and slice reversal in one small script.
+
+\begin{tipbox}[LAB CHALLENGE --- CHECK WHETHER ANY PHRASE IS A PALINDROME]
+Write a program that takes any word or sentence, strips out spaces and punctuation while ignoring letter case, and checks whether the cleaned text is a palindrome. For example, \code{"A man, a plan, a canal: Panama!"} returns \code{True}, while \code{"python"} returns \code{False}. Upper and lowercase letters count as equal, so normalize with \code{.casefold()} before comparing.
+\end{tipbox}
+
+\begin{notebox}[ALGORITHM --- PALINDROME CHECKER (O(n) TIME)]
+1. Convert the input text to a consistent lowercase form using \code{text.casefold()}.\par
+2. Walk through every character with a \code{for} loop and keep only letters and digits using \code{ch.isalnum()}.\par
+3. Check whether the cleaned string equals its reversed slice (\code{cleaned == cleaned[::-1]}).\par
+4. Also practice writing a second version that compares mirrored positions from the outside inward up to \code{len // 2}, returning \code{False} on the first mismatch.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/day-09/palindrome\_checker.py]
 Enter a word or phrase: A man, a plan, a canal: Panama!
 Palindrome! Normalized: amanaplanacanalpanama
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/day-09/palindrome\_checker.py}{../../../../projects/day-09/palindrome_checker.py}
-
-\pyfile{Test Suite --- projects/day-09/check\_day09.py}{../../../../projects/day-09/check_day09.py}
-
 \begin{tipbox}[COMPANION DSA MODULE]
-Plain-English reasoning, \code{O(1)} vs \code{O(n)} checks, and slicing warm-ups are paired in Track 02 as \textbf{DSA 01}.
+Once you feel comfortable with \code{for} loops and slicing, explore \textbf{DSA 01: Complexity Basics} in Track 02 to practice measuring code speed in steps and solving slicing warm-ups.
 \end{tipbox}
 
 \refbtn[Read]{Docs}{Python 3 Tutorial: Introduction (Strings \& Slicing)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/introduction.html}
@@ -115,6 +126,14 @@ Plain-English reasoning, \code{O(1)} vs \code{O(n)} checks, and slicing warm-ups
   \item \textbf{Palindrome Patterns:} Clean input once with \code{.casefold()} and \code{.isalnum()}; compare \code{s == s[::-1]} vs an early-exit index loop.
   \item \textbf{Companion DSA Module:} Plain-English reasoning and O(1) vs O(n) checks are paired in Track 02 --- DSA 01.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try writing both the slice version and the loop version of \code{palindrome\_checker.py} from the algorithm steps above before checking these solutions.
+
+\pyfile{Reference Solution --- projects/day-09/palindrome\_checker.py}{../../../../projects/day-09/palindrome_checker.py}
+
+\pyfile{Test Suite --- projects/day-09/check\_day09.py}{../../../../projects/day-09/check_day09.py}
 
 \modulefooterlink{End of Day 09 --- for Loops, range() \& Slicing}{https://python.garrymarkus.xyz/days/day-09-for-loops-slicing/}
 

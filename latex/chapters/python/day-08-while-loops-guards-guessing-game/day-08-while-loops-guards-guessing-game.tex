@@ -17,7 +17,7 @@
 
 \section{\texttt{while} Loops, Counters \& Infinite-Loop Guards}
 
-A \code{while} loop repeats its indented block as long as its condition stays truthy. Use it when you do not know ahead of time how many tries a task needs---like prompting a user until they enter a valid number or guess a secret value.
+A \textbf{while loop} repeats its indented block as long as its condition stays true, and an \textbf{infinite-loop guard} is the rule or counter update inside the loop that guarantees it eventually stops instead of running forever. Use a \code{while} loop when you do not know ahead of time how many tries a task needs---like prompting a user until they enter a valid number or guess a secret value.
 
 Every safe \code{while} loop needs three parts: an \textbf{initial state} before the loop, a \textbf{guard condition} in the header, and an \textbf{update} inside the body so the condition eventually becomes \code{False}. Miss the update and you get an infinite loop (press \code{Ctrl+C} in the terminal to stop one).
 
@@ -85,7 +85,7 @@ else:
 
 \section{Modular Number Guessing Game CLI}
 
-For a secret integer between \code{1} and \code{100}, guessing the middle number cuts the remaining choices in half each turn: \code{100} $\rightarrow$ \code{50} $\rightarrow$ \code{25} $\rightarrow$ \code{13} $\rightarrow$ \code{7} $\rightarrow$ \code{4} $\rightarrow$ \code{2} $\rightarrow$ \code{1}. That is why \code{MAX\_ATTEMPTS = 7} makes every round mathematically winnable.
+\textbf{Modular} simply means splitting a program into small, focused functions instead of cramming everything into one long block, and \textbf{CLI} stands for command-line interface---a program you run and interact with inside your terminal. For a secret integer between \code{1} and \code{100}, guessing the middle number cuts the remaining choices in half each turn: \code{100} $\rightarrow$ \code{50} $\rightarrow$ \code{25} $\rightarrow$ \code{13} $\rightarrow$ \code{7} $\rightarrow$ \code{4} $\rightarrow$ \code{2} $\rightarrow$ \code{1}. That is why \code{MAX\_ATTEMPTS = 7} makes every round mathematically winnable.
 
 \begin{labcard}{Lab: Number Guessing Game CLI}{guessing\_game.py}
   \begin{enumerate}
