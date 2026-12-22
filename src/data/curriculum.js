@@ -9,8 +9,9 @@ import day07 from "./days/day07.js";
 import day08 from "./days/day08.js";
 import day09 from "./days/day09.js";
 import day10 from "./days/day10.js";
+import day11 from "./days/day11.js";
 
-const lessons = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10];
+const lessons = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11];
 
 export const TRACKS = tracks.map((track) => {
   const count = lessons.filter((day) => day.track === track.id).length;
