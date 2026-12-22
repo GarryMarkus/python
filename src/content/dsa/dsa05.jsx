@@ -1,8 +1,9 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
-  SleekDrawer,
 } from "@/components/LessonPrimitives";
 
 export default function Dsa05Content() {
@@ -48,23 +49,33 @@ export default function Dsa05Content() {
 
       <section id="light-simulation" className="note-section">
         <h2><span className="sec-num">02</span> Guarded State Simulation</h2>
-        <p>
-          Update <code>x</code> by <code>+1</code> or <code>-1</code> per
-          command, raising <code>ValueError</code> on unknown tokens so typos
-          never hide silently.
-        </p>
+        <SectionFigure
+          src="/images/dsa-flow-state-sim.svg"
+          alt="Flowchart initializing x = 0, stripping each command, adding 1 for ++X or X++, subtracting 1 for --X or X--, and raising ValueError on any invalid command."
+          caption="FIG 02 · Every unknown token fails loudly with ValueError instead of silently skipping."
+        />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Guarded Statement Simulation</h3>
             <span className="meta-chip blue">bit_plus_plus.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Guarded State Loop"
+            complexity="O(n) time · O(1) space"
+            steps={[
+              <>Initialize state variable <code>x = 0</code>.</>,
+              <>For each raw operation, strip whitespace to clean it.</>,
+              <>If it matches <code>&quot;++X&quot;</code> or <code>&quot;X++&quot;</code>, add <code>1</code>; if <code>&quot;--X&quot;</code> or <code>&quot;X--&quot;</code>, subtract <code>1</code>.</>,
+              <>For any other token, raise <code>ValueError</code> immediately so bugs never hide.</>,
+            ]}
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/bit_plus_plus.py
 === Bit++ Simulation (CF 282A) ===
 ['++X', 'X++', '--X'] -> 1
 Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+          <CodeReveal label="Trace the state flowchart first, then reveal code">
             <ProjectCode file="dsa-05/bit_plus_plus.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
         <ResourceRowsList
           heading="Practice problem"
@@ -85,7 +96,7 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
         <SectionFigure
           src="/images/dsa-structure-picker.svg"
           alt="Decision flowchart mapping problem questions to list, set, dict, or guarded state loop."
-          caption="FIG 02 · Start every problem here: match the question type to the simplest O(1)/O(n) tool."
+          caption="FIG 03 · Start every problem here: match the question type to the simplest O(1)/O(n) tool."
         />
         <ResourceRowsList
           heading="Visual roadmap"
@@ -120,15 +131,29 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
             <h3>DSA Lab 2: Blank-File Recall Verification</h3>
             <span className="meta-chip blue">blind_recall_dsa.py</span>
           </div>
+          <AlgoSteps
+            title="Recall Check · Write From Memory"
+            complexity="Both O(n) time · O(n) space"
+            steps={[
+              <><strong>Two Sum:</strong> Loop <code>(i, v)</code> → check <code>target - v in seen</code> → return <code>[seen[need], i]</code> → else store <code>seen[v] = i</code>.</>,
+              <><strong>Contains Duplicate:</strong> Loop <code>v</code> → check <code>v in seen</code> → return <code>True</code> → else <code>seen.add(v)</code>; end with <code>False</code>.</>,
+            ]}
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/blind_recall_dsa.py
 === Blind Recall Check (Day 5) ===
 Two Sum           : [0, 1]
 Contains Duplicate: True`}</div>
-          <SleekDrawer title="Reveal Reference Solutions (Recall First!)" pill="SOLUTION">
+          <CodeReveal label="Only peek after finishing both from a blank file!">
             <ProjectCode file="dsa-05/blind_recall_dsa.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
-        <ProjectCode file="dsa-05/check_dsa05.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/dsa-05/check_dsa05.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="dsa-05/check_dsa05.py" />
+        </CodeReveal>
         <div className="callout tip">
           <strong>Deferred to Week 3</strong>
           Anagram frequency checks (LC #242) and 2D grid movement (CF 263A)

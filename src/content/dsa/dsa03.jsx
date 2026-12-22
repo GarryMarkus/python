@@ -1,5 +1,7 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -48,23 +50,35 @@ export default function Dsa03Content() {
 
       <section id="case-counting" className="note-section">
         <h2><span className="sec-num">02</span> Character Counting with <code>dict.get()</code></h2>
-        <ul className="lab-req-list">
-          <li><code>counts.get(key, 0)</code> avoids <code>KeyError</code> on unseen keys.</li>
-          <li>Return <code>.upper()</code> only if <code>upper &gt; lower</code> (ties go <code>.lower()</code>).</li>
-        </ul>
+        <SectionFigure
+          src="/images/dsa-flow-dict-wordcase.svg"
+          alt="Flowchart counting uppercase and lowercase letters in a dict and choosing uppercase strictly when upper > lower, else lowercase."
+          caption="FIG 02 · Walk each character once, bucket by case, and break ties cleanly toward lowercase."
+        />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Count &amp; Tie-Break</h3>
             <span className="meta-chip blue">word_case.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Case Normalization"
+            complexity="O(n) time · O(1) space"
+            steps={[
+              <>Start an empty counter dictionary for <code>&quot;upper&quot;</code> and <code>&quot;lower&quot;</code>.</>,
+              <>For each character, pick its bucket and increment using <code>.get(bucket, 0) + 1</code>.</>,
+              <>Compare counts: if uppercase is <strong>strictly greater</strong> than lowercase, return <code>.upper()</code>.</>,
+              <>Otherwise (including exact ties), return <code>.lower()</code>.</>,
+            ]}
+            trap="Equal counts like 'maTRIx' (3 upper, 3 lower) must return lowercase -> 'matrix'."
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/word_case.py
 === Word Case (CF 59A · Counting Dict) ===
 HoUse -> house
 ViP -> VIP
 maTRIx -> matrix`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+          <CodeReveal label="Trace the flowchart first, then reveal Python">
             <ProjectCode file="dsa-03/word_case.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
         <ResourceRowsList
           heading="Practice problem"
@@ -91,28 +105,51 @@ maTRIx -> matrix`}</div>
         <SectionFigure
           src="/images/dsa-two-sum-trace.svg"
           alt="Step-by-step trace of nums = [2, 7, 11, 15], target = 9 returning [0, 1] in one pass."
-          caption="FIG 02 · Check the dict BEFORE inserting the current index so an element can never pair with itself."
-        />
-        <SectionFigure
-          src="/images/ref-has-duplicate-nested.png"
-          alt="Nested for loops comparing array[i] and array[j] across every pair of indices."
-          caption="FIG 03 · Contrast: nested loops trigger O(n^2) growth because the inner loop re-scans the array every step."
+          caption="FIG 03 · Check the dict BEFORE inserting the current index so an element can never pair with itself."
         />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 2: Pair-Sum Lookup Comparison</h3>
             <span className="meta-chip blue">two_sum.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · One-Pass Complement Map"
+            complexity="O(n) time · O(n) space"
+            steps={[
+              <>Start an empty dict mapping <code>seen_value → index</code>.</>,
+              <>For each <code>(index, value)</code> in the list, compute <code>need = target - value</code>.</>,
+              <><strong>Check first:</strong> if <code>need</code> is already in the dict, return <code>[seen[need], index]</code>.</>,
+              <><strong>Insert after:</strong> record <code>seen[value] = index</code> and keep scanning.</>,
+            ]}
+            trap="Duplicate pair [3, 3] with target 6 works cleanly because index 0 is checked before index 1 is inserted."
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/two_sum.py
 === Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
 nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
 nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
 nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
-          <SleekDrawer title="Reveal Both Solutions (Try Solving First!)" pill="SOLUTION">
+          <CodeReveal label="Implement both brute force & dict first, then compare">
             <ProjectCode file="dsa-03/two_sum.py" />
-          </SleekDrawer>
+          </CodeReveal>
+          <CodeReveal
+            label="Want to see why nested loops hit O(n^2) in code?"
+            revealText="Reveal Contrast"
+            hideText="Hide Contrast"
+          >
+            <SectionFigure
+              src="/images/ref-has-duplicate-nested.png"
+              alt="Nested for loops comparing array[i] and array[j] across every pair of indices."
+              caption="FIG 04 · Nested loops trigger O(n^2) growth because the inner loop re-scans the array every step."
+            />
+          </CodeReveal>
         </article>
-        <ProjectCode file="dsa-03/check_dsa03.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/dsa-03/check_dsa03.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="dsa-03/check_dsa03.py" />
+        </CodeReveal>
         <ResourceRowsList
           heading="Walkthrough & practice"
           items={[

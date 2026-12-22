@@ -1,6 +1,8 @@
 import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -62,11 +64,20 @@ export default function Dsa01Content() {
 
       <section id="approach" className="note-section">
         <h2><span className="sec-num">02</span> 3-Step Habit Before Coding</h2>
-        <ol className="lab-req-list">
-          <li><strong>Say the rule:</strong> 2 plain sentences — input, output, decision.</li>
-          <li><strong>Try tiny edge cases:</strong> Test <code>0</code>, <code>1</code>, <code>2</code>, empty input, or exact cutoffs on paper.</li>
-          <li><strong>Estimate steps:</strong> Fixed math (<code>O(1)</code>), one pass (<code>O(n)</code>), or nested loops (<code>O(n^2)</code>)?</li>
-        </ol>
+        <AlgoSteps
+          title="Before Every Problem"
+          complexity="Plain English First"
+          steps={[
+            <><strong>Say the rule:</strong> 2 plain sentences — input, output, decision.</>,
+            <><strong>Try tiny edge cases:</strong> Test <code>0</code>, <code>1</code>, <code>2</code>, empty input, or exact cutoffs on paper.</>,
+            <><strong>Estimate steps:</strong> Fixed math (<code>O(1)</code>), one pass (<code>O(n)</code>), or nested loops (<code>O(n^2)</code>)?</>,
+          ]}
+        />
+        <SectionFigure
+          src="/images/dsa-flow-parity-abbrev.svg"
+          alt="Side-by-side flowcharts for Lab 1 parity split (checking w > 2 and w % 2 == 0) and Lab 2 word abbreviation (checking len(w) <= 10)."
+          caption="FIG 03 · Map both Module 01 problems visually before writing a single line of Python."
+        />
         <div className="table-wrap">
           <table>
             <thead>
@@ -86,15 +97,22 @@ export default function Dsa01Content() {
 
       <section id="parity-check" className="note-section">
         <h2><span className="sec-num">03</span> Parity &amp; Boundary Checks (<code>O(1)</code>)</h2>
-        <ul className="lab-req-list">
-          <li><strong>Rule:</strong> Split <code>w</code> into two positive even parts only if <code>w % 2 == 0</code> <strong>and</strong> <code>w &gt; 2</code>.</li>
-          <li><strong>Trap:</strong> <code>w = 2</code> is even, but <code>1 + 1</code> uses odd parts → <code>NO</code>.</li>
-        </ul>
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Constant-Time Parity Check</h3>
             <span className="meta-chip blue">watermelon.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Parity Split"
+            complexity="O(1) time · O(1) space"
+            steps={[
+              <>Read integer weight <code>w</code>.</>,
+              <>Check whether <code>w &gt; 2</code> (smaller values cannot split into two positive even numbers).</>,
+              <>Check whether <code>w</code> is divisible by <code>2</code> with zero remainder.</>,
+              <>Output <code>YES</code> if both hold, otherwise <code>NO</code>.</>,
+            ]}
+            trap="w = 2 is even, but its only positive split is 1 + 1 (both odd) -> NO."
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-01/watermelon.py
 === Watermelon (CF 4A · O(1)) ===
 w=2   -> NO
@@ -102,9 +120,9 @@ w=4   -> YES
 w=5   -> NO
 w=8   -> YES
 w=100 -> YES`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Think First!)" pill="SOLUTION">
+          <CodeReveal label="Trace the flowchart first, then write it yourself">
             <ProjectCode file="dsa-01/watermelon.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
         <ResourceRowsList
           heading="Practice problem"
@@ -122,20 +140,27 @@ w=100 -> YES`}</div>
 
       <section id="string-abbrev" className="note-section">
         <h2><span className="sec-num">04</span> Length Check &amp; String Slicing (<code>O(n)</code>)</h2>
-        <ul className="lab-req-list">
-          <li><strong>Rule:</strong> Keep words of length <code>&lt;= 10</code> unchanged; longer words become <code>w[0] + str(len(w)-2) + w[-1]</code>.</li>
-          <li><strong>Cost:</strong> Reading a word of length <code>n</code> scales linearly — <code>O(n)</code>.</li>
-        </ul>
         <SectionFigure
           src="/images/python-slice-ruler.svg"
           alt="String bicycle aligned with positive indices 0 through 6 and negative indices -7 through -1."
-          caption="FIG 03 · Index 0 grabs the first letter and -1 grabs the last — no need for len(w) - 1."
+          caption="FIG 04 · Index 0 grabs the first letter and -1 grabs the last — no need for len(w) - 1."
         />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 2: String Length &amp; Slicing</h3>
             <span className="meta-chip blue">way_too_long_words.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Word Abbreviation"
+            complexity="O(n) time · O(1) extra"
+            steps={[
+              <>Measure <code>n = len(word)</code>.</>,
+              <>If <code>n &lt;= 10</code>, return the original word unchanged.</>,
+              <>Otherwise take first letter, count of middle letters (<code>n - 2</code>), and last letter.</>,
+              <>Join those three parts into one short string.</>,
+            ]}
+            trap="Length 10 stays unchanged ('characters' -> 'characters'); length 11 shrinks."
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-01/way_too_long_words.py
 === Way Too Long Words (CF 71A · O(n)) ===
 word -> word
@@ -143,11 +168,17 @@ characters -> characters
 localization -> l10n
 internationalization -> i18n
 pneumonoultramicroscopicsilicovolcanoconiosis -> p43s`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Think First!)" pill="SOLUTION">
+          <CodeReveal label="Try coding from the flowchart first">
             <ProjectCode file="dsa-01/way_too_long_words.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
-        <ProjectCode file="dsa-01/check_dsa01.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/dsa-01/check_dsa01.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="dsa-01/check_dsa01.py" />
+        </CodeReveal>
         <ResourceRowsList
           heading="Practice problem"
           items={[
@@ -164,9 +195,21 @@ pneumonoultramicroscopicsilicovolcanoconiosis -> p43s`}</div>
 
       <section id="extra-practice" className="note-section">
         <h2><span className="sec-num">05</span> Quick Drills: Name the Big-O</h2>
-        <CodeBlock
-          title="Drills · Predict Big-O Before Opening Answers"
-          code={`# A. Leap year check
+        <p>Predict each algorithm&apos;s Big-O class from its plain-English rule before peeking at code or answers:</p>
+        <ol className="lab-req-list">
+          <li><strong>A. Leap year check:</strong> Run fixed remainder checks (<code>4</code>, <code>100</code>, <code>400</code>) on one integer year.</li>
+          <li><strong>B. Array sum:</strong> Loop through every item once adding to a running total.</li>
+          <li><strong>C. Doubling grains:</strong> Start at <code>1</code> and double each round until reaching <code>n</code>.</li>
+          <li><strong>D. Median of sorted array:</strong> Compute <code>mid = len // 2</code> and read 1 or 2 middle cells directly.</li>
+        </ol>
+        <CodeReveal
+          label="Want to read the Python snippets for A–D?"
+          revealText="Reveal Drill Code"
+          hideText="Hide Drill Code"
+        >
+          <CodeBlock
+            title="Drills · Predict Big-O Before Opening Answers"
+            code={`# A. Leap year check
 def is_leap_year(year):
     return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
 
@@ -191,7 +234,8 @@ def median(array):
     if len(array) % 2 == 0:
         return (array[mid - 1] + array[mid]) / 2.0
     return array[mid]`}
-        />
+          />
+        </CodeReveal>
         <SleekDrawer title="Reveal Big-O Answers" pill="ANSWERS">
           <ul className="lab-req-list">
             <li><strong>A. <code>O(1)</code>:</strong> Fixed math regardless of <code>year</code>.</li>

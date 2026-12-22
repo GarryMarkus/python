@@ -1,5 +1,7 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -57,33 +59,57 @@ export default function Dsa04Content() {
           Wrap any iterable in <code>set()</code> to collapse duplicates in one{" "}
           <code>O(n)</code> pass — perfect for counting unique values.
         </p>
+        <SectionFigure
+          src="/images/dsa-flow-set-patterns.svg"
+          alt="Side-by-side flowcharts showing set deduplication (4 - len and len % 2 == 0) on the left and early-exit seen set loop on the right."
+          caption="FIG 03 · All three Module 04 problems follow one of these two set flows."
+        />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Count Needed Unique Items</h3>
             <span className="meta-chip blue">horseshoe.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Missing Unique Count"
+            complexity="O(1) for 4 items · O(n) general"
+            steps={[
+              <>Put the 4 colors into a <code>set</code> to drop duplicates.</>,
+              <>Measure how many unique colors remain (<code>k = len(unique)</code>).</>,
+              <>Return <code>4 - k</code> replacements needed.</>,
+            ]}
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/horseshoe.py
 === Horseshoe (CF 228A · Set Uniqueness) ===
 [1, 7, 3, 3] -> buy 1
 [7, 7, 7, 7] -> buy 3
 [1, 2, 3, 4] -> buy 0`}</div>
-          <SleekDrawer title="Reveal Reference Solution" pill="SOLUTION">
+          <CodeReveal label="Try the one-line formula before peeking">
             <ProjectCode file="dsa-04/horseshoe.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 2: Distinct Character Parity</h3>
             <span className="meta-chip blue">boy_or_girl.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Distinct Parity"
+            complexity="O(n) time · O(n) space"
+            steps={[
+              <>Convert the username string to a <code>set</code> of unique letters.</>,
+              <>Check whether <code>len(unique)</code> is even (<code>% 2 == 0</code>).</>,
+              <>Return <code>CHAT WITH HER!</code> if even, else <code>IGNORE HIM!</code>.</>,
+            ]}
+            trap="Count distinct letters, not total string length."
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/boy_or_girl.py
 === Boy or Girl (CF 236A · Distinct Parity) ===
 wjmzbmr      (6 distinct) -> CHAT WITH HER!
 xiaodao      (5 distinct) -> IGNORE HIM!
 sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
-          <SleekDrawer title="Reveal Reference Solution" pill="SOLUTION">
+          <CodeReveal label="Trace with 'xiaodao' first, then reveal code">
             <ProjectCode file="dsa-04/boy_or_girl.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
         <ResourceRowsList
           heading="Set warm-up problems"
@@ -111,23 +137,39 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
         <SectionFigure
           src="/images/dsa-duplicate-tradeoffs.svg"
           alt="Three cards comparing Nested Loops (O(n^2) time, O(1) space), Sort + Neighbors (O(n log n) time, O(log n) space), and Seen Hash Set (O(n) time, O(n) space)."
-          caption="FIG 03 · Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed."
+          caption="FIG 04 · Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed."
         />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 3: Early-Exit Seen Set</h3>
             <span className="meta-chip blue">contains_duplicate.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Early-Exit Duplicate Scan"
+            complexity="O(n) time · O(n) space"
+            steps={[
+              <>Start an empty set <code>seen = set()</code>.</>,
+              <>For each value in <code>nums</code>, check if it is already in <code>seen</code> (<code>O(1)</code> avg).</>,
+              <>If found, return <code>True</code> immediately (early exit).</>,
+              <>Otherwise add it to <code>seen</code>; if the loop finishes, return <code>False</code>.</>,
+            ]}
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/contains_duplicate.py
 === Contains Duplicate (LC #217 · Seen Set) ===
 [1, 2, 3, 1] -> True
 [1, 2, 3, 4] -> False
 [1, 1, 1, 3, 3, 4] -> True`}</div>
-          <SleekDrawer title="Reveal Reference Solution" pill="SOLUTION">
+          <CodeReveal label="Write the early-exit loop before revealing">
             <ProjectCode file="dsa-04/contains_duplicate.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
-        <ProjectCode file="dsa-04/check_dsa04.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/dsa-04/check_dsa04.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="dsa-04/check_dsa04.py" />
+        </CodeReveal>
         <ResourceRowsList
           heading="Practice problem"
           items={[

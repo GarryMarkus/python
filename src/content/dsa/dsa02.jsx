@@ -1,5 +1,7 @@
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
+  CodeReveal,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -75,27 +77,37 @@ export default function Dsa02Content() {
             </tbody>
           </table>
         </div>
+        <SectionFigure
+          src="/images/dsa-flow-list-counting.svg"
+          alt="Side-by-side flowcharts for Lab 1 row vote counting (sum >= 2) and Lab 2 cutoff qualifier (scores[k-1] and score > 0)."
+          caption="FIG 04 · Follow the exact loop and guard steps for both 1D list labs before revealing code."
+        />
       </section>
 
       <section id="row-counting" className="note-section">
         <h2><span className="sec-num">03</span> Row Sums &amp; Counting</h2>
-        <p>
-          Count rows where at least 2 of 3 binary flags equal <code>1</code>. A
-          generator inside <code>sum()</code> runs in <code>O(n)</code> time and{" "}
-          <code>O(1)</code> extra space.
-        </p>
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Count Solvable Rows</h3>
             <span className="meta-chip blue">team.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Row Vote Counter"
+            complexity="O(n) time · O(1) space"
+            steps={[
+              <>Start a counter at <code>0</code>.</>,
+              <>Visit each 3-vote row <code>[a, b, c]</code> once.</>,
+              <>Add the three votes; if total is <code>&gt;= 2</code>, increment counter by <code>1</code>.</>,
+              <>Return the final counter.</>,
+            ]}
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/team.py
 === Team (CF 231A · 1D List Counting) ===
 Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
 Solvable: 2`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+          <CodeReveal label="Try coding the loop from the flowchart first">
             <ProjectCode file="dsa-02/team.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
         <ResourceRowsList
           heading="Practice problem"
@@ -113,24 +125,37 @@ Solvable: 2`}</div>
 
       <section id="threshold-index" className="note-section">
         <h2><span className="sec-num">04</span> 1-Based Cutoff Indexing</h2>
-        <ul className="lab-req-list">
-          <li>Read cutoff in <code>O(1)</code>: <code>cutoff = scores[k - 1]</code>.</li>
-          <li>Guard zeros: count only if <code>score &gt;= cutoff and score &gt; 0</code>.</li>
-        </ul>
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 2: Threshold Cutoff Counting</h3>
             <span className="meta-chip blue">next_round.py</span>
           </div>
+          <AlgoSteps
+            title="Algorithm · Cutoff Qualifier"
+            complexity="O(n) time · O(1) space"
+            steps={[
+              <>Convert 1-based place <code>k</code> to 0-based index: fetch <code>cutoff = scores[k - 1]</code> in <code>O(1)</code>.</>,
+              <>Loop over every score in <code>scores</code> once.</>,
+              <>Count a score only if <code>score &gt;= cutoff</code> AND <code>score &gt; 0</code>.</>,
+              <>Return the qualifying count.</>,
+            ]}
+            trap="If every score is 0, cutoff is 0 — the positive guard (score > 0) keeps the result 0."
+          />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/next_round.py
 === Next Round (CF 158A · 1D Indexing) ===
 Ties example   : 6
 All-zero cutoff: 0`}</div>
-          <SleekDrawer title="Reveal Reference Solution (Try Coding First!)" pill="SOLUTION">
+          <CodeReveal label="Try coding both guards before peeking">
             <ProjectCode file="dsa-02/next_round.py" />
-          </SleekDrawer>
+          </CodeReveal>
         </article>
-        <ProjectCode file="dsa-02/check_dsa02.py" />
+        <CodeReveal
+          label="Local test suite — run python projects/dsa-02/check_dsa02.py"
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="dsa-02/check_dsa02.py" />
+        </CodeReveal>
         <div className="callout tip">
           <strong>Pacing Note</strong>
           Thu <code>2026-12-24</code> is a full recovery day. 2D grid distance

@@ -20,7 +20,7 @@ export default {
   metaChips: [
     { label: "DSA 05 · RETENTION", tone: "blue" },
     { label: "~45M–1H SESSION" },
-    { label: "2 FIGURES · 2 LABS" },
+    { label: "3 FIGURES · 2 LABS" },
   ],
   heroHeading: ["Simulation & Recall"],
   heroLead: [
