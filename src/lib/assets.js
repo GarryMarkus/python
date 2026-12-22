@@ -27,6 +27,9 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-type-check-report.png": { width: 1410, height: 255 },
   "/images/ref-typed-default.png": { width: 1505, height: 410 },
   "/images/ref-parse-float-valueerror.png": { width: 888, height: 256 },
+  "/images/ref-casefold-unicode.png": { width: 642, height: 453 },
+  "/images/ref-keyword-only-signature.png": { width: 975, height: 306 },
+  "/images/ref-divmod-unpacking.png": { width: 660, height: 273 },
 };
 
 export function assetUrl(path) {
