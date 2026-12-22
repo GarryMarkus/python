@@ -19,7 +19,7 @@ export default {
   metaChips: [
     { label: "DSA 04 · SETS", tone: "blue" },
     { label: "~45M–1H SESSION" },
-    { label: "2 FIGURES · 3 LABS" },
+    { label: "3 FIGURES · 3 LABS" },
   ],
   heroHeading: ["Sets & Duplicates"],
   heroLead: [

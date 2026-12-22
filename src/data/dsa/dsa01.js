@@ -19,7 +19,7 @@ export default {
   metaChips: [
     { label: "DSA 01 · COMPLEXITY", tone: "blue" },
     { label: "~45M–1H SESSION" },
-    { label: "2 FIGURES · 2 LABS" },
+    { label: "3 FIGURES · 2 LABS" },
   ],
   heroHeading: ["Complexity Basics"],
   heroLead: [
