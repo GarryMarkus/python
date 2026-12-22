@@ -6,7 +6,7 @@
 \chaptercover{DSA 05}{TRACK 02 --- DSA}%
   {Simulation \& Recall}%
   {State tracing, EAFP input guards, decision guide for lists/dicts/sets, and blind recall.}%
-  {LEVEL: RETENTION \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + GUIDE}
+  {LEVEL: RETENTION \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + GUIDE}
 
 \clearpage
 \pagenumbering{roman}
@@ -30,7 +30,14 @@ Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try
 
 \section{Guarded State Simulation}
 
-Walk through statement strings updating \code{x} by \code{+1} or \code{-1}, and raise a clear \code{ValueError} on unrecognized input so typos never slip past silently.
+\lessonfig{../../../assets/dsa-flow-state-sim.png}{FIG 02 --- Every unknown token fails loudly with ValueError instead of silently skipping.}
+
+\begin{notebox}[ALGORITHM --- GUARDED STATE LOOP (O(n) TIME, O(1) SPACE)]
+1. Initialize state variable \code{x = 0}.\par
+2. For each raw operation, strip whitespace.\par
+3. Add \code{1} for \code{"++X"}/\code{"X++"}; subtract \code{1} for \code{"-{}-X"}/\code{"X-{}-"}.\par
+4. Raise \code{ValueError} on any unknown token so typos never hide silently.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-05/bit\_plus\_plus.py]
 === Bit++ Simulation (CF 282A) ===
@@ -38,13 +45,11 @@ Walk through statement strings updating \code{x} by \code{+1} or \code{-1}, and 
 Caught invalid op cleanly: Unsupported statement: 'BAD'
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-05/bit\_plus\_plus.py}{../../../../projects/dsa-05/bit_plus_plus.py}
-
 \refbtn[Solve]{Practice}{Codeforces 282A --- Bit++ (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/282/A}
 
 \section{Pick the Right Structure}
 
-\lessonfig{../../../assets/dsa-structure-picker.png}{FIG 02 --- Start every problem here: match the question type to the simplest O(1)/O(n) tool.}
+\lessonfig{../../../assets/dsa-structure-picker.png}{FIG 03 --- Start every problem here: match the question type to the simplest O(1)/O(n) tool.}
 
 \refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
 
@@ -66,15 +71,16 @@ Close all notes and AI tools, open a blank file, and re-solve both core Week 2 p
   \end{tabularx}
 \end{table}
 
+\begin{notebox}[RECALL STEPS --- WRITE BOTH FROM A BLANK FILE]
+\textbf{Two Sum:} Loop \code{(i, v)} -> check \code{target - v in seen} -> return \code{[seen[need], i]} -> else store \code{seen[v] = i}.\par
+\textbf{Contains Duplicate:} Loop \code{v} -> check \code{v in seen} -> return \code{True} -> else \code{seen.add(v)}; end with \code{False}.
+\end{notebox}
+
 \begin{outcode}[Example Run --- projects/dsa-05/blind\_recall\_dsa.py]
 === Blind Recall Check (Day 5) ===
 Two Sum           : [0, 1]
 Contains Duplicate: True
 \end{outcode}
-
-\pyfile{Reference Solutions --- projects/dsa-05/blind\_recall\_dsa.py}{../../../../projects/dsa-05/blind_recall_dsa.py}
-
-\pyfile{Test Suite --- projects/dsa-05/check\_dsa05.py}{../../../../projects/dsa-05/check_dsa05.py}
 
 \begin{tipbox}[DEFERRED TO WEEK 3]
 Anagram frequency checks (LC \#242) and 2D grid movement (CF 263A) are intentionally deferred to Week 3 so you cement these fundamentals with high retention and zero burnout.
@@ -87,7 +93,7 @@ Anagram frequency checks (LC \#242) and 2D grid movement (CF 263A) are intention
 
 \subsection{Quick Quiz}
 
-\quizitem{1}{Why raise \code{ValueError} in the \code{else:} branch when simulating \code{++X / X++ / --X / X--}?}%
+\quizitem{1}{Why raise \code{ValueError} in the \code{else:} branch when simulating \code{++X / X++ / -{}-X / X-{}-}?}%
   {So unexpected commands fail loudly instead of silently leaving \code{x} unchanged.}%
   {Because Python requires an \code{else:} error in every \code{for} loop.}%
   {To convert negative numbers to positive.}
@@ -130,6 +136,16 @@ Anagram frequency checks (LC \#242) and 2D grid movement (CF 263A) are intention
   \item \textbf{Choose by Question:} Ordered access -> \code{list}; presence/uniqueness -> \code{set}; key -> index/count -> \code{dict}.
   \item \textbf{Week 3 Next:} 2D grid distance, anagram frequency checks, grouping, and top-K buckets start Week 3.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Only check this appendix after tracing the flowcharts and attempting blind recall from a blank file.
+
+\pyfile{Reference Solution --- projects/dsa-05/bit\_plus\_plus.py}{../../../../projects/dsa-05/bit_plus_plus.py}
+
+\pyfile{Reference Solutions --- projects/dsa-05/blind\_recall\_dsa.py}{../../../../projects/dsa-05/blind_recall_dsa.py}
+
+\pyfile{Test Suite --- projects/dsa-05/check\_dsa05.py}{../../../../projects/dsa-05/check_dsa05.py}
 
 \modulefooterlink{End of DSA 05 --- Simulation \& Recall}{https://python.garrymarkus.xyz/days/dsa-05-light-simulation-blind-recall/}
 

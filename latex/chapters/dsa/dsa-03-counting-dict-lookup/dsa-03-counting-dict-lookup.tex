@@ -6,7 +6,7 @@
 \chaptercover{DSA 03}{TRACK 02 --- DSA}%
   {Dictionary Lookup}%
   {Hash functions, O(1) key lookup, dict as an index, counting, and complement maps.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -33,7 +33,14 @@ A Python \textbf{dictionary} (hash table) stores \code{key: value} pairs and ach
 
 \section{Character Counting with dict.get()}
 
-Use \code{counts.get(key, 0)} when tallying occurrences so missing keys return \code{0} cleanly instead of raising \code{KeyError}. Convert to uppercase only when uppercase \textbf{strictly} wins (ties go lowercase).
+\lessonfig{../../../assets/dsa-flow-dict-wordcase.png}{FIG 02 --- Walk each character once, bucket by case, and break ties cleanly toward lowercase.}
+
+\begin{notebox}[ALGORITHM --- CASE NORMALIZATION (O(n) TIME, O(1) SPACE)]
+1. Start an empty dictionary counting \code{"upper"} and \code{"lower"}.\par
+2. For each character, increment its bucket via \code{.get(bucket, 0) + 1}.\par
+3. If \code{upper > lower} strictly, return \code{.upper()}.\par
+4. Otherwise (including ties like \code{"maTRIx"}), return \code{.lower()}.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/word\_case.py]
 === Word Case (CF 59A · Counting Dict) ===
@@ -42,26 +49,20 @@ ViP -> VIP
 maTRIx -> matrix
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-03/word\_case.py}{../../../../projects/dsa-03/word_case.py}
-
 \refbtn[Solve]{Practice}{Codeforces 59A --- Word (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/59/A}
 
 \section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
 
 Nested loops compare every pair (\code{O(n\^{}2)}). A \textbf{complement dict} remembers each seen value's index so every step asks: ``Have I already seen \code{target - value}?''
 
-\lessonfig{../../../assets/dsa-two-sum-trace.png}{FIG 02 --- Check the dict BEFORE inserting the current index so an element can never pair with itself.}
+\lessonfig{../../../assets/dsa-two-sum-trace.png}{FIG 03 --- Check the dict BEFORE inserting the current index so an element can never pair with itself.}
 
-\lessonfig[0.62\linewidth]{../../../../public/images/ref-has-duplicate-nested.png}{FIG 03 --- Contrast: nested loops trigger O(n\^{}2) growth because the inner loop re-scans the array every step.}
-
-\begin{pycode}[Pattern --- Check Complement BEFORE Storing]
-seen_index: dict[int, int] = {}
-for index, value in enumerate(nums):
-    complement = target - value
-    if complement in seen_index:
-        return [seen_index[complement], index]
-    seen_index[value] = index
-\end{pycode}
+\begin{notebox}[ALGORITHM --- ONE-PASS COMPLEMENT MAP (O(n) TIME, O(n) SPACE)]
+1. Start an empty dict mapping \code{seen\_value -> index}.\par
+2. For each \code{(index, value)}, compute \code{need = target - value}.\par
+3. \textbf{Check first:} if \code{need} is already in \code{seen}, return \code{[seen[need], index]}.\par
+4. \textbf{Insert after:} store \code{seen[value] = index} and continue.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/two\_sum.py]
 === Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
@@ -69,10 +70,6 @@ nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
 nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
 nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]
 \end{outcode}
-
-\pyfile{Both Solutions --- projects/dsa-03/two\_sum.py}{../../../../projects/dsa-03/two_sum.py}
-
-\pyfile{Test Suite --- projects/dsa-03/check\_dsa03.py}{../../../../projects/dsa-03/check_dsa03.py}
 
 \refbtn[Watch]{Video}{Two Sum Walkthrough (Python)}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=KLlXCFG5TnA}
 \refbtn[Solve]{Practice}{LeetCode \#1 --- Two Sum (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/two-sum/}
@@ -138,6 +135,18 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]
   \item \textbf{Dict as an Index:} Even unpaired lists get faster as dict keys --- turning \code{O(n * m)} scans into \code{O(n + m)}.
   \item \textbf{Check Before Insert:} Test \code{target - value in seen\_index} before inserting the current index.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try implementing both problems from the flowcharts and algorithm steps above before checking these solutions.
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-has-duplicate-nested.png}{FIG 04 --- Contrast: nested loops trigger O(n\^{}2) growth because the inner loop re-scans the array every step.}
+
+\pyfile{Reference Solution --- projects/dsa-03/word\_case.py}{../../../../projects/dsa-03/word_case.py}
+
+\pyfile{Both Solutions --- projects/dsa-03/two\_sum.py}{../../../../projects/dsa-03/two_sum.py}
+
+\pyfile{Test Suite --- projects/dsa-03/check\_dsa03.py}{../../../../projects/dsa-03/check_dsa03.py}
 
 \modulefooterlink{End of DSA 03 --- Dictionary Lookup}{https://python.garrymarkus.xyz/days/dsa-03-counting-dict-lookup/}
 

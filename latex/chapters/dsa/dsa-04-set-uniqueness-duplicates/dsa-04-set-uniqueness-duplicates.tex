@@ -6,7 +6,7 @@
 \chaptercover{DSA 04}{TRACK 02 --- DSA}%
   {Sets \& Duplicates}%
   {Set uniqueness, hash-set speed vs array-set cost, time-space trade-offs, and duplicate checks.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 3 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 3 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -32,7 +32,12 @@ Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
 
 \section{Deduplicating with set() \& Distinct Parity}
 
-Whenever a problem asks ``how many unique items exist?'' or ``is the number of distinct characters even?'', converting with \code{set()} removes all duplicates in one clear \code{O(n)} pass.
+\lessonfig{../../../assets/dsa-flow-set-patterns.png}{FIG 03 --- All three Module 04 problems follow one of these two set flows.}
+
+\begin{notebox}[ALGORITHM --- MISSING UNIQUE COUNT \& DISTINCT PARITY]
+\textbf{Lab 1 (Missing Count):} Build \code{unique = set(colors)}, measure \code{k = len(unique)}, return \code{4 - k}.\par
+\textbf{Lab 2 (Distinct Parity):} Convert username to \code{set()}, test \code{len(unique) \% 2 == 0}. Even -> \code{CHAT WITH HER!}, odd -> \code{IGNORE HIM!}.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/horseshoe.py]
 === Horseshoe (CF 228A · Set Uniqueness) ===
@@ -41,8 +46,6 @@ Whenever a problem asks ``how many unique items exist?'' or ``is the number of d
 [1, 2, 3, 4] -> buy 0
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-04/horseshoe.py}{../../../../projects/dsa-04/horseshoe.py}
-
 \begin{outcode}[Example Run --- projects/dsa-04/boy\_or\_girl.py]
 === Boy or Girl (CF 236A · Distinct Parity) ===
 wjmzbmr      (6 distinct) -> CHAT WITH HER!
@@ -50,14 +53,19 @@ xiaodao      (5 distinct) -> IGNORE HIM!
 sevenkplus   (8 distinct) -> CHAT WITH HER!
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-04/boy\_or\_girl.py}{../../../../projects/dsa-04/boy_or_girl.py}
-
 \refbtn[Solve]{Practice}{Codeforces 228A --- Horseshoe (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/228/A}
 \refbtn[Solve]{Practice}{Codeforces 236A --- Boy or Girl (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/236/A}
 
 \section{Duplicate Checks: Time vs Space}
 
-\lessonfig{../../../assets/dsa-duplicate-tradeoffs.png}{FIG 03 --- Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed.}
+\lessonfig{../../../assets/dsa-duplicate-tradeoffs.png}{FIG 04 --- Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed.}
+
+\begin{notebox}[ALGORITHM --- EARLY-EXIT SEEN SET (O(n) TIME, O(n) SPACE)]
+1. Start an empty set \code{seen = set()}.\par
+2. For each \code{value} in \code{nums}, check if \code{value in seen} (\code{O(1)} avg).\par
+3. If found, return \code{True} immediately (early exit).\par
+4. Otherwise add \code{value} to \code{seen}; return \code{False} if the loop finishes.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/contains\_duplicate.py]
 === Contains Duplicate (LC #217 · Seen Set) ===
@@ -65,10 +73,6 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
 [1, 2, 3, 4] -> False
 [1, 1, 1, 3, 3, 4] -> True
 \end{outcode}
-
-\pyfile{Reference Solution --- projects/dsa-04/contains\_duplicate.py}{../../../../projects/dsa-04/contains_duplicate.py}
-
-\pyfile{Test Suite --- projects/dsa-04/check\_dsa04.py}{../../../../projects/dsa-04/check_dsa04.py}
 
 \refbtn[Solve]{Practice}{LeetCode \#217 --- Contains Duplicate (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/contains-duplicate/}
 
@@ -131,6 +135,18 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
   \item \textbf{Deduplication:} Use \code{len(set(items))} whenever you only care how many distinct values exist.
   \item \textbf{Early Exit:} Check \code{if value in seen: return True} so duplicate checks stop on the first repeat.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try implementing all three set problems from the flowcharts above before checking these solutions.
+
+\pyfile{Reference Solution --- projects/dsa-04/horseshoe.py}{../../../../projects/dsa-04/horseshoe.py}
+
+\pyfile{Reference Solution --- projects/dsa-04/boy\_or\_girl.py}{../../../../projects/dsa-04/boy_or_girl.py}
+
+\pyfile{Reference Solution --- projects/dsa-04/contains\_duplicate.py}{../../../../projects/dsa-04/contains_duplicate.py}
+
+\pyfile{Test Suite --- projects/dsa-04/check\_dsa04.py}{../../../../projects/dsa-04/check_dsa04.py}
 
 \modulefooterlink{End of DSA 04 --- Sets \& Duplicates}{https://python.garrymarkus.xyz/days/dsa-04-set-uniqueness-duplicates/}
 

@@ -6,7 +6,7 @@
 \chaptercover{DSA 01}{TRACK 02 --- DSA}%
   {Complexity Basics}%
   {Steps vs seconds, Big-O growth classes, plain-English planning, and O(1) vs O(n) warm-ups.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -39,6 +39,8 @@ Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 
   \item \textbf{Estimate steps:} Fixed math (\code{O(1)}), one pass (\code{O(n)}), or nested loops (\code{O(n\^{}2)})?
 \end{enumerate}
 
+\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Map both Module 01 problems visually before writing a single line of Python.}
+
 \begin{table}[htbp]
   \centering
   \small
@@ -61,6 +63,13 @@ Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 
 
 \textbf{Plain-English rule:} split a weight \code{w} into two positive even integers only when it is divisible by \code{2} \textbf{and} strictly greater than \code{2}. Test the trap case \code{w = 2} first: \code{2 = 1 + 1} (both odd), so the answer is \code{NO}.
 
+\begin{notebox}[ALGORITHM --- PARITY SPLIT (O(1) TIME, O(1) SPACE)]
+1. Read integer weight \code{w}.\par
+2. Check whether \code{w > 2} (smaller values cannot split into two positive even numbers).\par
+3. Check whether \code{w \% 2 == 0}.\par
+4. Output \code{YES} if both hold, otherwise \code{NO}. \textbf{Edge case:} \code{w = 2} is even, but \code{1 + 1} uses odd parts --- \code{NO}.
+\end{notebox}
+
 \begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
 === Watermelon (CF 4A · O(1)) ===
 w=2   -> NO
@@ -70,15 +79,20 @@ w=8   -> YES
 w=100 -> YES
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-01/watermelon.py}{../../../../projects/dsa-01/watermelon.py}
-
 \refbtn[Solve]{Practice}{Codeforces 4A --- Watermelon (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/4/A}
 
 \section{Length Check \& String Slicing (O(n))}
 
 \textbf{Plain-English rule:} leave any word of length \code{10} or fewer unchanged. For longer words, glue together \code{w[0]}, \code{len(w) - 2}, and \code{w[-1]}. Reading and trimming a word of length \code{n} scales linearly --- \code{O(n)}.
 
-\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 03 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
+\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 04 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
+
+\begin{notebox}[ALGORITHM --- WORD ABBREVIATION (O(n) TIME, O(1) EXTRA)]
+1. Measure \code{n = len(word)}.\par
+2. If \code{n <= 10}, return the original word unchanged.\par
+3. Otherwise join the first letter, \code{n - 2}, and the last letter.\par
+\textbf{Edge case:} length \code{10} stays full (\code{characters}); length \code{11} shrinks.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]
 === Way Too Long Words (CF 71A · O(n)) ===
@@ -89,43 +103,18 @@ internationalization -> i18n
 pneumonoultramicroscopicsilicovolcanoconiosis -> p43s
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-01/way\_too\_long\_words.py}{../../../../projects/dsa-01/way_too_long_words.py}
-
-\pyfile{Test Suite --- projects/dsa-01/check\_dsa01.py}{../../../../projects/dsa-01/check_dsa01.py}
-
 \refbtn[Solve]{Practice}{Codeforces 71A --- Way Too Long Words (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/71/A}
 
 \section{Extra Practice Drills: Classify the Big-O}
 
-Classify each function in Big-O notation before checking the answers below:
+Predict each algorithm's Big-O class from its plain-English rule before checking the answers below:
 
-\begin{pycode}[Drills --- Predict Big-O for Each Function]
-# A. Leap year check
-def is_leap_year(year):
-    return (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
-
-# B. Sum every item in an array
-def array_sum(array):
-    total = 0
-    for number in array:
-        total += number
-    return total
-
-# C. Doubling grains on a chessboard until reaching n
-def chessboard_space(grains):
-    spaces, placed = 1, 1
-    while placed < grains:
-        placed *= 2
-        spaces += 1
-    return spaces
-
-# D. Median of an already-sorted array
-def median(array):
-    mid = len(array) // 2
-    if len(array) % 2 == 0:
-        return (array[mid - 1] + array[mid]) / 2.0
-    return array[mid]
-\end{pycode}
+\begin{enumerate}
+  \item \textbf{A. Leap year check:} Run fixed remainder checks (\code{4}, \code{100}, \code{400}) on one integer year.
+  \item \textbf{B. Array sum:} Loop through every item once adding to a running total.
+  \item \textbf{C. Doubling grains:} Start at \code{1} and double each round until reaching \code{n}.
+  \item \textbf{D. Median of sorted array:} Compute \code{mid = len // 2} and read 1 or 2 middle cells directly.
+\end{enumerate}
 
 \begin{notebox}[DRILL ANSWERS]
 \textbf{A. \code{O(1)}:} Fixed arithmetic checks regardless of how large \code{year} is.\par
@@ -181,6 +170,16 @@ def median(array):
   \item \textbf{O(log n) Intuition:} How many times can you halve \code{n} until you reach \code{1}? Doubling \code{n} adds just one extra step.
   \item \textbf{Plain English First:} State the rule and test the smallest boundary case before coding.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try implementing every problem from the flowcharts and algorithm steps above before checking these solutions.
+
+\pyfile{Reference Solution --- projects/dsa-01/watermelon.py}{../../../../projects/dsa-01/watermelon.py}
+
+\pyfile{Reference Solution --- projects/dsa-01/way\_too\_long\_words.py}{../../../../projects/dsa-01/way_too_long_words.py}
+
+\pyfile{Test Suite --- projects/dsa-01/check\_dsa01.py}{../../../../projects/dsa-01/check_dsa01.py}
 
 \modulefooterlink{End of DSA 01 --- Complexity Basics}{https://python.garrymarkus.xyz/days/dsa-01-plain-english-complexity/}
 

@@ -6,7 +6,7 @@
 \chaptercover{DSA 02}{TRACK 02 --- DSA}%
   {List Indexing}%
   {Contiguous memory, O(1) read vs O(n) scan \& shift, 1-based cutoffs, and row counting.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -54,9 +54,16 @@ Unlike index reads, \textbf{searching by value} checks cells one by one from \co
   \end{tabularx}
 \end{table}
 
+\lessonfig{../../../assets_grayscale/dsa-flow-list-counting.png}{FIG 04 --- Follow the exact loop and guard steps for both 1D list labs before peeking at code.}
+
 \section{Row Sums \& Counting}
 
-Each row holds three binary votes (\code{0} or \code{1}). Counting matching rows runs in \code{O(n)} time and \code{O(1)} extra space with a generator expression inside \code{sum()}.
+\begin{notebox}[ALGORITHM --- ROW VOTE COUNTER (O(n) TIME, O(1) SPACE)]
+1. Start a counter at \code{0}.\par
+2. Visit each 3-vote row \code{[a, b, c]} once.\par
+3. Add the three votes; if total is \code{>= 2}, increment counter by \code{1}.\par
+4. Return the final counter.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-02/team.py]
 === Team (CF 231A · 1D List Counting) ===
@@ -64,23 +71,22 @@ Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
 Solvable: 2
 \end{outcode}
 
-\pyfile{Reference Solution --- projects/dsa-02/team.py}{../../../../projects/dsa-02/team.py}
-
 \refbtn[Solve]{Practice}{Codeforces 231A --- Team (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/231/A}
 
 \section{1-Based Cutoff Indexing \& Positive Guard}
 
-Fetch the \code{k}-th place cutoff in \code{O(1)} using \code{scores[k - 1]}, then count every entry that is both \code{>= cutoff} \textbf{and} strictly greater than \code{0} so zero scores never advance.
+\begin{notebox}[ALGORITHM --- CUTOFF QUALIFIER (O(n) TIME, O(1) SPACE)]
+1. Convert 1-based place \code{k} to 0-based index: fetch \code{cutoff = scores[k - 1]} in \code{O(1)}.\par
+2. Loop over every score once.\par
+3. Count a score only if \code{score >= cutoff} AND \code{score > 0}.\par
+\textbf{Edge case:} when all scores are \code{0}, the positive guard keeps the count \code{0}.
+\end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-02/next\_round.py]
 === Next Round (CF 158A · 1D Indexing) ===
 Ties example   : 6
 All-zero cutoff: 0
 \end{outcode}
-
-\pyfile{Reference Solution --- projects/dsa-02/next\_round.py}{../../../../projects/dsa-02/next_round.py}
-
-\pyfile{Test Suite --- projects/dsa-02/check\_dsa02.py}{../../../../projects/dsa-02/check_dsa02.py}
 
 \begin{tipbox}[PACING NOTE --- RECOVERY \& DEFERRED TOPIC]
 Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid distance (Codeforces 263A) is intentionally deferred to Week 3 so you keep 1D indexing rock-solid first.
@@ -149,6 +155,16 @@ Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid di
   \item \textbf{1-Based Cutoffs:} Convert 1-based position \code{k} to \code{scores[k - 1]} and add explicit guards like \code{score > 0}.
   \item \textbf{Recovery \& Week 3:} Thu 2026-12-24 is a full recovery day. 2D grid distance (CF 263A) is deferred to Week 3.
 \end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+
+Try implementing both loops from the flowchart and algorithm steps above before checking these solutions.
+
+\pyfile{Reference Solution --- projects/dsa-02/team.py}{../../../../projects/dsa-02/team.py}
+
+\pyfile{Reference Solution --- projects/dsa-02/next\_round.py}{../../../../projects/dsa-02/next_round.py}
+
+\pyfile{Test Suite --- projects/dsa-02/check\_dsa02.py}{../../../../projects/dsa-02/check_dsa02.py}
 
 \modulefooterlink{End of DSA 02 --- List Indexing}{https://python.garrymarkus.xyz/days/dsa-02-1d-list-indexing-counting/}
 
