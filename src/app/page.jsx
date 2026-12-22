@@ -29,8 +29,6 @@ export default function HomePage() {
             <span className="wb-word-right">BUILD SHARPER.</span>
           </h1>
 
-          <div className="wb-rule" aria-hidden="true" />
-
           <div className="wb-sub-row">
             <p className="wb-subtitle">
               Python · DSA · SQL · AI/ML
@@ -47,8 +45,6 @@ export default function HomePage() {
               </a>
             </div>
           </div>
-
-          <div className="wb-rule" aria-hidden="true" />
         </section>
 
         <div className="hub-container">

@@ -557,12 +557,6 @@ img {
   color: transparent;
 }
 
-.wb-rule {
-  height: 1px;
-  background: var(--divider);
-  width: 100%;
-}
-
 .wb-sub-row {
   display: flex;
   flex-direction: column;
