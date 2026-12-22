@@ -17,12 +17,12 @@
 
 \section{State Tracing \& Narrow Exception Guards}
 
-In simulation problems, your code mimics a small machine step by step. Two habits prevent silent bugs: \textbf{trace a table on paper} (\code{step | input | state before | state after}), and \textbf{fail loudly} with narrow exceptions rather than silently ignoring bad input.
+In simulation problems, your program acts like a small machine that updates one or more variables step by step. Writing a quick trace table on paper with columns for step number, operation, value before, and value after makes it much easier to spot mistakes early. Just as important, your code should fail loudly when it encounters unexpected input by wrapping only the single risky line inside \code{try} and placing clean follow-up logic inside \code{else}.
 
-\lessonfig[0.44\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep try blocks narrow: guard only the risky call, catch the exact exception type, and place follow-up logic inside else.}
+\lessonfig[0.44\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep your try block narrow so the except handler only catches the specific failure you actually expect.}
 
-\begin{tipbox}[EAFP VS LBYL]
-Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try the operation directly and handle \code{ValueError} or \code{KeyError}, rather than stacking fragile \code{if} pre-checks (\textbf{LBYL}).
+\begin{tipbox}[THE EAFP STYLE IN PYTHON]
+Python encourages a style called \textbf{EAFP}, which stands for ``easier to ask for forgiveness than permission.'' Instead of writing long chains of pre-checks, you try the operation directly and catch specific exceptions such as \code{ValueError} or \code{KeyError} if anything goes wrong.
 \end{tipbox}
 
 \refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
@@ -31,16 +31,16 @@ Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try
 \section{Guarded State Simulation}
 
 \begin{tipbox}[QUESTION 01 --- EXECUTE A TINY INC/DEC MACHINE SAFELY]
-Start \code{x = 0}. Given operations (\code{++X}, \code{X++}, \code{-{}-X}, \code{X-{}-}), compute final \code{x} and refuse any unknown command loudly. Samples: \code{['++X', 'X++', '-{}-X'] -> 1}; \code{['X++', 'BAD'] -> ValueError}.
+Start a variable named \code{x} at \code{0}. You are given a list of operation strings where \code{++X} and \code{X++} add \code{1} to \code{x}, and \code{-{}-X} and \code{X-{}-} subtract \code{1} from \code{x}. Compute the final value of \code{x}, and raise a clear \code{ValueError} if any string is not one of those four valid commands.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-state-sim.png}{FIG 02 --- Guarded state loop: green adds 1, amber subtracts 1, red raises ValueError.}
+\lessonfig{../../../assets_grayscale/dsa-flow-state-sim.png}{FIG 02 --- Every command is cleaned with strip(), routed to increment or decrement, or stopped immediately with a ValueError.}
 
 \begin{notebox}[ALGORITHM --- GUARDED STATE LOOP (O(n) TIME, O(1) SPACE)]
-\textbf{INIT:} Reset register \code{x = 0} before reading any command.\par
-\textbf{STRIP:} Trim stray whitespace with \code{raw.strip()}.\par
-\textbf{FLIP:} Add \code{1} for \code{"++X"}/\code{"X++"}; subtract \code{1} for \code{"-{}-X"}/\code{"X-{}-"}.\par
-\textbf{TRIP:} Raise \code{ValueError} immediately on any unknown token.
+\textbf{INIT:} Start by initializing the state variable \code{x = 0} before reading any commands.\par
+\textbf{STRIP:} For each command string, remove any stray spaces using \code{raw.strip()}.\par
+\textbf{FLIP:} Add \code{1} for \code{"++X"} or \code{"X++"}, and subtract \code{1} for \code{"-{}-X"} or \code{"X-{}-"}.\par
+\textbf{TRIP:} Raise a \code{ValueError} immediately on any other token so invalid input can never hide silently.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-05/bit\_plus\_plus.py]
@@ -60,7 +60,7 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'
 \section{Retention Drill: Blind Recall (2 Core Patterns)}
 
 \begin{tipbox}[RECALL CHALLENGE --- REBUILD BOTH PATTERNS FROM A BLANK FILE]
-Close all notes and hints. Re-implement Two Sum (\code{[2,7,11,15], 9 -> [0, 1]}) using a complement dict and Contains Duplicate (\code{[1,2,3,1] -> True}) using an early-exit seen set.
+Close all notes and hints, then write both solutions from memory. First, implement Two Sum in a single \code{O(n)} pass using a complement dictionary. Second, implement Contains Duplicate using an early-exit seen set.
 \end{tipbox}
 
 \begin{table}[htbp]

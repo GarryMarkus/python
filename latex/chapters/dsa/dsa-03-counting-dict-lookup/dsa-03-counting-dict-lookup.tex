@@ -17,16 +17,11 @@
 
 \section{How Hash Tables Jump in O(1)}
 
-A Python \textbf{dictionary} (hash table) stores \code{key: value} pairs and achieves \textbf{\code{O(1)} average lookup} using a \textbf{hash function}. Given a key, the hash function turns it into a cell number deterministically (e.g., \code{"cab" -> 6}, \code{"bad" -> 8}, \code{"ace" -> 15}).
+A Python \textbf{dictionary} is built on a \textbf{hash table}. Instead of scanning through every stored item one by one, it feeds your key into a \textbf{hash function}, which turns that key directly into a cell number so Python can jump straight to the answer in \code{O(1)} average time.
 
-\lessonfig[0.82\linewidth]{../../../../public/images/ref-hash-table-cells.png}{FIG 01 --- Instead of scanning cells 1..16, looking up 'ace' re-computes cell 15 and jumps straight to 'star' in one step.}
+\lessonfig[0.82\linewidth]{../../../../public/images/ref-hash-table-cells.png}{FIG 01 --- Looking up 'ace' re-computes cell 15 and jumps straight to 'star' without checking cells 1 through 14.}
 
-\begin{itemize}
-  \item \textbf{One strict rule:} A valid hash function must return the \textbf{exact same number} for the same key every time (never random numbers or current time).
-  \item \textbf{Collisions:} When two keys hash to the same cell, Python resolves them inside that slot; worst-case lookup is \code{O(n)} if everything collides, but good distribution avoids that.
-  \item \textbf{Load factor rule of thumb:} Keep \code{items / cells <= 0.7} (about 7 elements per 10 cells) to balance fast \code{O(1)} reads against memory waste.
-  \item \textbf{``Dict as an index'' trick:} Even unpaired values can be stored as dict keys so \code{x in lookup} runs in \code{O(1)} instead of scanning an \code{O(n)} list.
-\end{itemize}
+For a hash table to work reliably, its hash function must always return the exact same number for the same key. When two different keys land on the same cell (a \textbf{collision}), Python resolves them inside the table. Keeping the \textbf{load factor} near \code{0.7} (about 7 items per 10 cells) keeps collisions rare without wasting memory. You can also use a dictionary as a fast index so membership checks take \code{O(1)} average time instead of scanning a list in \code{O(n)}.
 
 \refbtn[Watch]{Video}{Hashing Technique (Simplified)}{Abdul Bari on YouTube (youtube.com)}{https://www.youtube.com/watch?v=2Bw36XQxslg}
 \refbtn[Read]{Docs}{Python 3 Tutorial: Dictionaries}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html\#dictionaries}
@@ -34,16 +29,16 @@ A Python \textbf{dictionary} (hash table) stores \code{key: value} pairs and ach
 \section{Character Counting with dict.get()}
 
 \begin{tipbox}[QUESTION 01 --- CONVERT THE WORD TO ONE CONSISTENT CASE]
-Turn a mixed-case word uppercase only if it has strictly more uppercase than lowercase letters; otherwise convert it to lowercase. Samples: \code{HoUse -> house}, \code{ViP -> VIP}, \code{maTRIx -> matrix}.
+You are given a word that mixes uppercase and lowercase letters. If it contains strictly more uppercase letters than lowercase letters, convert the whole word to uppercase; otherwise, convert the whole word to lowercase (so ties like \code{maTRIx} become \code{matrix}).
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-flow-dict-wordcase.png}{FIG 02 --- Case count \& tie-break scale: ties always tip to lowercase.}
+\lessonfig{../../../assets/dsa-flow-dict-wordcase.png}{FIG 02 --- Every character updates its bucket count, and a 3-to-3 tie tips the scale toward lowercase.}
 
 \begin{notebox}[ALGORITHM --- CASE SORTER (O(n) TIME, O(1) SPACE)]
-\textbf{INIT:} Start an empty counter dict for \code{"upper"} and \code{"lower"}.\par
-\textbf{SORT:} Count each letter via \code{.get(bucket, 0) + 1}.\par
-\textbf{WEIGH:} Check whether \code{upper > lower} strictly.\par
-\textbf{OUT:} Return \code{.upper()} if yes; \code{.lower()} on loss or tie.
+\textbf{INIT:} Create an empty dictionary that will count \code{"upper"} and \code{"lower"} letters.\par
+\textbf{SORT:} Loop through each character and add \code{1} to its matching bucket using \code{counts.get(bucket, 0) + 1}.\par
+\textbf{WEIGH:} Compare the two totals to see whether the uppercase count is strictly greater than the lowercase count.\par
+\textbf{OUT:} Return \code{word.upper()} if uppercase wins, and \code{word.lower()} on loss or tie.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/word\_case.py]
@@ -58,16 +53,16 @@ maTRIx -> matrix
 \section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
 
 \begin{tipbox}[QUESTION 02 --- FIND TWO INDICES THAT ADD UP TO TARGET]
-Given a list of numbers and a \code{target}, return indices \code{[i, j]} of two distinct elements summing to \code{target}. Samples: \code{[2,7,11,15], 9 -> [0, 1]}; \code{[3,2,4], 6 -> [1, 2]}; \code{[3,3], 6 -> [0, 1]}. \textbf{Twist:} never reuse the same index twice!
+You are given a list of numbers and a \code{target} sum. Return the indices \code{[i, j]} of two different elements whose values add up to \code{target}. You are never allowed to add an element to itself, so watch out for values like \code{3} when \code{target} is \code{6}.
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-two-sum-trace.png}{FIG 03 --- Check the dict BEFORE inserting the current index so an element can never pair with itself.}
+\lessonfig{../../../assets/dsa-two-sum-trace.png}{FIG 03 --- Always check whether the missing partner is in the dictionary before you insert the current number.}
 
 \begin{notebox}[ALGORITHM --- COMPLEMENT MAP (O(n) TIME, O(n) SPACE)]
-\textbf{INDEX:} Keep an open dict mapping \code{seen\_value -> index}.\par
-\textbf{NEED:} For each \code{(index, value)}, compute \code{need = target - value}.\par
-\textbf{CHECK:} BEFORE filing, if \code{need} is already in \code{seen}, return \code{[seen[need], index]}.\par
-\textbf{FILE:} Only after checking, store \code{seen[value] = index}.
+\textbf{INDEX:} Start with an empty dictionary mapping each value you have visited to its index.\par
+\textbf{NEED:} As you visit each \code{(index, value)}, calculate the missing partner \code{need = target - value}.\par
+\textbf{CHECK:} Check whether \code{need} is already stored before saving the current number; if it is, return \code{[seen[need], index]}.\par
+\textbf{FILE:} Only after that check fails, save \code{seen[value] = index} and move on.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/two\_sum.py]

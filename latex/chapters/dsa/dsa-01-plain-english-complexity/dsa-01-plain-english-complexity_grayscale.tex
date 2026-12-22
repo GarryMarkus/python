@@ -17,14 +17,18 @@
 
 \section{Measuring Speed: Steps \& Big-O Basics}
 
-Never measure speed in seconds --- hardware changes. Count \textbf{steps} instead. \textbf{Big-O} asks one question: \textbf{as \code{n} grows, how fast does the step count grow?}
+When developers ask how fast an algorithm is, they do not measure it in seconds. A brand-new laptop will always finish faster than an older phone, so timing in seconds depends on the hardware instead of the code. Instead, we count how many basic \textbf{steps} the algorithm performs from start to finish.
 
-\lessonfig{../../../assets_grayscale/dsa-complexity-bars.png}{FIG 01 --- At n = 1,000, switching from nested loops O(n\^{}2) to one pass O(n) cuts roughly 999,000 steps.}
+\textbf{Big-O notation} gives us a simple way to compare how those step counts grow as the input size \code{n} gets larger. Whenever you see a Big-O label, ask yourself one plain question: if there are \code{n} items in the input, roughly how many steps will my code take?
 
-\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-big-o-quadratic-vs-linear.png}{FIG 02 --- Why constants drop: even 4n grows in a straight line while n\^{}2 bends sharply upward and overtakes it.}
+\lessonfig{../../../assets_grayscale/dsa-complexity-bars.png}{FIG 01 --- When n equals 1,000, switching from nested loops O(n\^{}2) to a single pass O(n) removes roughly 999,000 steps.}
 
-\begin{tipbox}[O(log n) IN ONE LINE]
-Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 4 -> 2 -> 1} = 3 steps). Doubling data adds just \textbf{one extra step}.
+\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-big-o-quadratic-vs-linear.png}{FIG 02 --- Even a line like 4n still grows at a steady straight-line pace, whereas n\^{}2 bends sharply upward and eventually overtakes it.}
+
+You might wonder why Big-O ignores numbers like \code{2} or \code{4} in front of \code{n}. Because Big-O describes the \textbf{shape} of growth over large inputs, both \code{n} and \code{4n} form straight lines that belong to the same linear category called \code{O(n)}. A curving \code{O(n\^{}2)} algorithm grows so much faster that it quickly leaves any straight-line algorithm behind.
+
+\begin{tipbox}[UNDERSTANDING O(log n) IN PLAIN ENGLISH]
+To picture \code{O(log n)}, count how many times you can cut \code{n} in half until you reach \code{1}. For example, \code{8} becomes \code{4}, then \code{2}, then \code{1}, which takes just 3 steps. That is why doubling your input size only adds one single extra step.
 \end{tipbox}
 
 \refbtn[Watch]{Video}{Big-O Notation for Coding Interviews}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=BgLTDT03QtU}
@@ -33,25 +37,27 @@ Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 
 
 \section{3-Step Habit Before Coding}
 
+Beginners often jump straight into typing Python before they fully understand the puzzle. Taking two minutes to follow these three habits will save you far more time than debugging a rushed solution:
+
 \begin{enumerate}
-  \item \textbf{Say the rule:} 2 plain sentences --- input, output, decision.
-  \item \textbf{Try tiny edge cases:} Test \code{0}, \code{1}, \code{2}, empty input, or exact cutoffs on paper.
-  \item \textbf{Estimate steps:} Fixed math (\code{O(1)}), one pass (\code{O(n)}), or nested loops (\code{O(n\^{}2)})?
+  \item \textbf{Write the rule in plain English:} Describe the input, the output, and the main decision in two complete sentences.
+  \item \textbf{Test tiny edge cases:} Check \code{0}, \code{1}, \code{2}, an empty list, or the exact boundary number mentioned in the prompt on paper first.
+  \item \textbf{Estimate how it scales:} Ask whether your idea uses fixed math (\code{O(1)}), one loop over the data (\code{O(n)}), or a loop inside another loop (\code{O(n\^{}2)}).
 \end{enumerate}
 
 \section{Parity \& Boundary Checks (O(1))}
 
 \begin{tipbox}[QUESTION 01 --- CAN YOU SPLIT THE WEIGHT INTO TWO POSITIVE EVENS?]
-Given a whole-number weight \code{w}, decide whether it can be divided into two strictly positive even integers (not necessarily equal). Samples: \code{8 -> YES (2 + 6)}, \code{5 -> NO}, \code{2 -> NO}. \textbf{Twist:} check the smallest even number before coding!
+You are given a whole-number weight \code{w}. Decide whether you can split \code{w} into two strictly positive integers that are both even numbers (they do not have to be equal). For example, \code{8} returns \code{YES (2 + 6)}, while \code{5} and \code{2} return \code{NO}.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Sketch flowcharts for both problems --- trace the w = 2 trap before coding.}
+\lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Sketch flowcharts for both problems. Follow the w = 2 trap path on the left before writing code.}
 
 \begin{notebox}[ALGORITHM --- PARITY SPLIT (O(1) TIME, O(1) SPACE)]
-1. Read integer weight \code{w}.\par
-2. Check \code{w > 2} (smaller numbers cannot split into two positive evens).\par
-3. Check \code{w \% 2 == 0}.\par
-4. Return \code{YES} if both pass; otherwise return \code{NO}. \textbf{Edge case:} \code{w = 2} gives \code{1 + 1} (odd).
+1. Start by reading the whole-number weight \code{w} that you want to split.\par
+2. Check whether \code{w > 2}, because any number smaller than or equal to \code{2} cannot be divided into two positive even integers.\par
+3. Check whether \code{w \% 2 == 0}, which tells you that \code{w} is even with zero remainder.\par
+4. Return \code{YES} when both checks succeed; otherwise return \code{NO}. \textbf{Edge case:} \code{2} is even, yet its only positive split is \code{1 + 1}.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
@@ -68,16 +74,16 @@ w=100 -> YES
 \section{Length Check \& String Slicing (O(n))}
 
 \begin{tipbox}[QUESTION 02 --- SHORTEN ONLY STRICTLY TOO-LONG WORDS]
-Leave any word of length \code{10} or fewer untouched. If strictly longer than \code{10}, compress it into first letter + count of middle letters + last letter. Samples: \code{characters -> characters}, \code{localization -> l10n}.
+You are given a single word \code{w}. Leave it unchanged if it has \code{10} or fewer letters. If it has more than \code{10} letters, replace all the middle letters with the count of removed letters, keeping only the first letter and the last letter around that number (so \code{localization} becomes \code{l10n}).
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 04 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
+\lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 04 --- Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1.}
 
 \begin{notebox}[ALGORITHM --- WORD SLICER (O(n) TIME, O(1) EXTRA)]
-1. Measure \code{n = len(word)}.\par
-2. If \code{n <= 10}, keep the full word unchanged.\par
-3. Otherwise join \code{word[0]}, \code{n - 2}, and \code{word[-1]}.\par
-\textbf{Edge case:} \code{localization} has 12 letters -> 10 in the middle -> \code{l10n}.
+1. Measure the total number of letters in the word and store it as \code{n = len(word)}.\par
+2. Check whether \code{n <= 10}, and if so, return the original word unchanged.\par
+3. Otherwise grab \code{word[0]}, compute \code{n - 2} for the middle count, and grab \code{word[-1]}, then combine all three parts.\par
+\textbf{Edge case:} \code{localization} has 12 letters in total, which leaves 10 letters between \code{l} and \code{n}.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]

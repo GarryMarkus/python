@@ -17,14 +17,14 @@
 
 \section{How Sets Enforce Uniqueness}
 
-A \textbf{set} adds one simple rule to a collection: \textbf{no duplicates allowed}. In an array-based set, appending \code{"figs"} must first scan every existing cell to prove it is not already there (\code{n + 1} steps). Python backs its \code{set} with a hash table so that check drops to \code{O(1)} average.
+A \textbf{set} behaves like a collection with one strict rule: duplicate values are never allowed. In a plain array-based set, adding a new item forces the computer to scan every existing cell first to confirm the value is not already present, which costs \code{n + 1} steps. Fortunately, Python backs its built-in \code{set} with a hash table, so checking whether an item is already inside takes \code{O(1)} average time.
 
-\lessonfig[0.74\linewidth]{../../../assets_grayscale/ref-set-check-before-insert.png}{FIG 01 --- In an array-based set, every insert checks for duplicates linearly (O(n)). Python backs its set with a hash table for O(1) average checks.}
+\lessonfig[0.74\linewidth]{../../../assets_grayscale/ref-set-check-before-insert.png}{FIG 01 --- Without hashing, adding a new value requires scanning existing items from left to right to prevent duplicates.}
 
-\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 02 --- Python's built-in set operators combine unique groups declaratively: | union, \& intersection, - only in A, \^{} in either only.}
+\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 02 --- Python also gives you four operators to combine unique groups: | for union, \& for intersection, - for difference, and \^{} for symmetric difference.}
 
-\begin{tipbox}[EMPTY SET GOTCHA]
-Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
+\begin{tipbox}[REMEMBER HOW TO CREATE AN EMPTY SET]
+Always write \code{set()} when you want an empty set, because empty curly braces \code{\{\}} create an empty dictionary in Python instead.
 \end{tipbox}
 
 \refbtn[Watch]{Video}{Contains Duplicate \& Hash Sets (Python)}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=3OamzN90kPg}
@@ -33,14 +33,14 @@ Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
 \section{Deduplicating with set() \& Distinct Parity}
 
 \begin{tipbox}[QUESTIONS 01 \& 02 --- COLLAPSE DUPLICATES FIRST]
-(1) Given 4 horseshoe colors, how many must be replaced so all 4 are distinct? (\code{[1,7,3,3] -> 1}). (2) Given a username, check if the count of \textbf{distinct} letters is even (\code{CHAT WITH HER!}) or odd (\code{IGNORE HIM!}).
+In the first puzzle, you are given four horseshoe color numbers and must find how many new colors to buy so all four are different. In the second puzzle, you are given a username string and must return \code{CHAT WITH HER!} if the number of distinct letters is even, or \code{IGNORE HIM!} if it is odd.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-set-patterns.png}{FIG 03 --- Set deduplication (Labs 1 \& 2) and early-exit seen set loop (Lab 3).}
+\lessonfig{../../../assets_grayscale/dsa-flow-set-patterns.png}{FIG 03 --- The left diagram shows how set() simplifies Labs 1 and 2, while the right diagram maps the early-exit loop for Lab 3.}
 
 \begin{notebox}[ALGORITHM --- MISSING COUNT \& DISTINCT PARITY]
-\textbf{Lab 1 (Missing Count):} Add all 4 colors into \code{set()}, read \code{k = len(unique)}, return \code{4 - k}.\par
-\textbf{Lab 2 (Distinct Parity):} Convert username to \code{set()}, test \code{len(unique) \% 2 == 0}. \textbf{Edge case:} \code{"xiaodao"} has 7 letters total, yet only 5 unique.
+\textbf{Lab 1 (Missing Count):} Pass the four color numbers into \code{set()} to drop repeats, count how many remain with \code{k = len(unique)}, and return \code{4 - k}.\par
+\textbf{Lab 2 (Distinct Parity):} Convert the username into a \code{set}, check whether \code{len(unique) \% 2 == 0}, and return the matching message. \textbf{Edge case:} \code{"xiaodao"} has 7 letters overall, yet only 5 distinct letters.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/horseshoe.py]
@@ -63,16 +63,16 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
 \section{Duplicate Checks: Time vs Space}
 
 \begin{tipbox}[QUESTION 03 --- DOES ANY NUMBER APPEAR AT LEAST TWICE?]
-Given an integer list \code{nums}, return \code{True} on the first repeat and \code{False} only if every value is unique. Samples: \code{[1,2,3,1] -> True}, \code{[1,2,3,4] -> False}.
+You are given a list of integers called \code{nums}. Return \code{True} as soon as you find any number that appears at least twice, and return \code{False} only after confirming that every single number is unique.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-duplicate-tradeoffs.png}{FIG 04 --- Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed.}
+\lessonfig{../../../assets_grayscale/dsa-duplicate-tradeoffs.png}{FIG 04 --- Every optimization trades one resource for another: a hash set spends extra memory to achieve linear O(n) speed.}
 
 \begin{notebox}[ALGORITHM --- EARLY-EXIT SEEN SET (O(n) TIME, O(n) SPACE)]
-01. Start an empty set \code{seen = set()}.\par
-02. Check each \code{value} against \code{seen} (\code{O(1)} avg).\par
-03. Already present? Return \code{True} immediately.\par
-04. Otherwise call \code{seen.add(value)}; return \code{False} if zero repeats appeared.
+01. Start with an empty set named \code{seen = set()} to remember visited values.\par
+02. Loop through each value in \code{nums} and check whether it is already inside \code{seen} (\code{O(1)} avg).\par
+03. As soon as you find a repeat, return \code{True} immediately without checking the remaining items.\par
+04. If the value is new, call \code{seen.add(value)}; only return \code{False} after the loop finishes cleanly.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-04/contains\_duplicate.py]

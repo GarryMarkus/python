@@ -17,25 +17,24 @@
 
 \section{Contiguous Memory \& O(1) Reading}
 
-A list reserves \textbf{cells side by side} and remembers the starting address (\code{1010}). To read any index, the computer just adds and jumps once.
+When Python creates a list (also called an array), it reserves a row of memory cells sitting right next to each other. The computer only needs to remember the address of the very first cell, such as \code{1010} in the diagram below.
 
-\lessonfig[0.78\linewidth]{../../../../public/images/ref-array-memory-addresses.png}{FIG 01 --- Reading index 3 computes 1010 + 3 = 1013 in one step --- O(1) at any list size.}
+\lessonfig[0.78\linewidth]{../../../../public/images/ref-array-memory-addresses.png}{FIG 01 --- To read index 3, the computer adds 1010 + 3 to reach address 1013 in one single step, no matter how large the list grows.}
 
-\begin{itemize}
-  \item \textbf{0-based rule:} 1st item is index \code{0}, so the \code{k}-th item (1-based) lives at \code{scores[k - 1]}.
-  \item \textbf{Instant jump:} \code{scores[999\_999]} is just as fast as \code{scores[0]}.
-\end{itemize}
+Because every slot sits directly beside its neighbor, jumping to any position only takes one simple addition, so reading \code{scores[999\_999]} is just as fast as reading \code{scores[0]}. Remember that Python starts counting at \code{0} rather than \code{1}, so the \code{k}-th item in everyday counting lives at index \code{k - 1}.
 
 \refbtn[Watch]{Video}{Python Lists, Tuples \& Sets}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=W8KRzm-HUcc}
 \refbtn[Read]{Docs}{Python 3 Tutorial: Lists \& Data Structures}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
 
 \section{Searching \& Shifting Costs}
 
-Unlike index reads, \textbf{searching by value} checks cells one by one from \code{0}. Inserting or deleting at the \textbf{start} forces every remaining item to shift.
+Reading by index is instant because you already know the exact slot number. Searching by \textbf{value} is slower because the computer must check each cell one by one from left to right, which is called \textbf{linear search} and takes up to \code{n} steps.
 
-\lessonfig[0.74\linewidth]{../../../../public/images/ref-linear-search-step.png}{FIG 02 --- Linear search checks index 0, then 1, moving right up to n steps --- O(n).}
+\lessonfig[0.74\linewidth]{../../../../public/images/ref-linear-search-step.png}{FIG 02 --- Linear search checks index 0, then index 1, continuing until it finds a match or runs out of cells.}
 
-\lessonfig{../../../assets/dsa-array-shift.png}{FIG 03 --- Always prefer append()/pop() at the end (O(1)) over insert(0)/pop(0) at the front (O(n)).}
+Inserting or removing at the \textbf{front} of a list is also slow because every existing item must shift to keep the cells side by side. Adding or removing at the \textbf{end} leaves every other item untouched.
+
+\lessonfig{../../../assets/dsa-array-shift.png}{FIG 03 --- Always prefer append() and pop() at the end of a list because they avoid shifting existing elements.}
 
 \begin{table}[htbp]
   \centering
@@ -57,16 +56,16 @@ Unlike index reads, \textbf{searching by value} checks cells one by one from \co
 \section{Row Sums \& Counting}
 
 \begin{tipbox}[QUESTION 01 --- HOW MANY PROBLEMS WILL THE TEAM SOLVE?]
-Each row holds 3 friends voting \code{1} (sure) or \code{0} (unsure). A problem is solved only if at least \code{2} friends are sure. Samples: \code{[[1,1,0], [1,1,1], [1,0,0]] -> 2}, \code{[[0,0,0], [1,0,1]] -> 1}.
+Three friends are working on a list of problems together. A \code{1} means a friend is sure how to solve it and a \code{0} means they are unsure. The team solves a problem only if at least two friends are sure, so count how many rows pass.
 \end{tipbox}
 
-\lessonfig{../../../assets/dsa-flow-list-counting.png}{FIG 04 --- Row counter (Lab 1) and cutoff qualifier (Lab 2) --- trace both before coding.}
+\lessonfig{../../../assets/dsa-flow-list-counting.png}{FIG 04 --- Follow the top diagram for Lab 1 (counting rows) and the bottom diagram for Lab 2 (checking scores against a cutoff).}
 
 \begin{notebox}[ALGORITHM --- ROW VOTE COUNTER (O(n) TIME, O(1) SPACE)]
-\textbf{INIT:} Set running counter \code{count = 0}.\par
-\textbf{SCAN:} Roll each 3-vote row \code{[a, b, c]} through the sum check.\par
-\textbf{KEEP:} If \code{a + b + c >= 2}, tick \code{count += 1}; else drop the card.\par
-\textbf{OUT:} Return the final tally after the belt finishes.
+\textbf{INIT:} Start a running counter at \code{0} so you can tally each solvable problem.\par
+\textbf{SCAN:} Visit every 3-vote row \code{[a, b, c]} in the list one by one.\par
+\textbf{KEEP:} Add the three numbers together, and if the sum is at least \code{2}, increase your counter by \code{1}.\par
+\textbf{OUT:} After the loop finishes visiting every row, return the final counter.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-02/team.py]
@@ -80,14 +79,14 @@ Solvable: 2
 \section{1-Based Cutoff Indexing \& Positive Guard}
 
 \begin{tipbox}[QUESTION 02 --- WHO ADVANCES PAST THE k-TH PLACE CUTOFF?]
-Given descending scores and a 1-based place \code{k}, count every contestant scoring at least as high as the \code{k}-th finisher AND strictly above \code{0}. Samples: \code{[10,9,8,7,7,7,5,5], k=5 -> 6}; \code{[0,0,0,0], k=2 -> 0}.
+You are given a list of contest scores sorted from highest to lowest, plus a 1-based rank \code{k}. Count how many contestants score at least as high as the \code{k}-th place finisher and also earn a score strictly greater than zero.
 \end{tipbox}
 
 \begin{notebox}[ALGORITHM --- CUTOFF QUALIFIER (O(n) TIME, O(1) SPACE)]
-\textbf{LOCK:} Pin \code{cutoff = scores[k - 1]} in \code{O(1)}.\par
-\textbf{SCAN:} Walk across every entry in \code{scores} once.\par
-\textbf{GUARD:} Pass only entries with \code{score >= cutoff} AND \code{score > 0}.\par
-\textbf{OUT:} Return the qualifying count. \textbf{Edge case:} forgetting \code{k - 1} shifts one spot right.
+\textbf{LOCK:} Convert the 1-based rank \code{k} to a 0-based index and read \code{cutoff = scores[k - 1]} in one step.\par
+\textbf{SCAN:} Walk through every score in the \code{scores} list once from left to right.\par
+\textbf{GUARD:} Count a score only when it is at least \code{cutoff} and strictly greater than \code{0}.\par
+\textbf{OUT:} Return the total count of advancing contestants. \textbf{Edge case:} forgetting \code{k - 1} shifts one position right.
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-02/next\_round.py]
