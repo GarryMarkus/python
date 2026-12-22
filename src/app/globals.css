@@ -2408,7 +2408,195 @@ details.sleek-drawer summary:hover {
   background: var(--surface);
 }
 
+.drawer-summary-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.drawer-chevron {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.16s ease;
+}
+
+details[open] > summary .drawer-chevron {
+  transform: rotate(90deg);
+}
+
 .drawer-body > *:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Algorithm Steps Card --- */
+.algo-card {
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  padding: 0.78rem 0.9rem;
+  margin: 0.6rem 0 0.75rem;
+}
+
+.algo-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.algo-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fg2);
+}
+
+.algo-chip {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 700;
+  padding: 0.12rem 0.45rem;
+  border-radius: var(--r-sm);
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  color: var(--fg1);
+}
+
+.algo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.36rem;
+}
+
+.algo-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--fg1);
+}
+
+.algo-idx {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  background: var(--elevated);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--fg1);
+}
+
+.algo-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.algo-trap {
+  margin-top: 0.55rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--fg2);
+}
+
+/* --- Click-to-Reveal Code Gate --- */
+details.code-reveal {
+  margin: 0.75rem 0 0;
+  border: 1px dashed var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+details.code-reveal[open] {
+  border-style: solid;
+}
+
+details.code-reveal > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0.62rem 0.85rem;
+  cursor: pointer;
+  background: var(--surface);
+}
+
+details.code-reveal > summary::-webkit-details-marker {
+  display: none;
+}
+
+details.code-reveal > summary:hover {
+  background: var(--hover);
+}
+
+.code-reveal-hint {
+  font-size: 0.85rem;
+  color: var(--fg2);
+  font-weight: 500;
+}
+
+.code-reveal-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.68rem;
+  border-radius: var(--r-sm);
+  background: var(--ink-900);
+  color: #fafaf9;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+details.code-reveal > summary:hover .code-reveal-btn {
+  opacity: 0.9;
+}
+
+details.code-reveal .label-open {
+  display: none;
+}
+
+details.code-reveal[open] .label-closed {
+  display: none;
+}
+
+details.code-reveal[open] .label-open {
+  display: inline;
+}
+
+.code-reveal-body {
+  padding: 0.75rem;
+  border-top: 1px solid var(--divider);
+  background: var(--elevated);
+}
+
+.code-reveal-body > *:last-child {
   margin-bottom: 0;
 }
 

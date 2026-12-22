@@ -23,7 +23,7 @@ export function CodeBlock({ title, code, style }) {
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <pre>
+      <pre role="region" aria-label={title} tabIndex={0}>
         <code>{code}</code>
       </pre>
     </div>

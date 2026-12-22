@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 290" width="840" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Row Vote Counting and Threshold Cutoff Flowcharts</title>
+  <desc>Two decision flowcharts: left counts rows with sum at least 2; right fetches 1-based cutoff score at index k - 1 and counts scores that are at least cutoff and strictly positive.</desc>
+
+  <rect x="0" y="0" width="840" height="290" fill="#ffffff"/>
+
+  <!-- Left panel: Row Counting -->
+  <rect x="16" y="14" width="396" height="262" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.4"/>
+  <text x="214" y="38" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1c1917">LAB 1 · ROW VOTE COUNTER  (O(n))</text>
+
+  <rect x="122" y="52" width="184" height="30" rx="15" fill="#1c1917"/>
+  <text x="214" y="71" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#ffffff">Start: count = 0</text>
+
+  <line x1="214" y1="82" x2="214" y2="100" stroke="#1c1917" stroke-width="1.6"/>
+  <polygon points="209,96 219,96 214,104" fill="#1c1917"/>
+
+  <rect x="92" y="105" width="244" height="32" rx="6" fill="#ffffff" stroke="#57534e" stroke-width="1.4"/>
+  <text x="214" y="125" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" fill="#1c1917">For each row [a, b, c] in rows</text>
+
+  <line x1="214" y1="137" x2="214" y2="155" stroke="#1c1917" stroke-width="1.6"/>
+  <polygon points="209,151 219,151 214,159" fill="#1c1917"/>
+
+  <rect x="104" y="160" width="220" height="34" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="214" y="181" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#1d4ed8">a + b + c &gt;= 2 ?</text>
+
+  <!-- YES -->
+  <line x1="158" y1="194" x2="158" y2="207" stroke="#047857" stroke-width="1.6"/>
+  <line x1="158" y1="207" x2="112" y2="207" stroke="#047857" stroke-width="1.6"/>
+  <line x1="112" y1="207" x2="112" y2="214" stroke="#047857" stroke-width="1.6"/>
+  <polygon points="107,210 117,210 112,218" fill="#047857"/>
+  <text x="135" y="203" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">YES</text>
+
+  <rect x="44" y="219" width="136" height="34" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="112" y="240" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#047857">count += 1</text>
+
+  <!-- NO -->
+  <line x1="270" y1="194" x2="270" y2="207" stroke="#57534e" stroke-width="1.6"/>
+  <line x1="270" y1="207" x2="314" y2="207" stroke="#57534e" stroke-width="1.6"/>
+  <line x1="314" y1="207" x2="314" y2="214" stroke="#57534e" stroke-width="1.6"/>
+  <polygon points="309,210 319,210 314,218" fill="#57534e"/>
+  <text x="292" y="203" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#57534e">NO</text>
+
+  <rect x="246" y="219" width="136" height="34" rx="7" fill="#f5f5f4" stroke="#78716c" stroke-width="1.4"/>
+  <text x="314" y="240" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#44403c">Skip row</text>
+
+  <text x="214" y="268" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.8" fill="#57534e">After loop: return count (O(1) extra RAM)</text>
+
+  <!-- Right panel: Threshold Cutoff -->
+  <rect x="428" y="14" width="396" height="262" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.4"/>
+  <text x="626" y="38" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1c1917">LAB 2 · CUTOFF QUALIFIER  (O(n))</text>
+
+  <rect x="506" y="52" width="240" height="30" rx="15" fill="#1c1917"/>
+  <text x="626" y="71" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" font-weight="700" fill="#ffffff">cutoff = scores[k - 1]  (O(1))</text>
+
+  <line x1="626" y1="82" x2="626" y2="100" stroke="#1c1917" stroke-width="1.6"/>
+  <polygon points="621,96 631,96 626,104" fill="#1c1917"/>
+
+  <rect x="504" y="105" width="244" height="32" rx="6" fill="#ffffff" stroke="#57534e" stroke-width="1.4"/>
+  <text x="626" y="125" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.8" fill="#1c1917">For each score in scores</text>
+
+  <line x1="626" y1="137" x2="626" y2="155" stroke="#1c1917" stroke-width="1.6"/>
+  <polygon points="621,151 631,151 626,159" fill="#1c1917"/>
+
+  <rect x="476" y="160" width="300" height="34" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.5"/>
+  <text x="626" y="181" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.6" font-weight="700" fill="#1d4ed8">score &gt;= cutoff AND score &gt; 0 ?</text>
+
+  <!-- YES -->
+  <line x1="566" y1="194" x2="566" y2="207" stroke="#047857" stroke-width="1.6"/>
+  <line x1="566" y1="207" x2="524" y2="207" stroke="#047857" stroke-width="1.6"/>
+  <line x1="524" y1="207" x2="524" y2="214" stroke="#047857" stroke-width="1.6"/>
+  <polygon points="519,210 529,210 524,218" fill="#047857"/>
+  <text x="543" y="203" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#047857">YES</text>
+
+  <rect x="454" y="219" width="142" height="34" rx="7" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="525" y="240" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#047857">advance += 1</text>
+
+  <!-- NO -->
+  <line x1="686" y1="194" x2="686" y2="207" stroke="#b91c1c" stroke-width="1.6"/>
+  <line x1="686" y1="207" x2="726" y2="207" stroke="#b91c1c" stroke-width="1.6"/>
+  <line x1="726" y1="207" x2="726" y2="214" stroke="#b91c1c" stroke-width="1.6"/>
+  <polygon points="721,210 731,210 726,218" fill="#b91c1c"/>
+  <text x="708" y="203" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.5" font-weight="700" fill="#b91c1c">NO</text>
+
+  <rect x="652" y="219" width="148" height="34" rx="7" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="726" y="240" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" font-weight="700" fill="#b91c1c">Do not advance</text>
+
+  <text x="626" y="268" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="9.8" fill="#57534e">Guard stops 0-score entries even when cutoff = 0</text>
+</svg>

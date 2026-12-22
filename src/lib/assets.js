@@ -58,6 +58,11 @@ export const IMAGE_DIMENSIONS = {
   "/images/dsa-two-sum-trace.svg": { width: 840, height: 250 },
   "/images/dsa-duplicate-tradeoffs.svg": { width: 840, height: 246 },
   "/images/dsa-structure-picker.svg": { width: 840, height: 250 },
+  "/images/dsa-flow-parity-abbrev.svg": { width: 840, height: 290 },
+  "/images/dsa-flow-list-counting.svg": { width: 840, height: 290 },
+  "/images/dsa-flow-dict-wordcase.svg": { width: 840, height: 250 },
+  "/images/dsa-flow-set-patterns.svg": { width: 840, height: 290 },
+  "/images/dsa-flow-state-sim.svg": { width: 840, height: 272 },
 };
 
 export function assetUrl(path) {

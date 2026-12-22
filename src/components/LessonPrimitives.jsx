@@ -22,11 +22,71 @@ export function SleekDrawer({ title, pill, children, style }) {
   return (
     <details className="sleek-drawer" style={style}>
       <summary>
-        <span>{title}</span>
+        <span className="drawer-summary-left">
+          <svg
+            className="drawer-chevron"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <polyline points="6 4 10 8 6 12" />
+          </svg>
+          <span>{title}</span>
+        </span>
         <span className="drawer-pill">{pill}</span>
       </summary>
       <div className="drawer-body">{children}</div>
     </details>
+  );
+}
+
+export function CodeReveal({
+  label = "Think first — try solving on paper before peeking",
+  revealText = "Reveal Code",
+  hideText = "Hide Code",
+  children,
+}) {
+  return (
+    <details className="code-reveal">
+      <summary>
+        <span className="code-reveal-hint">{label}</span>
+        <span className="code-reveal-btn">
+          <svg
+            className="drawer-chevron"
+            viewBox="0 0 16 16"
+            aria-hidden="true"
+          >
+            <polyline points="6 4 10 8 6 12" />
+          </svg>
+          <span className="label-closed">{revealText}</span>
+          <span className="label-open">{hideText}</span>
+        </span>
+      </summary>
+      <div className="code-reveal-body">{children}</div>
+    </details>
+  );
+}
+
+export function AlgoSteps({ title = "Algorithm", complexity, steps, trap }) {
+  return (
+    <div className="algo-card">
+      <div className="algo-head">
+        <span className="algo-title">{title}</span>
+        {complexity ? <span className="algo-chip">{complexity}</span> : null}
+      </div>
+      <ol className="algo-list">
+        {steps.map((step, idx) => (
+          <li key={idx}>
+            <span className="algo-idx">{idx + 1}</span>
+            <span className="algo-text">{step}</span>
+          </li>
+        ))}
+      </ol>
+      {trap ? (
+        <div className="algo-trap">
+          <strong>Edge case:</strong> {trap}
+        </div>
+      ) : null}
+    </div>
   );
 }
 
