@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">Picking the Right Python Structure</title>
+  <desc>Decision flowchart guiding learners from the problem question to list, set, dict, or guarded state loop.</desc>
+
+  <rect x="0" y="0" width="840" height="250" fill="#ffffff"/>
+
+  <!-- Root node -->
+  <rect x="276" y="18" width="288" height="44" rx="8" fill="#1c1917"/>
+  <text x="420" y="45" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12.5" font-weight="700" fill="#ffffff">What does the problem ask?</text>
+
+  <!-- Branches -->
+  <line x1="420" y1="62" x2="420" y2="86" stroke="#1c1917" stroke-width="1.8"/>
+  <line x1="126" y1="86" x2="714" y2="86" stroke="#1c1917" stroke-width="1.8"/>
+
+  <line x1="126" y1="86" x2="126" y2="108" stroke="#1c1917" stroke-width="1.8"/>
+  <polygon points="121,104 131,104 126,113" fill="#1c1917"/>
+
+  <line x1="322" y1="86" x2="322" y2="108" stroke="#1c1917" stroke-width="1.8"/>
+  <polygon points="317,104 327,104 322,113" fill="#1c1917"/>
+
+  <line x1="518" y1="86" x2="518" y2="108" stroke="#1c1917" stroke-width="1.8"/>
+  <polygon points="513,104 523,104 518,113" fill="#1c1917"/>
+
+  <line x1="714" y1="86" x2="714" y2="108" stroke="#1c1917" stroke-width="1.8"/>
+  <polygon points="709,104 719,104 714,113" fill="#1c1917"/>
+
+  <!-- Box 1: list -->
+  <rect x="36" y="116" width="180" height="114" rx="8" fill="#fafaf9" stroke="#1c1917" stroke-width="1.5"/>
+  <text x="126" y="141" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#57534e">Order / position k?</text>
+  <rect x="66" y="154" width="120" height="30" rx="5" fill="#e7e5e4"/>
+  <text x="126" y="174" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="13" font-weight="700" fill="#1c1917">list</text>
+  <text x="126" y="204" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#57534e">O(1) read · k-1 idx</text>
+  <text x="126" y="219" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10" fill="#57534e">append() over insert(0)</text>
+
+  <!-- Box 2: set -->
+  <rect x="232" y="116" width="180" height="114" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.6"/>
+  <text x="322" y="141" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#047857">Unique / repeats?</text>
+  <rect x="262" y="154" width="120" height="30" rx="5" fill="#d1fae5"/>
+  <text x="322" y="174" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="13" font-weight="700" fill="#047857">set</text>
+  <text x="322" y="204" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#1c1917">O(1) avg lookup</text>
+  <text x="322" y="219" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10" fill="#57534e">empty set is set()</text>
+
+  <!-- Box 3: dict -->
+  <rect x="428" y="116" width="180" height="114" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.6"/>
+  <text x="518" y="141" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#1d4ed8">Counts / val -&gt; idx?</text>
+  <rect x="458" y="154" width="120" height="30" rx="5" fill="#dbeafe"/>
+  <text x="518" y="174" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="13" font-weight="700" fill="#1d4ed8">dict</text>
+  <text x="518" y="204" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#1c1917">O(1) avg lookup</text>
+  <text x="518" y="219" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10" fill="#57534e">.get(k, 0) safely</text>
+
+  <!-- Box 4: State loop -->
+  <rect x="624" y="116" width="180" height="114" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.6"/>
+  <text x="714" y="141" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#b45309">Step-by-step ops?</text>
+  <rect x="644" y="154" width="140" height="30" rx="5" fill="#fef08a"/>
+  <text x="714" y="174" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12.5" font-weight="700" fill="#92400e">state loop</text>
+  <text x="714" y="204" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#1c1917">O(n) single pass</text>
+  <text x="714" y="219" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="10" fill="#57534e">raise ValueError on bad</text>
+</svg>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 260" width="840" height="260" role="img" aria-labelledby="title desc">
+  <title id="title">List Append vs Insert at Start</title>
+  <desc>Visual comparison showing append adds one item at the end in 1 step, while insert(0, x) shifts every existing element right in n + 1 steps.</desc>
+
+  <rect x="0" y="0" width="840" height="260" fill="#ffffff"/>
+
+  <!-- Top panel: append() O(1) -->
+  <rect x="28" y="20" width="784" height="98" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="48" y="45" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">FAST · list.append("figs")   --   1 step, O(1) avg</text>
+
+  <rect x="48" y="60" width="90" height="40" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+  <text x="93" y="85" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">"apples"</text>
+  <rect x="144" y="60" width="90" height="40" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+  <text x="189" y="85" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">"bananas"</text>
+  <rect x="240" y="60" width="90" height="40" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+  <text x="285" y="85" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">"dates"</text>
+
+  <line x1="340" y1="80" x2="366" y2="80" stroke="#047857" stroke-width="2"/>
+  <polygon points="362,74 362,86 374,80" fill="#047857"/>
+
+  <rect x="380" y="60" width="90" height="40" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.9"/>
+  <text x="425" y="85" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">"figs"</text>
+  <text x="500" y="85" font-family="Fira Code, Consolas, monospace" font-size="11.5" fill="#047857">No existing item moves.</text>
+
+  <!-- Bottom panel: insert(0) O(n) -->
+  <rect x="28" y="138" width="784" height="106" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
+  <text x="48" y="163" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#be123c">SLOW · list.insert(0, "figs")   --   n + 1 steps, O(n)</text>
+
+  <rect x="48" y="182" width="90" height="40" rx="5" fill="#ffe4e6" stroke="#be123c" stroke-width="1.9"/>
+  <text x="93" y="207" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#be123c">"figs"</text>
+
+  <line x1="142" y1="202" x2="162" y2="202" stroke="#be123c" stroke-width="1.8"/>
+  <polygon points="158,197 158,207 167,202" fill="#be123c"/>
+
+  <rect x="172" y="182" width="90" height="40" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+  <text x="217" y="207" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">"apples"</text>
+
+  <line x1="266" y1="202" x2="286" y2="202" stroke="#be123c" stroke-width="1.8"/>
+  <polygon points="282,197 282,207 291,202" fill="#be123c"/>
+
+  <rect x="296" y="182" width="90" height="40" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+  <text x="341" y="207" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">"bananas"</text>
+
+  <line x1="390" y1="202" x2="410" y2="202" stroke="#be123c" stroke-width="1.8"/>
+  <polygon points="406,197 406,207 415,202" fill="#be123c"/>
+
+  <rect x="420" y="182" width="90" height="40" rx="5" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
+  <text x="465" y="207" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">"dates"</text>
+
+  <text x="536" y="198" font-family="Fira Code, Consolas, monospace" font-size="11" font-weight="700" fill="#be123c">Every item shifts +1</text>
+  <text x="536" y="216" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Same cost for pop(0)!</text>
+</svg>

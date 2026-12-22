@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" width="840" height="250" role="img" aria-labelledby="title desc">
+  <title id="title">One-Pass Complement Dictionary Trace</title>
+  <desc>Step-by-step trace of nums = [2, 7, 11, 15], target = 9 showing index 0 checks 7 in empty dict and stores 2->0, then index 1 checks 2 in dict, finds index 0, and returns [0, 1].</desc>
+
+  <rect x="0" y="0" width="840" height="250" fill="#ffffff"/>
+  <text x="28" y="30" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#57534e" letter-spacing="0.04em">TRACE · nums = [2, 7, 11, 15]   target = 9</text>
+
+  <!-- Step 1 box -->
+  <rect x="28" y="50" width="248" height="148" rx="8" fill="#fafaf9" stroke="#1c1917" stroke-width="1.5"/>
+  <rect x="28" y="50" width="248" height="30" rx="8" fill="#e7e5e4"/>
+  <rect x="28" y="68" width="248" height="12" fill="#e7e5e4"/>
+  <text x="44" y="70" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1c1917">STEP 1 · index = 0, val = 2</text>
+  <text x="44" y="106" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">need = 9 - 2 = 7</text>
+  <text x="44" y="130" font-family="Fira Code, Consolas, monospace" font-size="11.5" fill="#57534e">7 in {} ?  NO</text>
+  <rect x="44" y="148" width="216" height="34" rx="5" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.3"/>
+  <text x="152" y="169" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">store  seen[2] = 0</text>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="278" y1="124" x2="292" y2="124" stroke="#1c1917" stroke-width="2"/>
+  <polygon points="288,118 288,130 298,124" fill="#1c1917"/>
+
+  <!-- Step 2 box -->
+  <rect x="300" y="50" width="256" height="148" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="1.8"/>
+  <rect x="300" y="50" width="256" height="30" rx="8" fill="#dbeafe"/>
+  <rect x="300" y="68" width="256" height="12" fill="#dbeafe"/>
+  <text x="316" y="70" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#1d4ed8">STEP 2 · index = 1, val = 7</text>
+  <text x="316" y="106" font-family="Fira Code, Consolas, monospace" font-size="12" fill="#1c1917">need = 9 - 7 = 2</text>
+  <text x="316" y="130" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">2 in {2: 0} ?  YES!</text>
+  <rect x="316" y="148" width="224" height="34" rx="5" fill="#d1fae5" stroke="#047857" stroke-width="1.6"/>
+  <text x="428" y="169" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#047857">return [0, 1]</text>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="558" y1="124" x2="572" y2="124" stroke="#047857" stroke-width="2"/>
+  <polygon points="568,118 568,130 578,124" fill="#047857"/>
+
+  <!-- Rule box -->
+  <rect x="580" y="50" width="232" height="148" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.5"/>
+  <text x="598" y="80" font-family="Fira Code, Consolas, monospace" font-size="11.5" font-weight="700" fill="#047857">GOLDEN ORDER</text>
+  <text x="598" y="110" font-family="Fira Code, Consolas, monospace" font-size="11.5" fill="#1c1917">1. Compute need</text>
+  <text x="598" y="134" font-family="Fira Code, Consolas, monospace" font-size="11.5" fill="#1c1917">2. Check dict FIRST</text>
+  <text x="598" y="158" font-family="Fira Code, Consolas, monospace" font-size="11.5" fill="#1c1917">3. Insert AFTER</text>
+  <text x="598" y="182" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#57534e">No element pairs w/ self</text>
+
+  <!-- Footer -->
+  <rect x="28" y="214" width="784" height="24" rx="4" fill="#f5f5f4"/>
+  <text x="420" y="230" text-anchor="middle" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#1c1917">Total work: 1 pass = O(n) time · O(n) space  (11 and 15 are never even visited!)</text>
+</svg>

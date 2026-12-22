@@ -53,6 +53,11 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-linear-search-step.png": { width: 1155, height: 335 },
   "/images/ref-set-check-before-insert.png": { width: 1155, height: 300 },
   "/images/ref-hash-table-cells.png": { width: 1155, height: 168 },
+  "/images/dsa-complexity-bars.svg": { width: 840, height: 250 },
+  "/images/dsa-array-shift.svg": { width: 840, height: 260 },
+  "/images/dsa-two-sum-trace.svg": { width: 840, height: 250 },
+  "/images/dsa-duplicate-tradeoffs.svg": { width: 840, height: 246 },
+  "/images/dsa-structure-picker.svg": { width: 840, height: 250 },
 };
 
 export function assetUrl(path) {
