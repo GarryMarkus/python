@@ -33,6 +33,8 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-if-elif-branching.png": { width: 801, height: 276 },
   "/images/ref-is-none-check.png": { width: 615, height: 159 },
   "/images/python-leap-year-tree.svg": { width: 840, height: 330 },
+  "/images/ref-while-binary-search.png": { width: 861, height: 540 },
+  "/images/python-while-loop-flow.svg": { width: 840, height: 320 },
 };
 
 export function assetUrl(path) {
