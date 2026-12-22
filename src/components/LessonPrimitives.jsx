@@ -127,26 +127,49 @@ export function AlgoSteps({
   );
 }
 
-function ResourceIcon({ variant }) {
+function ResourceIcon({ variant, badgeLabel }) {
+  const label = (badgeLabel || "").toLowerCase();
   if (variant === "video") {
     return (
-      <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-        <polygon points="6 4 20 12 6 20 6 4" />
+      <svg className="ref-ico" viewBox="0 0 20 20" aria-hidden="true">
+        <rect x="2" y="4" width="16" height="12" rx="2.5" />
+        <path d="M8.5 7.4L13 10l-4.5 2.6V7.4z" fill="currentColor" stroke="none" />
       </svg>
     );
   }
   if (variant === "practice") {
     return (
-      <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-        <polyline points="4 17 10 11 4 5" />
-        <line x1="12" y1="19" x2="20" y2="19" />
+      <svg className="ref-ico" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M7 6L3.2 10 7 14" />
+        <path d="M13 6l3.8 4L13 14" />
+        <path d="M11 4.5l-2 11" />
+      </svg>
+    );
+  }
+  if (label === "roadmap") {
+    return (
+      <svg className="ref-ico" viewBox="0 0 20 20" aria-hidden="true">
+        <path d="M3 5l4.5-1.5L12.5 5 17 3.5V15l-4.5 1.5L7.5 15 3 16.5V5z" />
+        <path d="M7.5 3.5V15" />
+        <path d="M12.5 5v11.5" />
+      </svg>
+    );
+  }
+  if (label === "reference") {
+    return (
+      <svg className="ref-ico" viewBox="0 0 20 20" aria-hidden="true">
+        <rect x="3" y="3" width="14" height="14" rx="2" />
+        <path d="M3 8h14" />
+        <path d="M8 8v9" />
       </svg>
     );
   }
   return (
-    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+    <svg className="ref-ico" viewBox="0 0 20 20" aria-hidden="true">
+      <path d="M5 2.5h7l3.5 3.5V17a1.2 1.2 0 0 1-1.2 1.2H5A1.2 1.2 0 0 1 3.8 17V3.7A1.2 1.2 0 0 1 5 2.5z" />
+      <path d="M11.8 2.5v3.7h3.7" />
+      <path d="M6.8 10.2h6.4" />
+      <path d="M6.8 13.5h4.2" />
     </svg>
   );
 }
@@ -164,11 +187,12 @@ export function ResourceRowsList({ items }) {
           title={item.meta}
         >
           <span className="ref-chip-ico">
-            <ResourceIcon variant={item.badgeVariant} />
+            <ResourceIcon variant={item.badgeVariant} badgeLabel={item.badgeLabel} />
           </span>
           <span className="ref-chip-title">{item.title}</span>
-          <svg className="ico ref-chip-ext" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M7 17 17 7M7 7h10v10" />
+          <span className="ref-chip-kind">{item.badgeLabel || item.badgeVariant}</span>
+          <svg className="ref-chip-ext" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M5 11L11 5M6 5h5v5" />
           </svg>
         </a>
       ))}
@@ -181,6 +205,7 @@ export function CompactDeepenList({ items }) {
     <div className="ref-chip-row" aria-label="References">
       {items.map((item) => {
         const variant = item.tagVariant === "video" ? "video" : "article";
+        const kind = item.tagLabel || (variant === "video" ? "Video" : "Docs");
         return (
           <a
             key={item.title}
@@ -190,11 +215,12 @@ export function CompactDeepenList({ items }) {
             rel="noopener noreferrer"
           >
             <span className="ref-chip-ico">
-              <ResourceIcon variant={variant} />
+              <ResourceIcon variant={variant} badgeLabel={kind} />
             </span>
             <span className="ref-chip-title">{item.title}</span>
-            <svg className="ico ref-chip-ext" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10" />
+            <span className="ref-chip-kind">{kind}</span>
+            <svg className="ref-chip-ext" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M5 11L11 5M6 5h5v5" />
             </svg>
           </a>
         );
