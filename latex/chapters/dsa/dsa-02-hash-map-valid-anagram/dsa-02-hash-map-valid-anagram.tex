@@ -4,8 +4,8 @@
 \begin{document}
 
 \chaptercover{DSA 02}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
-  {SimpleHashMap (Chaining) \\ \& \#242 Valid Anagram}%
-  {Look under the hood of Python dicts by building SimpleHashMap with buckets and separate chaining, then solve LeetCode \#242 Valid Anagram in O(n) time.}%
+  {Hash Maps, Chaining \\ \& Frequency Counting}%
+  {Look under the hood of Python dicts by building SimpleHashMap with buckets and separate chaining, then apply O(n) frequency counting to anagram checks.}%
   {LEVEL: CORE CS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS}
 
 \clearpage
@@ -15,7 +15,7 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{Build SimpleHashMap (Buckets + Chaining)}
+\section{Hash Maps \& Separate Chaining}
 
 Under the hood, a hash map allocates a list of \textbf{buckets} and runs a hash function modulo \code{capacity} to pick a bucket index. When two distinct keys land in the same bucket (a \textbf{collision}), \textbf{separate chaining} stores both \code{[key, value]} pairs inside that bucket's list.
 
@@ -42,7 +42,7 @@ bucket[3] -> [['ab', 'first'], ['ba', 'second']]
 \refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
 
 \clearpage
-\section{LeetCode \#242: Valid Anagram}
+\section{Frequency Counting \& Anagrams}
 
 Two strings \code{s} and \code{t} are anagrams when they use the exact same characters with the exact same frequencies. Return \code{False} immediately if \code{len(s) != len(t)}.
 
@@ -116,6 +116,6 @@ Sorting both strings (\code{sorted(s) == sorted(t)}) runs in \code{O(n log n)} t
   \item \textbf{\#242 Valid Anagram:} Short-circuit when \code{len(s) != len(t)}, then count frequencies in a \code{dict} for clean \code{O(n)} verification.
 \end{itemize}
 
-\modulefooterlink{End of DSA 02 --- SimpleHashMap \& \#242 Valid Anagram}{https://python.garrymarkus.xyz/days/dsa-02-hash-map-valid-anagram/}
+\modulefooterlink{End of DSA 02 --- Hash Maps \& Frequency Counting}{https://python.garrymarkus.xyz/days/dsa-02-hash-map-valid-anagram/}
 
 \end{document}

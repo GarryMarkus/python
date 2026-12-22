@@ -4,8 +4,8 @@
 \begin{document}
 
 \chaptercover{DSA 03}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
-  {Hash Map Indexing \& Grouping: \\ \#1 Two Sum \& \#49 Group Anagrams}%
-  {Apply hash maps to two foundational interview problems: one-pass complement lookup (\#1 Two Sum) and hashable 26-slot count tuples (\#49 Group Anagrams).}%
+  {Complement Lookup \\ \& Tuple-Key Anagram Grouping}%
+  {Apply hash maps to two core indexing patterns: one-pass complement lookup and grouping by hashable 26-slot count tuples.}%
   {LEVEL: CORE CS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS}
 
 \clearpage
@@ -15,7 +15,7 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{LeetCode \#1: Two Sum (O(n) Complement Map)}
+\section{One-Pass Complement Lookup}
 
 Given \code{nums} and \code{target}, return the indices of two \textbf{distinct} elements that add up to \code{target}. Instead of nested loops (\code{O(n\^{}2)}), store each seen number's index in a dict and ask: ``Have I already seen \code{target - value}?''
 
@@ -41,7 +41,7 @@ nums=[3, 3], target=6 -> [0, 1]
 \refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
 
 \clearpage
-\section{LeetCode \#49: Group Anagrams (26-Char Tuple Key)}
+\section{Tuple Keys \& Anagram Grouping}
 
 Two lowercase words are anagrams iff their 26 letter counts match. Because Python dict keys must be \textbf{hashable}, a mutable \code{list} cannot be a key---convert it with \code{tuple(counts)} first.
 
@@ -100,6 +100,6 @@ Two lowercase words are anagrams iff their 26 letter counts match. Because Pytho
   \item \textbf{\#49 Group Anagrams:} Convert each word's 26-slot frequency list to \code{tuple(counts)} and group via \code{groups.setdefault(key, []).append(word)} in \code{O(n * k)} time.
 \end{itemize}
 
-\modulefooterlink{End of DSA 03 --- \#1 Two Sum \& \#49 Group Anagrams}{https://python.garrymarkus.xyz/days/dsa-03-two-sum-group-anagrams/}
+\modulefooterlink{End of DSA 03 --- Complement Lookup \& Anagram Grouping}{https://python.garrymarkus.xyz/days/dsa-03-two-sum-group-anagrams/}
 
 \end{document}

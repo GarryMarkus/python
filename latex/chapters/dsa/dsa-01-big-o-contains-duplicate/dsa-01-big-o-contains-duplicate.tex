@@ -4,8 +4,8 @@
 \begin{document}
 
 \chaptercover{DSA 01}{TRACK 02 --- DATA STRUCTURES \& ALGOS}%
-  {Big-O Complexity, Lookups \\ \& \#217 Contains Duplicate}%
-  {Measure how step counts scale as n grows, compare average-case Python list vs set vs dict lookup speed, and solve LeetCode \#217 in O(n) time.}%
+  {Big-O Complexity, Lookups \\ \& Duplicate Detection}%
+  {Measure how step counts scale as n grows, compare average-case Python list vs set vs dict lookup speed, and replace O(n\^{}2) pair scans with O(n) hash-set detection.}%
   {LEVEL: CORE CS \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 1 LAB}
 
 \clearpage
@@ -15,7 +15,7 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{Big-O Complexity \& list vs set vs dict}
+\section{Big-O Complexity \& Container Lookups}
 
 \textbf{Big-O notation} measures how an algorithm's step count grows as input size \code{n} increases---ignoring constant factors and focusing on long-term shape. An \code{O(n\^{}2)} algorithm eventually falls behind even \code{100 * n} work.
 
@@ -58,7 +58,7 @@
 \refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
 
 \clearpage
-\section{LeetCode \#217: Contains Duplicate}
+\section{Duplicate Detection with Hash Sets}
 
 Given an integer list \code{nums}, return \code{True} if any value appears at least twice, and \code{False} if every element is distinct.
 
@@ -117,6 +117,6 @@ n=200  -> brute: 19900  checks | set: 200 checks
   \item \textbf{\#217 Trade-off:} Trading \code{O(n)} space for a Python \code{set} cuts worst-case duplicate checks at \code{n=100} from 4,950 down to 100.
 \end{itemize}
 
-\modulefooterlink{End of DSA 01 --- Big-O Complexity \& \#217 Contains Duplicate}{https://python.garrymarkus.xyz/days/dsa-01-big-o-contains-duplicate/}
+\modulefooterlink{End of DSA 01 --- Big-O Complexity \& Duplicate Detection}{https://python.garrymarkus.xyz/days/dsa-01-big-o-contains-duplicate/}
 
 \end{document}
