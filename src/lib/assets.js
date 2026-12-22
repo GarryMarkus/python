@@ -35,6 +35,10 @@ export const IMAGE_DIMENSIONS = {
   "/images/python-leap-year-tree.svg": { width: 840, height: 330 },
   "/images/ref-while-binary-search.png": { width: 861, height: 540 },
   "/images/python-while-loop-flow.svg": { width: 840, height: 320 },
+  "/images/python-slice-ruler.svg": { width: 840, height: 270 },
+  "/images/ref-slice-step-bicycle.png": { width: 429, height: 240 },
+  "/images/ref-big-o-quadratic-vs-linear.png": { width: 1152, height: 732 },
+  "/images/ref-has-duplicate-nested.png": { width: 966, height: 354 },
 };
 
 export function assetUrl(path) {
