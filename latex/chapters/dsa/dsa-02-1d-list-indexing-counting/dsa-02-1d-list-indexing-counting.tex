@@ -6,7 +6,7 @@
 \chaptercover{DSA 02}{TRACK 02 --- DSA}%
   {List Indexing}%
   {Contiguous memory, O(1) read vs O(n) scan \& shift, 1-based cutoffs, and row counting.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -15,22 +15,27 @@
 \pagenumbering{arabic}
 \setcounter{page}{1}
 
-\section{Contiguous Memory \& Why Reading Is O(1)}
+\section{Contiguous Memory \& O(1) Reading}
 
-Think of computer memory as a giant row of numbered mailboxes. When you create a list/array of 5 elements, the computer reserves \textbf{5 consecutive cells side by side} and remembers only the starting address (say \code{1010}).
+A list reserves \textbf{cells side by side} and remembers the starting address (\code{1010}). To read any index, the computer just adds and jumps once.
 
-\lessonfig[0.78\linewidth]{../../../../public/images/ref-array-memory-addresses.png}{FIG 01 --- Reading index 3 computes 1010 + 3 = 1013 in one addition and jumps straight to 'dates' --- O(1) no matter how huge the list grows.}
+\lessonfig[0.78\linewidth]{../../../../public/images/ref-array-memory-addresses.png}{FIG 01 --- Reading index 3 computes 1010 + 3 = 1013 in one step --- O(1) at any list size.}
 
 \begin{itemize}
-  \item \textbf{Zero-based indexing:} Index \code{0} sits at offset \code{+0}, so the \code{k}-th item (1-based) always lives at \code{scores[k - 1]}.
-  \item \textbf{Constant-time random read:} Looking up \code{scores[999\_999]} takes the exact same 1 step as reading \code{scores[0]}.
+  \item \textbf{0-based rule:} 1st item is index \code{0}, so the \code{k}-th item (1-based) lives at \code{scores[k - 1]}.
+  \item \textbf{Instant jump:} \code{scores[999\_999]} is just as fast as \code{scores[0]}.
 \end{itemize}
 
-\section{Searching, Inserting \& Deleting Costs}
+\refbtn[Watch]{Video}{Python Lists, Tuples \& Sets}{Corey Schafer on YouTube (youtube.com)}{https://www.youtube.com/watch?v=W8KRzm-HUcc}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Lists \& Data Structures}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
 
-Reading jumps by \textbf{index}. \textbf{Searching} asks for a \textbf{value} whose index you do not know yet, so the computer must inspect cells one by one from index \code{0}.
+\section{Searching \& Shifting Costs}
 
-\lessonfig[0.74\linewidth]{../../../../public/images/ref-linear-search-step.png}{FIG 02 --- Searching for 'dates' checks index 0 ('apples'), then index 1 ('bananas'), moving forward cell by cell up to n steps --- O(n).}
+Unlike index reads, \textbf{searching by value} checks cells one by one from \code{0}. Inserting or deleting at the \textbf{start} forces every remaining item to shift.
+
+\lessonfig[0.74\linewidth]{../../../../public/images/ref-linear-search-step.png}{FIG 02 --- Linear search checks index 0, then 1, moving right up to n steps --- O(n).}
+
+\lessonfig{../../../assets/dsa-array-shift.png}{FIG 03 --- Always prefer append()/pop() at the end (O(1)) over insert(0)/pop(0) at the front (O(n)).}
 
 \begin{table}[htbp]
   \centering

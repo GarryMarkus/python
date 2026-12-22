@@ -6,7 +6,7 @@
 \chaptercover{DSA 05}{TRACK 02 --- DSA}%
   {Simulation \& Recall}%
   {State tracing, EAFP input guards, decision guide for lists/dicts/sets, and blind recall.}%
-  {LEVEL: RETENTION \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 LABS + GUIDE}
+  {LEVEL: RETENTION \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + GUIDE}
 
 \clearpage
 \pagenumbering{roman}
@@ -25,6 +25,9 @@ In simulation problems, your code mimics a small machine step by step. Two habit
 Python favors \textbf{EAFP} (Easier to Ask for Forgiveness than Permission): try the operation directly and handle \code{ValueError} or \code{KeyError}, rather than stacking fragile \code{if} pre-checks (\textbf{LBYL}).
 \end{tipbox}
 
+\refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Errors and Exceptions}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/errors.html}
+
 \section{Guarded State Simulation}
 
 Walk through statement strings updating \code{x} by \code{+1} or \code{-1}, and raise a clear \code{ValueError} on unrecognized input so typos never slip past silently.
@@ -39,23 +42,11 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'
 
 \refbtn[Solve]{Practice}{Codeforces 282A --- Bit++ (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/282/A}
 
-\section{Week 2 Decision Guide: Picking the Right Structure}
+\section{Pick the Right Structure}
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X l l >{\raggedright\arraybackslash}X @{}}
-    \toprule
-    \textbf{What the problem asks} & \textbf{Pick} & \textbf{Lookup} & \textbf{Key rule} \\
-    \midrule
-    Ordered sequence, index \code{k} & \code{list} & \code{O(1)} read & Convert 1-based \code{k} to \code{k - 1} \\
-    ``Any repeats?'' or ``unique?'' & \code{set} & \code{O(1)} avg & Empty set is \code{set()}, not \code{\{\}} \\
-    Counts or ``value -> index'' & \code{dict} & \code{O(1)} avg & Use \code{.get(k, 0)}; check first \\
-    Step-by-step state updates & Var + loop & \code{O(n)} total & Raise \code{ValueError} on bad ops \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\lessonfig{../../../assets_grayscale/dsa-structure-picker.png}{FIG 02 --- Start every problem here: match the question type to the simplest O(1)/O(n) tool.}
+
+\refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
 
 \section{Retention Drill: Blind Recall (2 Core Patterns)}
 

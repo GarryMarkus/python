@@ -6,7 +6,7 @@
 \chaptercover{DSA 01}{TRACK 02 --- DSA}%
   {Complexity Basics}%
   {Steps vs seconds, Big-O growth classes, plain-English planning, and O(1) vs O(n) warm-ups.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -17,41 +17,26 @@
 
 \section{Measuring Speed: Steps \& Big-O Basics}
 
-When we call an algorithm ``fast,'' we do \textbf{not} measure seconds. Seconds change depending on your laptop, battery mode, and background apps. Instead, we count \textbf{computational steps}: if Algorithm A takes 5 steps and Algorithm B takes 500 steps, A beats B on every computer ever built.
+Never measure speed in seconds --- hardware changes. Count \textbf{steps} instead. \textbf{Big-O} asks one question: \textbf{as \code{n} grows, how fast does the step count grow?}
 
-\textbf{Big-O notation} answers one single question: \textbf{if the input has \code{n} items, how many steps does this algorithm take as \code{n} grows?}
+\lessonfig{../../../assets/dsa-complexity-bars.png}{FIG 01 --- At n = 1,000, switching from nested loops O(n\^{}2) to one pass O(n) cuts roughly 999,000 steps.}
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
-    \toprule
-    \textbf{Big-O} & \textbf{Name} & \textbf{Steps (n = 1,024)} & \textbf{Mental picture} \\
-    \midrule
-    \code{O(1)} & Constant & \textasciitilde 1 (fixed) & Direct formula or index jump --- ignores \code{n} \\
-    \code{O(log n)} & Logarithmic & \textasciitilde 10 & Repeatedly halving until 1 item remains \\
-    \code{O(n)} & Linear & 1,024 & One single pass touching each element once \\
-    \code{O(n log n)} & Linearithmic & \textasciitilde 10,240 & Python's built-in \code{sorted()} \\
-    \code{O(n\^{}2)} & Quadratic & \textasciitilde 1,048,576 & Nested loop checking every pair \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 02 --- Why constants drop: even 4n grows in a straight line while n\^{}2 bends sharply upward and overtakes it.}
 
-\lessonfig[0.62\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 01 --- Why Big-O drops constants: even 4n climbs in a straight line while n\^{}2 bends sharply upward and overtakes every linear multiple.}
-
-\begin{tipbox}[KEY INTUITION: O(log n) MEANS HALVING]
-How many times can you divide \code{8} by \code{2} until you reach \code{1}? Three times (\code{8 -> 4 -> 2 -> 1}), so \code{log2(8) = 3}. Doubling an input from \code{512} to \code{1,024} adds only \textbf{one extra step}.
+\begin{tipbox}[O(log n) IN ONE LINE]
+Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 4 -> 2 -> 1} = 3 steps). Doubling data adds just \textbf{one extra step}.
 \end{tipbox}
 
-\section{Plain-English Planning Before Coding}
+\refbtn[Watch]{Video}{Big-O Notation for Coding Interviews}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=BgLTDT03QtU}
+\refbtn[Open]{Reference}{Big-O Cheat Sheet}{bigocheatsheet.com}{https://www.bigocheatsheet.com/}
+\refbtn[Read]{Docs}{Python Time Complexity Wiki}{Python Wiki (wiki.python.org)}{https://wiki.python.org/moin/TimeComplexity}
 
-Most beginner bugs happen before typing Python --- by jumping straight into loops without stating the rule clearly. Use this 3-step habit on every problem:
+\section{3-Step Habit Before Coding}
 
 \begin{enumerate}
-  \item \textbf{Restate in 2 plain sentences:} What goes in, what comes out, and what single rule decides the answer?
-  \item \textbf{Test the smallest tricky input on paper:} Check \code{0}, \code{1}, \code{2}, empty strings, or exact boundary lengths.
-  \item \textbf{Name the step count:} Does your plan run fixed math (\code{O(1)}), one pass (\code{O(n)}), or nested passes (\code{O(n\^{}2)})?
+  \item \textbf{Say the rule:} 2 plain sentences --- input, output, decision.
+  \item \textbf{Try tiny edge cases:} Test \code{0}, \code{1}, \code{2}, empty input, or exact cutoffs on paper.
+  \item \textbf{Estimate steps:} Fixed math (\code{O(1)}), one pass (\code{O(n)}), or nested loops (\code{O(n\^{}2)})?
 \end{enumerate}
 
 \begin{table}[htbp]
@@ -93,7 +78,7 @@ w=100 -> YES
 
 \textbf{Plain-English rule:} leave any word of length \code{10} or fewer unchanged. For longer words, glue together \code{w[0]}, \code{len(w) - 2}, and \code{w[-1]}. Reading and trimming a word of length \code{n} scales linearly --- \code{O(n)}.
 
-\lessonfig{../../../assets/python-slice-ruler.png}{FIG 02 --- Positive index 0 grabs the first character and negative index -1 grabs the last --- no need to compute len(w) - 1.}
+\lessonfig{../../../assets/python-slice-ruler.png}{FIG 03 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
 
 \begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]
 === Way Too Long Words (CF 71A · O(n)) ===

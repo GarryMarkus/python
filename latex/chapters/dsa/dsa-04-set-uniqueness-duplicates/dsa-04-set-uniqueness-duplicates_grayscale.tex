@@ -6,7 +6,7 @@
 \chaptercover{DSA 04}{TRACK 02 --- DSA}%
   {Sets \& Duplicates}%
   {Set uniqueness, hash-set speed vs array-set cost, time-space trade-offs, and duplicate checks.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 3 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 3 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -26,6 +26,9 @@ A \textbf{set} adds one simple rule to a collection: \textbf{no duplicates allow
 \begin{tipbox}[EMPTY SET GOTCHA]
 Write \code{set()} for an empty set --- \code{\{\}} creates an empty dictionary.
 \end{tipbox}
+
+\refbtn[Watch]{Video}{Contains Duplicate \& Hash Sets (Python)}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=3OamzN90kPg}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Sets}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html\#sets}
 
 \section{Deduplicating with set() \& Distinct Parity}
 
@@ -52,24 +55,9 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
 \refbtn[Solve]{Practice}{Codeforces 228A --- Horseshoe (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/228/A}
 \refbtn[Solve]{Practice}{Codeforces 236A --- Boy or Girl (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/236/A}
 
-\section{Duplicate Detection: Time vs Space Trade-Offs}
+\section{Duplicate Checks: Time vs Space}
 
-Checking whether a list has any duplicate value is the classic trade-off between \textbf{speed} and \textbf{memory}:
-
-\begin{table}[htbp]
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{} l l l >{\raggedright\arraybackslash}X @{}}
-    \toprule
-    \textbf{Strategy} & \textbf{Time} & \textbf{Space} & \textbf{Best when} \\
-    \midrule
-    Nested loops (all pairs) & \code{O(n\^{}2)} & \code{O(1)} & Tiny inputs or near-zero extra RAM \\
-    Sort + check neighbors & \code{O(n log n)} & \code{O(log n)} & Balanced speed and memory \\
-    Seen hash set (early exit) & \code{O(n)} & \code{O(n)} & Fastest runtime --- standard default \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
+\lessonfig{../../../assets_grayscale/dsa-duplicate-tradeoffs.png}{FIG 03 --- Every optimization trades a resource: hash sets spend O(n) RAM to win O(n) speed.}
 
 \begin{outcode}[Example Run --- projects/dsa-04/contains\_duplicate.py]
 === Contains Duplicate (LC #217 · Seen Set) ===

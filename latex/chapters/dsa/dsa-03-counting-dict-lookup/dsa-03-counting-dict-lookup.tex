@@ -6,7 +6,7 @@
 \chaptercover{DSA 03}{TRACK 02 --- DSA}%
   {Dictionary Lookup}%
   {Hash functions, O(1) key lookup, dict as an index, counting, and complement maps.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -28,6 +28,9 @@ A Python \textbf{dictionary} (hash table) stores \code{key: value} pairs and ach
   \item \textbf{``Dict as an index'' trick:} Even unpaired values can be stored as dict keys so \code{x in lookup} runs in \code{O(1)} instead of scanning an \code{O(n)} list.
 \end{itemize}
 
+\refbtn[Watch]{Video}{Hashing Technique (Simplified)}{Abdul Bari on YouTube (youtube.com)}{https://www.youtube.com/watch?v=2Bw36XQxslg}
+\refbtn[Read]{Docs}{Python 3 Tutorial: Dictionaries}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html\#dictionaries}
+
 \section{Character Counting with dict.get()}
 
 Use \code{counts.get(key, 0)} when tallying occurrences so missing keys return \code{0} cleanly instead of raising \code{KeyError}. Convert to uppercase only when uppercase \textbf{strictly} wins (ties go lowercase).
@@ -45,9 +48,11 @@ maTRIx -> matrix
 
 \section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
 
-Whenever you see a nested loop searching for a partner value, \textbf{\code{O(n\^{}2)} alarm bells} should ring. Store each seen number's index in a dict so every step asks in \code{O(1)} average time: ``Have I already seen \code{target - value}?''
+Nested loops compare every pair (\code{O(n\^{}2)}). A \textbf{complement dict} remembers each seen value's index so every step asks: ``Have I already seen \code{target - value}?''
 
-\lessonfig[0.62\linewidth]{../../../../public/images/ref-has-duplicate-nested.png}{FIG 02 --- Nested loops inspect pairs repeatedly in O(n\^{}2) time; replacing the inner scan with a dict lookup cuts time to O(n).}
+\lessonfig{../../../assets/dsa-two-sum-trace.png}{FIG 02 --- Check the dict BEFORE inserting the current index so an element can never pair with itself.}
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-has-duplicate-nested.png}{FIG 03 --- Contrast: nested loops trigger O(n\^{}2) growth because the inner loop re-scans the array every step.}
 
 \begin{pycode}[Pattern --- Check Complement BEFORE Storing]
 seen_index: dict[int, int] = {}
@@ -69,6 +74,7 @@ nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]
 
 \pyfile{Test Suite --- projects/dsa-03/check\_dsa03.py}{../../../../projects/dsa-03/check_dsa03.py}
 
+\refbtn[Watch]{Video}{Two Sum Walkthrough (Python)}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=KLlXCFG5TnA}
 \refbtn[Solve]{Practice}{LeetCode \#1 --- Two Sum (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/two-sum/}
 
 \section{Extra Practice Drills: Think in O(n)}
