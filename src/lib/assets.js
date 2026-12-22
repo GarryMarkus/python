@@ -46,6 +46,9 @@ export const IMAGE_DIMENSIONS = {
   "/images/python-group-anagrams-key.svg": { width: 840, height: 300 },
   "/images/python-set-operations.svg": { width: 840, height: 230 },
   "/images/ref-tuple-unpacking.png": { width: 600, height: 90 },
+  "/images/ref-try-except-else.png": { width: 351, height: 210 },
+  "/images/ref-counter-most-common.png": { width: 786, height: 273 },
+  "/images/python-frequency-buckets.svg": { width: 840, height: 310 },
 };
 
 export function assetUrl(path) {
