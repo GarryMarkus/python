@@ -42,11 +42,9 @@ def first_name(raw_name: str) -> str:
     words = raw_name.split()
     return words[0].title() if words else "Friend"
 
-
 def main() -> None:
     name = "  aDA   Lovelace "
     print(first_name(name))
-
 
 if __name__ == "__main__":
     main()
@@ -125,7 +123,6 @@ A type hint cannot stop someone from typing \code{"two"}. Converting that text w
 \refbtn[Practice]{Practice}{CS50P: Tip Calculator}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/psets/0/tip/}
 \refbtn[Watch]{Video}{CS50P: Exceptions}{Harvard CS50P on YouTube (youtube.com)}{https://www.youtube.com/watch?v=LW7g1169v7w}
 
-\clearpage
 \section{Test and Review}
 
 A useful test changes one thing at a time: test a typical input, a boundary case, and an error case.

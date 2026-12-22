@@ -30,7 +30,6 @@ maTRIx -> matrix
 
 \refbtn[Solve]{Practice}{Codeforces 59A --- Word (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/59/A}
 
-\clearpage
 \section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
 
 First verify the problem with nested loops so you understand every pair check. Then trade \code{O(n)} memory for a dictionary storing \code{value -> index} so each step asks in \code{O(1)} average time: ``Have I already seen \code{target - value}?''
