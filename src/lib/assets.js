@@ -42,6 +42,8 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-listcomp-codes.png": { width: 705, height: 180 },
   "/images/ref-hash-chaining-bucket.png": { width: 1140, height: 540 },
   "/images/ref-hash-chaining-lookup.png": { width: 1140, height: 555 },
+  "/images/ref-hashable-tuple-vs-list.png": { width: 699, height: 354 },
+  "/images/python-group-anagrams-key.svg": { width: 840, height: 300 },
 };
 
 export function assetUrl(path) {
