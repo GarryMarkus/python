@@ -88,10 +88,6 @@ Ties example   : 6
 All-zero cutoff: 0
 \end{outcode}
 
-\begin{tipbox}[PACING NOTE --- RECOVERY \& DEFERRED TOPIC]
-Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid distance (Codeforces 263A) is intentionally deferred to Week 3 so you keep 1D indexing rock-solid first.
-\end{tipbox}
-
 \refbtn[Solve]{Practice}{Codeforces 158A --- Next Round (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/158/A}
 
 \section{Extra Practice Drills: Count the Steps}
@@ -153,7 +149,7 @@ Thu \code{2026-12-24} is a full recovery day (\code{0h} / \code{0m}). 2D grid di
   \item \textbf{O(1) Reading:} Contiguous memory lets Python jump straight to index \code{i} via addition from the starting address.
   \item \textbf{O(n) Scanning \& Shifting:} Linear search checks cells one by one; inserting/deleting at index 0 shifts remaining items.
   \item \textbf{1-Based Cutoffs:} Convert 1-based position \code{k} to \code{scores[k - 1]} and add explicit guards like \code{score > 0}.
-  \item \textbf{Recovery \& Week 3:} Thu 2026-12-24 is a full recovery day. 2D grid distance (CF 263A) is deferred to Week 3.
+  \item \textbf{End vs Front:} Use \code{.append()} and \code{.pop()} at the end in \code{O(1)}; avoid front inserts and pops that shift every remaining item.
 \end{itemize}
 
 \section{Reference Code Appendix (Peek After Trying)}

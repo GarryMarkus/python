@@ -41,27 +41,7 @@ Count how many times you can halve \code{n} until reaching \code{1} (\code{8 -> 
 
 \lessonfig{../../../assets_grayscale/dsa-flow-parity-abbrev.png}{FIG 03 --- Map both Module 01 problems visually before writing a single line of Python.}
 
-\begin{table}[htbp]
-  \centering
-  \small
-  \renewcommand{\arraystretch}{1.28}
-  \begin{tabularx}{\linewidth}{@{} l l >{\raggedright\arraybackslash}X l @{}}
-    \toprule
-    \textbf{Day} & \textbf{Python Pair} & \textbf{DSA Focus} & \textbf{Schedule} \\
-    \midrule
-    Tue Dec 22 & \code{for} loops \& slicing & Complexity basics \& planning & Half-day \\
-    Wed Dec 23 & Lists \& comprehensions & List indexing \& counting & Half-day \\
-    Thu Dec 24 & Rest (\code{0h}) & Full recovery (\code{0m}) & Coaching/Rest \\
-    Fri Dec 25 & Dicts (\code{.get()}, \code{.items()}) & Dictionary lookup \& counting & Half-day \\
-    Sat Dec 26 & Sets \& Tuples & Sets \& duplicate detection & AM only \\
-    Sun Dec 27 & Error handling & Simulation \& blind recall & AM only \\
-    \bottomrule
-  \end{tabularx}
-\end{table}
-
 \section{Parity \& Boundary Checks (O(1))}
-
-\textbf{Plain-English rule:} split a weight \code{w} into two positive even integers only when it is divisible by \code{2} \textbf{and} strictly greater than \code{2}. Test the trap case \code{w = 2} first: \code{2 = 1 + 1} (both odd), so the answer is \code{NO}.
 
 \begin{notebox}[ALGORITHM --- PARITY SPLIT (O(1) TIME, O(1) SPACE)]
 1. Read integer weight \code{w}.\par
@@ -82,8 +62,6 @@ w=100 -> YES
 \refbtn[Solve]{Practice}{Codeforces 4A --- Watermelon (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/4/A}
 
 \section{Length Check \& String Slicing (O(n))}
-
-\textbf{Plain-English rule:} leave any word of length \code{10} or fewer unchanged. For longer words, glue together \code{w[0]}, \code{len(w) - 2}, and \code{w[-1]}. Reading and trimming a word of length \code{n} scales linearly --- \code{O(n)}.
 
 \lessonfig{../../../assets_grayscale/python-slice-ruler.png}{FIG 04 --- Index 0 grabs the first letter and -1 grabs the last --- no need for len(w) - 1.}
 
