@@ -2,6 +2,7 @@ import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
   CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
 } from "@/components/LessonPrimitives";
@@ -49,10 +50,20 @@ export default function Dsa05Content() {
 
       <section id="light-simulation" className="note-section">
         <h2><span className="sec-num">02</span> Guarded State Simulation</h2>
+        <ProblemBrief
+          tag="QUESTION 01"
+          title="Execute a Tiny Increment / Decrement Machine Safely"
+          prompt="Start a variable x at 0. Given a sequence of operations (++X, X++, --X, X--), compute the final value of x — and refuse any unknown command loudly instead of silently ignoring it."
+          samples={[
+            { in: "['++X', 'X++', '--X']", out: "1" },
+            { in: "['X++', 'BAD']", out: "ValueError" },
+          ]}
+          twist="Silent skips turn typos into invisible bugs — trip a ValueError breaker."
+        />
         <SectionFigure
           src="/images/dsa-flow-state-sim.svg"
-          alt="Flowchart initializing x = 0, stripping each command, adding 1 for ++X or X++, subtracting 1 for --X or X--, and raising ValueError on any invalid command."
-          caption="FIG 02 · Every unknown token fails loudly with ValueError instead of silently skipping."
+          alt="Dark hardware console showing register x=0, raw.strip() decoder, green ++ switch, amber -- switch, and red ValueError circuit breaker."
+          caption="FIG 02 · Hardware control panel: green adds 1, amber subtracts 1, red trips ValueError."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -60,20 +71,22 @@ export default function Dsa05Content() {
             <span className="meta-chip blue">bit_plus_plus.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Guarded State Loop"
+            variant="panel"
+            verbs={["INIT", "STRIP", "FLIP", "TRIP"]}
+            title="Control Console · Execution Checklist"
             complexity="O(n) time · O(1) space"
             steps={[
-              <>Initialize state variable <code>x = 0</code>.</>,
-              <>For each raw operation, strip whitespace to clean it.</>,
-              <>If it matches <code>&quot;++X&quot;</code> or <code>&quot;X++&quot;</code>, add <code>1</code>; if <code>&quot;--X&quot;</code> or <code>&quot;X--&quot;</code>, subtract <code>1</code>.</>,
-              <>For any other token, raise <code>ValueError</code> immediately so bugs never hide.</>,
+              <>Reset register <code>x = 0</code> before reading any command.</>,
+              <>Trim stray whitespace with <code>raw.strip()</code>.</>,
+              <>Green switch (<code>&quot;++X&quot;</code>, <code>&quot;X++&quot;</code>) adds <code>1</code>; amber switch (<code>&quot;--X&quot;</code>, <code>&quot;X--&quot;</code>) subtracts <code>1</code>.</>,
+              <>Unknown token trips the breaker: raise <code>ValueError</code> immediately.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/bit_plus_plus.py
 === Bit++ Simulation (CF 282A) ===
 ['++X', 'X++', '--X'] -> 1
 Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
-          <CodeReveal label="Trace the state flowchart first, then reveal code">
+          <CodeReveal label="Trace the console switches first, then reveal code">
             <ProjectCode file="dsa-05/bit_plus_plus.py" />
           </CodeReveal>
         </article>
@@ -114,7 +127,16 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
 
       <section id="blind-recall" className="note-section">
         <h2><span className="sec-num">04</span> Blind Recall (2 Core Patterns)</h2>
-        <p>Close notes and AI tools — re-solve both cold from a blank file:</p>
+        <ProblemBrief
+          tag="RECALL CHALLENGE"
+          title="Rebuild Both Core Patterns Cold From a Blank File"
+          prompt="Close all notes and hints. Re-implement: (1) Two Sum in one O(n) pass using a complement dictionary, and (2) Contains Duplicate with an early-exit seen set."
+          samples={[
+            { in: "two_sum([2,7,11,15], 9)", out: "[0, 1]" },
+            { in: "contains_duplicate([1,2,3,1])", out: "True" },
+          ]}
+          twist="If you pause for more than 2 minutes, re-check the invariant — not the syntax."
+        />
         <div className="table-wrap">
           <table>
             <thead>
@@ -132,11 +154,13 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
             <span className="meta-chip blue">blind_recall_dsa.py</span>
           </div>
           <AlgoSteps
-            title="Recall Check · Write From Memory"
+            variant="panel"
+            verbs={["DICT", "SET"]}
+            title="Recall Flight-Check · Core Invariants"
             complexity="Both O(n) time · O(n) space"
             steps={[
-              <><strong>Two Sum:</strong> Loop <code>(i, v)</code> → check <code>target - v in seen</code> → return <code>[seen[need], i]</code> → else store <code>seen[v] = i</code>.</>,
-              <><strong>Contains Duplicate:</strong> Loop <code>v</code> → check <code>v in seen</code> → return <code>True</code> → else <code>seen.add(v)</code>; end with <code>False</code>.</>,
+              <><strong>Pair-Sum:</strong> Compute <code>need = target - v</code> → check <code>need in seen</code> BEFORE storing <code>seen[v] = i</code>.</>,
+              <><strong>Duplicate Check:</strong> Check <code>v in seen</code> → return <code>True</code> immediately → else <code>seen.add(v)</code>; end with <code>False</code>.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/blind_recall_dsa.py

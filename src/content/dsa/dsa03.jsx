@@ -2,6 +2,7 @@ import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
   CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -50,10 +51,21 @@ export default function Dsa03Content() {
 
       <section id="case-counting" className="note-section">
         <h2><span className="sec-num">02</span> Character Counting with <code>dict.get()</code></h2>
+        <ProblemBrief
+          tag="QUESTION 01"
+          title="Convert the Whole Word to One Consistent Case"
+          prompt="Given a mixed-case word, turn the entire word uppercase if it has more uppercase letters than lowercase letters. Otherwise convert the entire word to lowercase."
+          samples={[
+            { in: "HoUse", out: "house (2 vs 3)" },
+            { in: "ViP", out: "VIP (2 vs 1)" },
+            { in: "maTRIx", out: "matrix (3 vs 3)" },
+          ]}
+          twist="Exact ties ALWAYS fall to lowercase — use strictly greater (>)."
+        />
         <SectionFigure
           src="/images/dsa-flow-dict-wordcase.svg"
-          alt="Flowchart counting uppercase and lowercase letters in a dict and choosing uppercase strictly when upper > lower, else lowercase."
-          caption="FIG 02 · Walk each character once, bucket by case, and break ties cleanly toward lowercase."
+          alt="Mailroom sorter dropping letters of maTRIx into lower (3) and upper (3) bins, tipping a strict verdict scale toward word.lower() on ties."
+          caption="FIG 02 · Twin-bin mailroom sorter: watch the verdict scale tip toward lowercase on a 3–3 tie."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -61,22 +73,24 @@ export default function Dsa03Content() {
             <span className="meta-chip blue">word_case.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Case Normalization"
+            variant="desk"
+            verbs={["OPEN", "SORT", "WEIGH", "STAMP"]}
+            title="Mailroom Desk Card · Case Sorter"
             complexity="O(n) time · O(1) space"
             steps={[
               <>Start an empty counter dictionary for <code>&quot;upper&quot;</code> and <code>&quot;lower&quot;</code>.</>,
-              <>For each character, pick its bucket and increment using <code>.get(bucket, 0) + 1</code>.</>,
-              <>Compare counts: if uppercase is <strong>strictly greater</strong> than lowercase, return <code>.upper()</code>.</>,
-              <>Otherwise (including exact ties), return <code>.lower()</code>.</>,
+              <>Drop each letter into its bin using <code>.get(bucket, 0) + 1</code>.</>,
+              <>Weigh counts on the scale: is <code>upper &gt; lower</code> strictly?</>,
+              <>Stamp <code>word.upper()</code> if yes; stamp <code>word.lower()</code> on loss or tie.</>,
             ]}
-            trap="Equal counts like 'maTRIx' (3 upper, 3 lower) must return lowercase -> 'matrix'."
+            trap="Using >= instead of > breaks the tie test case 'maTRIx'."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/word_case.py
 === Word Case (CF 59A · Counting Dict) ===
 HoUse -> house
 ViP -> VIP
 maTRIx -> matrix`}</div>
-          <CodeReveal label="Trace the flowchart first, then reveal Python">
+          <CodeReveal label="Trace the mailroom scale first, then reveal Python">
             <ProjectCode file="dsa-03/word_case.py" />
           </CodeReveal>
         </article>
@@ -96,12 +110,17 @@ maTRIx -> matrix`}</div>
 
       <section id="complement-map" className="note-section">
         <h2><span className="sec-num">03</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
-        <p>
-          Nested loops compare every pair (<code>O(n^2)</code>). A{" "}
-          <strong>complement dict</strong> remembers each seen value&apos;s
-          index so every step asks: &ldquo;Have I already seen{" "}
-          <code>target - value</code>?&rdquo;
-        </p>
+        <ProblemBrief
+          tag="QUESTION 02"
+          title="Find Two Different Indices That Add Up to Target"
+          prompt="Given a list of numbers and a target sum, return the indices [i, j] of the two distinct elements whose values sum to target. Can you beat checking every pair?"
+          samples={[
+            { in: "[2,7,11,15], target=9", out: "[0, 1]" },
+            { in: "[3,2,4], target=6", out: "[1, 2]" },
+            { in: "[3,3], target=6", out: "[0, 1]" },
+          ]}
+          twist="You may NEVER reuse the exact same index twice — watch [3, 2, 4] with target 6!"
+        />
         <SectionFigure
           src="/images/dsa-two-sum-trace.svg"
           alt="Step-by-step trace of nums = [2, 7, 11, 15], target = 9 returning [0, 1] in one pass."
@@ -113,15 +132,17 @@ maTRIx -> matrix`}</div>
             <span className="meta-chip blue">two_sum.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · One-Pass Complement Map"
+            variant="desk"
+            verbs={["INDEX", "NEED", "CHECK", "FILE"]}
+            title="Mailroom Desk Card · Complement Lookup"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Start an empty dict mapping <code>seen_value → index</code>.</>,
-              <>For each <code>(index, value)</code> in the list, compute <code>need = target - value</code>.</>,
-              <><strong>Check first:</strong> if <code>need</code> is already in the dict, return <code>[seen[need], index]</code>.</>,
-              <><strong>Insert after:</strong> record <code>seen[value] = index</code> and keep scanning.</>,
+              <>Keep an open ledger mapping <code>seen_value → index</code>.</>,
+              <>For each <code>(index, value)</code>, calculate the missing partner: <code>need = target - value</code>.</>,
+              <><strong>Check BEFORE filing:</strong> if <code>need</code> is already on file, return <code>[seen[need], index]</code>.</>,
+              <>Only after checking, file <code>seen[value] = index</code> and advance.</>,
             ]}
-            trap="Duplicate pair [3, 3] with target 6 works cleanly because index 0 is checked before index 1 is inserted."
+            trap="Duplicate pair [3, 3] with target 6 succeeds cleanly because index 0 is checked before index 1 is filed."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/two_sum.py
 === Two Sum (LC #1 · O(n^2) vs O(n) Map) ===

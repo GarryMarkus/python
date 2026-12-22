@@ -2,6 +2,7 @@ import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
   CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -55,14 +56,21 @@ export default function Dsa04Content() {
 
       <section id="distinct-counting" className="note-section">
         <h2><span className="sec-num">02</span> Deduplicating with <code>set()</code> &amp; Parity</h2>
-        <p>
-          Wrap any iterable in <code>set()</code> to collapse duplicates in one{" "}
-          <code>O(n)</code> pass — perfect for counting unique values.
-        </p>
+        <ProblemBrief
+          tag="QUESTIONS 01 & 02"
+          title="Collapse Duplicates, Then Count What Matters"
+          prompt="Two quick puzzles: (1) Given 4 horseshoe colors, how many must be replaced so all 4 are distinct? (2) Given a username string, decide whether the count of DISTINCT letters is even (CHAT) or odd (IGNORE)."
+          samples={[
+            { in: "[1,7,3,3]", out: "buy 1" },
+            { in: "[7,7,7,7]", out: "buy 3" },
+            { in: "xiaodao (5 unique)", out: "IGNORE HIM!" },
+          ]}
+          twist="Total length lies whenever letters repeat — deduplicate FIRST."
+        />
         <SectionFigure
           src="/images/dsa-flow-set-patterns.svg"
-          alt="Side-by-side flowcharts showing set deduplication (4 - len and len % 2 == 0) on the left and early-exit seen set loop on the right."
-          caption="FIG 03 · All three Module 04 problems follow one of these two set flows."
+          alt="Left: unique guestbook collapsing duplicates into 4 - k missing slots or even/odd turnstile. Right: bouncer loop checking clipboard seen set with emergency EXIT True hatch."
+          caption="FIG 03 · Guestbook passport (Labs 1 & 2) and bouncer exit hatch (Lab 3)."
         />
         <article className="lab-card">
           <div className="lab-head">
@@ -70,11 +78,12 @@ export default function Dsa04Content() {
             <span className="meta-chip blue">horseshoe.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Missing Unique Count"
-            complexity="O(1) for 4 items · O(n) general"
+            variant="ticket"
+            title="Ticket-Stub · Missing Slots"
+            complexity="O(1) for 4 · O(n) general"
             steps={[
-              <>Put the 4 colors into a <code>set</code> to drop duplicates.</>,
-              <>Measure how many unique colors remain (<code>k = len(unique)</code>).</>,
+              <>Stamp all 4 colors into a <code>set</code> so duplicates bounce.</>,
+              <>Read <code>k = len(unique)</code> — how many distinct colors remain.</>,
               <>Return <code>4 - k</code> replacements needed.</>,
             ]}
           />
@@ -93,14 +102,15 @@ export default function Dsa04Content() {
             <span className="meta-chip blue">boy_or_girl.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Distinct Parity"
+            variant="ticket"
+            title="Ticket-Stub · Even/Odd Gate"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Convert the username string to a <code>set</code> of unique letters.</>,
-              <>Check whether <code>len(unique)</code> is even (<code>% 2 == 0</code>).</>,
-              <>Return <code>CHAT WITH HER!</code> if even, else <code>IGNORE HIM!</code>.</>,
+              <>Convert the username string into a <code>set</code> of unique characters.</>,
+              <>Send <code>len(unique)</code> through the parity gate (<code>% 2 == 0</code>).</>,
+              <>Even returns <code>CHAT WITH HER!</code>; odd returns <code>IGNORE HIM!</code>.</>,
             ]}
-            trap="Count distinct letters, not total string length."
+            trap="'xiaodao' has 7 characters total, yet only 5 unique -> IGNORE HIM!"
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/boy_or_girl.py
 === Boy or Girl (CF 236A · Distinct Parity) ===
@@ -134,6 +144,17 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
 
       <section id="duplicate-detection" className="note-section">
         <h2><span className="sec-num">03</span> Duplicate Checks: Time vs Space</h2>
+        <ProblemBrief
+          tag="QUESTION 03"
+          title="Does Any Number Appear at Least Twice?"
+          prompt="Given an integer list nums, return True as soon as you spot any repeated value, and False only if every single item is unique."
+          samples={[
+            { in: "[1,2,3,1]", out: "True" },
+            { in: "[1,2,3,4]", out: "False" },
+            { in: "[1,1,1,3,3,4]", out: "True" },
+          ]}
+          twist="Decide whether you want to spend extra RAM for O(n) speed — or sort to save memory."
+        />
         <SectionFigure
           src="/images/dsa-duplicate-tradeoffs.svg"
           alt="Three cards comparing Nested Loops (O(n^2) time, O(1) space), Sort + Neighbors (O(n log n) time, O(log n) space), and Seen Hash Set (O(n) time, O(n) space)."
@@ -145,13 +166,14 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
             <span className="meta-chip blue">contains_duplicate.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Early-Exit Duplicate Scan"
+            variant="ticket"
+            title="Ticket-Stub · Bouncer Exit Hatch"
             complexity="O(n) time · O(n) space"
             steps={[
-              <>Start an empty set <code>seen = set()</code>.</>,
-              <>For each value in <code>nums</code>, check if it is already in <code>seen</code> (<code>O(1)</code> avg).</>,
-              <>If found, return <code>True</code> immediately (early exit).</>,
-              <>Otherwise add it to <code>seen</code>; if the loop finishes, return <code>False</code>.</>,
+              <>Start an empty clipboard: <code>seen = set()</code>.</>,
+              <>Check each arriving value against the clipboard in <code>O(1)</code> avg.</>,
+              <>If it is already stamped, pull the exit hatch and return <code>True</code> immediately.</>,
+              <>Otherwise stamp it in <code>seen</code>; finish with <code>False</code> only if zero repeats appeared.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/contains_duplicate.py

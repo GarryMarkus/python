@@ -3,6 +3,7 @@ import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
   CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -65,38 +66,51 @@ export default function Dsa01Content() {
       <section id="approach" className="note-section">
         <h2><span className="sec-num">02</span> 3-Step Habit Before Coding</h2>
         <AlgoSteps
+          variant="stamp"
           title="Before Every Problem"
           complexity="Plain English First"
           steps={[
-            <><strong>Say the rule:</strong> 2 plain sentences — input, output, decision.</>,
+            <><strong>Read the question cold:</strong> 2 plain sentences — input, output, decision.</>,
             <><strong>Try tiny edge cases:</strong> Test <code>0</code>, <code>1</code>, <code>2</code>, empty input, or exact cutoffs on paper.</>,
             <><strong>Estimate steps:</strong> Fixed math (<code>O(1)</code>), one pass (<code>O(n)</code>), or nested loops (<code>O(n^2)</code>)?</>,
           ]}
-        />
-        <SectionFigure
-          src="/images/dsa-flow-parity-abbrev.svg"
-          alt="Side-by-side flowcharts for Lab 1 parity split (checking w > 2 and w % 2 == 0) and Lab 2 word abbreviation (checking len(w) <= 10)."
-          caption="FIG 03 · Map both Module 01 problems visually before writing a single line of Python."
         />
       </section>
 
       <section id="parity-check" className="note-section">
         <h2><span className="sec-num">03</span> Parity &amp; Boundary Checks (<code>O(1)</code>)</h2>
+        <ProblemBrief
+          tag="QUESTION 01"
+          title="Can You Split the Weight Into Two Positive Even Parts?"
+          prompt="Given a whole-number weight w, decide whether it can be divided into two strictly positive integers that are both even. (They do not need to be equal.)"
+          samples={[
+            { in: "w = 8", out: "YES (2 + 6)" },
+            { in: "w = 5", out: "NO" },
+            { in: "w = 2", out: "NO" },
+          ]}
+          twist="Check the smallest even number before writing a single line of code!"
+        />
+        <SectionFigure
+          src="/images/dsa-flow-parity-abbrev.svg"
+          alt="Left: railway gatehouse diamond switch checking w > 2 and w % 2 == 0 with a w=2 trap signpost. Right: paper word-slicer ruler splitting a word into first letter, middle count, and last letter."
+          caption="FIG 03 · Gatehouse switches for both Module 01 problems — trace the trap signpost before coding."
+        />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Constant-Time Parity Check</h3>
             <span className="meta-chip blue">watermelon.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Parity Split"
+            variant="stamp"
+            title="Punch-Card Trace · Parity Switch"
             complexity="O(1) time · O(1) space"
             steps={[
               <>Read integer weight <code>w</code>.</>,
-              <>Check whether <code>w &gt; 2</code> (smaller values cannot split into two positive even numbers).</>,
-              <>Check whether <code>w</code> is divisible by <code>2</code> with zero remainder.</>,
-              <>Output <code>YES</code> if both hold, otherwise <code>NO</code>.</>,
+              <>Gate 1: verify <code>w &gt; 2</code> (smaller numbers cannot split into two positive evens).</>,
+              <>Gate 2: verify <code>w % 2 == 0</code>.</>,
+              <>Stamp <code>YES</code> if both gates pass; otherwise stamp <code>NO</code>.</>,
             ]}
-            trap="w = 2 is even, but its only positive split is 1 + 1 (both odd) -> NO."
+            trap="w = 2 passes the even test, yet its only positive split is 1 + 1 (both odd)."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-01/watermelon.py
 === Watermelon (CF 4A · O(1)) ===
@@ -105,7 +119,7 @@ w=4   -> YES
 w=5   -> NO
 w=8   -> YES
 w=100 -> YES`}</div>
-          <CodeReveal label="Trace the flowchart first, then write it yourself">
+          <CodeReveal label="Trace the gatehouse first, then write it yourself">
             <ProjectCode file="dsa-01/watermelon.py" />
           </CodeReveal>
         </article>
@@ -125,6 +139,17 @@ w=100 -> YES`}</div>
 
       <section id="string-abbrev" className="note-section">
         <h2><span className="sec-num">04</span> Length Check &amp; String Slicing (<code>O(n)</code>)</h2>
+        <ProblemBrief
+          tag="QUESTION 02"
+          title="Shorten Only Strictly Too-Long Words"
+          prompt="Given a single word w, leave it untouched if it has 10 or fewer letters. If it is strictly longer than 10 letters, compress it into its first letter, the count of letters strictly between first and last, and its last letter."
+          samples={[
+            { in: "characters (10)", out: "characters" },
+            { in: "localization (12)", out: "l10n" },
+            { in: "internationalization", out: "i18n" },
+          ]}
+          twist="Length 10 stays full — only 11+ gets compressed."
+        />
         <SectionFigure
           src="/images/python-slice-ruler.svg"
           alt="String bicycle aligned with positive indices 0 through 6 and negative indices -7 through -1."
@@ -136,15 +161,16 @@ w=100 -> YES`}</div>
             <span className="meta-chip blue">way_too_long_words.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Word Abbreviation"
+            variant="stamp"
+            title="Punch-Card Trace · Word Slicer"
             complexity="O(n) time · O(1) extra"
             steps={[
               <>Measure <code>n = len(word)</code>.</>,
-              <>If <code>n &lt;= 10</code>, return the original word unchanged.</>,
-              <>Otherwise take first letter, count of middle letters (<code>n - 2</code>), and last letter.</>,
-              <>Join those three parts into one short string.</>,
+              <>If <code>n &lt;= 10</code>, stamp <strong>KEEP FULL</strong> and return <code>word</code>.</>,
+              <>Otherwise keep <code>word[0]</code>, compute <code>n - 2</code>, and grab <code>word[-1]</code>.</>,
+              <>Join those three tiles into one compact string.</>,
             ]}
-            trap="Length 10 stays unchanged ('characters' -> 'characters'); length 11 shrinks."
+            trap="Double-check off-by-one: 'localization' has 12 letters -> 10 in the middle -> 'l10n'."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-01/way_too_long_words.py
 === Way Too Long Words (CF 71A · O(n)) ===
@@ -153,7 +179,7 @@ characters -> characters
 localization -> l10n
 internationalization -> i18n
 pneumonoultramicroscopicsilicovolcanoconiosis -> p43s`}</div>
-          <CodeReveal label="Try coding from the flowchart first">
+          <CodeReveal label="Try coding from the ruler first">
             <ProjectCode file="dsa-01/way_too_long_words.py" />
           </CodeReveal>
         </article>

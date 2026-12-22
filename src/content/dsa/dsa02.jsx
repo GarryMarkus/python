@@ -2,6 +2,7 @@ import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
   CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
   SleekDrawer,
@@ -77,35 +78,46 @@ export default function Dsa02Content() {
             </tbody>
           </table>
         </div>
-        <SectionFigure
-          src="/images/dsa-flow-list-counting.svg"
-          alt="Side-by-side flowcharts for Lab 1 row vote counting (sum >= 2) and Lab 2 cutoff qualifier (scores[k-1] and score > 0)."
-          caption="FIG 04 · Follow the exact loop and guard steps for both 1D list labs before revealing code."
-        />
       </section>
 
       <section id="row-counting" className="note-section">
         <h2><span className="sec-num">03</span> Row Sums &amp; Counting</h2>
+        <ProblemBrief
+          tag="QUESTION 01"
+          title="How Many Problems Will the Team Actually Solve?"
+          prompt="Each problem has 3 friends voting 1 (sure) or 0 (unsure). A team solves a problem only if at least 2 friends are sure. Count how many rows pass."
+          samples={[
+            { in: "[[1,1,0], [1,1,1], [1,0,0]]", out: "2" },
+            { in: "[[0,0,0], [1,0,1]]", out: "1" },
+          ]}
+        />
+        <SectionFigure
+          src="/images/dsa-flow-list-counting.svg"
+          alt="Blueprint showing top 3-vote ballot conveyor feeding a sum >= 2 diamond into KEEP/SKIP bins, and bottom leaderboard strip locking cutoff at scores[k-1] with a zero blocker."
+          caption="FIG 04 · Ballot conveyor (Lab 1) and leaderboard cutoff laser (Lab 2) — trace both lanes."
+        />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 1: Count Solvable Rows</h3>
             <span className="meta-chip blue">team.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Row Vote Counter"
+            variant="ledger"
+            verbs={["INIT", "SCAN", "KEEP", "OUT"]}
+            title="Blueprint Ledger · Ballot Conveyor"
             complexity="O(n) time · O(1) space"
             steps={[
-              <>Start a counter at <code>0</code>.</>,
-              <>Visit each 3-vote row <code>[a, b, c]</code> once.</>,
-              <>Add the three votes; if total is <code>&gt;= 2</code>, increment counter by <code>1</code>.</>,
-              <>Return the final counter.</>,
+              <>Set running counter <code>count = 0</code>.</>,
+              <>Roll each 3-vote row <code>[a, b, c]</code> through the sum check.</>,
+              <>If <code>a + b + c &gt;= 2</code>, tick <code>count += 1</code>; else drop the card.</>,
+              <>Return the final tally after the belt finishes.</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/team.py
 === Team (CF 231A · 1D List Counting) ===
 Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
 Solvable: 2`}</div>
-          <CodeReveal label="Try coding the loop from the flowchart first">
+          <CodeReveal label="Try coding the conveyor loop first">
             <ProjectCode file="dsa-02/team.py" />
           </CodeReveal>
         </article>
@@ -125,27 +137,39 @@ Solvable: 2`}</div>
 
       <section id="threshold-index" className="note-section">
         <h2><span className="sec-num">04</span> 1-Based Cutoff Indexing</h2>
+        <ProblemBrief
+          tag="QUESTION 02"
+          title="Who Advances Past the k-th Place Cutoff?"
+          prompt="Given descending scores and a 1-based place k, count every contestant who scores at least as high as the k-th place finisher — AND earns a strictly positive score."
+          samples={[
+            { in: "[10,9,8,7,7,7,5,5], k = 5", out: "6 (ties pass)" },
+            { in: "[0,0,0,0], k = 2", out: "0" },
+          ]}
+          twist="A score of 0 never advances, even when the k-th place score itself is 0!"
+        />
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 2: Threshold Cutoff Counting</h3>
             <span className="meta-chip blue">next_round.py</span>
           </div>
           <AlgoSteps
-            title="Algorithm · Cutoff Qualifier"
+            variant="ledger"
+            verbs={["LOCK", "SCAN", "GUARD", "OUT"]}
+            title="Blueprint Ledger · Cutoff Laser"
             complexity="O(n) time · O(1) space"
             steps={[
-              <>Convert 1-based place <code>k</code> to 0-based index: fetch <code>cutoff = scores[k - 1]</code> in <code>O(1)</code>.</>,
-              <>Loop over every score in <code>scores</code> once.</>,
-              <>Count a score only if <code>score &gt;= cutoff</code> AND <code>score &gt; 0</code>.</>,
-              <>Return the qualifying count.</>,
+              <>Convert 1-based <code>k</code> to 0-based index: pin <code>cutoff = scores[k - 1]</code> in <code>O(1)</code>.</>,
+              <>Walk across every entry in <code>scores</code> once.</>,
+              <>Pass only entries clearing both gates: <code>score &gt;= cutoff</code> AND <code>score &gt; 0</code>.</>,
+              <>Return the total number of advancing scores.</>,
             ]}
-            trap="If every score is 0, cutoff is 0 — the positive guard (score > 0) keeps the result 0."
+            trap="Forgetting k - 1 shifts the cutoff one spot right (off-by-one bug)."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/next_round.py
 === Next Round (CF 158A · 1D Indexing) ===
 Ties example   : 6
 All-zero cutoff: 0`}</div>
-          <CodeReveal label="Try coding both guards before peeking">
+          <CodeReveal label="Try coding both gates before peeking">
             <ProjectCode file="dsa-02/next_round.py" />
           </CodeReveal>
         </article>
