@@ -49,6 +49,8 @@ Beginners often jump straight into typing Python before they fully understand th
 
 \section{Parity \& Boundary Checks (O(1))}
 
+In plain English, \textbf{parity} simply means whether a whole number is even or odd, and a \textbf{boundary check} tests the smallest or trickiest edge input where a simple rule can break. This problem is \textbf{constant-time} (\code{O(1)}) because your code always runs the exact same two checks regardless of the number's size.
+
 \begin{tipbox}[QUESTION 01 --- CAN YOU SPLIT THE WEIGHT INTO TWO POSITIVE EVENS?]
 You are given a whole-number weight \code{w}. Decide whether you can split \code{w} into two strictly positive integers that are both even numbers (they do not have to be equal). For example, \code{8} returns \code{YES (2 + 6)}, while \code{5} and \code{2} return \code{NO}.
 \end{tipbox}
@@ -74,6 +76,8 @@ w=100 -> YES
 \refbtn[Solve]{Practice}{Codeforces 4A --- Watermelon (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/4/A}
 
 \section{Length Check \& String Slicing (O(n))}
+
+\textbf{String slicing and indexing} simply mean picking out specific letters from text using their position numbers, such as the first or last letter. Because reading a word of length \code{n} grows with its size, this work scales linearly (\code{O(n)}).
 
 \begin{tipbox}[QUESTION 02 --- SHORTEN ONLY STRICTLY TOO-LONG WORDS]
 You are given a single word \code{w}. Leave it unchanged if it has \code{10} or fewer letters. If it has more than \code{10} letters, replace all the middle letters with the count of removed letters, keeping only the first letter and the last letter around that number (so \code{localization} becomes \code{l10n}).

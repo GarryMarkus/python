@@ -17,7 +17,7 @@
 
 \section{State Tracing \& Narrow Exception Guards}
 
-In simulation problems, your program acts like a small machine that updates one or more variables step by step. Writing a quick trace table on paper with columns for step number, operation, value before, and value after makes it much easier to spot mistakes early. Just as important, your code should fail loudly when it encounters unexpected input by wrapping only the single risky line inside \code{try} and placing clean follow-up logic inside \code{else}.
+In programming, \textbf{state} means the current values stored in your variables while your code runs, and \textbf{state tracing} means recording how those values change step by step on paper. A \textbf{guard} is a safety check that catches bad input right away so typos never slip past unnoticed. Just as important, your code should fail loudly by wrapping only the single risky line inside \code{try} and placing clean follow-up logic inside \code{else}.
 
 \begin{table}[htbp]
   \centering
@@ -44,6 +44,8 @@ Python encourages a style called \textbf{EAFP}, which stands for ``easier to ask
 \refbtn[Read]{Docs}{Python 3 Tutorial: Errors and Exceptions}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/errors.html}
 
 \section{Guarded State Simulation}
+
+A \textbf{simulation} simply means following a list of instructions step by step, just like acting out a tiny machine. Combining it with a guard ensures unrecognized commands raise an error loudly.
 
 \begin{tipbox}[QUESTION 01 --- EXECUTE A TINY INC/DEC MACHINE SAFELY]
 Start a variable named \code{x} at \code{0}. You are given a list of operation strings where \code{++X} and \code{X++} add \code{1} to \code{x}, and \code{-{}-X} and \code{X-{}-} subtract \code{1} from \code{x}. Compute the final value of \code{x}, and raise a clear \code{ValueError} if any string is not one of those four valid commands.
@@ -73,6 +75,8 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'
 \refbtn[Open]{Roadmap}{NeetCode Roadmap}{NeetCode (neetcode.io)}{https://neetcode.io/roadmap}
 
 \section{Retention Drill: Blind Recall (2 Core Patterns)}
+
+\textbf{Blind recall} means closing your notes and rewriting a solution from a blank file with zero hints. Focus on the \textbf{invariant}---the key rule inside the loop that must stay true at every step.
 
 \begin{tipbox}[RECALL CHALLENGE --- REBUILD BOTH PATTERNS FROM A BLANK FILE]
 Close all notes and hints, then write both solutions from memory. First, implement Two Sum in a single \code{O(n)} pass using a complement dictionary. Second, implement Contains Duplicate using an early-exit seen set.

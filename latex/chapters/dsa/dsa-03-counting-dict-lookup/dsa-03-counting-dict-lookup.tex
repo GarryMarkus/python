@@ -30,6 +30,8 @@ For a hash table to work reliably, its hash function must always return the exac
 
 \section{Character Counting with dict.get()}
 
+Counting occurrences is one of the most common uses of a dictionary, and a \textbf{tie-break} is simply the rule that decides the winner when two counts are equal. Using \code{counts.get(key, 0)} safely returns \code{0} for unseen keys instead of raising \code{KeyError}.
+
 \begin{tipbox}[QUESTION 01 --- CONVERT THE WORD TO ONE CONSISTENT CASE]
 You are given a word that mixes uppercase and lowercase letters. If it contains strictly more uppercase letters than lowercase letters, convert the whole word to uppercase; otherwise, convert the whole word to lowercase (so ties like \code{maTRIx} become \code{matrix}).
 \end{tipbox}
@@ -53,6 +55,8 @@ maTRIx -> matrix
 \refbtn[Solve]{Practice}{Codeforces 59A --- Word (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/59/A}
 
 \section{Brute Force (O(n\^{}2)) vs Complement Dict (O(n))}
+
+\textbf{Brute force} means trying every possible pair one by one (usually with nested loops in \code{O(n\^{}2)}). A \textbf{complement} is the exact missing partner number needed to hit your target (for target \code{9} and value \code{2}, the complement is \code{9 - 2 = 7}).
 
 \begin{tipbox}[QUESTION 02 --- FIND TWO INDICES THAT ADD UP TO TARGET]
 You are given a list of numbers and a \code{target} sum. Return the indices \code{[i, j]} of two different elements whose values add up to \code{target}. You are never allowed to add an element to itself, so watch out for values like \code{3} when \code{target} is \code{6}.

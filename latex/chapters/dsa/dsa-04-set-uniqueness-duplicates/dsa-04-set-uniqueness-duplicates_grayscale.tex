@@ -32,6 +32,8 @@ Always write \code{set()} when you want an empty set, because empty curly braces
 
 \section{Deduplicating with set() \& Distinct Parity}
 
+\textbf{Deduplicating} means stripping out repeated copies so each value appears once, \textbf{distinct} means unique or different from one another, and \textbf{parity} means whether a count is even or odd.
+
 \begin{tipbox}[QUESTIONS 01 \& 02 --- COLLAPSE DUPLICATES FIRST]
 In the first puzzle, you are given four horseshoe color numbers and must find how many new colors to buy so all four are different. In the second puzzle, you are given a username string and must return \code{CHAT WITH HER!} if the number of distinct letters is even, or \code{IGNORE HIM!} if it is odd.
 \end{tipbox}
@@ -61,6 +63,8 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!
 \refbtn[Solve]{Practice}{Codeforces 236A --- Boy or Girl (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/236/A}
 
 \section{Duplicate Checks: Time vs Space}
+
+Duplicate detection teaches the \textbf{time-versus-space trade-off}: spend extra memory on a hash set to achieve \code{O(n)} speed, or sort/loop to save memory. An \textbf{early exit} stops and returns \code{True} the instant you spot a repeat instead of finishing the whole loop.
 
 \begin{tipbox}[QUESTION 03 --- DOES ANY NUMBER APPEAR AT LEAST TWICE?]
 You are given a list of integers called \code{nums}. Return \code{True} as soon as you find any number that appears at least twice, and return \code{False} only after confirming that every single number is unique.

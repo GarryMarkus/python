@@ -17,7 +17,7 @@
 
 \section{Contiguous Memory \& O(1) Reading}
 
-When Python creates a list (also called an array), it reserves a row of memory cells sitting right next to each other. The computer only needs to remember the address of the very first cell, such as \code{1010} in the diagram below.
+The word \textbf{contiguous} simply means sitting right next to each other with no gaps in between. When Python creates a list (also called an array), it reserves a row of memory cells side by side and only needs to remember the address of the very first cell, such as \code{1010} in the diagram below.
 
 \lessonfig[0.78\linewidth]{../../../assets_grayscale/ref-array-memory-addresses.png}{FIG 01 --- To read index 3, the computer adds 1010 + 3 to reach address 1013 in one single step, no matter how large the list grows.}
 
@@ -55,6 +55,8 @@ Inserting or removing at the \textbf{front} of a list is also slow because every
 
 \section{Row Sums \& Counting}
 
+\textbf{Row sums} simply mean adding up the numbers inside one small inner list (row) so you can test a group rule. Walking through the list once uses \code{O(n)} time and only one extra counter variable (\code{O(1)} extra space).
+
 \begin{tipbox}[QUESTION 01 --- HOW MANY PROBLEMS WILL THE TEAM SOLVE?]
 Three friends are working on a list of problems together. A \code{1} means a friend is sure how to solve it and a \code{0} means they are unsure. The team solves a problem only if at least two friends are sure, so count how many rows pass.
 \end{tipbox}
@@ -77,6 +79,8 @@ Solvable: 2
 \refbtn[Solve]{Practice}{Codeforces 231A --- Team (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/231/A}
 
 \section{1-Based Cutoff Indexing \& Positive Guard}
+
+In everyday life we use \textbf{1-based} counting (1st, 2nd, 3rd), whereas Python lists start at \code{0}. A \textbf{cutoff} (or \textbf{threshold}) is the minimum score required to pass, and \textbf{indexing} means reading that exact slot by its position number.
 
 \begin{tipbox}[QUESTION 02 --- WHO ADVANCES PAST THE k-TH PLACE CUTOFF?]
 You are given a list of contest scores sorted from highest to lowest, plus a 1-based rank \code{k}. Count how many contestants score at least as high as the \code{k}-th place finisher and also earn a score strictly greater than zero.
