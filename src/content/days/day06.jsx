@@ -13,10 +13,14 @@ export default function Day06Content() {
       <section id="plan" className="note-section">
         <h2><span className="sec-num">01</span> Closed-book drill plan</h2>
         <p>
-          Reading finished code feels easy; recreating it from an empty file is
-          what builds fluency. Today you rebuild three Week 1 CLI programs from
-          memory—without peeking at Days 1–5 until each script runs and passes
-          its checks.
+          A <strong>closed-book drill</strong> means rebuilding working programs
+          from an empty file without peeking at finished notes, and a{" "}
+          <strong>pure function</strong> is a helper that takes inputs,
+          returns a result, and does not depend on hidden outside state or{" "}
+          <code>input()</code> / <code>print()</code>. Reading finished code
+          feels easy, but recreating it from scratch is what builds real fluency.
+          Today you rebuild three Week 1 command-line programs from memory
+          before checking Days 1–5.
         </p>
         <p>
           Create a scratch folder (for example, <code>week1_review/</code>) and

@@ -13,10 +13,13 @@ export default function Day08Content() {
       <section id="while-basics" className="note-section">
         <h2><span className="sec-num">01</span> <code>while</code> Loops, Counters &amp; Infinite-Loop Guards</h2>
         <p>
-          A <code>while</code> loop repeats its indented block as long as its
-          condition stays truthy. Use it when you do not know ahead of time how
-          many tries a task needs—like prompting a user until they enter a valid
-          number or guess a secret value.
+          A <strong>while loop</strong> repeats its indented block as long as
+          its condition stays true, and an <strong>infinite-loop guard</strong>{" "}
+          is the rule or counter update inside the loop that guarantees it
+          eventually stops instead of running forever. Use a <code>while</code>{" "}
+          loop when you do not know ahead of time how many tries a task
+          needs—like prompting a user until they enter a valid number or guess a
+          secret value.
         </p>
         <p>
           Every safe <code>while</code> loop needs three parts: an{" "}
@@ -141,9 +144,13 @@ else:
       <section id="project" className="note-section">
         <h2><span className="sec-num">03</span> Modular Number Guessing Game CLI</h2>
         <p>
-          For a secret integer between <code>1</code> and <code>100</code>,
-          guessing the middle number cuts the remaining choices in half each
-          turn: <code>100 → 50 → 25 → 13 → 7 → 4 → 2 → 1</code>. That is why{" "}
+          <strong>Modular</strong> simply means splitting a program into small,
+          focused functions instead of cramming everything into one long block,
+          and <strong>CLI</strong> stands for command-line interface—a program
+          you run and interact with inside your terminal. For a secret integer
+          between <code>1</code> and <code>100</code>, guessing the middle
+          number cuts the remaining choices in half each turn:{" "}
+          <code>100 → 50 → 25 → 13 → 7 → 4 → 2 → 1</code>. That is why{" "}
           <code>MAX_ATTEMPTS = 7</code> makes every round mathematically
           winnable.
         </p>

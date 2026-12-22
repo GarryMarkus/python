@@ -13,8 +13,9 @@ export default function Day07Content() {
       <section id="branching" className="note-section">
         <h2><span className="sec-num">01</span> Branching with <code>if</code>, <code>elif</code> &amp; <code>else</code></h2>
         <p>
-          Week 2 begins with control flow—teaching a script to pick one path
-          over another based on data. Python evaluates an{" "}
+          <strong>Branching</strong> (also called control flow) simply means
+          teaching your script to choose one path over another based on a true
+          or false condition. Python evaluates an{" "}
           <code>if</code> / <code>elif</code> / <code>else</code> chain from top
           to bottom, executes the <strong>first</strong> branch whose condition
           is truthy, and skips the rest.
@@ -67,8 +68,11 @@ print(grade)  # A (stops after the first match)`}
       <section id="comparisons" className="note-section">
         <h2><span className="sec-num">02</span> Comparison Operators &amp; Chaining</h2>
         <p>
-          Comparison operators test relationships between values and produce{" "}
-          <code>True</code> or <code>False</code>. Never confuse{" "}
+          <strong>Comparison operators</strong> test relationships between
+          values (such as smaller, larger, or equal) and produce{" "}
+          <code>True</code> or <code>False</code>. <strong>Chaining</strong>{" "}
+          means linking two comparisons together in one readable expression like{" "}
+          <code>0 &lt;= score &lt;= 100</code>. Never confuse{" "}
           <code>=</code> (binding a label) with <code>==</code> (comparing two
           values).
         </p>
@@ -114,8 +118,11 @@ print(grade)  # A (stops after the first match)`}
       <section id="logic" className="note-section">
         <h2><span className="sec-num">03</span> Logical Operators (<code>and</code>, <code>or</code>, <code>not</code>) &amp; Truthiness</h2>
         <p>
-          Combine multiple tests with <code>and</code>, <code>or</code>, and{" "}
-          <code>not</code>. Precedence runs{" "}
+          <strong>Logical operators</strong> combine multiple true-or-false
+          tests using <code>and</code>, <code>or</code>, and <code>not</code>,
+          while <strong>truthiness</strong> describes how Python treats non-boolean
+          values like empty strings or <code>0</code> as <code>False</code>{" "}
+          inside an <code>if</code> check. Precedence runs{" "}
           <code>not</code> → <code>and</code> → <code>or</code>, so add
           parentheses whenever mixing <code>and</code> with <code>or</code> so
           readers never have to guess.
