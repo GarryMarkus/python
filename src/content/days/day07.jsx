@@ -52,14 +52,14 @@ print(grade)  # A (stops after the first match)`}
           at most one branch runs and communicates intent clearly.
         </div>
         <ResourceRowsList
-          heading="Core lecture on conditionals"
+          heading="Short visual video on conditionals"
           items={[
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 1: Conditionals",
-              meta: "Full lecture on if/elif/else, comparisons, modulo parity, and match",
-              href: "https://youtu.be/_b6NgY_pMdw",
+              title: "Visually Explained: Booleans & Conditionals",
+              meta: "Animated walkthrough of if, elif, else, and comparison logic (9 min)",
+              href: "https://www.youtube.com/watch?v=3wkrYGmUqMk",
             },
           ]}
         />

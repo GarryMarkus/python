@@ -55,9 +55,9 @@ export default function Day10Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 2: Loops & Lists",
-              meta: "Walkthrough of list iteration, indexing, and everyday list patterns",
-              href: "https://youtu.be/-7xg8pGcP6w",
+              title: "Visually Explained: Python Lists",
+              meta: "Short visual guide to list indexing, methods, and mutations (9 min)",
+              href: "https://www.youtube.com/watch?v=spjE6cmV1Cs",
             },
             {
               badgeLabel: "Docs",

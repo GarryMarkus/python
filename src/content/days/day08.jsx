@@ -53,14 +53,14 @@ print("Done!")`}
           trace the first and last iteration by hand.
         </div>
         <ResourceRowsList
-          heading="Core lecture on Python loops"
+          heading="Short visual video on while loops"
           items={[
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 2: Loops",
-              meta: "Full lecture on while loops, counters, validation, break, and continue",
-              href: "https://youtu.be/-7xg8pGcP6w",
+              title: "Visually Explained: Python While Loops",
+              meta: "Clear animated guide to while loops, counters, and stopping safely (10 min)",
+              href: "https://www.youtube.com/watch?v=x6L-QdezfaY",
             },
           ]}
         />

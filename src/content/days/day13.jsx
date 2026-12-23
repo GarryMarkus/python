@@ -62,9 +62,9 @@ export default function Day13Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 3: Exceptions",
-              meta: "Full walkthrough of try, except, else, pass, and reprompt loops",
-              href: "https://youtu.be/LW7g1169v7w",
+              title: "Visually Explained: Python Error Handling",
+              meta: "Short visual guide to try, except, else, and finally (5 min)",
+              href: "https://www.youtube.com/watch?v=XN3udSTGAOM",
             },
             {
               badgeLabel: "Docs",

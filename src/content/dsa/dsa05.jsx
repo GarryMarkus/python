@@ -59,9 +59,9 @@ export default function Dsa05Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 3: Exceptions",
-              meta: "Walkthrough of try, except, else, and safe validation loops",
-              href: "https://youtu.be/LW7g1169v7w",
+              title: "Visually Explained · Python Error Handling",
+              meta: "Short visual guide to try, except, else, and finally (5 min)",
+              href: "https://www.youtube.com/watch?v=XN3udSTGAOM",
             },
             {
               badgeLabel: "Docs",
@@ -115,9 +115,8 @@ export default function Dsa05Content() {
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/bit_plus_plus.py
-=== Bit++ Simulation (CF 282A) ===
-['++X', 'X++', '--X'] -> 1
-Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
+1
+Error: Unsupported statement: BAD`}</div>
           <CodeReveal label="Trace the state loop on paper first, then reveal the Python solution.">
             <ProjectCode file="dsa-05/bit_plus_plus.py" />
           </CodeReveal>
@@ -208,9 +207,8 @@ Caught invalid op cleanly: Unsupported statement: 'BAD'`}</div>
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-05/blind_recall_dsa.py
-=== Blind Recall Check ===
-Two Sum           : [0, 1]
-Contains Duplicate: True`}</div>
+[0, 1]
+True`}</div>
           <CodeReveal label="Only peek at the solutions after you have attempted both from a blank file.">
             <ProjectCode file="dsa-05/blind_recall_dsa.py" />
           </CodeReveal>

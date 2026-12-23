@@ -113,10 +113,10 @@ if __name__ == "__main__":
             {
               tagLabel: "VIDEO",
               tagVariant: "video",
-              title: "Corey Schafer: Variable Scope & LEGB Rule",
+              title: "Bro Code: Python Scope Resolution",
               description:
-                "complete walkthrough of Local, Enclosing, Global, Built-in & traps",
-              href: "https://www.youtube.com/watch?v=QVdf0LgmICw",
+                "short clear walkthrough of Local, Enclosing, Global, and Built-in (6 min)",
+              href: "https://www.youtube.com/watch?v=XN83IECAscM",
             },
           ]}
         />
@@ -198,10 +198,10 @@ def show_banner(title: str, repeat: int = 1) -> None:
             {
               tagLabel: "VIDEO",
               tagVariant: "video",
-              title: "Corey Schafer: Python Type Hints",
+              title: "Max Rohowsky: Python Type Hints",
               description:
-                "practical breakdown of annotations, type checking vs runtime validation",
-              href: "https://www.youtube.com/watch?v=fM4O9bModsE",
+                "quick beginner intro to what type hints are and why to use them (4 min)",
+              href: "https://www.youtube.com/watch?v=79zeCq9raY0",
             },
             {
               tagLabel: "PEP 257",

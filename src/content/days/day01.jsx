@@ -205,9 +205,9 @@ __pycache__/
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "freeCodeCamp: Git & GitHub for Beginners",
-              meta: "Visual walkthrough of init, add, commit, push, and GitHub repos",
-              href: "https://www.youtube.com/watch?v=RGOj5yH7evk",
+              title: "ByteByteGo: How Git Works in 4 Minutes",
+              meta: "Short visual walkthrough of Git snapshots, commits, and branches (4 min)",
+              href: "https://www.youtube.com/watch?v=e9lnsKot_SQ",
             },
             {
               badgeLabel: "Practice",
@@ -374,9 +374,9 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 0: Functions & Variables",
-              meta: "Clear introduction to print(), input(), variables, and f-strings",
-              href: "https://www.youtube.com/watch?v=nLRL_NcnK-4",
+              title: "Visually Explained: Python Variables",
+              meta: "Short animated intro to variables, assignments, and basic data (6 min)",
+              href: "https://www.youtube.com/watch?v=KQQ10D0lits",
             },
           ]}
         />
@@ -503,9 +503,9 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Corey Schafer: Python Strings (Deep Dive)",
-              meta: "Full guide to indexing, slicing, string methods, and dir()/help()",
-              href: "https://www.youtube.com/watch?v=k9TUPpGqYTo",
+              title: "Visually Explained: Python Strings",
+              meta: "Short visual guide to quotes, string vs number math, and indexing (5 min)",
+              href: "https://www.youtube.com/watch?v=vheAwWSyEC8",
             },
             {
               badgeLabel: "Practice",

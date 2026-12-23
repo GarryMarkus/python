@@ -66,9 +66,9 @@ for i in range(len(word)):
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 2: Loops",
-              meta: "Walkthrough of for loops, range(), lists, and iteration idioms",
-              href: "https://youtu.be/-7xg8pGcP6w",
+              title: "Visually Explained: Python For Loops",
+              meta: "Short animated walkthrough of for loops, range(), and iteration (8 min)",
+              href: "https://www.youtube.com/watch?v=cAkKalfEPtg",
             },
             {
               badgeLabel: "Notes",

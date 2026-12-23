@@ -66,9 +66,9 @@ export default function Dsa01Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "NeetCode · Big-O Notation for Coding Interviews",
-              meta: "Visual walkthrough of O(1), O(log n), O(n), O(n log n), and O(n^2)",
-              href: "https://www.youtube.com/watch?v=BgLTDT03QtU",
+              title: "Michael Sambol · Big-O Notation in 5 Minutes",
+              meta: "Short visual guide to O(1), O(log n), O(n), O(n log n), and O(n^2) (5 min)",
+              href: "https://www.youtube.com/watch?v=__vX2sjlpXU",
             },
             {
               badgeLabel: "Reference",
@@ -151,12 +151,11 @@ export default function Dsa01Content() {
             trap="The number 2 is even, so it passes the remainder check, yet its only positive split is 1 + 1 and neither part is even."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-01/watermelon.py
-=== Watermelon (CF 4A · O(1)) ===
-w=2   -> NO
-w=4   -> YES
-w=5   -> NO
-w=8   -> YES
-w=100 -> YES`}</div>
+NO
+YES
+NO
+YES
+YES`}</div>
           <CodeReveal label="Trace the flowchart first, then write your own solution before peeking.">
             <ProjectCode file="dsa-01/watermelon.py" />
           </CodeReveal>
@@ -219,12 +218,10 @@ w=100 -> YES`}</div>
             trap="Always check for off-by-one mistakes: the word 'localization' has 12 letters in total, which leaves 10 letters between 'l' and 'n', producing 'l10n'."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-01/way_too_long_words.py
-=== Way Too Long Words (CF 71A · O(n)) ===
-word -> word
-characters -> characters
-localization -> l10n
-internationalization -> i18n
-pneumonoultramicroscopicsilicovolcanoconiosis -> p43s`}</div>
+word
+characters
+l10n
+i18n`}</div>
           <CodeReveal label="Try coding your own version from the flowchart before revealing the solution.">
             <ProjectCode file="dsa-01/way_too_long_words.py" />
           </CodeReveal>

@@ -347,9 +347,9 @@ python projects/day-06/check_day06.py`}
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Corey Schafer · Unit Testing Your Code with unittest",
-              meta: "Full walkthrough of test cases, edge cases, and assertRaises",
-              href: "https://www.youtube.com/watch?v=6tNS--WetLI",
+              title: "Khan Academy · Unit Testing in Python",
+              meta: "Short beginner guide to writing simple tests for your functions (5 min)",
+              href: "https://www.youtube.com/watch?v=3OmfTIf-SOU",
             },
           ]}
         />

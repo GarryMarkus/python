@@ -107,10 +107,9 @@ export default function Dsa04Content() {
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/horseshoe.py
-=== Horseshoe (CF 228A · Set Uniqueness) ===
-[1, 7, 3, 3] -> buy 1
-[7, 7, 7, 7] -> buy 3
-[1, 2, 3, 4] -> buy 0`}</div>
+1
+3
+0`}</div>
           <CodeReveal label="Try writing the one-line formula yourself before peeking at the solution.">
             <ProjectCode file="dsa-04/horseshoe.py" />
           </CodeReveal>
@@ -132,10 +131,8 @@ export default function Dsa04Content() {
             trap="The username 'xiaodao' contains 7 letters overall, yet it only has 5 distinct letters, so the answer is 'IGNORE HIM!'."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/boy_or_girl.py
-=== Boy or Girl (CF 236A · Distinct Parity) ===
-wjmzbmr      (6 distinct) -> CHAT WITH HER!
-xiaodao      (5 distinct) -> IGNORE HIM!
-sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
+CHAT WITH HER!
+IGNORE HIM!`}</div>
           <CodeReveal label="Trace 'xiaodao' by hand first, then reveal the Python code.">
             <ProjectCode file="dsa-04/boy_or_girl.py" />
           </CodeReveal>
@@ -206,10 +203,8 @@ sevenkplus   (8 distinct) -> CHAT WITH HER!`}</div>
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/contains_duplicate.py
-=== Contains Duplicate (LC #217 · Seen Set) ===
-[1, 2, 3, 1] -> True
-[1, 2, 3, 4] -> False
-[1, 1, 1, 3, 3, 4] -> True`}</div>
+True
+False`}</div>
           <CodeReveal label="Try writing the early-exit loop yourself before revealing the reference code.">
             <ProjectCode file="dsa-04/contains_duplicate.py" />
           </CodeReveal>

@@ -70,9 +70,9 @@ if __name__ == "__main__":
           items={[
             {
               badgeLabel: "Video", badgeVariant: "video",
-              title: "CS50P · Functions, Variables",
-              meta: "Full lecture on input, string methods, scope and return values",
-              href: "https://www.youtube.com/watch?v=JP7ITIXGpHk",
+              title: "Visually Explained · Python Variables",
+              meta: "Quick animated refresher on variables and values (6 min)",
+              href: "https://www.youtube.com/watch?v=KQQ10D0lits",
             },
           ]}
         />
@@ -238,9 +238,9 @@ Total: $11.50
             },
             {
               badgeLabel: "Video", badgeVariant: "video",
-              title: "CS50P · Exceptions",
-              meta: "Full lecture on ValueError, try, except and raising errors",
-              href: "https://www.youtube.com/watch?v=LW7g1169v7w",
+              title: "Visually Explained · Python Error Handling",
+              meta: "Short visual guide to try, except, and catching ValueError (5 min)",
+              href: "https://www.youtube.com/watch?v=XN3udSTGAOM",
             },
           ]}
         />
@@ -304,9 +304,9 @@ Total: $11.50
           items={[
             {
               badgeLabel: "Video", badgeVariant: "video",
-              title: "CS50P · Unit Tests",
-              meta: "Full lecture on assertions, test cases and separating side effects",
-              href: "https://www.youtube.com/watch?v=tIrcxwLqzjQ",
+              title: "Khan Academy · Unit Testing in Python",
+              meta: "Beginner-friendly intro to assertions and checking functions (5 min)",
+              href: "https://www.youtube.com/watch?v=3OmfTIf-SOU",
             },
           ]}
         />

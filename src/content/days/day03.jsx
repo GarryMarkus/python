@@ -182,9 +182,9 @@ if __name__ == "__main__":
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Corey Schafer: Python Functions (Deep Dive)",
-              meta: "Clear explanation of DRY code, return values, and positional vs keyword args",
-              href: "https://www.youtube.com/watch?v=9Os0o3wzS_I",
+              title: "Visually Explained: Python Functions",
+              meta: "Visual walkthrough of parameters, return values, and reusable code (14 min)",
+              href: "https://www.youtube.com/watch?v=KW6qncswzHw",
             },
             {
               badgeLabel: "Practice",

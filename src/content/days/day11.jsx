@@ -46,9 +46,9 @@ export default function Day11Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "CS50P Lecture 2: Loops & Dictionaries",
-              meta: "Walkthrough of key-value lookups and iteration over dicts",
-              href: "https://youtu.be/-7xg8pGcP6w",
+              title: "Visually Explained: Python Dictionaries",
+              meta: "Short visual guide to key-value pairs, lookup, and dict methods (10 min)",
+              href: "https://www.youtube.com/watch?v=4t10v2QmTHU",
             },
             {
               badgeLabel: "Docs",

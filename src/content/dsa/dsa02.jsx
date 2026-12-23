@@ -43,9 +43,9 @@ export default function Dsa02Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Corey Schafer · Python Lists, Tuples & Sets",
-              meta: "Beginner-friendly deep dive into indexing, slicing, and list methods",
-              href: "https://www.youtube.com/watch?v=W8KRzm-HUcc",
+              title: "Visually Explained · Lists vs Tuples vs Sets",
+              meta: "Short visual comparison of Python lists, tuples, and sets (6 min)",
+              href: "https://www.youtube.com/watch?v=11WrzU81q68",
             },
             {
               badgeLabel: "Docs",
@@ -141,9 +141,7 @@ export default function Dsa02Content() {
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/team.py
-=== Team (CF 231A · 1D List Counting) ===
-Rows    : [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
-Solvable: 2`}</div>
+2`}</div>
           <CodeReveal label="Try writing the counting loop yourself before revealing the reference code.">
             <ProjectCode file="dsa-02/team.py" />
           </CodeReveal>
@@ -203,9 +201,8 @@ Solvable: 2`}</div>
             trap="Forgetting to subtract 1 from k shifts your cutoff one position to the right and produces the wrong threshold."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-02/next_round.py
-=== Next Round (CF 158A · 1D Indexing) ===
-Ties example   : 6
-All-zero cutoff: 0`}</div>
+6
+0`}</div>
           <CodeReveal label="Try coding both checks yourself before peeking at the reference solution.">
             <ProjectCode file="dsa-02/next_round.py" />
           </CodeReveal>

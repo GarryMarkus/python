@@ -55,9 +55,9 @@ export default function Dsa03Content() {
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Abdul Bari · Hashing Technique (Simplified)",
-              meta: "Visual explanation of hash functions, collisions, and chaining",
-              href: "https://www.youtube.com/watch?v=2Bw36XQxslg",
+              title: "Michael Sambol · Hash Tables in 4 Minutes",
+              meta: "Short visual guide to hash functions, buckets, and collisions (4 min)",
+              href: "https://www.youtube.com/watch?v=knV86FlSXJ8",
             },
             {
               badgeLabel: "Docs",
@@ -115,10 +115,9 @@ export default function Dsa03Content() {
             trap="If you accidentally write >= instead of >, equal words like 'maTRIx' will come out uppercase instead of lowercase."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/word_case.py
-=== Word Case (CF 59A · Counting Dict) ===
-HoUse -> house
-ViP -> VIP
-maTRIx -> matrix`}</div>
+house
+VIP
+matrix`}</div>
           <CodeReveal label="Trace the scale diagram first, then reveal the Python solution.">
             <ProjectCode file="dsa-03/word_case.py" />
           </CodeReveal>
@@ -185,10 +184,8 @@ maTRIx -> matrix`}</div>
             trap="For [3, 3] with target 6, checking before inserting ensures index 0 is already saved when you visit index 1, so the function returns [0, 1] without reusing an index."
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-03/two_sum.py
-=== Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
-nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
-nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
-nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]`}</div>
+[0, 1]
+[0, 1]`}</div>
           <CodeReveal label="Try implementing both the nested-loop version and the dictionary version before comparing.">
             <ProjectCode file="dsa-03/two_sum.py" />
           </CodeReveal>
