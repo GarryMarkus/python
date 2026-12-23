@@ -40,7 +40,7 @@ In programming, \textbf{state} means the current values stored in your variables
 Python encourages a style called \textbf{EAFP}, which stands for ``easier to ask for forgiveness than permission.'' Instead of writing long chains of pre-checks, you try the operation directly and catch specific exceptions such as \code{ValueError} or \code{KeyError} if anything goes wrong.
 \end{tipbox}
 
-\refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
+\refbtn[Watch]{Video}{Python Error Handling (5 min)}{Visually Explained on YouTube (youtube.com)}{https://www.youtube.com/watch?v=XN3udSTGAOM}
 \refbtn[Read]{Docs}{Python 3 Tutorial: Errors and Exceptions}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/errors.html}
 
 \section{Guarded State Simulation}
@@ -61,9 +61,8 @@ Start a variable named \code{x} at \code{0}. You are given a list of operation s
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-05/bit\_plus\_plus.py]
-=== Bit++ Simulation (CF 282A) ===
-['++X', 'X++', '--X'] -> 1
-Caught invalid op cleanly: Unsupported statement: 'BAD'
+1
+Error: Unsupported statement: BAD
 \end{outcode}
 
 \refbtn[Solve]{Practice}{Codeforces 282A --- Bit++ (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/282/A}
@@ -102,9 +101,8 @@ Close all notes and hints, then write both solutions from memory. First, impleme
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-05/blind\_recall\_dsa.py]
-=== Blind Recall Check ===
-Two Sum           : [0, 1]
-Contains Duplicate: True
+[0, 1]
+True
 \end{outcode}
 
 \begin{tipbox}[NEXT UP]

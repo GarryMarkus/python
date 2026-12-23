@@ -25,7 +25,7 @@ For a hash table to work reliably, its hash function must always return the exac
 
 \lessonfig{../../../assets/dsa-load-factor.png}{FIG 02 --- Keeping the load factor near 0.7 leaves empty slots for breathing room, so Python avoids frequent collisions.}
 
-\refbtn[Watch]{Video}{Hashing Technique (Simplified)}{Abdul Bari on YouTube (youtube.com)}{https://www.youtube.com/watch?v=2Bw36XQxslg}
+\refbtn[Watch]{Video}{Hash Tables in 4 Minutes}{Michael Sambol on YouTube (youtube.com)}{https://www.youtube.com/watch?v=knV86FlSXJ8}
 \refbtn[Read]{Docs}{Python 3 Tutorial: Dictionaries}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html\#dictionaries}
 
 \section{Character Counting with dict.get()}
@@ -46,10 +46,9 @@ You are given a word that mixes uppercase and lowercase letters. If it contains 
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/word\_case.py]
-=== Word Case (CF 59A · Counting Dict) ===
-HoUse -> house
-ViP -> VIP
-maTRIx -> matrix
+house
+VIP
+matrix
 \end{outcode}
 
 \refbtn[Solve]{Practice}{Codeforces 59A --- Word (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/59/A}
@@ -72,10 +71,8 @@ You are given a list of numbers and a \code{target} sum. Return the indices \cod
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-03/two\_sum.py]
-=== Two Sum (LC #1 · O(n^2) vs O(n) Map) ===
-nums=[2, 7, 11, 15], target=9 -> brute=[0, 1] | map=[0, 1]
-nums=[3, 2, 4], target=6 -> brute=[1, 2] | map=[1, 2]
-nums=[3, 3], target=6 -> brute=[0, 1] | map=[0, 1]
+[0, 1]
+[0, 1]
 \end{outcode}
 
 \refbtn[Watch]{Video}{Two Sum Walkthrough (Python)}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=KLlXCFG5TnA}

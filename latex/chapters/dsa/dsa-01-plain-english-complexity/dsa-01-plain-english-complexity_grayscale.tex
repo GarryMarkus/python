@@ -33,7 +33,7 @@ To picture \code{O(log n)}, count how many times you can cut \code{n} in half un
 
 \lessonfig{../../../assets_grayscale/dsa-log-n-halving.png}{FIG 03 --- Halving 8 takes 3 steps and halving 16 takes 4 steps, so doubling the input size adds only one extra step.}
 
-\refbtn[Watch]{Video}{Big-O Notation for Coding Interviews}{NeetCode on YouTube (youtube.com)}{https://www.youtube.com/watch?v=BgLTDT03QtU}
+\refbtn[Watch]{Video}{Big-O Notation in 5 Minutes}{Michael Sambol on YouTube (youtube.com)}{https://www.youtube.com/watch?v=__vX2sjlpXU}
 \refbtn[Open]{Reference}{Big-O Cheat Sheet}{bigocheatsheet.com}{https://www.bigocheatsheet.com/}
 \refbtn[Read]{Docs}{Python Time Complexity Wiki}{Python Wiki (wiki.python.org)}{https://wiki.python.org/moin/TimeComplexity}
 
@@ -65,12 +65,11 @@ You are given a whole-number weight \code{w}. Decide whether you can split \code
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/watermelon.py]
-=== Watermelon (CF 4A · O(1)) ===
-w=2   -> NO
-w=4   -> YES
-w=5   -> NO
-w=8   -> YES
-w=100 -> YES
+NO
+YES
+NO
+YES
+YES
 \end{outcode}
 
 \refbtn[Solve]{Practice}{Codeforces 4A --- Watermelon (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/4/A}
@@ -93,12 +92,10 @@ You are given a single word \code{w}. Leave it unchanged if it has \code{10} or 
 \end{notebox}
 
 \begin{outcode}[Example Run --- projects/dsa-01/way\_too\_long\_words.py]
-=== Way Too Long Words (CF 71A · O(n)) ===
-word -> word
-characters -> characters
-localization -> l10n
-internationalization -> i18n
-pneumonoultramicroscopicsilicovolcanoconiosis -> p43s
+word
+characters
+l10n
+i18n
 \end{outcode}
 
 \refbtn[Solve]{Practice}{Codeforces 71A --- Way Too Long Words (800)}{Codeforces (codeforces.com)}{https://codeforces.com/problemset/problem/71/A}
