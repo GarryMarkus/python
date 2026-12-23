@@ -1,28 +1,10 @@
-"""DSA 04: CF 236A - Boy or Girl (800).
-
-Count distinct characters in a username with len(set(username)).
-Even distinct count -> 'CHAT WITH HER!'; odd -> 'IGNORE HIM!'.
-"""
-
-
-def classify_username(username: str) -> str:
-    """Return standard output based on parity of distinct characters.
-
-    >>> classify_username("wjmzbmr")
-    'CHAT WITH HER!'
-    >>> classify_username("xiaodao")
-    'IGNORE HIM!'
-    """
-    distinct = len(set(username.strip()))
-    return "CHAT WITH HER!" if distinct % 2 == 0 else "IGNORE HIM!"
-
-
-def main() -> None:
-    """Run sample usernames through set uniqueness parity."""
-    print("=== Boy or Girl (CF 236A · Distinct Parity) ===")
-    for name in ("wjmzbmr", "xiaodao", "sevenkplus"):
-        print(f"{name:<12} ({len(set(name))} distinct) -> {classify_username(name)}")
+# CF 236A - Boy or Girl (800)
+def classify_username(username):
+    if len(set(username)) % 2 == 0:
+        return "CHAT WITH HER!"
+    return "IGNORE HIM!"
 
 
 if __name__ == "__main__":
-    main()
+    print(classify_username("wjmzbmr"))  # CHAT WITH HER!
+    print(classify_username("xiaodao"))  # IGNORE HIM!

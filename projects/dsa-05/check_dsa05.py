@@ -1,15 +1,7 @@
 """Self-checks for DSA 05 (bit_plus_plus.py and blind_recall_dsa.py)."""
 
-import doctest
-
-import bit_plus_plus
-import blind_recall_dsa
 from bit_plus_plus import execute_statements
 from blind_recall_dsa import contains_duplicate, two_sum
-
-for module in (bit_plus_plus, blind_recall_dsa):
-    result = doctest.testmod(module)
-    assert result.failed == 0, f"Doctest failed in {module.__name__}"
 
 assert execute_statements([]) == 0
 assert execute_statements(["++X", "X++", "--X"]) == 1

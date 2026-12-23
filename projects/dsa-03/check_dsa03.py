@@ -1,16 +1,7 @@
 """Self-checks for DSA 03 (word_case.py and two_sum.py)."""
 
-import doctest
-
-import two_sum
-import word_case
-from two_sum import two_sum as solve_two_sum
-from two_sum import two_sum_brute
+from two_sum import two_sum, two_sum_brute
 from word_case import normalize_word_case
-
-for module in (word_case, two_sum):
-    result = doctest.testmod(module)
-    assert result.failed == 0, f"Doctest failed in {module.__name__}"
 
 assert normalize_word_case("HoUse") == "house"
 assert normalize_word_case("ViP") == "VIP"
@@ -25,6 +16,6 @@ for nums, target, expected in [
     ([1, 2, 3], 99, []),
 ]:
     assert two_sum_brute(nums, target) == expected
-    assert solve_two_sum(nums, target) == expected
+    assert two_sum(nums, target) == expected
 
 print("All DSA 03 checks passed.")

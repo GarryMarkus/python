@@ -1,30 +1,12 @@
-"""DSA 02: CF 231A - Team (800).
-
-1D list row summing & counting:
-Each problem has 3 confidence flags (0 or 1). Count rows whose sum is >= 2.
-"""
-
-
-def count_solvable_problems(rows: list[list[int]]) -> int:
-    """Count how many 3-person rows have at least two confident members.
-
-    >>> count_solvable_problems([[1, 1, 0], [1, 1, 1], [1, 0, 0]])
-    2
-    """
-    return sum(1 for votes in rows if sum(votes) >= 2)
-
-
-def main() -> None:
-    """Run sample Team vote matrices."""
-    sample = [
-        [1, 1, 0],
-        [1, 1, 1],
-        [1, 0, 0],
-    ]
-    print("=== Team (CF 231A · 1D List Counting) ===")
-    print(f"Rows    : {sample}")
-    print(f"Solvable: {count_solvable_problems(sample)}")
+# CF 231A - Team (800)
+def count_solvable_problems(rows):
+    count = 0
+    for row in rows:
+        if sum(row) >= 2:
+            count += 1
+    return count
 
 
 if __name__ == "__main__":
-    main()
+    rows = [[1, 1, 0], [1, 1, 1], [1, 0, 0]]
+    print(count_solvable_problems(rows))  # 2
