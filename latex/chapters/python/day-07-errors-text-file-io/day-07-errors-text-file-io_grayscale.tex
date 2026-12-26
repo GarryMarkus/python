@@ -6,7 +6,7 @@
 \chaptercover{DAY 07}{TRACK 01 --- PYTHON}%
   {Error Handling \& Text File I/O}%
   {Catch narrow exceptions (ValueError, ZeroDivisionError, FileNotFoundError), save text files safely with with open() and pathlib, and upgrade Calculator and Word-Frequency with .txt persistence.}%
-  {LEVEL: BEGINNER \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 SCRIPTS}
+  {LEVEL: BEGINNER \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 SCRIPTS}
 
 \clearpage
 \pagenumbering{roman}
@@ -27,6 +27,8 @@
 \section{Text File I/O (with open \& pathlib)}
 
 \textbf{File I/O} persists data on disk after a program exits. Use \code{with open(...)} so Python closes files automatically even if an error happens, and use \code{pathlib.Path} for clean cross-platform paths.
+
+\lessonfig[0.64\linewidth]{../../../assets_grayscale/ref-pl-file-handle.png}{FIG 02 --- open() returns a file handle rather than loading the entire file at once --- you read, write, and close through that handle.}
 
 \section{Upgrade 2 Scripts With .txt Persistence}
 

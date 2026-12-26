@@ -21,7 +21,7 @@ When developers ask how fast an algorithm is, they do not measure it in seconds.
 
 \textbf{Big-O notation} gives us a simple way to compare how those step counts grow as the input size \code{n} gets larger. Whenever you see a Big-O label, ask yourself one plain question: if there are \code{n} items in the input, roughly how many steps will my code take?
 
-\lessonfig{../../../assets/dsa-complexity-bars.png}{FIG 01 --- When n equals 1,000, switching from nested loops O(n\^{}2) to a single pass O(n) removes roughly 999,000 steps.}
+\lessonfig[0.90\linewidth]{../../../../public/images/ref-mit-big-o-table.png}{FIG 01 --- At n = 1,000, constant takes 1 step (~1 ns), linear takes 1,000 steps (~1 us), and quadratic jumps to 1,000,000 steps (~1 ms).}
 
 \lessonfig[0.62\linewidth]{../../../../public/images/ref-big-o-quadratic-vs-linear.png}{FIG 02 --- Even a line like 4n still grows at a steady straight-line pace, whereas n\^{}2 bends sharply upward and eventually overtakes it.}
 
@@ -83,7 +83,7 @@ YES
 You are given a single word \code{w}. Leave it unchanged if it has \code{10} or fewer letters. If it has more than \code{10} letters, replace all the middle letters with the count of removed letters, keeping only the first letter and the last letter around that number (so \code{localization} becomes \code{l10n}).
 \end{tipbox}
 
-\lessonfig{../../../assets/python-slice-ruler.png}{FIG 05 --- Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1.}
+\lessonfig[0.58\linewidth]{../../../../public/images/ref-py4e-slice-monty.png}{FIG 05 --- String positions start at 0 and slicing stops before the end index (s[0:4] gives 'Mont', s[6:20] stops cleanly at the end). For the final letter directly, Python also supports word[-1].}
 
 \begin{notebox}[ALGORITHM --- WORD SLICER (O(n) TIME, O(1) EXTRA)]
 1. Measure the total number of letters in the word and store it as \code{n = len(word)}.\par

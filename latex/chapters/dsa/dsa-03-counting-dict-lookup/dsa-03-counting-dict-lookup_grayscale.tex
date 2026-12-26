@@ -6,7 +6,7 @@
 \chaptercover{DSA 03}{TRACK 02 --- DSA}%
   {Dictionary Lookup}%
   {Hash functions, O(1) key lookup, dict as an index, counting, and complement maps.}%
-  {LEVEL: WARM-UP \quad\textbullet\quad 5 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
+  {LEVEL: WARM-UP \quad\textbullet\quad 6 FIGURES \quad\textbullet\quad 2 LABS + DRILLS}
 
 \clearpage
 \pagenumbering{roman}
@@ -25,6 +25,8 @@ For a hash table to work reliably, its hash function must always return the exac
 
 \lessonfig{../../../assets_grayscale/dsa-load-factor.png}{FIG 02 --- Keeping the load factor near 0.7 leaves empty slots for breathing room, so Python avoids frequent collisions.}
 
+\lessonfig[0.90\linewidth]{../../../assets_grayscale/ref-mit-hash-ops-table.png}{FIG 03 --- Hash tables trade ordering for speed: find, insert, and delete run in expected (e) amortized (a) O(1), while sorted order queries remain O(n).}
+
 \refbtn[Watch]{Video}{Hash Tables in 4 Minutes}{Michael Sambol on YouTube (youtube.com)}{https://www.youtube.com/watch?v=knV86FlSXJ8}
 \refbtn[Read]{Docs}{Python 3 Tutorial: Dictionaries}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html\#dictionaries}
 
@@ -36,7 +38,7 @@ Counting occurrences is one of the most common uses of a dictionary, and a \text
 You are given a word that mixes uppercase and lowercase letters. If it contains strictly more uppercase letters than lowercase letters, convert the whole word to uppercase; otherwise, convert the whole word to lowercase (so ties like \code{maTRIx} become \code{matrix}).
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-flow-dict-wordcase.png}{FIG 03 --- Every character updates its bucket count, and a 3-to-3 tie tips the scale toward lowercase.}
+\lessonfig{../../../assets_grayscale/dsa-flow-dict-wordcase.png}{FIG 04 --- Every character updates its bucket count, and a 3-to-3 tie tips the scale toward lowercase.}
 
 \begin{notebox}[ALGORITHM --- CASE SORTER (O(n) TIME, O(1) SPACE)]
 \textbf{INIT:} Create an empty dictionary that will count \code{"upper"} and \code{"lower"} letters.\par
@@ -61,7 +63,7 @@ matrix
 You are given a list of numbers and a \code{target} sum. Return the indices \code{[i, j]} of two different elements whose values add up to \code{target}. You are never allowed to add an element to itself, so watch out for values like \code{3} when \code{target} is \code{6}.
 \end{tipbox}
 
-\lessonfig{../../../assets_grayscale/dsa-two-sum-trace.png}{FIG 04 --- Always check whether the missing partner is in the dictionary before you insert the current number.}
+\lessonfig{../../../assets_grayscale/dsa-two-sum-trace.png}{FIG 05 --- Always check whether the missing partner is in the dictionary before you insert the current number.}
 
 \begin{notebox}[ALGORITHM --- COMPLEMENT MAP (O(n) TIME, O(n) SPACE)]
 \textbf{INDEX:} Start with an empty dictionary mapping each value you have visited to its index.\par
@@ -144,7 +146,7 @@ You are given a list of numbers and a \code{target} sum. Return the indices \cod
 
 Try implementing both problems from the flowcharts and algorithm steps above before checking these solutions.
 
-\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-has-duplicate-nested.png}{FIG 05 --- Contrast: nested loops trigger O(n\^{}2) growth because the inner loop re-scans the array every step.}
+\lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-has-duplicate-nested.png}{FIG 06 --- Contrast: nested loops trigger O(n\^{}2) growth because the inner loop re-scans the array every step.}
 
 \pyfile{Reference Solution --- projects/dsa-03/word\_case.py}{../../../../projects/dsa-03/word_case.py}
 

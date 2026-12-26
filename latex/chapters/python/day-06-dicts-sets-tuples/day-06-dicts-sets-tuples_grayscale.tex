@@ -6,7 +6,7 @@
 \chaptercover{DAY 06}{TRACK 01 --- PYTHON}%
   {Dictionaries, Sets \& Tuples}%
   {Store key-value pairs safely with dict.get() and .items(), remove duplicates with sets (union/intersection), unpack immutable tuples, and build a Word-Frequency Analyzer CLI.}%
-  {LEVEL: BEGINNER \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 1 LAB}
+  {LEVEL: BEGINNER \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 1 LAB}
 
 \clearpage
 \pagenumbering{roman}
@@ -19,14 +19,16 @@
 
 A \textbf{dictionary} (\code{dict}) maps unique \textbf{hashable} keys to values in \code{O(1)} average time. Use \code{d.get(key, 0)} to avoid \code{KeyError} and \code{d.items()} to loop over \code{(key, value)} pairs.
 
+\lessonfig[0.86\linewidth]{../../../assets_grayscale/ref-py4e-list-vs-dict.png}{FIG 01 --- Lists organize values by numeric position (0, 1, 2), while dictionaries label and look up values by meaningful keys.}
+
 \refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
 
 \section{Sets \& Tuples (Uniqueness \& Unpacking)}
 
 A \textbf{set} holds unique items and supports \textbf{union} (\code{|}) and \textbf{intersection} (\code{\&}). Always use \code{set()} for an empty set. A \textbf{tuple} is an immutable sequence ideal for fixed records and clean \textbf{unpacking}.
 
-\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 01 --- Set operators: | union, \& intersection, - difference, \^{} symmetric difference.}
-\lessonfig[0.52\linewidth]{../../../assets_grayscale/ref-tuple-unpacking.png}{FIG 02 --- Unpacking binds tuple fields directly into clear variable names.}
+\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 02 --- Set operators: | union, \& intersection, - difference, \^{} symmetric difference.}
+\lessonfig[0.52\linewidth]{../../../assets_grayscale/ref-tuple-unpacking.png}{FIG 03 --- Unpacking binds tuple fields directly into clear variable names.}
 
 \section{Word-Frequency Analyzer CLI}
 

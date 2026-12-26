@@ -6,7 +6,7 @@
 \chaptercover{DAY 08}{TRACK 01 --- PYTHON}%
   {CSV \& JSON Persistence}%
   {Work safely with tabular CSV files (DictReader/DictWriter) and structured JSON records (json.dump, json.load, JSONDecodeError), then build a persistent JSON Expense helper.}%
-  {LEVEL: BEGINNER \quad\textbullet\quad 2 SCRIPTS}
+  {LEVEL: BEGINNER \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 SCRIPTS}
 
 \clearpage
 \pagenumbering{roman}
@@ -22,6 +22,8 @@
 \section{JSON Persistence \& JSONDecodeError}
 
 \textbf{JSON} saves nested lists, dicts, numbers, and booleans cleanly as text. Use \code{json.dump(..., indent=2)} to write readable files, \code{json.load()} to read them back, and catch \code{json.JSONDecodeError} so broken files return \code{[]} safely.
+
+\lessonfig[0.86\linewidth]{../../../assets_grayscale/ref-py4e-json-wire.png}{FIG 01 --- JSON acts as a universal wire format: serialize a Python dict or list into text, save or send it, and deserialize it anywhere.}
 
 \refbtn[Read]{Docs}{Python Standard Library: json Module}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/json.html}
 

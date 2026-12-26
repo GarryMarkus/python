@@ -6,7 +6,7 @@
 \chaptercover{DAY 03}{TRACK 01 --- PYTHON}%
   {Conditionals (if, elif, else), \\ Comparisons \& Logical Operators}%
   {Make decisions in Python with ordered if/elif/else branches, comparison chaining, and/or/not truthiness, then build Grade Evaluator and Parity/Leap-Year CLIs.}%
-  {LEVEL: BEGINNER \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 SCRIPTS}
+  {LEVEL: BEGINNER \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 2 SCRIPTS}
 
 \clearpage
 \pagenumbering{roman}
@@ -19,7 +19,7 @@
 
 \textbf{Branching} (control flow) means teaching your script to pick one path over another based on a true or false condition. Python evaluates an \code{if} / \code{elif} / \code{else} chain from top to bottom, executes the \textbf{first} matching branch, and skips the rest. Place narrower checks (like \code{score >= 90}) before broader ones (like \code{score >= 60}).
 
-\lessonfig[0.64\linewidth]{../../../assets_grayscale/ref-if-elif-branching.png}{FIG 01 --- Only one branch runs per call when conditions are chained with elif.}
+\lessonfig[0.54\linewidth]{../../../assets_grayscale/ref-pl-elif-flow.png}{FIG 01 --- Each condition is tested top to bottom, and only the first true branch executes before continuing.}
 
 \refbtn[Watch]{Video}{CS50P Lecture 1: Conditionals}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/_b6NgY_pMdw}
 
@@ -35,14 +35,12 @@
 
 \section{Build 2 Branching CLI Scripts}
 
-\lessonfig{../../../assets_grayscale/python-leap-year-tree.png}{FIG 03 --- 2000 is a leap year (divisible by 400), 1900 is common (divisible by 100 only), and 2024 is a leap year (divisible by 4).}
-
 \begin{tipbox}[LAB 01 --- GRADE EVALUATOR]
 Validate \code{0 <= score <= 100}, check thresholds descending (90, 80, 70, 60), and return \code{Pass} or \code{Needs Retry}.
 \end{tipbox}
 
 \begin{tipbox}[LAB 02 --- PARITY \& LEAP-YEAR CHECKER]
-Return \code{number \% 2 == 0} directly, classify sign, and apply \code{(year \% 4 == 0 and year \% 100 != 0) or (year \% 400 == 0)}.
+Return \code{number \% 2 == 0} directly, classify sign, and apply \code{(year \% 4 == 0 and year \% 100 != 0) or (year \% 400 == 0)}. For example, \code{2000} is a leap year (divisible by 400), \code{1900} is common (divisible by 100 only), and \code{2024} is a leap year (divisible by 4).
 \end{tipbox}
 
 \section{Quiz, Checklist \& Recap}

@@ -35,7 +35,7 @@ Reading by index is instant because you already know the exact slot number. Sear
 
 Inserting or removing at the \textbf{front} of a list is also slow because every existing item must shift to keep the cells side by side. Adding or removing at the \textbf{end} leaves every other item untouched.
 
-\lessonfig{../../../assets/dsa-array-shift.png}{FIG 03 --- Always prefer append() and pop() at the end of a list because they avoid shifting existing elements.}
+\lessonfig[0.90\linewidth]{../../../../public/images/ref-mit-array-ops-table.png}{FIG 03 --- Python lists behave like dynamic arrays: random indexing and end append/pop are O(1) amortized (marked a), while front or middle changes cost O(n).}
 
 \begin{table}[htbp]
   \centering
