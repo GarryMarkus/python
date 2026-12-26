@@ -21,6 +21,8 @@ export function EditorialReadingDesk({ days }) {
         </span>
       </div>
 
+      <p className="book-desk-reading">{percent}%</p>
+
       <div
         className="book-desk-rule"
         role="progressbar"
@@ -36,7 +38,7 @@ export function EditorialReadingDesk({ days }) {
       </div>
 
       <div className="book-desk-bottom">
-        <span className="book-desk-pct">{percent}% complete</span>
+        <span className="book-desk-pct">Checkpoints completed</span>
         {nextDay ? (
           <Link className="book-text-link" href={`/days/${nextDay.slug}/`}>
             <span>Resume {nextDay.dayCode}</span>

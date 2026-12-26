@@ -1,20 +1,20 @@
 /* =========================================================
    Open Bookish Editorial Homepage (Experiment on ui-redesign)
    Typography: EB Garamond (display & headings) + Literata (body & UI)
-   Monospace: Fira Code strictly for tiny keyboard/index glyphs
-   Strictly NO italics. No boxed cards. Warm unbleached paper.
-   Pixel panorama backdrop stays alive as a dulled sepia watermark.
+   Zero boxed cards. Minimal rules (calm whitespace over horizontal bars).
+   Warm unbleached paper #f7f3eb + dulled pixel panorama watermark.
+   Cohesive charcoal-ink & cobalt engraving plates blended into paper.
+   Strictly NO italics.
    ========================================================= */
 
-/* Soften the global pixel panorama strictly on the redesigned homepage */
 body:has(.sub-home) {
   background-color: #f7f3eb;
   color: #1c1917;
 }
 
 body:has(.sub-home) .site-pixel-backdrop {
-  opacity: 0.24;
-  filter: sepia(0.28) saturate(0.45) contrast(0.76);
+  opacity: 0.22;
+  filter: sepia(0.28) saturate(0.4) contrast(0.75);
 }
 
 .sub-home {
@@ -23,15 +23,12 @@ body:has(.sub-home) .site-pixel-backdrop {
   --book-mono: var(--font-fira-code), "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --book-paper: #f7f3eb;
-  --book-paper-bar: #f7f3eb;
   --book-ink: #1c1917;
   --book-ink-soft: #332e29;
   --book-muted: #574f46;
-  --book-subtle: #6b6156;
-  --book-rule: #d9d1c4;
-  --book-rule-soft: #e4ddd1;
-  --book-rule-dark: #2a2520;
-  --book-wash: rgba(28, 25, 23, 0.035);
+  --book-subtle: #6e6459;
+  --book-hairline: rgba(28, 25, 23, 0.08);
+  --book-wash: rgba(28, 25, 23, 0.032);
 
   --book-accent: #1e3a8a;
   --book-accent-bright: #1d4ed8;
@@ -47,8 +44,8 @@ body:has(.sub-home) .site-pixel-backdrop {
   text-rendering: optimizeLegibility;
 }
 
-/* Soft atmospheric paper veil: keeps pixel clouds & viaduct train visible
-   at the top and bottom while keeping the open reading plane spotless. */
+/* Soft cream veil keeps clouds & viaduct train subtly alive while keeping
+   the open reading surface spotless without any boxed containers. */
 .sub-home::before {
   content: "";
   position: fixed;
@@ -57,10 +54,10 @@ body:has(.sub-home) .site-pixel-backdrop {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(247, 243, 235, 0.22) 0%,
-    rgba(247, 243, 235, 0.72) 22%,
-    rgba(247, 243, 235, 0.78) 78%,
-    rgba(247, 243, 235, 0.36) 100%
+    rgba(247, 243, 235, 0.24) 0%,
+    rgba(247, 243, 235, 0.78) 20%,
+    rgba(247, 243, 235, 0.84) 80%,
+    rgba(247, 243, 235, 0.34) 100%
   );
 }
 
@@ -78,13 +75,13 @@ body:has(.sub-home) .site-pixel-backdrop {
   text-decoration: none;
 }
 
-/* --- Quiet Top Masthead Strip (no pill clutter, pure hairline) --- */
+/* --- Solid Opaque Running Header (only structural bar on the page) --- */
 .book-topbar {
   position: sticky;
   inset-block-start: 0;
   z-index: 30;
-  background: var(--book-paper-bar);
-  border-block-end: 1px solid var(--book-rule);
+  background: var(--book-paper);
+  border-block-end: 1px solid var(--book-hairline);
 }
 
 .book-topbar-inner {
@@ -94,11 +91,11 @@ body:has(.sub-home) .site-pixel-backdrop {
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  min-block-size: 3.5rem;
+  min-block-size: 3.6rem;
   padding-block: 0.45rem;
 }
 
-/* Keep serpent-P SVG icon geometry completely untouched */
+/* Exact preserved geometric serpent-P logo icon */
 .sub-home .brand {
   gap: 0.5rem;
   color: var(--book-ink);
@@ -121,7 +118,7 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-nav {
   display: none;
   align-items: center;
-  gap: 1.65rem;
+  gap: 1.75rem;
 }
 
 @media (min-width: 780px) {
@@ -134,24 +131,24 @@ body:has(.sub-home) .site-pixel-backdrop {
   font-family: var(--book-body);
   font-size: 0.875rem;
   font-weight: 400;
-  letter-spacing: 0.01em;
   color: var(--book-muted);
-  padding-block: 0.25rem;
-  border-block-end: 1px solid transparent;
+  padding-block: 0.2rem;
+  transition: color 0.14s ease;
   white-space: nowrap;
-  transition: color 0.14s ease, border-color 0.14s ease;
 }
 
 .book-nav a:hover,
 .book-nav a:focus-visible {
   color: var(--book-ink);
-  border-block-end-color: var(--book-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
 .book-topbar-actions {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
+  gap: 1rem;
   flex-shrink: 0;
 }
 
@@ -182,10 +179,10 @@ body:has(.sub-home) .site-pixel-backdrop {
   display: none;
   font-family: var(--book-mono);
   font-size: 0.65rem;
-  padding: 0.06rem 0.3rem;
+  padding: 0.05rem 0.3rem;
   border-radius: 3px;
   background: transparent;
-  border: 1px solid var(--book-rule);
+  border: 1px solid rgba(28, 25, 23, 0.16);
   color: var(--book-subtle);
 }
 
@@ -205,21 +202,20 @@ body:has(.sub-home) .site-pixel-backdrop {
   }
 }
 
-/* Crisp literary buttons (sharp 2px corners, ink-on-paper contrast) */
 .book-btn-ink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
   min-block-size: 2rem;
-  padding: 0.38rem 0.9rem;
+  padding: 0.38rem 0.95rem;
   border-radius: 2px;
   border: 1px solid var(--book-ink);
   background: var(--book-ink);
   font-family: var(--book-body);
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.015em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
@@ -235,8 +231,8 @@ body:has(.sub-home) .site-pixel-backdrop {
 }
 
 .book-btn-ink.is-lg {
-  min-block-size: 2.65rem;
-  padding: 0.55rem 1.35rem;
+  min-block-size: 2.7rem;
+  padding: 0.58rem 1.45rem;
   font-size: 0.9375rem;
 }
 
@@ -245,6 +241,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   height: 14px;
 }
 
+/* Underlines appear gracefully on hover/focus — not cluttered at rest */
 .book-text-link {
   display: inline-flex;
   align-items: center;
@@ -253,19 +250,19 @@ body:has(.sub-home) .site-pixel-backdrop {
   font-size: 0.9rem;
   font-weight: 500;
   color: var(--book-ink);
-  border-block-end: 1px solid var(--book-rule-dark);
-  padding-block-end: 0.08rem;
   white-space: nowrap;
-  transition: color 0.14s ease, border-color 0.14s ease;
+  transition: color 0.14s ease;
 }
 
 .book-text-link:hover,
 .book-text-link:focus-visible {
   color: var(--book-accent);
-  border-block-end-color: var(--book-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
-/* Mobile inline section strip */
+/* Mobile inline section strip (no extra horizontal bar above it) */
 .book-nav-mobile {
   display: flex;
   align-items: center;
@@ -273,8 +270,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   gap: 0.75rem;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 0.48rem 1rem 0.56rem;
-  border-block-start: 1px solid var(--book-rule-soft);
+  padding: 0.15rem 1rem 0.62rem;
 }
 
 .book-nav-mobile::-webkit-scrollbar {
@@ -305,61 +301,45 @@ body:has(.sub-home) .site-pixel-backdrop {
   margin-inline: auto;
 }
 
-/* --- Broadsheet Title Masthead --- */
+/* --- Broadsheet Title Block (pure typography & sky breathing room) --- */
 .book-hero {
-  padding-block: clamp(2.6rem, 1.9rem + 3vw, 4.75rem) clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  padding-block: clamp(3rem, 2rem + 3.8vw, 5.75rem) clamp(2.5rem, 1.8rem + 2.8vw, 4.5rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
-}
-
-.book-edition-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem;
-  inline-size: min(100%, 420px);
-}
-
-.book-edition-row::before,
-.book-edition-row::after {
-  content: "";
-  flex: 1;
-  block-size: 1px;
-  background: var(--book-rule);
+  gap: 1.05rem;
 }
 
 .book-edition-label {
   font-family: var(--book-body);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--book-muted);
-  white-space: nowrap;
+  color: var(--book-accent);
+  margin: 0;
 }
 
 .book-hero-title {
   margin: 0;
-  max-inline-size: 16ch;
+  max-inline-size: 15ch;
   font-family: var(--book-display);
-  font-size: clamp(2.65rem, 1.45rem + 5.2vw, 5.05rem);
+  font-size: clamp(2.75rem, 1.5rem + 5.6vw, 5.35rem);
   font-weight: 500;
-  line-height: 0.98;
+  line-height: 0.96;
   letter-spacing: -0.025em;
   color: var(--book-ink);
   text-wrap: balance;
 }
 
 .book-hero-deck {
-  margin: 0.15rem 0 0;
-  max-inline-size: 52ch;
+  margin: 0.2rem 0 0;
+  max-inline-size: 50ch;
   font-family: var(--book-body);
   font-size: clamp(1rem, 0.94rem + 0.35vw, 1.18rem);
   font-weight: 400;
-  line-height: 1.58;
+  line-height: 1.62;
   color: var(--book-muted);
   text-wrap: pretty;
 }
@@ -369,8 +349,8 @@ body:has(.sub-home) .site-pixel-backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 1rem 1.4rem;
-  margin-block-start: 0.6rem;
+  gap: 1rem 1.55rem;
+  margin-block-start: 0.7rem;
 }
 
 .book-hero-facts {
@@ -378,23 +358,21 @@ body:has(.sub-home) .site-pixel-backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.35rem 0.65rem;
-  margin-block-start: 0.45rem;
+  gap: 0.25rem 0.65rem;
+  margin-block-start: 0.4rem;
   font-family: var(--book-body);
   font-size: 0.8125rem;
   color: var(--book-subtle);
 }
 
-/* Classic double-hairline book rule */
-.book-double-rule {
-  block-size: 5px;
-  border-block-start: 1.5px solid var(--book-rule-dark);
-  border-block-end: 1px solid var(--book-rule-dark);
+.book-fact-sep {
+  display: none;
 }
 
-.book-single-rule {
-  block-size: 0;
-  border-block-start: 1px solid var(--book-rule-dark);
+@media (min-width: 520px) {
+  .book-fact-sep {
+    display: inline;
+  }
 }
 
 .book-kicker-plain {
@@ -407,90 +385,79 @@ body:has(.sub-home) .site-pixel-backdrop {
   margin: 0;
 }
 
-/* --- Band 1: Open Frontispiece Spread (no boxes, vertical hairline) --- */
-.book-frontispiece {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2.25rem;
-  padding-block: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+/* --- Band 1: Open 2x2 Engraved Plate Gallery (Curriculum) --- */
+.book-section {
+  padding-block: clamp(2.5rem, 1.8rem + 2.6vw, 4.25rem);
   scroll-margin-top: 4.5rem;
 }
 
-@media (min-width: 900px) {
-  .book-frontispiece {
-    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-    gap: 0;
-  }
-}
-
-.book-lead-col {
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-@media (min-width: 900px) {
-  .book-lead-col {
-    padding-inline-end: 2.5rem;
-    border-inline-end: 1px solid var(--book-rule);
-  }
-}
-
-.book-lead-meta {
+.book-section-head {
   display: flex;
   flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  margin-block-end: clamp(1.75rem, 1.35rem + 1.4vw, 2.75rem);
+}
+
+.book-section-head.is-centered {
+  flex-direction: column;
   align-items: center;
-  gap: 0.5rem;
-  font-family: var(--book-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--book-accent);
+  text-align: center;
+  gap: 0.45rem;
 }
 
-.book-lead-meta .book-meta-live {
-  color: var(--book-done);
-}
-
-.book-lead-title {
+.book-section-head h2 {
   margin: 0;
   font-family: var(--book-display);
-  font-size: clamp(2rem, 1.55rem + 1.6vw, 2.85rem);
+  font-size: clamp(1.95rem, 1.5rem + 1.5vw, 2.65rem);
   font-weight: 500;
   line-height: 1.06;
   letter-spacing: -0.02em;
   color: var(--book-ink);
-  text-wrap: balance;
-  transition: color 0.15s ease;
 }
 
-.book-lead-link {
+.book-section-head p {
+  margin: 0;
+  font-family: var(--book-body);
+  font-size: 0.92rem;
+  color: var(--book-muted);
+}
+
+/* Generous open 2x2 gallery — zero borders, zero horizontal lines */
+.book-gallery {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 760px) {
+  .book-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 3.75rem 3.5rem;
+  }
+}
+
+.book-gallery-item {
+  min-inline-size: 0;
+}
+
+.book-gallery-link {
   display: flex;
   flex-direction: column;
-  gap: 0.95rem;
+  gap: 0.8rem;
+  min-inline-size: 0;
+  transition: opacity 0.2s ease;
 }
 
-.book-lead-link:hover .book-lead-title,
-.book-lead-link:focus-visible .book-lead-title {
-  color: var(--book-accent);
-}
-
-.book-lead-figure {
-  margin: 0.35rem 0 0.2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-/* Blend white textbook plates directly onto warm cotton paper.
-   An opaque --book-paper backing guarantees zero white box even when
-   an ancestor creates a stacking context above the fixed page veil. */
+/* Blended engraving frame: exact paper tone + multiply eliminates every edge */
 .book-plate-frame {
   display: block;
   inline-size: 100%;
-  aspect-ratio: 1014 / 420;
+  aspect-ratio: 3 / 2;
   background-color: var(--book-paper);
   overflow: clip;
 }
@@ -498,68 +465,225 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-plate-img {
   inline-size: 100%;
   block-size: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
   mix-blend-mode: multiply;
-  transition: transform 0.3s ease;
+  transition: transform 0.35s ease, opacity 0.25s ease;
 }
 
-.book-lead-link:hover .book-plate-img {
-  transform: scale(1.012);
+.book-gallery-link.is-queued .book-plate-img {
+  opacity: 0.82;
 }
 
-.book-plate-caption {
-  padding-block-start: 0.45rem;
-  border-block-start: 1px solid var(--book-rule-soft);
+.book-gallery-link:hover .book-plate-img,
+.book-gallery-link:focus-visible .book-plate-img {
+  transform: scale(1.028);
+  opacity: 1;
+}
+
+.book-gallery-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-inline: 0.25rem;
+}
+
+.book-gallery-part {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.55rem;
   font-family: var(--book-body);
-  font-size: 0.78rem;
-  line-height: 1.45;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
   color: var(--book-subtle);
 }
 
-.book-lead-excerpt {
-  margin: 0;
-  max-inline-size: 60ch;
+.book-gallery-status.is-active {
+  color: var(--book-done);
+}
+
+.book-gallery-count {
   font-family: var(--book-body);
-  font-size: 1rem;
-  line-height: 1.68;
-  color: var(--book-ink-soft);
+  font-size: 0.75rem;
+  color: var(--book-subtle);
+  white-space: nowrap;
+}
+
+.book-gallery-title {
+  margin: 0;
+  padding-inline: 0.25rem;
+  font-family: var(--book-display);
+  font-size: clamp(1.6rem, 1.35rem + 0.8vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.018em;
+  color: var(--book-ink);
+  transition: color 0.16s ease;
+}
+
+.book-gallery-link:hover .book-gallery-title,
+.book-gallery-link:focus-visible .book-gallery-title {
+  color: var(--book-accent);
+}
+
+.book-gallery-desc {
+  margin: 0;
+  padding-inline: 0.25rem;
+  max-inline-size: 50ch;
+  font-family: var(--book-body);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  color: var(--book-muted);
   text-wrap: pretty;
 }
 
-.book-lead-foot {
-  margin-block-start: auto;
-  padding-block-start: 0.75rem;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.65rem 1.2rem;
+.book-gallery-topics {
+  margin: 0.15rem 0 0;
+  padding-inline: 0.25rem;
   font-family: var(--book-body);
-  font-size: 0.85rem;
-  color: var(--book-muted);
+  font-size: 0.8rem;
+  color: var(--book-subtle);
 }
 
-/* Right Column: Open Reading Desk + Numbered Dispatches */
-.book-rail-col {
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 1.6rem;
+/* --- Band 2: Dispatches + Reading Desk (open whitespace columns, zero bars) --- */
+.book-dispatches-spread {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+  align-items: start;
 }
 
 @media (min-width: 900px) {
-  .book-rail-col {
-    padding-inline-start: 2.5rem;
+  .book-dispatches-spread {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    gap: 5rem;
   }
+}
+
+.book-latest-block {
+  min-inline-size: 0;
+}
+
+.book-latest-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-end: 1.1rem;
+}
+
+.book-latest-head h2 {
+  margin: 0;
+  font-family: var(--book-display);
+  font-size: clamp(1.7rem, 1.4rem + 0.9vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--book-ink);
+}
+
+.book-dispatch-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.book-dispatch-link {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  gap: 0.95rem;
+  align-items: baseline;
+  padding: 0.75rem 0.6rem;
+  margin-inline: -0.6rem;
+  border-radius: 3px;
+  transition: background-color 0.14s ease;
+}
+
+.book-dispatch-link:hover {
+  background: var(--book-wash);
+}
+
+.book-dispatch-num {
+  font-family: var(--book-display);
+  font-size: 1.65rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--book-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.book-dispatch-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-inline-size: 0;
+}
+
+.book-dispatch-meta {
+  font-family: var(--book-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--book-accent);
+}
+
+.book-dispatch-title {
+  font-family: var(--book-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  line-height: 1.16;
+  letter-spacing: -0.012em;
+  color: var(--book-ink);
+  transition: color 0.14s ease;
+}
+
+.book-dispatch-link:hover .book-dispatch-title {
+  color: var(--book-accent);
+}
+
+.book-dispatch-summary {
+  margin: 0;
+  font-family: var(--book-body);
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--book-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  line-clamp: 2;
+  overflow: clip;
+}
+
+/* Open Reading Desk Column (no box, no bottom divider) */
+.book-desk-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+  min-inline-size: 0;
 }
 
 .book-desk {
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
-  padding-block-end: 1.25rem;
-  border-block-end: 1px solid var(--book-rule);
+  gap: 0.7rem;
+}
+
+.book-desk-reading {
+  margin: 0;
+  font-family: var(--book-display);
+  font-size: 2.65rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--book-ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .book-desk-top,
@@ -573,15 +697,16 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-desk-stat,
 .book-desk-pct {
   font-family: var(--book-body);
-  font-size: 0.8rem;
+  font-size: 0.84rem;
   color: var(--book-muted);
   font-variant-numeric: tabular-nums;
 }
 
 .book-desk-rule {
   inline-size: 100%;
-  block-size: 2px;
-  background: var(--book-rule);
+  block-size: 3px;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.08);
   overflow: clip;
 }
 
@@ -591,320 +716,41 @@ body:has(.sub-home) .site-pixel-backdrop {
   transition: inline-size 0.25s ease;
 }
 
-.book-latest-block {
+.book-desk-note {
   display: flex;
   flex-direction: column;
+  gap: 0.45rem;
 }
 
-.book-latest-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding-block-end: 0.6rem;
-  border-block-end: 1px solid var(--book-rule-dark);
-}
-
-.book-latest-head h2 {
+.book-desk-note h3 {
   margin: 0;
-  font-family: var(--book-body);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--book-ink);
-}
-
-.book-latest-head a {
-  font-family: var(--book-body);
-  font-size: 0.8rem;
-  color: var(--book-muted);
-  border-block-end: 1px solid var(--book-rule);
-}
-
-.book-latest-head a:hover {
-  color: var(--book-accent);
-  border-block-end-color: var(--book-accent);
-}
-
-.book-dispatch-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.book-dispatch-item {
-  border-block-end: 1px solid var(--book-rule-soft);
-}
-
-.book-dispatch-item:last-child {
-  border-block-end: 0;
-}
-
-.book-dispatch-link {
-  display: grid;
-  grid-template-columns: 2.15rem minmax(0, 1fr);
-  gap: 0.85rem;
-  align-items: baseline;
-  padding-block: 0.85rem;
-  transition: background-color 0.14s ease;
-}
-
-.book-dispatch-link:hover {
-  background: var(--book-wash);
-}
-
-.book-dispatch-num {
   font-family: var(--book-display);
-  font-size: 1.5rem;
-  font-weight: 400;
-  line-height: 1;
-  color: var(--book-subtle);
-  font-variant-numeric: tabular-nums;
-}
-
-.book-dispatch-body {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-  min-inline-size: 0;
-}
-
-.book-dispatch-meta {
-  font-family: var(--book-body);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--book-subtle);
-}
-
-.book-dispatch-title {
-  font-family: var(--book-display);
-  font-size: 1.28rem;
+  font-size: 1.45rem;
   font-weight: 500;
-  line-height: 1.18;
-  letter-spacing: -0.01em;
-  color: var(--book-ink);
-  transition: color 0.14s ease;
-}
-
-.book-dispatch-link:hover .book-dispatch-title {
-  color: var(--book-accent);
-}
-
-.book-dispatch-summary {
-  margin: 0;
-  font-family: var(--book-body);
-  font-size: 0.8rem;
-  line-height: 1.42;
-  color: var(--book-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  line-clamp: 1;
-  overflow: clip;
-}
-
-/* --- Band 2: Four-Part Curriculum (Editorial Horizontal Rows, NOT 2x2 boxes) --- */
-.book-section {
-  padding-block: clamp(2.25rem, 1.65rem + 2vw, 3.25rem);
-  scroll-margin-top: 4.5rem;
-}
-
-.book-section-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.5rem 1.5rem;
-  padding-block-end: 0.9rem;
-  border-block-end: 1px solid var(--book-rule-dark);
-}
-
-.book-section-head h2 {
-  margin: 0;
-  font-family: var(--book-display);
-  font-size: clamp(1.9rem, 1.45rem + 1.4vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
   color: var(--book-ink);
 }
 
-.book-section-head p {
+.book-desk-note p {
   margin: 0;
   font-family: var(--book-body);
   font-size: 0.88rem;
-  color: var(--book-muted);
-}
-
-.book-syllabus {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.book-syllabus-row {
-  border-block-end: 1px solid var(--book-rule);
-}
-
-.book-syllabus-link {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-  padding-block: 1.65rem;
-  align-items: center;
-  transition: background-color 0.16s ease;
-}
-
-@media (min-width: 760px) {
-  .book-syllabus-link {
-    grid-template-columns: 5.5rem minmax(0, 1fr) 265px;
-    gap: 1.75rem;
-    padding-inline: 0.5rem;
-  }
-}
-
-.book-syllabus-link:hover {
-  background: var(--book-wash);
-}
-
-.book-syllabus-roman {
-  display: flex;
-  flex-direction: row;
-  align-items: baseline;
-  gap: 0.65rem;
-}
-
-@media (min-width: 760px) {
-  .book-syllabus-roman {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-  }
-}
-
-.book-roman-num {
-  font-family: var(--book-display);
-  font-size: 2.35rem;
-  font-weight: 400;
-  line-height: 0.95;
-  color: var(--book-ink);
-  letter-spacing: 0.02em;
-}
-
-.book-syllabus-link.is-queued .book-roman-num {
-  color: var(--book-subtle);
-}
-
-.book-syllabus-status {
-  font-family: var(--book-body);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--book-subtle);
-}
-
-.book-syllabus-status.is-active {
-  color: var(--book-done);
-}
-
-.book-syllabus-copy {
-  min-inline-size: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-}
-
-.book-syllabus-title {
-  margin: 0;
-  font-family: var(--book-display);
-  font-size: clamp(1.5rem, 1.3rem + 0.6vw, 1.9rem);
-  font-weight: 500;
-  line-height: 1.12;
-  letter-spacing: -0.015em;
-  color: var(--book-ink);
-  transition: color 0.14s ease;
-}
-
-.book-syllabus-link:hover .book-syllabus-title {
-  color: var(--book-accent);
-}
-
-.book-syllabus-desc {
-  margin: 0;
-  max-inline-size: 62ch;
-  font-family: var(--book-body);
-  font-size: 0.92rem;
   line-height: 1.6;
   color: var(--book-muted);
-  text-wrap: pretty;
 }
 
-.book-syllabus-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
-  margin-block-start: 0.25rem;
-  font-family: var(--book-body);
-  font-size: 0.78rem;
-  color: var(--book-subtle);
-}
-
-.book-meta-sep {
-  display: none;
-}
-
-@media (min-width: 640px) {
-  .book-syllabus-meta {
-    flex-direction: row;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem 0.6rem;
-  }
-
-  .book-meta-sep {
-    display: inline;
-  }
-}
-
-.book-syllabus-plate-wrap {
-  max-inline-size: 320px;
-}
-
-.book-syllabus-plate {
-  inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  display: block;
-  mix-blend-mode: multiply;
-  transition: transform 0.25s ease, opacity 0.2s ease;
-}
-
-.book-syllabus-link.is-queued .book-syllabus-plate {
-  opacity: 0.72;
-}
-
-.book-syllabus-link:hover .book-syllabus-plate {
-  transform: scale(1.02);
-  opacity: 1;
-}
-
-/* --- Band 3: Book Table of Contents + Marginalia (no boxes!) --- */
+/* --- Band 3: Book Table of Contents + Marginalia (zero row bars!) --- */
 .book-toc-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2.5rem;
-  padding-block-start: 1.1rem;
+  gap: 3rem;
   align-items: start;
 }
 
 @media (min-width: 920px) {
   .book-toc-layout {
-    grid-template-columns: minmax(0, 1fr) 248px;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) 252px;
+    gap: 4.5rem;
   }
 }
 
@@ -916,8 +762,8 @@ body:has(.sub-home) .site-pixel-backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.65rem 1.5rem;
-  margin-block-end: 1.5rem;
+  gap: 0.75rem 1.75rem;
+  margin-block-end: 2rem;
 }
 
 .book-filter-link {
@@ -925,9 +771,9 @@ body:has(.sub-home) .site-pixel-backdrop {
   border: 0;
   border-block-end: 1.5px solid transparent;
   background: transparent;
-  padding: 0.2rem 0 0.28rem;
+  padding: 0.15rem 0 0.25rem;
   font-family: var(--book-body);
-  font-size: 0.92rem;
+  font-size: 0.94rem;
   font-weight: 400;
   color: var(--book-muted);
   cursor: pointer;
@@ -948,7 +794,7 @@ body:has(.sub-home) .site-pixel-backdrop {
 }
 
 .book-filter-count {
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   color: var(--book-subtle);
   font-variant-numeric: tabular-nums;
 }
@@ -956,16 +802,15 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-toc-groups {
   display: flex;
   flex-direction: column;
-  gap: 2.25rem;
+  gap: 3rem;
 }
 
 .book-toc-group-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem 0.85rem;
-  padding-block-end: 0.5rem;
-  border-block-end: 1px solid var(--book-rule-dark);
+  gap: 0.35rem 0.9rem;
+  margin-block-end: 0.85rem;
 }
 
 .book-part-label {
@@ -980,7 +825,7 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-toc-group-head h3 {
   margin: 0;
   font-family: var(--book-display);
-  font-size: 1.45rem;
+  font-size: 1.65rem;
   font-weight: 500;
   line-height: 1.15;
   color: var(--book-ink);
@@ -990,25 +835,28 @@ body:has(.sub-home) .site-pixel-backdrop {
   list-style: none;
   margin: 0;
   padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-/* Open stretched-link ledger row (no nested anchors, no box borders) */
+/* Pure whitespace + hover tint — zero horizontal divider bars */
 .book-toc-row {
   position: relative;
   display: grid;
-  grid-template-columns: 2.4rem minmax(0, 1fr);
-  gap: 0.35rem 0.9rem;
-  padding-block: 0.95rem;
-  border-block-end: 1px solid var(--book-rule-soft);
+  grid-template-columns: 2.35rem minmax(0, 1fr);
+  gap: 0.3rem 0.9rem;
+  padding: 0.82rem 0.6rem;
+  margin-inline: -0.6rem;
+  border-radius: 3px;
   align-items: baseline;
   transition: background-color 0.14s ease;
 }
 
 @media (min-width: 640px) {
   .book-toc-row {
-    grid-template-columns: 2.6rem minmax(0, 1fr) auto;
-    gap: 1.1rem;
-    padding-inline: 0.35rem;
+    grid-template-columns: 2.65rem minmax(0, 1fr) auto;
+    gap: 1.15rem;
   }
 }
 
@@ -1027,7 +875,7 @@ body:has(.sub-home) .site-pixel-backdrop {
 
 .book-toc-index {
   font-family: var(--book-display);
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 400;
   color: var(--book-subtle);
   font-variant-numeric: tabular-nums;
@@ -1043,9 +891,9 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-toc-title {
   margin: 0;
   font-family: var(--book-display);
-  font-size: 1.32rem;
+  font-size: 1.36rem;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 1.18;
   letter-spacing: -0.01em;
   color: var(--book-ink);
 }
@@ -1074,7 +922,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   margin: 0;
   font-family: var(--book-body);
   font-size: 0.85rem;
-  line-height: 1.48;
+  line-height: 1.5;
   color: var(--book-muted);
   max-inline-size: 58ch;
   text-wrap: pretty;
@@ -1085,7 +933,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.5rem 0.9rem;
+  gap: 0.5rem 0.95rem;
   font-family: var(--book-body);
   font-size: 0.78rem;
   color: var(--book-subtle);
@@ -1112,40 +960,40 @@ body:has(.sub-home) .site-pixel-backdrop {
 
 .book-toc-pdf {
   font-family: var(--book-body);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--book-ink);
-  border-block-end: 1px solid #8c8274;
-  transition: color 0.14s ease, border-color 0.14s ease;
+  color: var(--book-muted);
+  transition: color 0.14s ease;
 }
 
 .book-toc-pdf:hover {
   color: var(--book-accent);
-  border-block-end-color: var(--book-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
-/* Open Marginalia Notes (top hairline only, zero boxes) */
+/* Open Marginalia (whitespace only, zero top bars) */
 .book-marginalia {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 1.75rem;
+  gap: 2.25rem;
 }
 
 @media (min-width: 920px) {
   .book-marginalia {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 2.4rem;
     position: sticky;
-    inset-block-start: 4.8rem;
+    inset-block-start: 5.2rem;
+    padding-block-start: 3.4rem;
   }
 }
 
 .book-margin-note {
-  padding-block-start: 0.85rem;
-  border-block-start: 1px solid var(--book-rule);
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
@@ -1154,7 +1002,7 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-margin-note h4 {
   margin: 0;
   font-family: var(--book-display);
-  font-size: 1.32rem;
+  font-size: 1.38rem;
   font-weight: 500;
   line-height: 1.15;
   color: var(--book-ink);
@@ -1163,32 +1011,31 @@ body:has(.sub-home) .site-pixel-backdrop {
 .book-margin-note p {
   margin: 0;
   font-family: var(--book-body);
-  font-size: 0.84rem;
-  line-height: 1.55;
+  font-size: 0.85rem;
+  line-height: 1.58;
   color: var(--book-muted);
 }
 
 .book-margin-note .book-text-link {
   align-self: flex-start;
-  margin-block-start: 0.25rem;
-  font-size: 0.84rem;
+  margin-block-start: 0.2rem;
+  font-size: 0.85rem;
 }
 
-/* --- Open Book Colophon Footer (directly on warm paper above pixel train) --- */
+/* --- Open Colophon Footer (pure whitespace above the pixel train) --- */
 .book-colophon {
-  margin-block-start: 2rem;
-  padding: 1.65rem 0 9rem;
-  border-block-start: 1.5px solid var(--book-rule-dark);
+  margin-block-start: 3rem;
+  padding: 2rem 0 9rem;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
+  gap: 1.1rem;
 }
 
 @media (min-width: 720px) {
   .book-colophon {
-    padding-block-end: 7.75rem;
+    padding-block-end: 8rem;
     flex-direction: row;
     justify-content: space-between;
     text-align: start;
@@ -1210,7 +1057,7 @@ body:has(.sub-home) .site-pixel-backdrop {
 
 .book-colophon-note {
   font-family: var(--book-body);
-  font-size: 0.8125rem;
+  font-size: 0.82rem;
   color: var(--book-muted);
 }
 
@@ -1219,38 +1066,34 @@ body:has(.sub-home) .site-pixel-backdrop {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem 1.4rem;
+  gap: 0.5rem 1.5rem;
   font-family: var(--book-body);
-  font-size: 0.85rem;
+  font-size: 0.86rem;
   color: var(--book-ink-soft);
-}
-
-.book-colophon-links a {
-  border-block-end: 1px solid transparent;
-  padding-block-end: 0.05rem;
-  transition: color 0.14s ease, border-color 0.14s ease;
 }
 
 .book-colophon-links a:hover {
   color: var(--book-accent);
-  border-block-end-color: var(--book-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
 }
 
-/* --- Bookish Command Palette Dialog override (scoped to .sub-home) --- */
+/* --- Bookish Command Palette Dialog override --- */
 .sub-home .cmd-backdrop {
   background: rgba(28, 25, 23, 0.32);
   backdrop-filter: blur(4px);
 }
 
 .sub-home .cmd-modal {
-  border: 1px solid var(--book-rule-dark);
+  border: 1px solid rgba(28, 25, 23, 0.22);
   border-radius: 3px;
   background: var(--book-paper);
   box-shadow: 0 24px 60px rgba(28, 25, 23, 0.18);
 }
 
 .sub-home .cmd-input-row {
-  border-block-end: 1px solid var(--book-rule);
+  border-block-end: 1px solid var(--book-hairline);
 }
 
 .sub-home .cmd-input {
@@ -1261,23 +1104,18 @@ body:has(.sub-home) .site-pixel-backdrop {
 
 .sub-home .cmd-results {
   grid-template-columns: 1fr;
-  gap: 0;
-  padding: 0.25rem 0;
+  gap: 0.15rem;
+  padding: 0.45rem;
 }
 
 .sub-home .cmd-item {
   flex-direction: row;
   align-items: baseline;
   gap: 0.85rem;
-  padding: 0.7rem 1.1rem;
+  padding: 0.65rem 0.75rem;
   border: 0;
-  border-block-end: 1px solid var(--book-rule-soft);
-  border-radius: 0;
+  border-radius: 2px;
   background: transparent;
-}
-
-.sub-home .cmd-item:last-child {
-  border-block-end: 0;
 }
 
 .sub-home .cmd-item:hover {
