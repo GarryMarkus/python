@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="235" viewBox="0 0 800 235" role="img" aria-labelledby="title">
+  <title id="title">Converting order details</title>
+  <rect width="800" height="235" fill="none"/>
+  <g stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path fill="#efe6ce" d="M45 34L281 26 353 97 286 192 46 201Q54 178 40 165L37 65Q51 54 45 34Z"/>
+    <path fill="#c2d4ca" d="M454 28L703 35 771 119 690 202 445 193Q458 179 444 158L449 60Q463 49 454 28Z"/>
+    <circle cx="305" cy="100" r="10" fill="white"/><circle cx="721" cy="117" r="10" fill="white"/>
+    <path d="M305 99Q380 67 367 21Q355 3 354 34Q350 70 390 78M721 118Q798 68 782 27Q769 4 768 44L792 85"/>
+    <path stroke="#27437a" stroke-width="2" d="M87 132L268 126M97 136L221 131M485 124L676 130M529 129L644 133"/>
+    <g stroke="none" fill="#1e3a8a" text-anchor="middle" font-size="25" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace">
+      <text x="169" y="76">People</text><text x="170" y="115">int("3")</text><text x="170" y="171">3</text>
+      <text x="581" y="74">Bill</text><text x="581" y="112">float("12.50")</text><text x="581" y="170">12.5</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" role="img" aria-labelledby="legb-title legb-desc">
+  <title id="legb-title">Python LEGB Variable Scope Lookup</title>
+  <desc id="legb-desc">Shows nested LEGB lookup order from Local to Enclosing to Global to Built-in, plus safe local isolation vs UnboundLocalError.</desc>
+  <rect width="880" height="390" rx="10" fill="#f5f0e6" stroke="#e6dfd2" stroke-width="1.25"/>
+
+  <rect x="24" y="18" width="832" height="36" rx="6" fill="#fbf8f1" stroke="#d8d0c2" stroke-width="1"/>
+  <text x="440" y="40" text-anchor="middle" font-family="'Consolas', 'Courier Prime', monospace" font-size="13.5" font-weight="700" fill="#26221e">FIG 01 · PYTHON SCOPE LOOKUP ORDER: L -&gt; E -&gt; G -&gt; B</text>
+
+  <!-- Concentric Scope Boxes on Left -->
+  <!-- B: Built-in -->
+  <rect x="24" y="72" width="492" height="296" rx="10" fill="#fbf8f1" stroke="#c4baa8" stroke-width="1.25"/>
+  <rect x="38" y="84" width="174" height="22" rx="4" fill="#efe9dc"/>
+  <text x="125" y="99" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#453e37">B · BUILT-IN SCOPE</text>
+  <text x="224" y="99" font-family="'Consolas', monospace" font-size="11.5" fill="#5e564c">print, len, round, float</text>
+
+  <!-- G: Global -->
+  <rect x="44" y="120" width="452" height="230" rx="9" fill="#eef1f6" stroke="#b7c4de" stroke-width="1.25"/>
+  <rect x="58" y="132" width="166" height="22" rx="4" fill="#e8ecf4"/>
+  <text x="141" y="147" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#1e3a8a">G · GLOBAL (MODULE)</text>
+  <text x="234" y="147" font-family="'Consolas', monospace" font-size="11.5" fill="#26221e">DEFAULT_PI = 3.14159</text>
+
+  <!-- E: Enclosing -->
+  <rect x="64" y="168" width="412" height="164" rx="8" fill="#eef1f6" stroke="#d6ddeb" stroke-width="1.25"/>
+  <rect x="78" y="180" width="186" height="22" rx="4" fill="#eef1f6"/>
+  <text x="171" y="195" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#2c4678">E · ENCLOSING FUNCTION</text>
+  <text x="274" y="195" font-family="'Consolas', monospace" font-size="11.5" fill="#453e37">outer() variables</text>
+
+  <!-- L: Local -->
+  <rect x="84" y="216" width="372" height="98" rx="8" fill="#1c1917" stroke="#26221e" stroke-width="1.25"/>
+  <rect x="98" y="228" width="148" height="22" rx="4" fill="#e3eee8"/>
+  <text x="172" y="243" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#065f46">L · LOCAL SCOPE</text>
+  <text x="98" y="272" font-family="'Consolas', monospace" font-size="12.5" fill="#efe9dc">def circle_area(radius: float):</text>
+  <text x="116" y="294" font-family="'Consolas', monospace" font-size="12.5" fill="#d8d0c2">area = round(DEFAULT_PI * radius**2, 2)</text>
+
+  <!-- Lookup Arrow -->
+  <line x1="472" y1="286" x2="472" y2="100" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="4 3"/>
+  <polygon points="472,92 467,102 477,102" fill="#1e3a8a"/>
+
+  <!-- Right Side: Safe Isolation vs Trap -->
+  <rect x="536" y="72" width="320" height="140" rx="10" fill="#fbf8f1" stroke="#d8d0c2" stroke-width="1.25"/>
+  <rect x="552" y="86" width="154" height="22" rx="4" fill="#eaf1ec"/>
+  <text x="629" y="101" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#065f46">SAFE DESIGN PATTERN</text>
+  <text x="552" y="128" font-family="'Courier Prime', 'Consolas', monospace" font-size="12.5" font-weight="700" fill="#26221e">Pass inputs, return outputs</text>
+  <text x="552" y="150" font-family="'Consolas', monospace" font-size="11.5" fill="#453e37">1. Top-level: UPPERCASE constants</text>
+  <text x="552" y="170" font-family="'Consolas', monospace" font-size="11.5" fill="#453e37">2. User input &amp; UI inside main()</text>
+  <text x="552" y="190" font-family="'Consolas', monospace" font-size="11.5" fill="#453e37">3. No global mutation needed</text>
+
+  <rect x="536" y="228" width="320" height="140" rx="10" fill="#fbf8f1" stroke="#dfc4c5" stroke-width="1.25"/>
+  <rect x="552" y="242" width="166" height="22" rx="4" fill="#f2e6e7"/>
+  <text x="635" y="257" text-anchor="middle" font-family="'Consolas', monospace" font-size="11" font-weight="700" fill="#8f3430">UNBOUND LOCAL TRAP</text>
+  <text x="552" y="284" font-family="'Consolas', monospace" font-size="11.5" fill="#26221e">x = 10  # global</text>
+  <text x="552" y="304" font-family="'Consolas', monospace" font-size="11.5" fill="#26221e">def f(): print(x); x = 2</text>
+  <text x="552" y="328" font-family="'Consolas', monospace" font-size="11.5" font-weight="700" fill="#8f3430">-&gt; UnboundLocalError</text>
+  <text x="552" y="348" font-family="'Courier Prime', 'Consolas', monospace" font-size="11.5" fill="#453e37">Assigning anywhere makes x local.</text>
+</svg>

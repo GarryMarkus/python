@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="300" viewBox="0 0 840 300" role="img" aria-labelledby="title">
+  <title id="title">Separate virtual environments keep different versions of a package apart</title>
+  <rect width="840" height="300" fill="none"/>
+  <g stroke="#1e3a8a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M44 247Q25 175 21 63L147 60l30 31 199-4 10 150Z" fill="#e7d6b1"/>
+    <path d="M474 248Q453 167 450 60l125 3 26 25 196 1 10 151Z" fill="#b8cec2"/>
+    <path d="M64 214l-5-108 280-3 4 120M489 218l-1-112 272-2 13 124" fill="white"/>
+    <path d="M47 244l-7-88 106-4 19 16 223-6-5 87Q211 246 47 244Z" fill="#f2ead6"/>
+    <path d="M469 248l-5-95 105 3 16 12 233-1-11 78Z" fill="#e3eee8"/>
+    <path stroke-width="2" d="M52 232l20-27m-9 31 17-22m-4 23 10-13m390 13 16-27m-4 26 15-22m-3 23 11-13"/>
+    <path d="M161 140q59-5 98-2m319 2q65-3 106 1" stroke="#b7c4de" stroke-width="9"/>
+    <g stroke="none" fill="#1e3a8a" text-anchor="middle" font-size="24" font-weight="700" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace">
+      <text x="198" y="39">Project A</text><text x="632" y="39">Project B</text>
+      <text x="204" y="135">.venv</text><text x="628" y="135">.venv</text>
+      <text x="219" y="216">package v1</text><text x="640" y="216">package v2</text>
+      <text x="208" y="282" font-size="20">A/.venv/</text><text x="633" y="282" font-size="20">B/.venv/</text>
+    </g>
+    <path stroke="#1e3a8a" d="M43 26q-26-3-16 19l-10-5m10 5 6-12m767-5q21 1 13 22l-7-15m7 15 12-6"/>
+  </g>
+</svg>

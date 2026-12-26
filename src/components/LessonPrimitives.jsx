@@ -1,9 +1,10 @@
 import { assetUrl, getImageDimensions } from "@/lib/assets";
+import { getThemedLessonImage } from "@/data/plates";
 import { FigureLightbox } from "@/components/FigureLightbox";
 
 export function SectionFigure({ src, alt, caption }) {
   const dims = getImageDimensions(src);
-  const url = assetUrl(src);
+  const url = assetUrl(getThemedLessonImage(src));
   return (
     <figure className="figure-card">
       <FigureLightbox
