@@ -76,6 +76,8 @@ export const IMAGE_DIMENSIONS = {
   "/images/ref-py4e-slice-monty.png": { width: 1609, height: 1152 },
   "/images/ref-py4e-list-vs-dict.png": { width: 2362, height: 720 },
   "/images/ref-py4e-json-wire.png": { width: 2675, height: 608 },
+  "/images/python-scope-legb.svg": { width: 880, height: 390 },
+  "/images/python-type-hints-pep8.svg": { width: 880, height: 350 },
 };
 
 export function assetUrl(path) {
