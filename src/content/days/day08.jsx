@@ -36,9 +36,9 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
         print(row["title"], row["amount"])`}
         />
         <p>
-          When reshaping an existing CSV—for example, dropping a private column
+          When reshaping an existing CSV, such as dropping a private column
           or changing the separator to tabs (<code>delimiter=&quot;\t&quot;</code>
-          )—open both reader and writer with <code>with</code>, delete the
+          ), open both reader and writer with <code>with</code>, delete the
           unwanted key from each row dictionary, and pass the reduced{" "}
           <code>fieldnames</code> list to <code>csv.DictWriter</code>.
         </p>
@@ -57,7 +57,7 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
         <h2><span className="sec-num">02</span> JSON Persistence &amp; <code>JSONDecodeError</code></h2>
         <p>
           <strong>JSON</strong> (JavaScript Object Notation) is the standard
-          text format for saving lists, dictionaries, numbers, and booleans—and
+          text format for saving lists, dictionaries, numbers, and booleans, and
           the exact format most web APIs speak. Use <code>json.dump(data, file, indent=2)</code>{" "}
           to save readable files and <code>json.load(file)</code> to load them
           back. Always catch <code>json.JSONDecodeError</code> so a broken or

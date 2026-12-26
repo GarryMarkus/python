@@ -88,7 +88,7 @@ export default {
   recapBullets: [
     { lead: [{ strong: "Hash Jump" }], body: ["A deterministic hash function turns a key into a cell number so lookups average O(1) instead of scanning every item."] },
     { lead: [{ strong: "Worst Case vs Rule of Thumb" }], body: ["If every key collides into one cell, lookup drops to O(n). Keeping load factor near 0.7 avoids crowding."] },
-    { lead: [{ strong: "Dict as an Index" }], body: ["Even unpaired lists get faster when stored as dict keys — turning O(n * m) subset scans into O(n + m)."] },
+    { lead: [{ strong: "Dict as an Index" }], body: ["Even unpaired lists get faster when stored as dict keys, turning O(n * m) subset scans into O(n + m)."] },
     { lead: [{ strong: "Check Before Insert" }], body: ["In pair-sum lookup, test ", { code: "target - value in seen_index" }, " before inserting the current index."] },
   ],
 };

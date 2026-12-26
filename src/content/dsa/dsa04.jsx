@@ -188,7 +188,7 @@ IGNORE HIM!`}</div>
         />
         <p>
           Notice how the <strong>same problem</strong> evolves in three clear
-          stages—a pattern you will reuse constantly:
+          stages, a pattern you will reuse constantly:
         </p>
         <div className="table-wrap">
           <table>
@@ -205,7 +205,7 @@ IGNORE HIM!`}</div>
         <p>
           Notice one subtle trap: rewriting a nested loop as a one-line
           expression with <code>any(...)</code> makes the code shorter,{" "}
-          <strong>not</strong> faster—it still tests <code>n * (n - 1) / 2</code>{" "}
+          <strong>not</strong> faster: it still tests <code>n * (n - 1) / 2</code>{" "}
           pairs. Real speedups come from changing the idea or the data
           structure!
         </p>

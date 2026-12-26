@@ -47,7 +47,7 @@ export default function Dsa01Content() {
           <code>O(n^2)</code> algorithm grows so much faster that it quickly
           leaves any straight-line algorithm behind. Even running the exact same
           function multiple times on the same laptop fluctuates because the
-          operating system runs background tasks—another reason step-counting
+          operating system runs background tasks, which is another reason step-counting
           beats raw stopwatch timing.
         </p>
         <div className="table-wrap">

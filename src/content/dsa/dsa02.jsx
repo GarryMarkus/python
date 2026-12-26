@@ -100,7 +100,7 @@ export default function Dsa02Content() {
           cheap single-step appends, the average cost per append stays{" "}
           <code>O(1)</code> amortized. Also remember that writing{" "}
           <code>value in my_list</code> performs a hidden <code>O(n)</code>{" "}
-          linear scan—switch to a <code>set</code> or <code>dict</code> when
+          linear scan; switch to a <code>set</code> or <code>dict</code> when
           checking membership repeatedly.
         </div>
         <div className="table-wrap">

@@ -24,7 +24,7 @@ export default function Day02Content() {
           <strong>
             <code>int</code>
           </strong>{" "}
-          (integers—whole numbers without a decimal point, like <code>-5</code>,{" "}
+          (integers: whole numbers without a decimal point, like <code>-5</code>,{" "}
           <code>0</code>, or <code>42</code>) and{" "}
           <strong>
             <code>float</code>
@@ -99,7 +99,7 @@ print(alex == charles, alex is charles)  # True False`}
           </strong>
           <code>int()</code> only parses whole-number text (like{" "}
           <code>&quot;42&quot;</code>). If the user might type a decimal like{" "}
-          <code>&quot;3.5&quot;</code>, convert with <code>float(&quot;3.5&quot;)</code> first—and
+          <code>&quot;3.5&quot;</code>, convert with <code>float(&quot;3.5&quot;)</code> first, and
           remember <code>int(3.9)</code> chops off the <code>.9</code> to give{" "}
           <code>3</code> without rounding up.
         </div>
@@ -146,7 +146,7 @@ print(alex == charles, alex is charles)  # True False`}
             <strong>
               <code>//</code> (Floor Division)
             </strong>{" "}
-            gives only the whole-number quotient (<code>17 // 5 == 3</code>—how
+            gives only the whole-number quotient (<code>17 // 5 == 3</code>, how
             many full groups of 5 fit into 17).
           </li>
           <li>
@@ -162,7 +162,7 @@ print(alex == charles, alex is charles)  # True False`}
               <code>**</code> (Exponent / Power)
             </strong>{" "}
             raises a number to a power (<code>2 ** 3 == 8</code>). Note: do not
-            use <code>^</code> for powers in Python—<code>^</code> means bitwise
+            use <code>^</code> for powers in Python; <code>^</code> means bitwise
             XOR!
           </li>
         </ul>
@@ -384,7 +384,7 @@ print(round(2.5), round(3.5))  # 2 4`}
             NOTE · Why <code>round(2.5)</code> Is <code>2</code> (Round-to-Even)
           </strong>
           When a number sits exactly halfway (<code>.5</code>), Python rounds to
-          the nearest <strong>even</strong> number (banker&apos;s rounding)—so{" "}
+          the nearest <strong>even</strong> number (banker&apos;s rounding), so{" "}
           <code>round(2.5)</code> is <code>2</code> and <code>round(3.5)</code>{" "}
           is <code>4</code>. Under the hood, <code>round()</code> calls the
           object&apos;s <code>__round__</code> method.

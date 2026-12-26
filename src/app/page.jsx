@@ -165,7 +165,7 @@ export default function HomePage() {
               <div className="book-section-head is-centered">
                 <h2>Four-Part Curriculum</h2>
                 <p>
-                  {activeCount} of {TRACKS.length} parts open — follow in order
+                  {activeCount} of {TRACKS.length} parts open. Follow in order
                   or explore any roadmap.
                 </p>
               </div>
@@ -275,7 +275,7 @@ export default function HomePage() {
                     <h3>Read, trace, run, repeat.</h3>
                     <p>
                       Each chapter pairs concise explanations with diagrams,
-                      runnable scripts, and self-checks—plus matching color and
+                      runnable scripts, and self-checks, plus matching color and
                       grayscale PDFs for print or tablet reading.
                     </p>
                   </div>

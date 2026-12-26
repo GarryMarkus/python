@@ -95,8 +95,8 @@ export function QuizStepper({ questions, slug }) {
             <div className="quiz-feedback" aria-live="polite">
               {hasAnswered
                 ? pickedCorrect
-                  ? `Correct — ${q.explanation}`
-                  : `Not quite — ${q.explanation}`
+                  ? `Correct: ${q.explanation}`
+                  : `Not quite: ${q.explanation}`
                 : ""}
             </div>
           </div>

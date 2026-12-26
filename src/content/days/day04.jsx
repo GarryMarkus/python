@@ -18,7 +18,7 @@ export default function Day04Content() {
           with <code>def</code>. <strong>Parameters</strong> are the input names
           inside the parentheses, <strong>default arguments</strong> let callers
           omit optional values, and <code>return</code> hands a computed result
-          back to the caller so other code—and automated tests—can inspect it
+          back to the caller so other code (and automated tests) can inspect it
           without reading printed text.
         </p>
         <SectionFigure
@@ -33,7 +33,7 @@ export default function Day04Content() {
         />
         <div className="callout tip">
           <strong>Avoid mutable default arguments</strong>
-          Never write <code>def add_item(item, bucket=[]):</code>—Python
+          Never write <code>def add_item(item, bucket=[]):</code> because Python
           creates that default list <strong>once</strong> when defining the
           function, so every call shares the same list! Default to{" "}
           <code>None</code> instead and create a fresh list inside the body:{" "}
@@ -139,7 +139,7 @@ def usd_to_inr(amount: float, rate: float = DEFAULT_USD_TO_INR) -> float:
             {
               badgeLabel: "Docs",
               badgeVariant: "article",
-              title: "PEP 8 — Style Guide for Python Code",
+              title: "PEP 8: Style Guide for Python Code",
               meta: "Official conventions for naming, indentation, whitespace, and line length",
               href: "https://peps.python.org/pep-0008/",
             },

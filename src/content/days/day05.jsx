@@ -15,7 +15,7 @@ export default function Day05Content() {
         <h2><span className="sec-num">01</span> <code>while</code> Loops, <code>break</code> &amp; <code>continue</code></h2>
         <p>
           A <strong>while loop</strong> repeats its block as long as a condition
-          stays true—perfect when you do not know how many tries a task needs.
+          stays true, which is perfect when you do not know how many tries a task needs.
           Always include an <strong>infinite-loop guard</strong> (a counter or
           exit check) so the loop stops cleanly. Use <code>continue</code> to
           skip the rest of the current turn and <code>break</code> to exit the
@@ -86,7 +86,7 @@ print(url[8:-4])    # example              (middle domain name)`}
         <h2><span className="sec-num">03</span> Lists, Methods &amp; Comprehensions</h2>
         <p>
           A Python <strong>list</strong> is an ordered,{" "}
-          <strong>mutable</strong> collection—you can change it after creating
+          <strong>mutable</strong> collection, meaning you can change it after creating
           it. Methods that modify a list <strong>in place</strong> (like{" "}
           <code>.append()</code> and <code>.sort()</code>) return{" "}
           <code>None</code>, whereas <code>sorted()</code> and{" "}
@@ -129,7 +129,7 @@ print(evens_loop == evens_comp, evens_comp)  # True [4, 16, 36]`}
         <div className="callout tip">
           <strong>Watch out for list aliasing</strong>
           Writing <code>backup = items</code> does <strong>not</strong> make a
-          copy—both names point to the exact same list, so mutating{" "}
+          copy: both names point to the exact same list, so mutating{" "}
           <code>backup</code> also mutates <code>items</code>. Call{" "}
           <code>items.copy()</code> or slice <code>items[:]</code> when you need
           an independent shallow copy.

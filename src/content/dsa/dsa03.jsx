@@ -61,7 +61,7 @@ export default function Dsa03Content() {
           scan through the list in <code>O(n)</code> time to verify the key is
           unique. A real hash table trades key ordering for direct slot jumps,
           bringing <code>find</code>, <code>insert</code>, and{" "}
-          <code>delete</code> down to expected <code>O(1)</code>—even though
+          <code>delete</code> down to expected <code>O(1)</code>, even though
           operations like finding the minimum or next sorted key stay{" "}
           <code>O(n)</code>.
         </div>
@@ -156,7 +156,7 @@ matrix`}</div>
         <h2><span className="sec-num">03</span> Brute Force (<code>O(n^2)</code>) vs Complement Dict (<code>O(n)</code>)</h2>
         <p>
           <strong>Brute force</strong> means trying every possible pair or
-          combination one by one until something works—usually with nested
+          combination one by one until something works, usually with nested
           loops, which takes <code>O(n^2)</code> steps. A{" "}
           <strong>complement</strong> is simply the exact missing partner number
           that completes your target (for example, if your target is{" "}

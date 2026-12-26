@@ -229,7 +229,7 @@ export function BookletsIndex({ groups }) {
                             target="_blank"
                             rel="noopener noreferrer"
                             className="booklet-num"
-                            title={`Open PDF: ${booklet.dayCode} — ${booklet.title}`}
+                            title={`Open PDF: ${booklet.dayCode} · ${booklet.title}`}
                           >
                             {num}
                           </a>
@@ -240,7 +240,7 @@ export function BookletsIndex({ groups }) {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="booklet-title-link"
-                                title={`Open PDF: ${booklet.dayCode} — ${booklet.title}`}
+                                title={`Open PDF: ${booklet.dayCode} · ${booklet.title}`}
                               >
                                 {booklet.title}
                               </a>

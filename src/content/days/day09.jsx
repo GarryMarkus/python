@@ -14,7 +14,7 @@ export default function Day09Content() {
         <h2><span className="sec-num">01</span> Unit Tests &amp; <code>assert</code></h2>
         <p>
           A <strong>unit test</strong> is a small automated function that checks
-          one helper against expected outputs—saving you from re-typing prompts
+          one helper against expected outputs, saving you from re-typing prompts
           manually every time you edit code. Python&apos;s built-in{" "}
           <code>assert</code> keyword verifies a condition and raises{" "}
           <code>AssertionError</code> if it fails. <strong>pytest</strong>{" "}
@@ -29,8 +29,8 @@ pytest projects/day-09/test_helpers.py -v`}
         />
         <div className="callout tip">
           <strong>Test behavior, not implementation (and welcome errors!)</strong>
-          Focus every test on what a function returns or raises—not on how its
-          internal loop is written—so you can refactor freely without rewriting
+          Focus every test on what a function returns or raises (not on how its
+          internal loop is written), so you can refactor freely without rewriting
           passing tests. When a test catches a bug locally, adopt the{" "}
           <strong>&ldquo;Oh Good, An Error!&rdquo;</strong> mindset: it found
           a flaw safely before real users ever hit it.
@@ -68,7 +68,7 @@ pytest projects/day-09/test_helpers.py -v`}
           <code>with pytest.raises(ValueError):</code> confirms your helper
           raises the exact error you promised when given bad input. A{" "}
           <strong>fixture</strong> is a reusable helper parameter injected by
-          pytest—the built-in <code>tmp_path</code> fixture gives each test a
+          pytest. The built-in <code>tmp_path</code> fixture gives each test a
           fresh, disposable directory so file and JSON tests never touch your
           real data.
         </p>

@@ -57,7 +57,7 @@ export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: "python-garrymarkus",
-    template: "%s — python-garrymarkus",
+    template: "%s | python-garrymarkus",
   },
   description:
     "Structured visual study notes for Python, DSA, SQL, Backend, and AI/ML.",
@@ -73,7 +73,7 @@ export const metadata = {
         url: assetUrl("/images/og-cover.png"),
         width: 1200,
         height: 630,
-        alt: "python-garrymarkus — Python & AI/ML Visual Study Notes",
+        alt: "python-garrymarkus: Python & AI/ML Visual Study Notes",
       },
     ],
   },

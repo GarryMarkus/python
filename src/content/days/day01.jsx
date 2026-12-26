@@ -21,7 +21,7 @@ export default function Day01Content() {
         <p>
           When you open a <strong>terminal</strong> (PowerShell on Windows,
           Terminal on Mac/Linux), you are looking at one specific folder on your
-          computer—just like opening a folder in File Explorer, except you type
+          computer, just like opening a folder in File Explorer, except you type
           short commands instead of clicking.
         </p>
         <p>
@@ -297,20 +297,18 @@ deactivate`}
           <li>
             <strong>
               <code>print(...)</code>
-            </strong>{" "}
-            — Shows text on the screen. Everything inside quotes (
+            </strong>: Shows text on the screen. Everything inside quotes (
             <code>&quot;hello&quot;</code> or <code>&apos;hello&apos;</code>) is a{" "}
             <strong>string</strong> (<code>str</code>).
           </li>
           <li>
             <strong>
               <code>input(&quot;prompt&quot;)</code>
-            </strong>{" "}
-            — Prints a question, pauses the script until the user presses Enter,
+            </strong>: Prints a question, pauses the script until the user presses Enter,
             and hands back what they typed <strong>as text (<code>str</code>)</strong>.
           </li>
           <li>
-            <strong>Variables</strong> — Names bound to objects so you can reuse
+            <strong>Variables</strong>: Names bound to objects so you can reuse
             them later (use lowercase words separated by underscores, like{" "}
             <code>first_name</code>). Read an assignment from right to left:
             Python creates or retrieves the object on the right first, then
@@ -319,8 +317,7 @@ deactivate`}
           <li>
             <strong>
               f-strings (<code>f&quot;...&quot;</code>)
-            </strong>{" "}
-            — Putting an <code>f</code> right before the opening quote lets you
+            </strong>: Putting an <code>f</code> right before the opening quote lets you
             drop variables straight inside <code>{"{curly_braces}"}</code>{" "}
             instead of awkwardly gluing pieces with <code>+</code>.
           </li>
@@ -352,7 +349,7 @@ deactivate`}
           </p>
           <p style={{ marginBottom: 0 }}>
             <strong>Answer:</strong> It prints <code>hello</code>. Strings are
-            immutable—<code>a = &quot;world&quot;</code> simply moves sticky note{" "}
+            immutable: <code>a = &quot;world&quot;</code> simply moves sticky note{" "}
             <code>a</code> onto the new <code>&quot;world&quot;</code> object while{" "}
             <code>b</code> stays stuck on <code>&quot;hello&quot;</code>.
           </p>
@@ -392,7 +389,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
           <code>.title()</code>, <code>.split()</code>)
         </h2>
         <p>
-          Real people rarely type cleanly—they accidentally add extra spaces at
+          Real people rarely type cleanly: they accidentally add extra spaces at
           the start or end, type in ALL CAPS, or forget capitals. Python gives
           every string built-in helper tools called <strong>methods</strong>,
           accessed with a dot (<code>.</code>) right after the text.
@@ -488,8 +485,8 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
           <strong>
             UNDER THE HOOD · Native Unicode &amp; <code>len()</code>
           </strong>
-          Every Python 3 <code>str</code> stores Unicode characters natively—not
-          raw bytes—so international names, accents (<code>&apos;café&apos;</code>), and
+          Every Python 3 <code>str</code> stores Unicode characters natively (not
+          raw bytes), so international names, accents (<code>&apos;café&apos;</code>), and
           emojis work out of the box. And when you count characters or split
           words with <code>len(words)</code>, <code>len()</code> is a built-in
           function rather than a <code>.len()</code> method because Python reads
@@ -531,7 +528,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
         </h2>
         <p>
           Create both files from scratch in your own editor and test them in the
-          terminal. Read the requirements and expected output first—only open the
+          terminal. Read the requirements and expected output first; only open the
           reference solution if you get stuck or want to compare.
         </p>
 
@@ -627,7 +624,7 @@ What is one thing you are studying today?   Git and Python strings
 ============================================
 Good morning, Rohan!
 Today's focus : Git and Python strings
-Quick tip     : Keep going, Rohan Verma — small steps daily!
+Quick tip     : Keep going, Rohan Verma. Small steps daily!
 ============================================`}
           />
           <SleekDrawer

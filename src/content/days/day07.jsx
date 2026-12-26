@@ -15,7 +15,7 @@ export default function Day07Content() {
         <h2><span className="sec-num">01</span> Error Handling: <code>try</code>, <code>except</code>, <code>else</code> &amp; <code>finally</code></h2>
         <p>
           <strong>Exceptions</strong> (runtime errors) happen when valid Python
-          syntax runs into bad data—for example, <code>float(&quot;abc&quot;)</code>{" "}
+          syntax runs into bad data. For example, <code>float(&quot;abc&quot;)</code>{" "}
           raises <code>ValueError</code>, dividing by zero raises{" "}
           <code>ZeroDivisionError</code>, and opening a missing file raises{" "}
           <code>FileNotFoundError</code>. Catch specific exception types instead
@@ -45,7 +45,7 @@ export default function Day07Content() {
           every condition upfront with nested <code>if</code> statements.{" "}
           <strong>EAFP</strong> (&ldquo;Easier to Ask Forgiveness than
           Permission&rdquo;) tries the operation directly and catches the
-          specific exception if it fails—avoiding race conditions when checking
+          specific exception if it fails, avoiding race conditions when checking
           files or parsing user input. Also order specific errors{" "}
           <strong>before</strong> broader ones (for example,{" "}
           <code>FileNotFoundError</code> before <code>OSError</code>).
@@ -95,7 +95,7 @@ export default function Day07Content() {
         <SectionFigure
           src="/images/ref-pl-file-handle.png"
           alt="Diagram showing a Python program using a file handle with open, close, read, and write operations to access a text file on disk."
-          caption="FIG 02 · open() returns a file handle rather than loading the entire file at once—you read, write, and close through that handle."
+          caption="FIG 02 · open() returns a file handle rather than loading the entire file at once; you read, write, and close through that handle."
         />
         <div className="table-wrap">
           <table>
@@ -112,7 +112,7 @@ export default function Day07Content() {
         </div>
         <p>
           For large files, loop directly with <code>for line in file:</code>{" "}
-          instead of calling <code>file.read()</code>—streaming processes one
+          instead of calling <code>file.read()</code>: streaming processes one
           line at a time without loading gigabytes into memory.
         </p>
         <CodeBlock

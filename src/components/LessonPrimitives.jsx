@@ -40,7 +40,7 @@ export function SleekDrawer({ title, pill, children, style }) {
 }
 
 export function CodeReveal({
-  label = "Think first — try solving on paper before peeking",
+  label = "Think first: try solving on paper before peeking",
   revealText = "Reveal Code",
   hideText = "Hide Code",
   children,

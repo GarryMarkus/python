@@ -76,7 +76,7 @@ export default {
         { label: [{ code: "O(n)" }, " (linear time)"], correct: false },
         { label: [{ code: "O(n^2)" }, " (quadratic time)"], correct: false },
       ],
-      explanation: "Doubling each round reaches n in log2(n) steps — equivalent to repeatedly halving n until 1.",
+      explanation: "Doubling each round reaches n in log2(n) steps, equivalent to repeatedly halving n until 1.",
     },
   ],
   checklistItems: [

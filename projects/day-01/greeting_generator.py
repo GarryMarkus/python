@@ -28,5 +28,5 @@ else:
 print("\n" + "=" * 44)
 print(f"{greeting}, {first_name}!")
 print(f"Today's focus : {clean_goal}")
-print(f"Quick tip     : Keep going, {clean_name} — small steps daily!")
+print(f"Quick tip     : Keep going, {clean_name}. Small steps daily!")
 print("=" * 44)
