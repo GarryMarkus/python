@@ -13,8 +13,8 @@ body:has(.sub-home) {
 }
 
 body:has(.sub-home) .site-pixel-backdrop {
-  opacity: 0.22;
-  filter: sepia(0.28) saturate(0.4) contrast(0.75);
+  opacity: 0.86;
+  filter: sepia(0.16) saturate(0.88) contrast(0.96);
 }
 
 .sub-home {
@@ -44,8 +44,9 @@ body:has(.sub-home) .site-pixel-backdrop {
   text-rendering: optimizeLegibility;
 }
 
-/* Soft cream veil keeps clouds & viaduct train subtly alive while keeping
-   the open reading surface spotless without any boxed containers. */
+/* Remove heavy global veil so the living pixel panorama shines cleanly
+   in the sky, along both wide side margins, behind the translucent vellum
+   folio, and across the open viaduct horizon stage below. */
 .sub-home::before {
   content: "";
   position: fixed;
@@ -54,10 +55,9 @@ body:has(.sub-home) .site-pixel-backdrop {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(247, 243, 235, 0.24) 0%,
-    rgba(247, 243, 235, 0.78) 20%,
-    rgba(247, 243, 235, 0.84) 80%,
-    rgba(247, 243, 235, 0.34) 100%
+    rgba(247, 243, 235, 0.14) 0%,
+    rgba(247, 243, 235, 0.08) 50%,
+    rgba(247, 243, 235, 0) 100%
   );
 }
 
@@ -309,15 +309,21 @@ body:has(.sub-home) .site-pixel-backdrop {
   color: var(--book-ink);
 }
 
-/* --- Main Open Editorial Canvas --- */
+/* --- Main Open Editorial Canvas (leaves wide side vistas on desktop) --- */
 .book-page-shell {
-  inline-size: min(100% - 2rem, 1140px);
+  inline-size: min(100% - 1.25rem, 1080px);
   margin-inline: auto;
 }
 
-/* --- Broadsheet Title Block (pure typography & sky breathing room) --- */
+@media (min-width: 760px) {
+  .book-page-shell {
+    inline-size: min(100% - 4rem, 1080px);
+  }
+}
+
+/* --- Broadsheet Title Block floating directly over the live cloud sky --- */
 .book-hero {
-  padding-block: clamp(3rem, 2rem + 3.8vw, 5.75rem) clamp(2.5rem, 1.8rem + 2.8vw, 4.5rem);
+  padding-block: clamp(3.25rem, 2.2rem + 4vw, 6.25rem) clamp(2.75rem, 2rem + 3vw, 4.75rem);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -333,6 +339,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   text-transform: uppercase;
   color: var(--book-accent);
   margin: 0;
+  text-shadow: 0 0 18px rgba(247, 243, 235, 0.96), 0 0 8px rgba(247, 243, 235, 0.96);
 }
 
 .book-hero-title {
@@ -345,6 +352,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   letter-spacing: -0.025em;
   color: var(--book-ink);
   text-wrap: balance;
+  text-shadow: 0 2px 24px rgba(247, 243, 235, 0.95), 0 0 10px rgba(247, 243, 235, 0.92);
 }
 
 .book-hero-deck {
@@ -354,8 +362,9 @@ body:has(.sub-home) .site-pixel-backdrop {
   font-size: clamp(1rem, 0.94rem + 0.35vw, 1.18rem);
   font-weight: 400;
   line-height: 1.62;
-  color: var(--book-muted);
+  color: #3d3730;
   text-wrap: pretty;
+  text-shadow: 0 1px 16px rgba(247, 243, 235, 0.96), 0 0 8px rgba(247, 243, 235, 0.94);
 }
 
 .book-hero-actions {
@@ -376,7 +385,29 @@ body:has(.sub-home) .site-pixel-backdrop {
   margin-block-start: 0.4rem;
   font-family: var(--book-body);
   font-size: 0.8125rem;
-  color: var(--book-subtle);
+  color: #4f473e;
+  text-shadow: 0 1px 12px rgba(247, 243, 235, 0.98), 0 0 6px rgba(247, 243, 235, 0.98);
+}
+
+/* --- Single Continuous Vellum Manuscript Folio (layered over panorama) --- */
+.book-folio {
+  position: relative;
+  background: rgba(250, 247, 240, 0.86);
+  backdrop-filter: blur(10px) saturate(1.06);
+  -webkit-backdrop-filter: blur(10px) saturate(1.06);
+  border-radius: 6px;
+  padding: clamp(0.75rem, 0.5rem + 1.5vw, 1.75rem) clamp(1.25rem, 0.9rem + 2.6vw, 3.5rem) clamp(1.25rem, 1rem + 1.2vw, 2rem);
+  box-shadow:
+    0 24px 70px rgba(28, 25, 23, 0.11),
+    0 4px 16px rgba(28, 25, 23, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+/* Open unobstructed panoramic horizon stage right beneath the folio so
+   the animated mountain ridge, viaduct arches & moving steam train shine. */
+.book-horizon-stage {
+  block-size: clamp(9.5rem, 8rem + 5vw, 13.5rem);
+  pointer-events: none;
 }
 
 .book-fact-sep {
@@ -1036,10 +1067,10 @@ body:has(.sub-home) .site-pixel-backdrop {
   font-size: 0.85rem;
 }
 
-/* --- Open Colophon Footer (pure whitespace above the pixel train) --- */
+/* --- Open Colophon Footer (sits cleanly at the foot of the vellum folio) --- */
 .book-colophon {
-  margin-block-start: 3rem;
-  padding: 2rem 0 9rem;
+  margin-block-start: 2rem;
+  padding: 2rem 0 0.75rem;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1049,7 +1080,6 @@ body:has(.sub-home) .site-pixel-backdrop {
 
 @media (min-width: 720px) {
   .book-colophon {
-    padding-block-end: 8rem;
     flex-direction: row;
     justify-content: space-between;
     text-align: start;

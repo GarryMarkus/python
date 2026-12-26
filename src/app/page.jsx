@@ -156,171 +156,174 @@ export default function HomePage() {
             </div>
           </section>
 
-          <section
-            className="book-section"
-            id="tracks"
-            aria-label="Four-part curriculum"
-          >
-            <div className="book-section-head is-centered">
-              <h2>Four-Part Curriculum</h2>
-              <p>
-                {activeCount} of {TRACKS.length} parts open — follow in order
-                or explore any roadmap.
-              </p>
-            </div>
-
-            <ol className="book-gallery">
-              {TRACKS.map((track, idx) => {
-                const isActive = track.roadmapTag === "ACTIVE";
-                const cleanTitle = track.roadmapTitle.replace(/^\d+\s*·\s*/, "");
-                const plate = EDITORIAL_PLATES[track.id];
-
-                return (
-                  <li key={track.id} className="book-gallery-item">
-                    <Link
-                      className={`book-gallery-link${isActive ? " is-active" : " is-queued"}`}
-                      href={`/tracks/${track.id}/`}
-                    >
-                      {plate ? (
-                        <span className="book-plate-frame">
-                          <img
-                            className="book-plate-img"
-                            src={assetUrl(plate.src)}
-                            alt={plate.alt}
-                            width={1200}
-                            height={800}
-                          />
-                        </span>
-                      ) : null}
-
-                      <div className="book-gallery-meta">
-                        <span className="book-gallery-part">
-                          <span>Part {ROMAN[idx] ?? idx + 1}</span>
-                          <span aria-hidden="true">·</span>
-                          <span
-                            className={`book-gallery-status${isActive ? " is-active" : ""}`}
-                          >
-                            {isActive ? "Active" : "Queued"}
-                          </span>
-                        </span>
-                        <span className="book-gallery-count">
-                          {isActive
-                            ? track.moduleMeta.charAt(0) +
-                              track.moduleMeta.slice(1).toLowerCase()
-                            : "Upcoming"}
-                        </span>
-                      </div>
-
-                      <h3 className="book-gallery-title">{cleanTitle}</h3>
-                      <p className="book-gallery-desc">{track.tagline}</p>
-                      <p className="book-gallery-topics">
-                        {cleanSub(track.roadmapSub)}
-                      </p>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
-
-          <section
-            className="book-section"
-            id="recent"
-            aria-label="Recently added chapters and reading desk"
-          >
-            <div className="book-dispatches-spread">
-              <div className="book-latest-block">
-                <div className="book-latest-head">
-                  <h2>Recently Added</h2>
-                  <a className="book-text-link" href="#contents">
-                    <span>Full contents</span>
-                    <span aria-hidden="true">↓</span>
-                  </a>
-                </div>
-
-                <ol className="book-dispatch-list">
-                  {latestNotes.map((day, idx) => (
-                    <li key={day.slug} className="book-dispatch-item">
-                      <Link
-                        className="book-dispatch-link"
-                        href={`/days/${day.slug}/`}
-                      >
-                        <span className="book-dispatch-num" aria-hidden="true">
-                          {String(idx + 1).padStart(2, "0")}
-                        </span>
-                        <div className="book-dispatch-body">
-                          <span className="book-dispatch-meta">
-                            {day.track === "dsa" ? "DSA" : "Python"} ·{" "}
-                            {day.dayCode}
-                          </span>
-                          <span className="book-dispatch-title">
-                            {day.hubTitle}
-                          </span>
-                          <p className="book-dispatch-summary">
-                            {day.hubSummary}
-                          </p>
-                        </div>
-                      </Link>
-                    </li>
-                  ))}
-                </ol>
+          <div className="book-folio">
+            <section
+              className="book-section"
+              id="tracks"
+              aria-label="Four-part curriculum"
+            >
+              <div className="book-section-head is-centered">
+                <h2>Four-Part Curriculum</h2>
+                <p>
+                  {activeCount} of {TRACKS.length} parts open — follow in order
+                  or explore any roadmap.
+                </p>
               </div>
 
-              <aside className="book-desk-aside" aria-label="Reading progress">
-                <EditorialReadingDesk days={resumeItems} />
+              <ol className="book-gallery">
+                {TRACKS.map((track, idx) => {
+                  const isActive = track.roadmapTag === "ACTIVE";
+                  const cleanTitle = track.roadmapTitle.replace(/^\d+\s*·\s*/, "");
+                  const plate = EDITORIAL_PLATES[track.id];
 
-                <div className="book-desk-note">
-                  <p className="book-kicker-plain">About This Edition</p>
-                  <h3>Read, trace, run, repeat.</h3>
-                  <p>
-                    Each chapter pairs concise explanations with diagrams,
-                    runnable scripts, and self-checks—plus matching color and
-                    grayscale PDFs for print or tablet reading.
-                  </p>
+                  return (
+                    <li key={track.id} className="book-gallery-item">
+                      <Link
+                        className={`book-gallery-link${isActive ? " is-active" : " is-queued"}`}
+                        href={`/tracks/${track.id}/`}
+                      >
+                        {plate ? (
+                          <span className="book-plate-frame">
+                            <img
+                              className="book-plate-img"
+                              src={assetUrl(plate.src)}
+                              alt={plate.alt}
+                              width={1200}
+                              height={800}
+                            />
+                          </span>
+                        ) : null}
+
+                        <div className="book-gallery-meta">
+                          <span className="book-gallery-part">
+                            <span>Part {ROMAN[idx] ?? idx + 1}</span>
+                            <span aria-hidden="true">·</span>
+                            <span
+                              className={`book-gallery-status${isActive ? " is-active" : ""}`}
+                            >
+                              {isActive ? "Active" : "Queued"}
+                            </span>
+                          </span>
+                          <span className="book-gallery-count">
+                            {isActive
+                              ? track.moduleMeta.charAt(0) +
+                                track.moduleMeta.slice(1).toLowerCase()
+                              : "Upcoming"}
+                          </span>
+                        </div>
+
+                        <h3 className="book-gallery-title">{cleanTitle}</h3>
+                        <p className="book-gallery-desc">{track.tagline}</p>
+                        <p className="book-gallery-topics">
+                          {cleanSub(track.roadmapSub)}
+                        </p>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+
+            <section
+              className="book-section"
+              id="recent"
+              aria-label="Recently added chapters and reading desk"
+            >
+              <div className="book-dispatches-spread">
+                <div className="book-latest-block">
+                  <div className="book-latest-head">
+                    <h2>Recently Added</h2>
+                    <a className="book-text-link" href="#contents">
+                      <span>Full contents</span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  </div>
+
+                  <ol className="book-dispatch-list">
+                    {latestNotes.map((day, idx) => (
+                      <li key={day.slug} className="book-dispatch-item">
+                        <Link
+                          className="book-dispatch-link"
+                          href={`/days/${day.slug}/`}
+                        >
+                          <span className="book-dispatch-num" aria-hidden="true">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <div className="book-dispatch-body">
+                            <span className="book-dispatch-meta">
+                              {day.track === "dsa" ? "DSA" : "Python"} ·{" "}
+                              {day.dayCode}
+                            </span>
+                            <span className="book-dispatch-title">
+                              {day.hubTitle}
+                            </span>
+                            <p className="book-dispatch-summary">
+                              {day.hubSummary}
+                            </p>
+                          </div>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
                 </div>
-              </aside>
-            </div>
-          </section>
 
-          <section
-            className="book-section"
-            id="contents"
-            aria-label="Table of contents"
-          >
-            <div className="book-section-head">
-              <h2>Table of Contents</h2>
-              <Link className="book-text-link" href="/booklets/">
-                <span>Printable booklets</span>
-                <span aria-hidden="true">↗</span>
-              </Link>
-            </div>
+                <aside className="book-desk-aside" aria-label="Reading progress">
+                  <EditorialReadingDesk days={resumeItems} />
 
-            <EditorialArchive days={archiveDays} />
-          </section>
+                  <div className="book-desk-note">
+                    <p className="book-kicker-plain">About This Edition</p>
+                    <h3>Read, trace, run, repeat.</h3>
+                    <p>
+                      Each chapter pairs concise explanations with diagrams,
+                      runnable scripts, and self-checks—plus matching color and
+                      grayscale PDFs for print or tablet reading.
+                    </p>
+                  </div>
+                </aside>
+              </div>
+            </section>
 
-          <footer className="book-colophon">
-            <div className="book-colophon-brand">
-              <BrandMark />
-              <span className="book-colophon-note">
-                Keep building. Visual study notes for Python, DSA, SQL &amp;
-                AI/ML.
-              </span>
-            </div>
+            <section
+              className="book-section"
+              id="contents"
+              aria-label="Table of contents"
+            >
+              <div className="book-section-head">
+                <h2>Table of Contents</h2>
+                <Link className="book-text-link" href="/booklets/">
+                  <span>Printable booklets</span>
+                  <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
 
-            <nav className="book-colophon-links" aria-label="Footer links">
-              <a href="#tracks">Curriculum</a>
-              <a href="#recent">Recent</a>
-              <a href="#contents">Contents</a>
-              <Link href="/booklets/">Booklets</Link>
-              <a
-                href={`${GITHUB_REPO_URL}/tree/main/projects`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Scripts
-              </a>
-            </nav>
-          </footer>
+              <EditorialArchive days={archiveDays} />
+            </section>
+
+            <footer className="book-colophon">
+              <div className="book-colophon-brand">
+                <BrandMark />
+                <span className="book-colophon-note">
+                  Keep building. Visual study notes for Python, DSA, SQL &amp;
+                  AI/ML.
+                </span>
+              </div>
+
+              <nav className="book-colophon-links" aria-label="Footer links">
+                <a href="#tracks">Curriculum</a>
+                <a href="#recent">Recent</a>
+                <a href="#contents">Contents</a>
+                <Link href="/booklets/">Booklets</Link>
+                <a
+                  href={`${GITHUB_REPO_URL}/tree/main/projects`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Scripts
+                </a>
+              </nav>
+            </footer>
+          </div>
+          <div className="book-horizon-stage" aria-hidden="true" />
         </main>
       </CommandPaletteProvider>
     </div>
