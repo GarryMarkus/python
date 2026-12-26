@@ -45,8 +45,24 @@ export default function Dsa01Content() {
           <code>n</code> and <code>4n</code> form straight lines that belong to
           the same linear category called <code>O(n)</code>. A curving{" "}
           <code>O(n^2)</code> algorithm grows so much faster that it quickly
-          leaves any straight-line algorithm behind.
+          leaves any straight-line algorithm behind. Even running the exact same
+          function multiple times on the same laptop fluctuates because the
+          operating system runs background tasks—another reason step-counting
+          beats raw stopwatch timing.
         </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Code shape</th><th>Big-O</th><th>Quick mental rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Fixed math / index read</td><td><code>O(1)</code></td><td>No loop over input size <code>n</code></td></tr>
+              <tr><td>Repeatedly halve <code>n</code></td><td><code>O(log n)</code></td><td>Doubling <code>n</code> adds 1 step</td></tr>
+              <tr><td>One loop (or two separate loops)</td><td><code>O(n)</code></td><td>Sequential loops add: <code>n + n = O(n)</code></td></tr>
+              <tr><td>Loop inside a loop over <code>n</code></td><td><code>O(n^2)</code></td><td>Nested loops multiply: <code>n * n</code></td></tr>
+            </tbody>
+          </table>
+        </div>
         <div className="callout tip">
           <strong>Understanding O(log n) in plain English</strong>
           To picture <code>O(log n)</code>, count how many times you can cut{" "}

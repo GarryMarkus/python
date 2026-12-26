@@ -92,6 +92,17 @@ export default function Dsa02Content() {
           alt="Comparison table showing worst-case operation costs for static arrays, linked lists, and dynamic arrays across get/set, front insert/delete, end insert/delete, and middle insert/delete."
           caption="FIG 03 · Python lists behave like dynamic arrays: random indexing and end append/pop are O(1) amortized (marked a), while front or middle changes cost O(n)."
         />
+        <div className="callout tip">
+          <strong>Why <code>.append()</code> is amortized <code>O(1)</code></strong>
+          When a dynamic array runs out of spare slots, Python allocates a larger
+          block of memory (roughly doubling capacity) and copies existing items
+          over once. Because those occasional copies are spread across many
+          cheap single-step appends, the average cost per append stays{" "}
+          <code>O(1)</code> amortized. Also remember that writing{" "}
+          <code>value in my_list</code> performs a hidden <code>O(n)</code>{" "}
+          linear scan—switch to a <code>set</code> or <code>dict</code> when
+          checking membership repeatedly.
+        </div>
         <div className="table-wrap">
           <table>
             <thead>

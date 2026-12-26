@@ -39,6 +39,27 @@ export default function Day07Content() {
           alt="Python try, except OSError, and else block keeping risky calls narrow inside try."
           caption="FIG 01 · Keep try blocks narrow so except only catches the error you actually expect."
         />
+        <div className="callout tip">
+          <strong>LBYL vs EAFP (the Pythonic habit)</strong>
+          <strong>LBYL</strong> (&ldquo;Look Before You Leap&rdquo;) checks
+          every condition upfront with nested <code>if</code> statements.{" "}
+          <strong>EAFP</strong> (&ldquo;Easier to Ask Forgiveness than
+          Permission&rdquo;) tries the operation directly and catches the
+          specific exception if it fails—avoiding race conditions when checking
+          files or parsing user input. Also order specific errors{" "}
+          <strong>before</strong> broader ones (for example,{" "}
+          <code>FileNotFoundError</code> before <code>OSError</code>).
+        </div>
+        <CodeBlock
+          title="Python · Reprompting Helper Pattern (get_int)"
+          code={`def get_int(prompt: str) -> int:
+    """Keep prompting until the user enters a valid integer."""
+    while True:
+        try:
+            return int(input(prompt))
+        except ValueError:
+            print("Please enter a whole number.")`}
+        />
         <ResourceRowsList
           heading="Watch exceptions & file I/O"
           items={[
@@ -76,6 +97,24 @@ export default function Day07Content() {
           alt="Diagram showing a Python program using a file handle with open, close, read, and write operations to access a text file on disk."
           caption="FIG 02 · open() returns a file handle rather than loading the entire file at once—you read, write, and close through that handle."
         />
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Mode</th><th>Behavior</th><th>When to use</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>&quot;r&quot;</code></td><td>Read existing file (error if missing)</td><td>Parsing logs or reports safely</td></tr>
+              <tr><td><code>&quot;w&quot;</code></td><td>Overwrite file (or create new)</td><td>Generating fresh summary output</td></tr>
+              <tr><td><code>&quot;a&quot;</code></td><td>Append to end (or create new)</td><td>Keeping history logs across runs</td></tr>
+              <tr><td><code>&quot;x&quot;</code></td><td>Create new only (fails if exists)</td><td>Preventing accidental overwrites</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          For large files, loop directly with <code>for line in file:</code>{" "}
+          instead of calling <code>file.read()</code>—streaming processes one
+          line at a time without loading gigabytes into memory.
+        </p>
         <CodeBlock
           title="Python · Appending & Reading Text Safely with pathlib"
           code={`from pathlib import Path

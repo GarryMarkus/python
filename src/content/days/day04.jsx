@@ -31,6 +31,32 @@ export default function Day04Content() {
           alt="Comparison showing return sends a reusable value back to the caller while print only writes text to the screen and returns None."
           caption="FIG 02 · A function without return always gives back None, which causes surprises when you try to do math on its result."
         />
+        <div className="callout tip">
+          <strong>Avoid mutable default arguments</strong>
+          Never write <code>def add_item(item, bucket=[]):</code>—Python
+          creates that default list <strong>once</strong> when defining the
+          function, so every call shares the same list! Default to{" "}
+          <code>None</code> instead and create a fresh list inside the body:{" "}
+          <code>if bucket is None: bucket = []</code>.
+        </div>
+        <CodeBlock
+          title="Python · Reusable Helper Composition (Month Length Example)"
+          code={`MONTH_DAYS = [0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+
+def is_leap(year: int) -> bool:
+    """Return True for Gregorian leap years."""
+    return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+def days_in_month(year: int, month: int) -> int:
+    """Return number of days in the given month (1-12)."""
+    if not 1 <= month <= 12:
+        raise ValueError("Month must be between 1 and 12.")
+    if month == 2 and is_leap(year):
+        return 29
+    return MONTH_DAYS[month]
+
+print(days_in_month(2024, 2))  # 29`}
+        />
       </section>
 
       <section id="scope" className="note-section">
@@ -47,6 +73,23 @@ export default function Day04Content() {
           src="/images/python-scope-legb.svg"
           alt="Nested boxes showing Python's LEGB scope lookup order: Local, Enclosing, Global, and Built-in."
           caption="FIG 03 · Define unchanging constants like DEFAULT_USD_TO_INR in UPPER_CASE at module level, and keep mutable variables local."
+        />
+        <CodeBlock
+          title="Python · Tracing LEGB Scope Lookup"
+          code={`label = "global"
+
+def outer():
+    label = "enclosing"
+
+    def inner():
+        label = "local"
+        print("inner sees:", label)   # local
+
+    inner()
+    print("outer sees:", label)       # enclosing
+
+outer()
+print("module sees:", label)          # global`}
         />
       </section>
 
@@ -76,6 +119,20 @@ def usd_to_inr(amount: float, rate: float = DEFAULT_USD_TO_INR) -> float:
         raise ValueError("Exchange rate must be greater than zero.")
     return round(amount * rate, 2)`}
         />
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Item</th><th>PEP 8 Convention</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Functions &amp; variables</td><td><code>snake_case</code></td><td><code>days_in_month</code></td></tr>
+              <tr><td>Module constants</td><td><code>UPPER_SNAKE_CASE</code></td><td><code>DEFAULT_USD_TO_INR</code></td></tr>
+              <tr><td>Classes</td><td><code>PascalCase</code></td><td><code>ExpenseRecord</code></td></tr>
+              <tr><td>Indentation</td><td>4 spaces (no tabs)</td><td>4-space blocks</td></tr>
+              <tr><td>Blank lines</td><td>2 around top-level <code>def</code></td><td>Visual breathing room</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ResourceRowsList
           heading="Official style & typing guides"
           items={[

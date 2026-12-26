@@ -27,6 +27,26 @@ export default function Day09Content() {
           code={`pip install pytest
 pytest projects/day-09/test_helpers.py -v`}
         />
+        <div className="callout tip">
+          <strong>Test behavior, not implementation (and welcome errors!)</strong>
+          Focus every test on what a function returns or raises—not on how its
+          internal loop is written—so you can refactor freely without rewriting
+          passing tests. When a test catches a bug locally, adopt the{" "}
+          <strong>&ldquo;Oh Good, An Error!&rdquo;</strong> mindset: it found
+          a flaw safely before real users ever hit it.
+        </div>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>TDD Phase</th><th>What you do</th><th>Why it helps</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Red</strong></td><td>Write a failing test first</td><td>Confirms the test really catches missing behavior</td></tr>
+              <tr><td><strong>Green</strong></td><td>Write the simplest code to pass</td><td>Avoids over-engineering unneeded features</td></tr>
+              <tr><td><strong>Refactor</strong></td><td>Clean duplication while staying green</td><td>Keeps code readable with a safety net</td></tr>
+            </tbody>
+          </table>
+        </div>
         <ResourceRowsList
           heading="Watch unit testing explained"
           items={[
@@ -65,6 +85,15 @@ def test_save_json(tmp_path):
     add_expense("Pen", 2.5, "study", store)
     assert total_spent(store) == 2.5`}
         />
+        <p>
+          Always include edge cases alongside normal numbers: test{" "}
+          <strong>positive</strong>, <strong>negative</strong>,{" "}
+          <strong>zero</strong>, <strong>decimals</strong> (such as{" "}
+          <code>5 / 2 == 2.5</code>), and <strong>invalid inputs</strong>.
+          When a project grows beyond a single script, group tests inside a{" "}
+          <code>tests/</code> folder (with an empty <code>__init__.py</code> so
+          running <code>pytest tests/</code> discovers every module cleanly).
+        </p>
       </section>
 
       <section id="suite" className="note-section">

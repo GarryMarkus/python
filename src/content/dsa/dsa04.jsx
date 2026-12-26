@@ -186,6 +186,29 @@ IGNORE HIM!`}</div>
           alt="Three cards comparing Nested Loops (O(n^2) time, O(1) space), Sort + Neighbors (O(n log n) time, O(log n) space), and Seen Hash Set (O(n) time, O(n) space)."
           caption="FIG 04 · Every optimization trades one resource for another: a hash set spends extra memory to achieve linear O(n) speed."
         />
+        <p>
+          Notice how the <strong>same problem</strong> evolves in three clear
+          stages—a pattern you will reuse constantly:
+        </p>
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Approach</th><th>Big-O Time</th><th>Extra Space</th><th>Key idea</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Nested loops (<code>j &lt; i</code>)</td><td><code>O(n^2)</code></td><td><code>O(1)</code></td><td>Halving duplicate pair checks cuts work in half, yet stays quadratic</td></tr>
+              <tr><td>Sort + neighbors</td><td><code>O(n log n)</code></td><td><code>O(1)</code>–<code>O(n)</code></td><td>After sorting, any equal values sit side by side</td></tr>
+              <tr><td>Hash set (<code>seen</code>)</td><td><code>O(n)</code></td><td><code>O(n)</code></td><td>One pass checking <code>n in seen</code> with immediate early exit</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          Notice one subtle trap: rewriting a nested loop as a one-line
+          expression with <code>any(...)</code> makes the code shorter,{" "}
+          <strong>not</strong> faster—it still tests <code>n * (n - 1) / 2</code>{" "}
+          pairs. Real speedups come from changing the idea or the data
+          structure!
+        </p>
         <article className="lab-card">
           <div className="lab-head">
             <h3>DSA Lab 3: Early-Exit Seen Set</h3>

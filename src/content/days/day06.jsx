@@ -1,3 +1,4 @@
+import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
@@ -40,6 +41,20 @@ export default function Day06Content() {
           alt="Side-by-side interactive Python output comparing a list indexed by position 0 with a dictionary indexed by string keys age and course."
           caption="FIG 01 · Lists organize values by numeric position (0, 1, 2), while dictionaries label and look up values by meaningful keys."
         />
+        <CodeBlock
+          title="Python · Safe Lookup, Loop Over Items & Counting Pattern"
+          code={`student = {"name": "Asha", "age": 22, "courses": ["Python", "SQL"]}
+print(student.get("phone", "Not listed"))  # Not listed (no KeyError!)
+
+for key, value in student.items():
+    print(f"{key} -> {value}")
+
+# Classic counting pattern in 3 lines
+counts = {}
+for letter in "brontosaurus":
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts["s"], counts["o"])  # 2 2`}
+        />
         <ResourceRowsList
           heading="Official data structures guide"
           items={[
@@ -79,6 +94,18 @@ export default function Day06Content() {
           src="/images/ref-tuple-unpacking.png"
           alt="Unpacking lax_coordinates tuple directly into latitude and longitude variables."
           caption="FIG 03 · Unpacking assigns tuple items straight into readable variable names in one clean line."
+        />
+        <CodeBlock
+          title="Python · Swapping, Starred Unpacking & Unhashable Trap"
+          code={`a, b = 10, 20
+a, b = b, a              # swap with tuple packing/unpacking (20, 10)
+
+head, *middle, tail = (1, 2, 3, 4, 5)
+print(head, middle, tail)  # 1 [2, 3, 4] 5
+
+# Keys and set elements must be hashable (immutable):
+# {[1, 2]: "bad"} -> TypeError: unhashable type: 'list'
+valid = {(1, 2): "grid cell"}  # tuples of immutables work!`}
         />
       </section>
 

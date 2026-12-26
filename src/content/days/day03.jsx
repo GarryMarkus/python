@@ -104,13 +104,50 @@ print(grade)  # A (stops at first match)`}
           <code>or</code> so readers never have to guess precedence.
         </p>
         <CodeBlock
-          title="Python · Direct Boolean Return & Leap-Year Rule"
+          title="Python · Direct Boolean Return, Guard Pattern & Leap-Year Rule"
           code={`def is_even(n):
     return n % 2 == 0
 
+# Guard pattern (short-circuiting): if x == 0, Python skips y / x!
+x, y = 0, 10
+safe_check = x != 0 and (y / x) > 2
+
 year = 2024
-is_leap = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
-print(is_even(4), is_leap)  # True True`}
+is_leap = year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+print(is_even(4), safe_check, is_leap)  # True False True`}
+        />
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Expression</th><th><code>bool(value)</code></th><th>Why it matters</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>False</code>, <code>None</code></td><td><code>False</code></td><td>Explicit off / missing markers</td></tr>
+              <tr><td><code>0</code>, <code>0.0</code></td><td><code>False</code></td><td>Zero counts as false in an <code>if</code> check</td></tr>
+              <tr><td><code>&quot;&quot;</code>, <code>[]</code>, <code>&#123;&#125;</code>, <code>set()</code></td><td><code>False</code></td><td>Empty strings and collections are falsy</td></tr>
+              <tr><td><code>&quot;Test&quot;</code>, <code>[0]</code>, <code>-1</code></td><td><code>True</code></td><td>Any non-empty value or non-zero number is truthy</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="callout tip">
+          <strong>Cleaner discrete matching with <code>match</code> / <code>case</code></strong>
+          When checking one variable against several exact text choices (like
+          menu options or day names), Python 3.10+ lets you use{" "}
+          <code>match</code> with <code>case &quot;1&quot; | &quot;a&quot;:</code>{" "}
+          and a catch-all <code>case _:</code> instead of repeating{" "}
+          <code>elif choice == ...</code>.
+        </div>
+        <CodeBlock
+          title="Python · match / case for Exact Choices"
+          code={`role = input("Role: ").strip().lower()
+
+match role:
+    case "admin" | "owner":
+        print("Full access")
+    case "editor":
+        print("Edit access")
+    case _:
+        print("Read-only access")`}
         />
       </section>
 

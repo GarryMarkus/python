@@ -54,6 +54,17 @@ export default function Dsa03Content() {
           alt="Comparison table contrasting static array, sorted array, direct access array, and hash table costs across container, static, dynamic, and order operations."
           caption="FIG 03 · Hash tables trade ordering for speed: find, insert, and delete run in expected (e) amortized (a) O(1), while sorted order queries remain O(n)."
         />
+        <div className="callout tip">
+          <strong>Why a list of pairs cannot match a dictionary</strong>
+          If you build a fake dictionary by storing <code>(key, value)</code>{" "}
+          entries inside a plain Python list, every lookup and update has to
+          scan through the list in <code>O(n)</code> time to verify the key is
+          unique. A real hash table trades key ordering for direct slot jumps,
+          bringing <code>find</code>, <code>insert</code>, and{" "}
+          <code>delete</code> down to expected <code>O(1)</code>—even though
+          operations like finding the minimum or next sorted key stay{" "}
+          <code>O(n)</code>.
+        </div>
         <ResourceRowsList
           heading="Learn the concept"
           items={[

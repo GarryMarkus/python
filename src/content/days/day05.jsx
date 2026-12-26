@@ -1,3 +1,4 @@
+import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
   AlgoSteps,
@@ -30,6 +31,16 @@ export default function Day05Content() {
           alt="Python while True loop jumping back to the top when continue runs on a line starting with #."
           caption="FIG 02 · continue skips the rest of the current turn and jumps right back to the top of the loop."
         />
+        <p>
+          In the second example above, notice the <strong>sentinel pattern</strong>:
+          the loop keeps asking for input until the user types a special stop
+          word (<code>&quot;done&quot;</code>). Comments starting with{" "}
+          <code>&quot;#&quot;</code> trigger <code>continue</code>, skipping{" "}
+          <code>print(line)</code> without exiting the loop. Watch out for one
+          subtle edge case: calling <code>line[0]</code> on an empty string
+          raises <code>IndexError</code>, so in real scripts prefer{" "}
+          <code>line.startswith(&quot;#&quot;)</code>!
+        </p>
         <ResourceRowsList
           heading="Watch loops & lists explained"
           items={[
@@ -59,6 +70,15 @@ export default function Day05Content() {
           src="/images/ref-py4e-slice-monty.png"
           alt="Monty Python indexed 0 through 11 demonstrating s[0:4] gives Mont, s[6:7] gives P, and s[6:20] stops cleanly at Python."
           caption="FIG 03 · s[0:4] stops before index 4 ('Mont'), and giving an end index past the string safely stops at the end."
+        />
+        <CodeBlock
+          title="Python · Negative Indexing & URL Slicing Practice"
+          code={`url = "https://example.com"
+
+print(url[::-1])    # moc.elpmaxe//:sptth  (reversed)
+print(url[-4:])     # .com                 (top-level domain)
+print(url[8:])      # example.com          (drop https://)
+print(url[8:-4])    # example              (middle domain name)`}
         />
       </section>
 
@@ -92,6 +112,28 @@ export default function Day05Content() {
           alt="List comprehension turning a string of symbols into a list of code points."
           caption="FIG 04 · Use a list comprehension whenever your sole goal is creating a new list cleanly in one line."
         />
+        <CodeBlock
+          title="Python · Loop vs List Comprehension (Side by Side)"
+          code={`nums = [1, 2, 3, 4, 5, 6]
+
+# Classic loop building a filtered list
+evens_loop = []
+for n in nums:
+    if n % 2 == 0:
+        evens_loop.append(n * n)
+
+# Equivalent one-line list comprehension
+evens_comp = [n * n for n in nums if n % 2 == 0]
+print(evens_loop == evens_comp, evens_comp)  # True [4, 16, 36]`}
+        />
+        <div className="callout tip">
+          <strong>Watch out for list aliasing</strong>
+          Writing <code>backup = items</code> does <strong>not</strong> make a
+          copy—both names point to the exact same list, so mutating{" "}
+          <code>backup</code> also mutates <code>items</code>. Call{" "}
+          <code>items.copy()</code> or slice <code>items[:]</code> when you need
+          an independent shallow copy.
+        </div>
       </section>
 
       <section id="projects" className="note-section">

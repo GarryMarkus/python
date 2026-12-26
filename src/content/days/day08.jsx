@@ -35,6 +35,13 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
     for row in csv.DictReader(file):
         print(row["title"], row["amount"])`}
         />
+        <p>
+          When reshaping an existing CSV—for example, dropping a private column
+          or changing the separator to tabs (<code>delimiter=&quot;\t&quot;</code>
+          )—open both reader and writer with <code>with</code>, delete the
+          unwanted key from each row dictionary, and pass the reduced{" "}
+          <code>fieldnames</code> list to <code>csv.DictWriter</code>.
+        </p>
         <article className="lab-card">
           <div className="lab-head">
             <h3>Demo Script: Safe CSV Helper</h3>
@@ -61,6 +68,28 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
           alt="Diagram showing a Python dictionary serialized into JSON text and deserialized into another language's hash map."
           caption="FIG 01 · JSON acts as a universal wire format: serialize a Python dict or list into text, save or send it, and deserialize it anywhere."
         />
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Function</th><th>Direction</th><th>Works with</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>json.dump(obj, file)</code></td><td>Python → JSON</td><td>Open file handle</td></tr>
+              <tr><td><code>json.load(file)</code></td><td>JSON → Python</td><td>Open file handle</td></tr>
+              <tr><td><code>json.dumps(obj)</code></td><td>Python → JSON</td><td>In-memory <code>str</code> (APIs/logs)</td></tr>
+              <tr><td><code>json.loads(text)</code></td><td>JSON → Python</td><td>In-memory <code>str</code> (APIs/tests)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div className="callout tip">
+          <strong>Remember Python ↔ JSON type conversions</strong>
+          <code>dict</code> becomes object <code>&#123;&#125;</code>,{" "}
+          <code>list</code>/<code>tuple</code> becomes array <code>[]</code>,{" "}
+          <code>True</code>/<code>False</code> become lowercase{" "}
+          <code>true</code>/<code>false</code>, and <code>None</code> becomes{" "}
+          <code>null</code>. Because JSON has no tuple or set type, reloading a
+          saved tuple always gives back a <code>list</code>.
+        </div>
         <ResourceRowsList
           heading="Official JSON reference"
           items={[
