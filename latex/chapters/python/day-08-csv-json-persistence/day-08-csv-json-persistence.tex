@@ -5,7 +5,7 @@
 
 \chaptercover{DAY 08}{TRACK 01 --- PYTHON}%
   {CSV \& JSON Persistence}%
-  {Work safely with tabular CSV files (DictReader/DictWriter) and structured JSON records (json.dump, json.load, JSONDecodeError), then build a persistent JSON Expense helper.}%
+  {Work safely with spreadsheet-style CSV files (DictReader/DictWriter) and structured JSON records (json.dump, json.load, JSONDecodeError), then build a persistent JSON Expense helper.}%
   {LEVEL: BEGINNER \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 SCRIPTS}
 
 \clearpage
@@ -17,7 +17,7 @@
 
 \section{CSV Tables (DictReader \& DictWriter)}
 
-\textbf{CSV} stores flat tabular rows. Always use Python's \code{csv} module (passing \code{newline=""}) so commas inside quoted fields like \code{"Tea, Lemon"} parse correctly. To filter columns or convert delimiters (such as \code{delimiter="\textbackslash t"}), open both reader and writer with \code{with}, drop unwanted keys per row, and write the remaining \code{fieldnames}.
+\textbf{CSV} stores flat rows in columns, like a simple spreadsheet. Always use Python's \code{csv} module (passing \code{newline=""}) so commas inside quoted fields like \code{"Tea, Lemon"} parse correctly. To filter columns or convert delimiters (such as \code{delimiter="\textbackslash t"}), open both reader and writer with \code{with}, drop unwanted keys per row, and write the remaining \code{fieldnames}.
 
 \section{JSON Persistence \& JSONDecodeError}
 

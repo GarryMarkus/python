@@ -48,7 +48,7 @@ print(lewis is charles)                  # True
 print(alex == charles, alex is charles)  # True False
 \end{pycode}
 
-Use \code{==} to compare values and reserve \code{is} for identity checks (most commonly singletons such as \code{None}). An object's identity never changes once created.
+Use \code{==} to compare values, and save \code{is} for checking \code{None}. Once you create a number in Python, its value never changes.
 
 \begin{warnbox}[WATCH OUT --- int("3.5") RAISES ValueError]
 \code{int()} only parses whole-number text (like \code{"42"}). If the user might type a decimal like \code{"3.5"}, convert with \code{float("3.5")} first---and remember \code{int(3.9)} truncates the \code{.9} to give \code{3} without rounding up.
@@ -63,7 +63,7 @@ Python supports seven core arithmetic operators. Basic \code{+}, \code{-}, and \
   \item \textbf{\code{/} (True Division)} always returns a \code{float}, even when numbers divide evenly (\code{10 / 2 == 5.0}).
   \item \textbf{\code{//} (Floor Division)} returns only the whole-number quotient (\code{17 // 5 == 3}).
   \item \textbf{\code{\%} (Modulo)} returns the \textbf{remainder} left over after division (\code{17 \% 5 == 2})---great for even/odd checks (\code{n \% 2 == 0}) and wrapping.
-  \item \textbf{\code{**} (Power / Exponent)} raises a number to a power (\code{2 ** 3 == 8}). Never use \code{\^{}} for powers in Python---it means bitwise XOR.
+  \item \textbf{\code{**} (Power / Exponent)} raises a number to a power (\code{2 ** 3 == 8}). Never use \code{\^{}} for powers in Python --- it is reserved for bit math.
 \end{itemize}
 
 \lessonfig[0.64\linewidth]{../../../../public/images/ref-division-pair.png}{FIG 03 --- Two groups of eight leave four. The star in *t passes the pair as two arguments.}
@@ -88,10 +88,10 @@ Python supports seven core arithmetic operators. Basic \code{+}, \code{-}, and \
 \end{table}
 
 \begin{notebox}[UNDER THE HOOD --- SPECIAL METHODS BEHIND OPERATORS]
-Python maps every math symbol to an internal dunder method: \code{+} calls \code{\_\_add\_\_}, \code{/} calls \code{\_\_truediv\_\_}, \code{//} calls \code{\_\_floordiv\_\_}, \code{\%} calls \code{\_\_mod\_\_}, and \code{**} calls \code{\_\_pow\_\_}. Standard precedence applies (\code{(...)} $\rightarrow$ \code{**} $\rightarrow$ \code{* / // \%} $\rightarrow$ \code{+ -}), so use parentheses whenever order should be unmistakable.
+Python follows normal math order: parentheses first, then powers (\code{**}), then multiplication and division (\code{* / // \%}), and finally addition and subtraction (\code{+ -}). Add parentheses whenever you want the order to be obvious. Behind the scenes, each symbol connects to a named helper method shown below; you do not need to memorize those names today.
 \end{notebox}
 
-\lessonfig{../../../../public/images/ref-operator-special-methods.png}{FIG 04 --- Find the Arithmetic row to see the exact dunder name behind each symbol, including \_\_divmod\_\_ and \_\_round\_\_.}
+\lessonfig{../../../../public/images/ref-operator-special-methods.png}{FIG 04 --- Glance at the Arithmetic row to see the hidden method name behind each math symbol.}
 
 \refbtn[Read]{Docs}{Python 3 Tutorial: Introduction (Numbers)}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/introduction.html}
 \refbtn[Practice]{Practice}{CS50P Problem Set 0: Einstein}{Harvard CS50P (cs50.harvard.edu)}{https://cs50.harvard.edu/python/2022/psets/0/}

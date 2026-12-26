@@ -60,7 +60,7 @@ git init                     # only for a new local repository
 git status                   # check which files changed or are staged
 git add .                    # stage all modified files for the next snapshot
 git commit -m "add day 1"    # save a permanent snapshot in local history
-git push                     # once the upstream branch is configured
+git push                     # send commits to GitHub once connected
 \end{shcode}
 
 Create \code{.gitignore} before staging files. Its patterns keep untracked files such as \code{.env} and the local \code{.venv/} directory out of ordinary staging. Adding a pattern does not remove files that Git already tracks.

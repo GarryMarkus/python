@@ -35,7 +35,7 @@ Tuples also enable clean swapping (\code{a, b = b, a}) and starred unpacking (\c
 \section{Word-Frequency Analyzer CLI}
 
 \begin{tipbox}[LAB --- WORD-FREQUENCY ANALYZER]
-Normalize text with \code{.casefold()}, strip punctuation, count words with \code{dict.get()}, rank via \code{(-count, word)}, and compare vocabularies with set union and intersection.
+Lowercase text with \code{.lower()}, remove punctuation, count words with \code{dict.get()}, rank via a small \code{sort\_key(pair)} helper returning \code{(-freq, word)}, and compare vocabularies with set union and intersection.
 \end{tipbox}
 
 \section{Quiz, Checklist \& Recap}

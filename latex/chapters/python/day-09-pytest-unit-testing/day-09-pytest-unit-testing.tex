@@ -32,7 +32,7 @@ Test what a function returns or raises rather than its internal loop so you can 
 
 \section{pytest.raises \& tmp\_path}
 
-Use \code{with pytest.raises(ValueError):} to test expected failures cleanly. Use the built-in \code{tmp\_path} \textbf{fixture} so file and JSON tests run inside disposable temporary directories without touching real user files. Always cover positive, negative, zero, decimal, and invalid inputs; as projects grow, group tests inside a \code{tests/} folder with an empty \code{\_\_init\_\_.py}.
+Use \code{with pytest.raises(ValueError):} to test expected failures cleanly. The built-in \code{tmp\_path} \textbf{fixture} is simply a ready-made helper that pytest hands to your test function automatically, giving each test its own clean temporary folder so real data stays untouched. Always cover positive, negative, zero, decimal, and invalid inputs; as projects grow, group tests inside a \code{tests/} folder with an empty \code{\_\_init\_\_.py}.
 
 \section{Calculator \& Converter Test Suite}
 

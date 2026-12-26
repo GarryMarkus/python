@@ -25,7 +25,7 @@ For a hash table to work reliably, its hash function must always return the exac
 
 \lessonfig{../../../assets/dsa-load-factor.png}{FIG 02 --- Keeping the load factor near 0.7 leaves empty slots for breathing room, so Python avoids frequent collisions.}
 
-\lessonfig[0.90\linewidth]{../../../../public/images/ref-mit-hash-ops-table.png}{FIG 03 --- Hash tables trade ordering for speed: find, insert, and delete run in expected (e) amortized (a) O(1), while sorted order queries remain O(n).}
+\lessonfig[0.90\linewidth]{../../../../public/images/ref-mit-hash-ops-table.png}{FIG 03 --- Hash tables trade ordering for speed: find, insert, and delete take expected (e) and amortized (a) O(1) time, while finding values in sorted order still takes O(n).}
 
 \begin{notebox}[WHY A LIST OF PAIRS CANNOT MATCH A DICT]
 Storing \code{(key, value)} entries inside a plain list forces every lookup and update to scan all entries in \code{O(n)} time. A hash table trades key ordering for direct slot jumps, giving expected \code{O(1)} find, insert, and delete while order queries (min/max/next sorted key) remain \code{O(n)}.
