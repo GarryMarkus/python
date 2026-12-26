@@ -1,8 +1,8 @@
 import {
   Atkinson_Hyperlegible,
   Bricolage_Grotesque,
+  Courier_Prime,
   EB_Garamond,
-  Fira_Code,
   Literata,
 } from "next/font/google";
 import { SITE_URL } from "@/data/site";
@@ -28,11 +28,11 @@ const atkinsonHyperlegible = Atkinson_Hyperlegible({
   display: "swap",
 });
 
-const firaCode = Fira_Code({
+const courierPrime = Courier_Prime({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "700"],
   style: ["normal"],
-  variable: "--font-fira-code",
+  variable: "--font-courier-prime",
   display: "swap",
 });
 
@@ -102,7 +102,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${firaCode.variable} ${ebGaramond.variable} ${literata.variable}`}
+      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${courierPrime.variable} ${ebGaramond.variable} ${literata.variable}`}
     >
       <body>
         <PixelBackdrop />
