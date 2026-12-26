@@ -499,31 +499,14 @@ body:has(.sub-home) .site-pixel-backdrop {
 }
 
 /* Transparent two-ink textbook plates float straight on the vellum folio —
-   on hover, delicate printer's crop marks fade in with zero zooming. */
+   on hover, ink deepens gently over a soft warm parchment wash (no zoom, no marks). */
 .book-plate-frame {
-  position: relative;
   display: block;
   inline-size: 100%;
   aspect-ratio: 3 / 2;
-  background: transparent;
-}
-
-.book-plate-frame::after {
-  content: "";
-  position: absolute;
-  inset: 0.3rem;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.28s ease;
-  background:
-    linear-gradient(var(--book-accent), var(--book-accent)) left top / 14px 1px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) left top / 1px 14px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) right top / 14px 1px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) right top / 1px 14px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) left bottom / 14px 1px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) left bottom / 1px 14px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) right bottom / 14px 1px no-repeat,
-    linear-gradient(var(--book-accent), var(--book-accent)) right bottom / 1px 14px no-repeat;
+  border-radius: 4px;
+  background-color: transparent;
+  transition: background-color 0.28s ease;
 }
 
 .book-plate-img {
@@ -531,22 +514,25 @@ body:has(.sub-home) .site-pixel-backdrop {
   block-size: 100%;
   object-fit: contain;
   display: block;
-  opacity: 0.92;
-  transition: opacity 0.28s ease;
+  opacity: 0.84;
+  filter: contrast(0.94);
+  transition: opacity 0.28s ease, filter 0.28s ease;
 }
 
 .book-gallery-link.is-queued .book-plate-img {
-  opacity: 0.72;
+  opacity: 0.66;
+  filter: contrast(0.92);
+}
+
+.book-gallery-link:hover .book-plate-frame,
+.book-gallery-link:focus-visible .book-plate-frame {
+  background-color: rgba(138, 118, 88, 0.068);
 }
 
 .book-gallery-link:hover .book-plate-img,
 .book-gallery-link:focus-visible .book-plate-img {
   opacity: 1;
-}
-
-.book-gallery-link:hover .book-plate-frame::after,
-.book-gallery-link:focus-visible .book-plate-frame::after {
-  opacity: 0.58;
+  filter: contrast(1.06);
 }
 
 .book-gallery-meta {
