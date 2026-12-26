@@ -7,6 +7,7 @@ import {
   CommandPaletteTrigger,
 } from "@/components/CommandPalette";
 import { EditorialContinueButton } from "@/components/EditorialProgress";
+import { EditorialTopbar } from "@/components/EditorialTopbar";
 import { EditorialReadingDesk } from "@/components/EditorialReadingDesk";
 import { EditorialArchive } from "@/components/EditorialArchive";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -79,7 +80,7 @@ export default function HomePage() {
         cmdPlaceholder="Search chapters, tracks, or concepts..."
         cmdItems={HUB_CMD_ITEMS}
       >
-        <header className="book-topbar">
+        <EditorialTopbar>
           <div className="book-topbar-inner">
             <BrandMark />
 
@@ -124,7 +125,7 @@ export default function HomePage() {
               Scripts
             </a>
           </nav>
-        </header>
+        </EditorialTopbar>
 
         <main className="book-page-shell">
           <section className="book-hero" aria-label="Edition title">

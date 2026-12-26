@@ -75,13 +75,20 @@ body:has(.sub-home) .site-pixel-backdrop {
   text-decoration: none;
 }
 
-/* --- Solid Opaque Running Header (only structural bar on the page) --- */
+/* --- Solid Opaque Running Header (hides on scroll down, returns on scroll up) --- */
 .book-topbar {
   position: sticky;
   inset-block-start: 0;
   z-index: 30;
   background: var(--book-paper);
   border-block-end: 1px solid var(--book-hairline);
+  transform: translateY(0);
+  transition: transform 0.24s ease;
+  will-change: transform;
+}
+
+.book-topbar.is-hidden:not(:focus-within) {
+  transform: translateY(-100%);
 }
 
 .book-topbar-inner {
@@ -95,7 +102,7 @@ body:has(.sub-home) .site-pixel-backdrop {
   padding-block: 0.45rem;
 }
 
-/* Exact preserved geometric serpent-P logo icon */
+/* Calligraphic serif pilcrow printer's mark */
 .sub-home .brand {
   gap: 0.5rem;
   color: var(--book-ink);
