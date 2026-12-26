@@ -70,8 +70,8 @@
   --code-bg: var(--book-code-bg);
   --code-header: var(--book-code-head);
   --code-text: var(--book-code-ink);
-  --inline-code-bg: rgba(28, 25, 23, 0.06);
-  --inline-code-text: var(--book-ink);
+  --inline-code-bg: transparent;
+  --inline-code-text: inherit;
 
   --font-display: var(--book-display);
   --font-sans: var(--book-body);
@@ -91,6 +91,20 @@ body {
   font-family: var(--book-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Inline code flows directly on the baseline without boxy pills or borders */
+:not(pre) > code {
+  font-family: var(--book-mono);
+  font-variant-ligatures: contextual;
+  font-size: 0.87em;
+  font-weight: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow-wrap: break-word;
 }
 
 /* Warm sepia grade so the animated pixel panorama harmonizes cleanly with cotton paper */
@@ -1834,12 +1848,13 @@ body {
 
 .lesson-reader-col :not(pre) > code {
   font-family: var(--book-mono);
-  font-size: 0.85em;
-  background: rgba(28, 25, 23, 0.055);
-  color: var(--book-ink);
-  padding: 0.1em 0.34em;
-  border-radius: 3px;
+  font-size: 0.87em;
+  font-weight: inherit;
+  background: transparent;
+  color: inherit;
+  padding: 0;
   border: 0;
+  border-radius: 0;
 }
 
 /* Warm Espresso Archival Code Blocks */
