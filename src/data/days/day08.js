@@ -24,7 +24,7 @@ export default {
   metaChips: [
     { label: "DAY 08 · STRUCTURED DATA", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "2 SCRIPTS" },
+    { label: "1 FIGURE · 2 SCRIPTS" },
   ],
   heroHeading: [
     "CSV & ",

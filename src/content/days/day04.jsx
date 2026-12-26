@@ -22,9 +22,9 @@ export default function Day04Content() {
           without reading printed text.
         </p>
         <SectionFigure
-          src="/images/python-function-anatomy.svg"
-          alt="Diagram labeling def, function name, parameters, default values, docstring, body, and return statement."
-          caption="FIG 01 · Keep calculation functions focused on returning values; leave input() and print() inside main()."
+          src="/images/ref-py4e-func-io.png"
+          alt="Diagram showing max('Hello world') accepting a string input and returning 'w' as output."
+          caption="FIG 01 · A function is stored code that accepts input values, runs its body, and returns an output value you can reuse."
         />
         <SectionFigure
           src="/images/python-return-vs-print.svg"

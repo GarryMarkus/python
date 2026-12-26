@@ -28,9 +28,9 @@ export default function Day03Content() {
           <code>score &gt;= 60</code>).
         </p>
         <SectionFigure
-          src="/images/ref-if-elif-branching.png"
-          alt="Mutually exclusive if, elif, and else decision branches where only one path executes."
-          caption="FIG 01 · Only one branch runs per call: linking checks with elif prevents later rules from firing after a match."
+          src="/images/ref-pl-elif-flow.png"
+          alt="Flowchart checking x < y, then x > y, then printing equal when both are false."
+          caption="FIG 01 · Each condition is tested top to bottom, and only the first true branch executes before continuing."
         />
         <CodeBlock
           title="Python · Ordered if / elif / else Chain"
@@ -154,11 +154,12 @@ Score 89.9 -> Grade B (Pass)`}</div>
           </CodeReveal>
         </article>
 
-        <SectionFigure
-          src="/images/python-leap-year-tree.svg"
-          alt="Decision tree testing divisibility by 400, 100, and 4 for leap years."
-          caption="FIG 03 · 2000 is a leap year (divisible by 400), 1900 is common (divisible by 100 only), and 2024 is a leap year (divisible by 4)."
-        />
+        <p>
+          Try tracing the Gregorian leap-year rule step by step: divisible by{" "}
+          <code>400</code> is always a leap year (<code>2000</code>), otherwise
+          divisible by <code>100</code> is a common year (<code>1900</code>),
+          otherwise divisible by <code>4</code> is a leap year (<code>2024</code>).
+        </p>
 
         <ProblemBrief
           tag="LAB 02"

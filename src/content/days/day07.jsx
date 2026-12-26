@@ -71,6 +71,11 @@ export default function Day07Content() {
           cross-platform file paths that work identically on Windows, macOS, and
           Linux.
         </p>
+        <SectionFigure
+          src="/images/ref-pl-file-handle.png"
+          alt="Diagram showing a Python program using a file handle with open, close, read, and write operations to access a text file on disk."
+          caption="FIG 02 · open() returns a file handle rather than loading the entire file at once—you read, write, and close through that handle."
+        />
         <CodeBlock
           title="Python · Appending & Reading Text Safely with pathlib"
           code={`from pathlib import Path

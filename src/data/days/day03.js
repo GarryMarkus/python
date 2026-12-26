@@ -28,7 +28,7 @@ export default {
   metaChips: [
     { label: "DAY 03 · CONTROL FLOW", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "3 FIGURES · 2 SCRIPTS" },
+    { label: "2 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Conditionals (",

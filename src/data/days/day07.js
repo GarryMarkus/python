@@ -27,7 +27,7 @@ export default {
   metaChips: [
     { label: "DAY 07 · SAFETY & FILES", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "1 FIGURE · 2 SCRIPTS" },
+    { label: "2 FIGURES · 2 SCRIPTS" },
   ],
   heroHeading: [
     "Error Handling & Text File ",

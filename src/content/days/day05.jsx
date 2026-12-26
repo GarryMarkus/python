@@ -21,14 +21,14 @@ export default function Day05Content() {
           loop immediately.
         </p>
         <SectionFigure
-          src="/images/python-while-loop-flow.svg"
-          alt="Flowchart showing continue jumping back to the loop condition without incrementing attempts and break exiting the loop."
-          caption="FIG 01 · Using continue on bad input keeps the player's attempt counter unchanged."
+          src="/images/ref-py4e-while-break.png"
+          alt="Python while True loop jumping out of the loop to print('Done!') when break runs."
+          caption="FIG 01 · break ends the current loop immediately and jumps straight to the first line after the loop."
         />
         <SectionFigure
-          src="/images/ref-while-binary-search.png"
-          alt="Binary search while loop shrinking bounds each step until the loop guard terminates."
-          caption="FIG 02 · Every safe while loop moves closer to its stopping condition on every normal path."
+          src="/images/ref-py4e-while-continue.png"
+          alt="Python while True loop jumping back to the top when continue runs on a line starting with #."
+          caption="FIG 02 · continue skips the rest of the current turn and jumps right back to the top of the loop."
         />
         <ResourceRowsList
           heading="Watch loops & lists explained"
@@ -56,9 +56,9 @@ export default function Day05Content() {
           string or list cleanly.
         </p>
         <SectionFigure
-          src="/images/python-slice-ruler.svg"
-          alt="String bicycle aligned with positive and negative indices showing s[1:5] and s[::-1]."
-          caption="FIG 03 · s[1:5] stops before index 5, yielding 'icyc' (length 5 - 1 = 4)."
+          src="/images/ref-py4e-slice-monty.png"
+          alt="Monty Python indexed 0 through 11 demonstrating s[0:4] gives Mont, s[6:7] gives P, and s[6:20] stops cleanly at Python."
+          caption="FIG 03 · s[0:4] stops before index 4 ('Mont'), and giving an end index past the string safely stops at the end."
         />
       </section>
 

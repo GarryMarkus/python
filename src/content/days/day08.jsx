@@ -5,6 +5,7 @@ import {
   CodeReveal,
   ProblemBrief,
   ResourceRowsList,
+  SectionFigure,
 } from "@/components/LessonPrimitives";
 
 export default function Day08Content() {
@@ -55,6 +56,11 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
           back. Always catch <code>json.JSONDecodeError</code> so a broken or
           partially edited file returns a safe empty list instead of crashing.
         </p>
+        <SectionFigure
+          src="/images/ref-py4e-json-wire.png"
+          alt="Diagram showing a Python dictionary serialized into JSON text and deserialized into another language's hash map."
+          caption="FIG 01 · JSON acts as a universal wire format: serialize a Python dict or list into text, save or send it, and deserialize it anywhere."
+        />
         <ResourceRowsList
           heading="Official JSON reference"
           items={[

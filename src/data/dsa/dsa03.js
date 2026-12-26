@@ -19,7 +19,7 @@ export default {
   metaChips: [
     { label: "DSA 03 · HASH MAPS", tone: "blue" },
     { label: "~45M–1H SESSION" },
-    { label: "5 FIGURES · 2 LABS" },
+    { label: "6 FIGURES · 2 LABS" },
   ],
   heroHeading: ["Dictionary Lookup"],
   heroLead: [

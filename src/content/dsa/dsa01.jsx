@@ -29,9 +29,9 @@ export default function Dsa01Content() {
           will my code take?
         </p>
         <SectionFigure
-          src="/images/dsa-complexity-bars.svg"
-          alt="Log-scaled horizontal bars comparing steps at n = 1,000: O(1) ~1, O(log n) ~10, O(n) 1,000, O(n log n) ~10,000, and O(n^2) 1,000,000."
-          caption="FIG 01 · When n equals 1,000, switching from nested loops O(n^2) to a single pass O(n) removes roughly 999,000 steps."
+          src="/images/ref-mit-big-o-table.png"
+          alt="Table comparing constant, logarithmic, linear, n log n, quadratic, and exponential step counts and rough runtimes at n = 1,000."
+          caption="FIG 01 · At n = 1,000, constant takes 1 step (~1 ns), linear takes 1,000 steps (~1 us), and quadratic jumps to 1,000,000 steps (~1 ms)."
         />
         <SectionFigure
           src="/images/ref-big-o-quadratic-vs-linear.png"
@@ -203,9 +203,9 @@ YES`}</div>
           twist="A word with exactly 10 letters must stay unchanged, so only words of length 11 or longer are shortened."
         />
         <SectionFigure
-          src="/images/python-slice-ruler.svg"
-          alt="String bicycle aligned with positive indices 0 through 6 and negative indices -7 through -1."
-          caption="FIG 05 · Python lets you grab the first character with index 0 and the last character with index -1, so you never have to write len(w) - 1."
+          src="/images/ref-py4e-slice-monty.png"
+          alt="String slicing ruler showing character indices across Monty Python and example slice ranges."
+          caption="FIG 05 · String positions start at 0 and slicing stops before the end index (s[0:4] gives 'Mont', s[6:20] stops cleanly at the end). To grab the final letter directly, Python also supports word[-1]."
         />
         <article className="lab-card">
           <div className="lab-head">

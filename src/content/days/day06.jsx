@@ -35,6 +35,11 @@ export default function Day06Content() {
             </tbody>
           </table>
         </div>
+        <SectionFigure
+          src="/images/ref-py4e-list-vs-dict.png"
+          alt="Side-by-side interactive Python output comparing a list indexed by position 0 with a dictionary indexed by string keys age and course."
+          caption="FIG 01 · Lists organize values by numeric position (0, 1, 2), while dictionaries label and look up values by meaningful keys."
+        />
         <ResourceRowsList
           heading="Official data structures guide"
           items={[
@@ -61,7 +66,7 @@ export default function Day06Content() {
         <SectionFigure
           src="/images/python-set-operations.svg"
           alt="Four Venn diagrams showing union, intersection, difference, and symmetric difference."
-          caption="FIG 01 · Use | for union, & for intersection, - for difference, and ^ for items in either set but not both."
+          caption="FIG 02 · Use | for union, & for intersection, - for difference, and ^ for items in either set but not both."
         />
         <p>
           A <strong>tuple</strong> is an ordered collection that cannot be
@@ -73,7 +78,7 @@ export default function Day06Content() {
         <SectionFigure
           src="/images/ref-tuple-unpacking.png"
           alt="Unpacking lax_coordinates tuple directly into latitude and longitude variables."
-          caption="FIG 02 · Unpacking assigns tuple items straight into readable variable names in one clean line."
+          caption="FIG 03 · Unpacking assigns tuple items straight into readable variable names in one clean line."
         />
       </section>
 

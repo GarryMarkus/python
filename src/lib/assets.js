@@ -65,6 +65,17 @@ export const IMAGE_DIMENSIONS = {
   "/images/dsa-flow-state-sim.svg": { width: 840, height: 264 },
   "/images/dsa-log-n-halving.svg": { width: 840, height: 176 },
   "/images/dsa-load-factor.svg": { width: 840, height: 184 },
+  "/images/ref-mit-big-o-table.png": { width: 1459, height: 205 },
+  "/images/ref-mit-array-ops-table.png": { width: 1534, height: 376 },
+  "/images/ref-mit-hash-ops-table.png": { width: 1384, height: 509 },
+  "/images/ref-pl-elif-flow.png": { width: 541, height: 467 },
+  "/images/ref-pl-file-handle.png": { width: 916, height: 478 },
+  "/images/ref-py4e-func-io.png": { width: 2618, height: 960 },
+  "/images/ref-py4e-while-break.png": { width: 2191, height: 608 },
+  "/images/ref-py4e-while-continue.png": { width: 2191, height: 736 },
+  "/images/ref-py4e-slice-monty.png": { width: 1609, height: 1152 },
+  "/images/ref-py4e-list-vs-dict.png": { width: 2362, height: 720 },
+  "/images/ref-py4e-json-wire.png": { width: 2675, height: 608 },
 };
 
 export function assetUrl(path) {

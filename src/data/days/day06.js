@@ -27,7 +27,7 @@ export default {
   metaChips: [
     { label: "DAY 06 · COLLECTIONS", tone: "blue" },
     { label: "BEGINNER" },
-    { label: "2 FIGURES · 1 LAB" },
+    { label: "3 FIGURES · 1 LAB" },
   ],
   heroHeading: [
     "Dictionaries, Sets & ",

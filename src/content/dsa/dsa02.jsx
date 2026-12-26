@@ -88,9 +88,9 @@ export default function Dsa02Content() {
           the <strong>end</strong> leaves every other item untouched.
         </p>
         <SectionFigure
-          src="/images/dsa-array-shift.svg"
-          alt="Comparison of list.append taking 1 step with no shifts versus list.insert(0) shifting every item right in n + 1 steps."
-          caption="FIG 03 · Always prefer append() and pop() at the end of a list because they avoid shifting existing elements."
+          src="/images/ref-mit-array-ops-table.png"
+          alt="Comparison table showing worst-case operation costs for static arrays, linked lists, and dynamic arrays across get/set, front insert/delete, end insert/delete, and middle insert/delete."
+          caption="FIG 03 · Python lists behave like dynamic arrays: random indexing and end append/pop are O(1) amortized (marked a), while front or middle changes cost O(n)."
         />
         <div className="table-wrap">
           <table>
