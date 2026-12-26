@@ -358,9 +358,13 @@ img {
   display: block;
 }
 
-.brand-logo-fill {
-  fill: var(--ink-900);
-  transition: fill 0.16s ease;
+.brand-logo-stroke {
+  fill: none;
+  stroke: var(--ink-900);
+  stroke-width: 4.4;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  transition: stroke 0.16s ease;
 }
 
 .brand-logo-guide {
@@ -368,7 +372,10 @@ img {
   transition: fill 0.16s ease;
 }
 
-.brand:hover .brand-logo-fill,
+.brand:hover .brand-logo-stroke {
+  stroke: var(--blue);
+}
+
 .brand:hover .brand-logo-guide {
   fill: var(--blue);
 }
