@@ -1833,7 +1833,7 @@ body {
   color: var(--book-accent);
 }
 
-.lesson-reader-col .note-section a:hover {
+.lesson-reader-col .note-section a:not(.ref-chip):hover {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -2058,32 +2058,42 @@ body {
   padding: 0.62rem 0.7rem;
 }
 
-/* Resource Chips re-styled as quiet editorial reference links */
+/* Resource Chips re-styled as quiet editorial references with ink-focus & warm-wash hover */
 .lesson-reader-col .ref-chip-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.55rem 1.25rem;
-  margin: 1.15rem 0 0.5rem;
+  gap: 0.3rem 0.65rem;
+  margin: 1.1rem 0 0.55rem;
+  margin-inline-start: -0.45rem;
   padding-block-start: 0;
   border-top: 0;
 }
 
-.lesson-reader-col .ref-chip {
-  background: transparent;
-  border: 0;
-  border-block-end: 1px solid var(--book-rule);
-  border-radius: 0;
-  padding: 0.22rem 0;
-  box-shadow: none;
-  color: var(--book-ink);
+.lesson-reader-col .ref-chip,
+.lesson-reader-col .note-section a.ref-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
   gap: 0.42rem;
-  transition: color 0.14s ease, border-color 0.14s ease;
+  background-color: transparent;
+  border: 0;
+  border-radius: 3px;
+  padding: 0.28rem 0.48rem;
+  box-shadow: none;
+  color: var(--book-accent);
+  text-decoration: none;
+  opacity: 0.9;
+  transition: background-color 0.22s ease, color 0.22s ease, opacity 0.22s ease;
 }
 
-.lesson-reader-col .ref-chip:hover {
-  background: transparent;
-  border-block-end-color: var(--book-accent);
-  color: var(--book-accent);
+.lesson-reader-col .ref-chip:hover,
+.lesson-reader-col .note-section a.ref-chip:hover,
+.lesson-reader-col .ref-chip:focus-visible,
+.lesson-reader-col .note-section a.ref-chip:focus-visible {
+  background-color: rgba(138, 118, 88, 0.095);
+  border: 0;
+  color: var(--book-ink);
+  opacity: 1;
   text-decoration: none;
 }
 
@@ -2092,9 +2102,17 @@ body {
 .lesson-reader-col .ref-chip.practice .ref-chip-ico {
   background: transparent;
   color: var(--book-accent);
+  opacity: 0.8;
   width: 15px;
   height: 15px;
   padding: 0;
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+
+.lesson-reader-col .ref-chip:hover .ref-chip-ico,
+.lesson-reader-col .note-section a.ref-chip:hover .ref-chip-ico {
+  color: var(--book-ink);
+  opacity: 1;
 }
 
 .lesson-reader-col .ref-chip-title {
@@ -2105,21 +2123,37 @@ body {
 }
 
 .lesson-reader-col .ref-chip-kind {
-  font-family: var(--book-body);
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  font-family: var(--book-mono);
+  font-size: 0.66rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--book-subtle);
   background: transparent;
   border: 0;
   padding: 0;
+  transition: color 0.22s ease;
+}
+
+.lesson-reader-col .ref-chip:hover .ref-chip-kind,
+.lesson-reader-col .note-section a.ref-chip:hover .ref-chip-kind {
+  color: var(--book-muted);
 }
 
 .lesson-reader-col .ref-chip-ext {
   color: var(--book-subtle);
+  opacity: 0.55;
   width: 12px;
   height: 12px;
+  transform: none;
+  transition: color 0.22s ease, opacity 0.22s ease;
+}
+
+.lesson-reader-col .ref-chip:hover .ref-chip-ext,
+.lesson-reader-col .note-section a.ref-chip:hover .ref-chip-ext {
+  color: var(--book-ink);
+  opacity: 1;
+  transform: none;
 }
 
 /* Lab Sections, Problem Briefs, and Algo Steps sit openly on the folio (no nested white boxes) */
