@@ -1,315 +1,182 @@
-import { CodeBlock } from "@/components/CodeBlock";
 import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
   CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
-  SleekDrawer,
 } from "@/components/LessonPrimitives";
 
 export default function Day05Content() {
   return (
     <>
-      <section id="plan" className="note-section">
-        <h2><span className="sec-num">01</span> Plan the functions</h2>
+      <section id="while-loops" className="note-section">
+        <h2><span className="sec-num">01</span> <code>while</code> Loops, <code>break</code> &amp; <code>continue</code></h2>
         <p>
-          Can you change a greeting without opening the terminal? Can you prove
-          that three friends paid exactly what they owed? Both tasks get easier
-          when a function takes values and returns a result you can inspect.
+          A <strong>while loop</strong> repeats its block as long as a condition
+          stays true—perfect when you do not know how many tries a task needs.
+          Always include an <strong>infinite-loop guard</strong> (a counter or
+          exit check) so the loop stops cleanly. Use <code>continue</code> to
+          skip the rest of the current turn and <code>break</code> to exit the
+          loop immediately.
         </p>
+        <SectionFigure
+          src="/images/python-while-loop-flow.svg"
+          alt="Flowchart showing continue jumping back to the loop condition without incrementing attempts and break exiting the loop."
+          caption="FIG 01 · Using continue on bad input keeps the player's attempt counter unchanged."
+        />
+        <SectionFigure
+          src="/images/ref-while-binary-search.png"
+          alt="Binary search while loop shrinking bounds each step until the loop guard terminates."
+          caption="FIG 02 · Every safe while loop moves closer to its stopping condition on every normal path."
+        />
+        <ResourceRowsList
+          heading="Watch loops & lists explained"
+          items={[
+            {
+              badgeLabel: "Video",
+              badgeVariant: "video",
+              title: "CS50P Lecture 2: Loops",
+              meta: "Full walkthrough of while, for, break, continue, and lists",
+              href: "https://youtu.be/-7xg8pGcP6w",
+            },
+          ]}
+        />
+      </section>
+
+      <section id="for-slicing" className="note-section">
+        <h2><span className="sec-num">02</span> <code>for</code> Loops, <code>range()</code> &amp; Slicing</h2>
         <p>
-          Start in the repository root with Python 3.9 or newer. Write your
-          versions in a separate practice folder or compare the supplied scripts
-          in <code>projects/day-05/</code>. Both use only built-in Python features.
+          <strong>Iteration</strong> means stepping through a sequence one item
+          at a time with a <code>for</code> loop. Both <code>range()</code> and{" "}
+          <strong>slicing</strong> (<code>[start:stop:step]</code>) follow the{" "}
+          <strong>half-open</strong> rule: <code>start</code> is included and{" "}
+          <code>stop</code> is excluded. Leaving <code>start</code> and{" "}
+          <code>stop</code> blank with a step of <code>-1</code> reverses a
+          string or list cleanly.
+        </p>
+        <SectionFigure
+          src="/images/python-slice-ruler.svg"
+          alt="String bicycle aligned with positive and negative indices showing s[1:5] and s[::-1]."
+          caption="FIG 03 · s[1:5] stops before index 5, yielding 'icyc' (length 5 - 1 = 4)."
+        />
+      </section>
+
+      <section id="lists" className="note-section">
+        <h2><span className="sec-num">03</span> Lists, Methods &amp; Comprehensions</h2>
+        <p>
+          A Python <strong>list</strong> is an ordered,{" "}
+          <strong>mutable</strong> collection—you can change it after creating
+          it. Methods that modify a list <strong>in place</strong> (like{" "}
+          <code>.append()</code> and <code>.sort()</code>) return{" "}
+          <code>None</code>, whereas <code>sorted()</code> and{" "}
+          <strong>list comprehensions</strong> (<code>[expr for x in items if cond]</code>)
+          build and return a brand-new list.
         </p>
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>Function</th><th>Input</th><th>Result</th></tr>
+              <tr><th>Operation</th><th>What it does</th><th>Returns</th></tr>
             </thead>
             <tbody>
-              <tr><td><code>first_name</code></td><td>Raw text</td><td>One name or a fallback</td></tr>
-              <tr><td><code>greet</code></td><td>Name, time, goal</td><td>A complete message</td></tr>
-              <tr><td><code>tip_cents</code></td><td>Bill in cents and whole percent</td><td>Tip in cents</td></tr>
-              <tr><td><code>split_bill</code></td><td>Total cents and people</td><td>Base share and extra cents</td></tr>
-              <tr><td><code>main</code></td><td>Keyboard input</td><td>Prints the result and returns <code>None</code></td></tr>
+              <tr><td><code>items.append(x)</code></td><td>Adds <code>x</code> to the end of the list</td><td><code>None</code> (in place)</td></tr>
+              <tr><td><code>items.pop(i)</code></td><td>Removes item at index <code>i</code> (default last)</td><td>Removed item</td></tr>
+              <tr><td><code>items.sort(key=str.casefold)</code></td><td>Sorts ignoring letter case</td><td><code>None</code> (in place)</td></tr>
+              <tr><td><code>enumerate(items, start=1)</code></td><td>Pairs each item with a 1-based counter</td><td><code>(num, item)</code> pairs</td></tr>
+              <tr><td><code>[x for x in items if cond]</code></td><td>Builds a filtered or transformed list</td><td>New <code>list</code></td></tr>
             </tbody>
           </table>
         </div>
-        <h3>Trace one value across a function call</h3>
-        <CodeBlock
-          title="Try this before writing the prompts"
-          code={`def first_name(raw_name: str) -> str:
-    """Return the first word in title case or a friendly fallback."""
-    words = raw_name.split()
-    return words[0].title() if words else "Friend"
-
-
-def main() -> None:
-    name = "  aDA   Lovelace "
-    print(first_name(name))
-
-
-if __name__ == "__main__":
-    main()`}
-        />
-        <p>
-          The caller knows the value as <code>name</code>. Inside the helper,
-          the same string has the local name <code>raw_name</code>.
-          The list <code>words</code> belongs to that call. Trying to print
-          it inside <code>main()</code> would raise <code>NameError</code>.
-          Return the value the caller needs instead.
-        </p>
-        <div className="callout tip">
-          <strong>Make the file safe to import</strong>
-          The guard at the bottom runs <code>main()</code> when you launch the
-          file directly. Importing the functions for tests skips the prompts.
-        </div>
-        <ResourceRowsList
-          heading="Review the foundations"
-          items={[
-            {
-              badgeLabel: "Video", badgeVariant: "video",
-              title: "Visually Explained · Python Variables",
-              meta: "Quick animated refresher on variables and values (6 min)",
-              href: "https://www.youtube.com/watch?v=KQQ10D0lits",
-            },
-          ]}
-        />
-      </section>
-
-      <div className="wavy-divider">BUILD BOTH PROGRAMS · 02 TO 03</div>
-
-      <section id="greeter" className="note-section">
-        <h2><span className="sec-num">02</span> Smart Greeter CLI</h2>
-        <article className="lab-card">
-          <div className="lab-head">
-            <h3>Greet a learner by first name</h3>
-            <span className="meta-chip blue">LAB 01</span>
-          </div>
-          <p>
-            Your greeter should handle extra spaces, an empty answer and a time
-            it does not recognize. Predict the result of each case before coding.
-          </p>
-          <ol className="lab-req-list">
-            <li>
-              Start with <code>first_name</code> above. A blank string splits
-              into an empty list, so check it before reading the first word.
-              Give the fallback a module constant named <code>DEFAULT_NAME</code>.
-            </li>
-            <li>
-              Write <code>greet</code> with a required name and two optional
-              strings. Use <code>period.strip().lower()</code> to recognize
-              morning, afternoon or evening. Use “Hello” for any other answer.
-            </li>
-            <li>
-              Append a second line only when the trimmed goal has text.
-              Return the entire message. Put the three prompts and the single
-              print call inside <code>main()</code>.
-            </li>
-          </ol>
-          <CodeBlock
-            title="Start with the signature"
-            code={`def greet(name: str, period: str = "", goal: str = "") -> str:
-    """Return a greeting with an optional second line for today's goal."""
-    # Build the opening, call first_name, then add the goal.
-    raise NotImplementedError`}
-          />
-          <p>
-            Replace the last two lines with your implementation. The defaults
-            let you call <code>greet("Ada")</code> with no time or goal.
-          </p>
-          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-05/smart_greeter.py
-Name:   aDA   Lovelace
-Time (morning, afternoon, evening): MORNING
-Goal (optional): Test a function
-Good morning, Ada!
-Today's goal: Test a function`}</div>
-          <SleekDrawer title="Compare your smart greeter" pill="SOLUTION">
-            <ProjectCode file="day-05/smart_greeter.py" />
-          </SleekDrawer>
-        </article>
-        <p>
-          <strong>Try a change.</strong> Add “night” as a fourth recognized
-          period. Check that a blank name still produces “Friend” and that an
-          empty goal leaves no trailing newline.
-        </p>
-        <ResourceRowsList
-          heading="Reference for text cleanup"
-          items={[
-            {
-              badgeLabel: "Docs", badgeVariant: "article",
-              title: "Python Built-in Docs: String Methods",
-              meta: "Official reference for .strip(), .lower(), .title(), and .split()",
-              href: "https://docs.python.org/3/library/stdtypes.html#string-methods",
-            },
-          ]}
-        />
-      </section>
-
-      <section id="calculator" className="note-section">
-        <h2><span className="sec-num">03</span> Interactive Split &amp; Tip Calculator</h2>
-        <p>
-          The Day 2 calculator displays a rounded share. Try collecting $3.83
-          from each of three friends for an $11.50 bill. You’ll be one cent
-          short. This version shows how many people pay one extra cent.
-        </p>
         <SectionFigure
-          src="/images/python-split-cents.svg"
-          alt="A 1,000-cent bill plus 150 cents of tip splits into payments of 384, 383 and 383 cents."
-          caption="FIG 01 · The quotient is the base share. The remainder counts diners who pay one more cent."
+          src="/images/ref-listcomp-codes.png"
+          alt="List comprehension turning a string of symbols into a list of code points."
+          caption="FIG 04 · Use a list comprehension whenever your sole goal is creating a new list cleanly in one line."
+        />
+      </section>
+
+      <section id="projects" className="note-section">
+        <h2><span className="sec-num">04</span> Number Guessing Game &amp; Watchlist Manager</h2>
+
+        <ProblemBrief
+          tag="LAB 01"
+          title="Modular Number Guessing Game (1–100)"
+          prompt="Pick a secret integer between 1 and 100 and give the player 7 attempts. Skip invalid guesses with continue without consuming an attempt, and break out of the replay loop when they quit."
+          samples={[
+            { in: "guess = 'bad'", out: "Skipped (attempts unchanged)" },
+            { in: "guess == secret", out: "You got it! (return True)" },
+          ]}
         />
         <article className="lab-card">
           <div className="lab-head">
-            <h3>Keep the total exact</h3>
-            <span className="meta-chip blue">LAB 02</span>
+            <h3>Lab 01: Number Guessing Game</h3>
+            <span className="meta-chip blue">guessing_game.py</span>
           </div>
-          <ol className="lab-req-list">
-            <li>
-              <code>parse_bill</code> accepts dollars with an optional dollar
-              sign and up to two decimal places. Remove the prefix and
-              use <code>partition(".")</code> to separate the parts. In
-              {" "}<code>"$8.5"</code>, the fractional digit means 50 cents.
-              Pad on the right with <code>ljust(2, "0")</code>.
-            </li>
-            <li>
-              Ask for a whole tip percentage. Accept <code>15</code> or
-              {" "}<code>15%</code>. Pressing Enter selects 15%, while
-              entering <code>0</code> keeps the tip at zero.
-            </li>
-            <li>
-              Compute the tip once. For a nonnegative bill in cents,
-              {" "}<code>(bill * percent + 50) // 100</code> rounds a half cent
-              up. For example, 15% of 10 cents is 1.5 cents, so the tip is 2 cents.
-            </li>
-            <li>
-              Add the tip to the bill. Require a positive whole number of
-              diners before calling <code>divmod(total, people)</code>.
-              The first result is the whole share and the second is the
-              number of cents left over.
-            </li>
-          </ol>
-          <CodeBlock
-            title="Check the arithmetic before adding prompts"
-            code={`total = 1000 + 150
-people = 3
-base, extra = divmod(total, people)
-print(base, extra)  # 383 1
-assert base * people + extra == total`}
+          <AlgoSteps
+            variant="panel"
+            verbs={["INIT", "GUARD", "CHECK", "REPLAY"]}
+            title="Algorithm · Guessing Game"
+            steps={[
+              <>Start <code>attempts = 0</code> and loop while <code>attempts &lt; 7</code>.</>,
+              <>Parse the input as an integer inside <code>try/except ValueError</code>; use <code>continue</code> if invalid.</>,
+              <>Increment <code>attempts</code>, compare against <code>secret</code>, and return <code>True</code> on a match or print a high/low hint.</>,
+              <>Wrap rounds in <code>while True:</code> inside <code>main()</code> and <code>break</code> when the player stops.</>,
+            ]}
           />
-          <p>
-            Format cents only when printing. For 305 cents,
-            {" "}<code>divmod(305, 100)</code> gives 3 dollars and 5 cents.
-            The format <code>02d</code> pads that 5 to two digits, giving $3.05.
-          </p>
-          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-05/split_tip_calculator.py
-Bill: $10.00
-Tip % (Enter for 15):
-People: 3
-Tip: $1.50
-Total: $11.50
-1 x $3.84
-2 x $3.83`}</div>
-          <div className="callout warn">
-            <strong>Check the input before dividing</strong>
-            A type hint cannot stop someone from typing “two”.
-            Converting that text with <code>int()</code> raises
-            {" "}<code>ValueError</code>. Raise the same error for zero diners,
-            then catch it in <code>main()</code> to print a message and end
-            the run cleanly.
-          </div>
-          <SectionFigure
-            src="/images/ref-parse-float-valueerror.png"
-            alt="parse_token tries float(token) and catches ValueError to return the original text unchanged."
-            caption="FIG 02 · Same try / except ValueError pattern: attempt the numeric conversion, and handle bad text cleanly instead of crashing."
-          />
-          <SleekDrawer title="Compare your split and tip calculator" pill="SOLUTION">
-            <ProjectCode file="day-05/split_tip_calculator.py" />
-          </SleekDrawer>
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-05/guessing_game.py
+Guess 1/7 (1-100): 50
+Too low! 6 left.
+Guess 2/7 (1-100): 75
+You got 75 in 2 tries!`}</div>
+          <CodeReveal label="Try coding play_round() before revealing the solution.">
+            <ProjectCode file="day-05/guessing_game.py" />
+          </CodeReveal>
         </article>
-        <ResourceRowsList
-          heading="Practice parsing and validation"
-          items={[
-            {
-              badgeLabel: "Practice", badgeVariant: "practice",
-              title: "CS50P · Tip Calculator",
-              meta: "Practice converting dollar and percent strings before adding the split",
-              href: "https://cs50.harvard.edu/python/psets/0/tip/",
-            },
-            {
-              badgeLabel: "Video", badgeVariant: "video",
-              title: "Visually Explained · Python Error Handling",
-              meta: "Short visual guide to try, except, and catching ValueError (5 min)",
-              href: "https://www.youtube.com/watch?v=XN3udSTGAOM",
-            },
+
+        <ProblemBrief
+          tag="LAB 02"
+          title="In-Memory Watchlist Manager"
+          prompt="Manage movie titles in a Python list: add cleaned titles, pop by 1-based position, sort ignoring case, search with a list comprehension, and format a numbered list with enumerate()."
+          samples={[
+            { in: "filter_titles(items, 'dune')", out: "['Dune']" },
+            { in: "remove_at(items, 1)", out: "pops first title" },
           ]}
         />
-      </section>
+        <article className="lab-card">
+          <div className="lab-head">
+            <h3>Lab 02: In-Memory Watchlist Manager</h3>
+            <span className="meta-chip blue">watchlist.py</span>
+          </div>
+          <AlgoSteps
+            variant="ledger"
+            verbs={["ADD", "POP", "SORT", "FILTER"]}
+            title="Algorithm · Watchlist Manager"
+            steps={[
+              <>Trim extra spaces in <code>add_title</code>, reject blanks, and append to the list.</>,
+              <>Remove an entry using <code>.pop(position - 1)</code> after validating bounds.</>,
+              <>Sort in place using <code>key=str.casefold</code> so uppercase and lowercase mix evenly.</>,
+              <>Filter matches with a list comprehension and number output with <code>enumerate(items, start=1)</code>.</>,
+            ]}
+          />
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-05/watchlist.py
+1. Arrival
+2. Blade Runner 2049
+3. Dune
+4. Interstellar
 
-      <div className="wavy-divider">REVIEW YOUR WORK · 04 TO 05</div>
+Watched & popped: Blade Runner 2049
+Matches for 'dune': ['Dune']`}</div>
+          <CodeReveal label="Try building each helper before peeking.">
+            <ProjectCode file="day-05/watchlist.py" />
+          </CodeReveal>
+        </article>
 
-      <section id="review" className="note-section">
-        <h2><span className="sec-num">04</span> Test and review</h2>
-        <p>
-          A useful test changes one thing at a time. Day 4’s show_count helper
-          receives a large count, one and zero. Each call exercises a different
-          wording rule. Use that pattern for the greeter and the split.
-        </p>
-        <SectionFigure
-          src="/images/ref-function-cases.png"
-          alt="Three calls to show_count produce 99 birds, 1 bird and no birds."
-          caption="FIG 03 · Cover the output lines. Which count uses the singular? Which one replaces the number with the word no?"
-        />
-        <SectionFigure
-          src="/images/ref-count-zero-test.png"
-          alt="test_show_count_zero saves show_count(0, 'part') as got and asserts that it equals 'no parts'."
-          caption="FIG 04 · Turn the zero case into a test. Changing bird to part checks whether the function uses the supplied noun."
-        />
-        <p>
-          Apply that pattern to the receipt. Start with{" "}
-          <code>assert split_bill(1150, 3) == (383, 1)</code>. Change only
-          the diner count to 1 and expect <code>(1150, 0)</code>. With zero
-          diners, check for <code>ValueError</code>. Zero is a valid number
-          of birds, but a bill needs someone to pay it.
-        </p>
-        <p>
-          Run <code>python projects/day-05/check_day05.py</code> from the
-          repository root. To test your own copies, put the check file beside
-          both programs and run it from that folder. An assertion stops at the first
-          unexpected result. The loops check small totals across ten group sizes,
-          then confirm that bad inputs raise errors. If a check fails, read the
-          failing line, fix one function and run again.
-        </p>
         <CodeReveal
-          label="Local test suite — run python projects/day-05/check_day05.py"
+          label="Run the local test suite when both scripts are ready."
           revealText="Reveal Tests"
           hideText="Hide Tests"
         >
           <ProjectCode file="day-05/check_day05.py" />
         </CodeReveal>
-        <h3>Review both files before committing</h3>
-        <ul>
-          <li><strong>Scope.</strong> Keep answers local. Use uppercase names for shared defaults such as <code>DEFAULT_TIP</code>.</li>
-          <li><strong>Docstrings.</strong> Put a short instruction like <code>{'"""Return the tip in cents."""'}</code> first inside the function. Describe both parts of a pair.</li>
-          <li><strong>Type hints.</strong> Read <code>tuple[int, int]</code> as a pair of integers. Use <code>-&gt; None</code> for a function that only handles prompts and printing.</li>
-          <li><strong>PEP 8.</strong> Use four spaces per level, two blank lines between top-level functions and names like <code>split_bill</code>. Write typed defaults as <code>percent: int = 15</code>.</li>
-        </ul>
-        <p>
-          <strong>Stretch task.</strong> Give the calculator a bill of $0.02,
-          zero tip and three diners. Predict the two output lines. Then explain
-          why the smaller share can be zero even when the bill is positive.
-        </p>
-        <ResourceRowsList
-          heading="Study reference for testing"
-          items={[
-            {
-              badgeLabel: "Video", badgeVariant: "video",
-              title: "Khan Academy · Unit Testing in Python",
-              meta: "Beginner-friendly intro to assertions and checking functions (5 min)",
-              href: "https://www.youtube.com/watch?v=3OmfTIf-SOU",
-            },
-          ]}
-        />
       </section>
     </>
   );

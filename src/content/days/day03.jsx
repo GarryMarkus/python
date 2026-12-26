@@ -1,408 +1,206 @@
-import { ProjectCode } from "@/components/ProjectCode";
 import { CodeBlock } from "@/components/CodeBlock";
+import { ProjectCode } from "@/components/ProjectCode";
 import {
+  AlgoSteps,
+  CodeReveal,
+  ProblemBrief,
   ResourceRowsList,
   SectionFigure,
-  SleekDrawer,
 } from "@/components/LessonPrimitives";
 
 export default function Day03Content() {
   return (
     <>
-      <section id="functions" className="note-section">
-        <h2>
-          <span className="sec-num">01</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-          Defining Custom Functions (<code>def</code>) &amp; Parameters
-        </h2>
+      <section id="branching" className="note-section">
+        <h2><span className="sec-num">01</span> Branching with <code>if</code>, <code>elif</code> &amp; <code>else</code></h2>
         <p>
-          You have already used Python&apos;s built-in functions like{" "}
-          <code>print()</code>, <code>input()</code>, and <code>round()</code>.
-          With the{" "}
-          <strong>
-            <code>def</code>
-          </strong>{" "}
-          keyword, you can invent your own functions—giving a named block of
-          code a clear job you can call anywhere in your script.
+          <strong>Branching</strong> (also called control flow) means teaching
+          your script to choose one path over another based on a true or false
+          condition. Python evaluates an <code>if</code> / <code>elif</code> /{" "}
+          <code>else</code> chain from top to bottom, runs only the{" "}
+          <strong>first</strong> branch whose condition is true, and skips every
+          remaining branch.
         </p>
         <p>
-          Inside the parentheses <code>(...)</code>, you list{" "}
-          <strong>parameters</strong>—placeholder names for the inputs your
-          function expects. When you actually call the function (like{" "}
-          <code>usd_to_inr(25)</code>), the value you pass in (<code>25</code>)
-          is called an <strong>argument</strong>. Adding a triple-quoted string
-          right under the <code>def</code> line creates a{" "}
-          <strong>docstring</strong> explaining what the function does.
+          Because Python stops at the first match, the order of your checks
+          matters. Always place narrower rules (such as{" "}
+          <code>score &gt;= 90</code>) before broader rules (such as{" "}
+          <code>score &gt;= 60</code>).
         </p>
-
         <SectionFigure
-          src="/images/ref-factorial-definition.png"
-          alt="The factorial function takes n, documents its result as returns n!, and calls itself with n minus one."
-          caption="FIG 01 · Find the parameter n and the docstring. The prompts and circled number are outside the Python code."
+          src="/images/ref-if-elif-branching.png"
+          alt="Mutually exclusive if, elif, and else decision branches where only one path executes."
+          caption="FIG 01 · Only one branch runs per call: linking checks with elif prevents later rules from firing after a match."
         />
-
-        <p>
-          For a positive integer, the exclamation mark means multiply down to 1.
-          Trace <code>factorial(3)</code>. Each call lowers the argument by one
-          until the function returns 1, giving <code>3 * 2 * 1</code>.
-          Now look for the same docstring in the help screen.
-        </p>
-
-        <SectionFigure
-          src="/images/ref-docstring-help-terminal.png"
-          alt="The help screen shows factorial(n) followed by returns n!"
-          caption="FIG 02 · help(factorial) shows the signature and docstring. Calling factorial(3) gives the number 6."
-        />
-
-        <p>
-          Try the same check with the greeting below. Add <code>help(greet)</code>
-          after the definition. Which line appears under <code>greet(name)</code>?
-        </p>
-
         <CodeBlock
-          title="Python · Defining and Calling a Function"
-          code={`def greet(name):
-    """Build a friendly greeting string for name."""
-    clean = name.strip().title()
-    return f"Hello, {clean}!"
+          title="Python · Ordered if / elif / else Chain"
+          code={`score = 92
 
-# Call the function multiple times with different arguments:
-print(greet("  alice "))   # Hello, Alice!
-print(greet("ROHAN"))      # Hello, Rohan!`}
+if score >= 90:
+    grade = "A"
+elif score >= 80:
+    grade = "B"
+elif score >= 70:
+    grade = "C"
+else:
+    grade = "Below C"
+
+print(grade)  # A (stops at first match)`}
         />
-
-        <div className="callout">
-          <strong>UNDER THE HOOD · Functions Are First-Class Objects</strong>
-          In Python, every function is a real runtime object (
-          <code>type(greet)</code> is <code>&lt;class &apos;function&apos;&gt;</code>).
-          That triple-quoted docstring you write on line 2 is automatically
-          stored in <code>greet.__doc__</code>—which is how Python&apos;s built-in{" "}
-          <code>help(greet)</code> generates instant interactive documentation.
-          You can even assign a function object to another name (
-          <code>say_hi = greet</code>) or pass it into another function!
-        </div>
-
-        <SectionFigure
-          src="/images/ref-function-alias-call.png"
-          alt="Interactive session assigning fact = factorial, calling fact(5) to get 120, and passing factorial to map over range(11)."
-          caption="FIG 03 · Notice there are no parentheses in fact = factorial. Without (), you copy the function reference instead of calling it."
-        />
-
         <ResourceRowsList
-          heading="Study Reference for Defining Functions"
-          items={[
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "Python 3 Tutorial: Defining Functions",
-              meta: "Official guide to def syntax, local variables, and docstrings",
-              href: "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
-            },
-          ]}
-        />
-      </section>
-
-      <section id="return-vs-print" className="note-section">
-        <h2>
-          <span className="sec-num">02</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <path d="M9 14 4 9l5-5" />
-            <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11" />
-          </svg>
-          <code>return</code> Values vs Side Effects (<code>print()</code>)
-        </h2>
-        <p>
-          One of the most important habits in clean Python is knowing the
-          difference between <strong>returning a value</strong> and{" "}
-          <strong>printing to the screen</strong>:
-        </p>
-        <ul>
-          <li>
-            <strong>
-              <code>print(...)</code> is a side effect:
-            </strong>{" "}
-            it writes text to your terminal window and sends back{" "}
-            <strong>
-              <code>None</code>
-            </strong>{" "}
-            (nothing) to the rest of your program. You cannot multiply or reuse
-            what a function only prints.
-          </li>
-          <li>
-            <strong>
-              <code>return ...</code> hands a real value back:
-            </strong>{" "}
-            it exits the function immediately and gives the computed result to
-            whatever line called it—so you can save it in a variable, do more
-            math, pass it to another function, or print it later inside{" "}
-            <code>main()</code>.
-          </li>
-        </ul>
-
-        <SectionFigure
-          src="/images/python-return-vs-print.svg"
-          alt="A megaphone displays 68.0 while print returns None. The converter delivers 68.0 to temp_f."
-          caption="FIG 04 · Enter 20 below. temp_f holds 68.0, so you can use it again. Assigning the result of print(68.0) would store None."
-        />
-
-        <CodeBlock
-          title="Python · Modular Pattern: Helpers return, main() prints"
-          code={`def c_to_f(celsius):
-    return round((celsius * 9 / 5) + 32, 2)
-
-def main():
-    temp_c = float(input("Temp in C: "))
-    temp_f = c_to_f(temp_c)              # capture returned value
-    print(f"{temp_c} C = {temp_f} F")    # main() decides how to show it
-
-if __name__ == "__main__":
-    main()`}
-        />
-
-        <div className="callout tip">
-          <strong>RULE · One Function, One Job</strong>
-          If a helper function computes a number or cleans a string, use{" "}
-          <code>return</code>—not <code>print()</code>. In Python, returning{" "}
-          <code>None</code> signals an in-place change or side effect (like{" "}
-          <code>list.sort()</code>), which cannot be chained—whereas functions
-          returning a new value (like <code>sorted()</code> or <code>str</code>{" "}
-          methods) can be reused, tested, and chained cleanly.
-        </div>
-
-        <ResourceRowsList
-          heading={
-            <>
-              Study &amp; Practice for <code>return</code> Values
-            </>
-          }
+          heading="Watch conditionals in action"
           items={[
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Visually Explained: Python Functions",
-              meta: "Visual walkthrough of parameters, return values, and reusable code (14 min)",
-              href: "https://www.youtube.com/watch?v=KW6qncswzHw",
-            },
-            {
-              badgeLabel: "Practice",
-              badgeVariant: "practice",
-              title: "CS50P Problem Set 0: Making Faces & Tip Calculator",
-              meta: "Practice writing main() alongside helper functions that return values",
-              href: "https://cs50.harvard.edu/python/2022/psets/0/",
+              title: "CS50P Lecture 1: Conditionals",
+              meta: "Walkthrough of if, elif, else, comparisons, and modulo parity",
+              href: "https://youtu.be/_b6NgY_pMdw",
             },
           ]}
         />
       </section>
 
-      <section id="defaults" className="note-section">
-        <h2>
-          <span className="sec-num">03</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="3" />
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
-          </svg>
-          Default Arguments (<code>rate=83.5</code>)
-        </h2>
+      <section id="comparisons" className="note-section">
+        <h2><span className="sec-num">02</span> Comparison Operators &amp; Chaining</h2>
         <p>
-          Sometimes a function parameter has a common everyday value—like an
-          exchange rate, <code>pi=3.14159</code>, or a greeting word. By
-          writing <code>param=default_value</code> in the <code>def</code> line,
-          that argument becomes <strong>optional</strong>: callers can skip it to
-          use the default, or pass their own value to override it.
+          <strong>Comparison operators</strong> test how two values relate (such
+          as equal, smaller, or larger) and always produce <code>True</code> or{" "}
+          <code>False</code>. <strong>Chaining</strong> lets you join two
+          comparisons into one readable expression like{" "}
+          <code>0 &lt;= score &lt;= 100</code>. Remember that a single{" "}
+          <code>=</code> assigns a variable, while <code>==</code> checks
+          whether two values are equal.
         </p>
-        <p>
-          One strict Python syntax rule:{" "}
-          <strong>
-            all parameters with defaults must come AFTER parameters without
-            defaults
-          </strong>{" "}
-          (for example, <code>def box_volume(length, width, height=1.0):</code>{" "}
-          works, while putting <code>height=1.0</code> first fails with a{" "}
-          <code>SyntaxError</code>).
-        </p>
-
-        <CodeBlock
-          title="Python · Calling Functions With Default Arguments"
-          code={`def usd_to_inr(amount, rate=83.5):
-    return round(amount * rate, 2)
-
-print(usd_to_inr(10))          # 835.0  (uses default rate=83.5)
-print(usd_to_inr(10, 85.0))    # 850.0  (overrides rate positionally)
-print(usd_to_inr(10, rate=84)) # 840.0  (overrides rate by keyword name)`}
-        />
-
-        <div className="callout warn">
-          <strong>
-            WATCH OUT · Never Use Mutable Default Values (<code>[]</code> or{" "}
-            <code>{"{}"}</code>)
-          </strong>
-          Python passes arguments by <strong>call by sharing</strong>{" "}
-          (parameters become aliases of the argument references) and evaluates
-          default values <strong>only once</strong>—at <code>def</code> time,
-          storing them on the function object itself. That is safe for
-          immutable numbers, strings, or <code>None</code>, but{" "}
-          <strong>
-            never use a mutable list or dict as a default
-          </strong>{" "}
-          (like <code>def add(x, items=[]):</code>), because every call that
-          omits the argument mutates the exact same shared list! Use{" "}
-          <code>items=None</code> and create <code>[]</code> inside the function
-          instead.
+        <div className="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Operator</th><th>What it checks</th><th>Example</th><th>Result</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>==</code> / <code>!=</code></td><td>Equal or not equal value</td><td><code>10 == 10.0</code></td><td><code>True</code></td></tr>
+              <tr><td><code>&lt;</code> / <code>&lt;=</code></td><td>Less than or at most</td><td><code>5 &lt;= 5</code></td><td><code>True</code></td></tr>
+              <tr><td><code>&gt;</code> / <code>&gt;=</code></td><td>Greater than or at least</td><td><code>89.9 &gt;= 90</code></td><td><code>False</code></td></tr>
+              <tr><td><code>is</code> / <code>is not</code></td><td>Same object identity (use for <code>None</code>)</td><td><code>x is None</code></td><td><code>True</code> / <code>False</code></td></tr>
+            </tbody>
+          </table>
         </div>
-
-        <SleekDrawer
-          title="Quick Practice: Spot & Fix the Shared Default Bug"
-          pill="PRACTICE"
-          style={{ marginBottom: "1.1rem" }}
-        >
-          <p>
-            Suppose you write{" "}
-            <code>
-              def add_item(item, cart=[]): cart.append(item); return cart
-            </code>
-            . Calling <code>add_item(&quot;pen&quot;)</code> returns{" "}
-            <code>[&quot;pen&quot;]</code>—what happens when a second user runs{" "}
-            <code>add_item(&quot;book&quot;)</code>?
-          </p>
-          <p style={{ marginBottom: 0 }}>
-            <strong>Answer &amp; Fix:</strong> It returns{" "}
-            <code>[&quot;pen&quot;, &quot;book&quot;]</code> because both calls share one list
-            created at <code>def</code> time! Fix it with{" "}
-            <code>def add_item(item, cart=None):</code> and inside the body
-            write <code>if cart is None: cart = []</code>.
-          </p>
-        </SleekDrawer>
-
-        <ResourceRowsList
-          heading="Study Resources for Default Arguments"
-          items={[
-            {
-              badgeLabel: "Docs",
-              badgeVariant: "article",
-              title: "Python 3 Tutorial: Default Argument Values (4.9.1)",
-              meta: "Official examples and the mutable default warning",
-              href: "https://docs.python.org/3/tutorial/controlflow.html#default-argument-values",
-            },
-          ]}
+        <SectionFigure
+          src="/images/ref-is-none-check.png"
+          alt="Using is None instead of == None for singleton checks."
+          caption="FIG 02 · Reserve is and is not for None checks; use == and != when comparing numbers or strings."
         />
       </section>
 
-      <div className="wavy-divider">BUILD &amp; CHECK · 04 TO 05</div>
+      <section id="logic" className="note-section">
+        <h2><span className="sec-num">03</span> Logical Operators &amp; Truthiness</h2>
+        <p>
+          <strong>Logical operators</strong> (<code>and</code>, <code>or</code>,{" "}
+          <code>not</code>) combine multiple true-or-false checks into a single
+          rule. <strong>Truthiness</strong> describes how Python treats empty
+          values like <code>0</code>, <code>&quot;&quot;</code>, <code>[]</code>,
+          and <code>None</code> as <code>False</code> inside an <code>if</code>{" "}
+          statement. Add parentheses whenever you mix <code>and</code> and{" "}
+          <code>or</code> so readers never have to guess precedence.
+        </p>
+        <CodeBlock
+          title="Python · Direct Boolean Return & Leap-Year Rule"
+          code={`def is_even(n):
+    return n % 2 == 0
+
+year = 2024
+is_leap = (year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)
+print(is_even(4), is_leap)  # True True`}
+        />
+      </section>
 
       <section id="projects" className="note-section">
-        <h2>
-          <span className="sec-num">04</span>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="m8 10 3 3-3 3m5 0h3" />
-          </svg>
-          Build 2 Modular Scripts From Scratch
-        </h2>
+        <h2><span className="sec-num">04</span> Build 2 Branching CLI Scripts</h2>
         <p>
-          Build both scripts using pure helper functions (<code>def</code> +{" "}
-          <code>return</code>) called from a <code>main()</code> function. Read
-          the specs and expected output first—only reveal the reference solution
-          after trying it yourself.
+          A <strong>CLI</strong> (command-line interface) is a program you run
+          directly inside your terminal. Below are two small branching programs:
+          a Grade Evaluator and a Parity / Leap-Year Checker. Try coding both
+          from the steps before revealing the solutions.
         </p>
 
+        <ProblemBrief
+          tag="LAB 01"
+          title="Grade Evaluator (0 to 100)"
+          prompt="Read a numeric score between 0 and 100, reject out-of-range values with ValueError, assign A/B/C/D/F in strict descending order, and display Pass or Needs Retry."
+          samples={[
+            { in: "89.9", out: "Score 89.9 -> Grade B (Pass)" },
+            { in: "59.9", out: "Score 59.9 -> Grade F (Needs Retry)" },
+          ]}
+        />
         <article className="lab-card">
           <div className="lab-head">
-            <h3>Lab 01: Unit &amp; Currency Converter</h3>
-            <span className="meta-chip">unit_currency_converter.py</span>
+            <h3>Lab 01: Grade Evaluator</h3>
+            <span className="meta-chip blue">grade_evaluator.py</span>
           </div>
-          <p>
-            Build a converter with three reusable helper functions that return
-            rounded values, plus a <code>main()</code> menu.
-          </p>
-          <ul>
-            <li>
-              <strong>Define 3 helpers:</strong>{" "}
-              <code>km_to_miles(km, factor=0.621371)</code>,{" "}
-              <code>celsius_to_fahrenheit(c)</code>, and{" "}
-              <code>usd_to_inr(amount, rate=83.5)</code>—each must{" "}
-              <code>return</code> a number rounded to 2 decimal places (no{" "}
-              <code>print()</code> inside helpers).
-            </li>
-            <li>
-              <strong>
-                Build <code>main()</code>:
-              </strong>{" "}
-              ask the user to choose <code>1</code>, <code>2</code>, or{" "}
-              <code>3</code>; ask for the numeric value; for option{" "}
-              <code>3</code>, let the user press Enter to use the default{" "}
-              <code>83.5</code> rate or type a custom rate; then print the
-              formatted result.
-            </li>
-            <li>
-              <strong>Entry guard:</strong> run <code>main()</code> inside{" "}
-              <code>if __name__ == &quot;__main__&quot;:</code>.
-            </li>
-          </ul>
-          <CodeBlock
-            title="Example Run · Expected Output"
-            code={`Choose (1) km->mi, (2) C->F, (3) USD->INR: 3
-Enter USD amount: 25
-Exchange rate (press Enter for default 83.5):
-$25.00 USD = INR 2087.50`}
+          <AlgoSteps
+            variant="stamp"
+            title="Algorithm · Grade Evaluator"
+            steps={[
+              <>Reject any score outside <code>0 &lt;= score &lt;= 100</code> by raising <code>ValueError</code>.</>,
+              <>Check thresholds from highest to lowest: <code>90</code> (A), <code>80</code> (B), <code>70</code> (C), <code>60</code> (D), else F.</>,
+              <>Build the summary message using <code>&quot;Pass&quot;</code> for A–D and <code>&quot;Needs Retry&quot;</code> for F.</>,
+            ]}
           />
-          <SleekDrawer
-            title="Reveal Reference Solution (Try Coding First!)"
-            pill="SOLUTION"
-          >
-            <ProjectCode file="day-03/unit_currency_converter.py" />
-          </SleekDrawer>
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-03/grade_evaluator.py
+Enter score (0-100): 89.9
+Score 89.9 -> Grade B (Pass)`}</div>
+          <CodeReveal label="Try writing letter_grade() before revealing the code.">
+            <ProjectCode file="day-03/grade_evaluator.py" />
+          </CodeReveal>
         </article>
 
+        <SectionFigure
+          src="/images/python-leap-year-tree.svg"
+          alt="Decision tree testing divisibility by 400, 100, and 4 for leap years."
+          caption="FIG 03 · 2000 is a leap year (divisible by 400), 1900 is common (divisible by 100 only), and 2024 is a leap year (divisible by 4)."
+        />
+
+        <ProblemBrief
+          tag="LAB 02"
+          title="Parity & Leap-Year Checker"
+          prompt="Offer a two-option menu: check whether an integer is even/odd and positive/negative/zero, or decide whether a positive year is a Gregorian leap year."
+          samples={[
+            { in: "year = 1900", out: "common year (365 days)" },
+            { in: "year = 2024", out: "leap year (366 days)" },
+          ]}
+        />
         <article className="lab-card">
           <div className="lab-head">
-            <h3>Lab 02: Geometry Helper</h3>
-            <span className="meta-chip">geometry_helper.py</span>
+            <h3>Lab 02: Parity &amp; Leap-Year Checker</h3>
+            <span className="meta-chip blue">parity_leap_checker.py</span>
           </div>
-          <p>
-            Build a shape calculator where every geometry formula lives in its
-            own clean function.
-          </p>
-          <ul>
-            <li>
-              <strong>Define 4 helpers:</strong>{" "}
-              <code>rectangle_area(width, height)</code>,{" "}
-              <code>circle_area(radius, pi=3.14159)</code>,{" "}
-              <code>triangle_area(base, height=1.0)</code>, and{" "}
-              <code>box_volume(length, width, height=1.0)</code>—each returning
-              the result rounded to 2 decimal places.
-            </li>
-            <li>
-              <strong>
-                Build <code>main()</code>:
-              </strong>{" "}
-              ask for the shape name (<code>rectangle</code>,{" "}
-              <code>circle</code>, <code>triangle</code>, or <code>box</code>,
-              normalized with <code>.strip().lower()</code>), collect
-              dimensions, and for <code>box</code> allow pressing Enter to use
-              the default <code>height=1.0</code>.
-            </li>
-            <li>
-              <strong>Verify environment &amp; Git:</strong> run both scripts
-              inside your active <code>.venv</code> and push your clean commits
-              to GitHub.
-            </li>
-          </ul>
-          <CodeBlock
-            title="Example Run · Expected Output"
-            code={`Shape (rectangle / circle / triangle / box): circle
-Radius: 5
-Circle area = 78.54`}
+          <AlgoSteps
+            variant="ledger"
+            verbs={["EVEN", "SIGN", "LEAP", "MENU"]}
+            title="Algorithm · Parity & Leap Year"
+            steps={[
+              <>Return <code>number % 2 == 0</code> directly from <code>is_even()</code>.</>,
+              <>Check <code>&gt; 0</code>, <code>&lt; 0</code>, or <code>else</code> to label the number as positive, negative, or zero.</>,
+              <>Return <code>(year % 4 == 0 and year % 100 != 0) or (year % 400 == 0)</code> for years <code>&gt;= 1</code>.</>,
+              <>Route menu choice <code>&quot;1&quot;</code> or <code>&quot;2&quot;</code> inside <code>main()</code> and catch bad numeric input cleanly.</>,
+            ]}
           />
-          <SleekDrawer
-            title="Reveal Reference Solution (Try Coding First!)"
-            pill="SOLUTION"
-          >
-            <ProjectCode file="day-03/geometry_helper.py" />
-          </SleekDrawer>
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-03/parity_leap_checker.py
+Choose (1) Number parity, (2) Leap year: 2
+Enter a year (e.g. 2024): 2024
+2024 is a leap year (366 days).`}</div>
+          <CodeReveal label="Try coding the leap-year rule before peeking.">
+            <ProjectCode file="day-03/parity_leap_checker.py" />
+          </CodeReveal>
         </article>
+
+        <CodeReveal
+          label="Run the local test suite once both scripts work."
+          revealText="Reveal Tests"
+          hideText="Hide Tests"
+        >
+          <ProjectCode file="day-03/check_day03.py" />
+        </CodeReveal>
       </section>
     </>
   );

@@ -3,10 +3,10 @@ export const TRACKS = [
     id: "python",
     numLabel: "TRACK 01",
     roadmapTitle: "01 · Python Foundations",
-    roadmapSub: "Terminal, Git, venv, loops, collections, errors",
+    roadmapSub: "Git, venv, control flow, collections, files, pytest",
     roadmapTag: "ACTIVE",
     tagline:
-      "Master your daily developer workflow from scratch: terminal navigation, Git & GitHub, isolated virtual environments, data types, functions, control flow, collections, and error handling.",
+      "Build complete beginner-to-intermediate Python fluency in 9 structured days: terminal & Git, numbers, conditionals, clean typed functions, loops & lists, dicts/sets/tuples, error handling & text files, CSV/JSON persistence, and pytest.",
     coverSrc: "/images/ref-track-01-python-memory.webp",
     coverAlt:
       "Memory layout comparing a Python tuple of object references with a flat array of floats",
@@ -15,10 +15,10 @@ export const TRACKS = [
     milestones: [
       {
         stepCode: "NEXT UP",
-        title: "Files, CSV, JSON & APIs",
+        title: "Regex, HTTP APIs, OOP & Decorators",
         summary:
-          "Read and write structured files cleanly with context managers, parse CSV/JSON payloads, and consume HTTP APIs safely.",
-        topics: ["Files & with", "CSV / JSON", "requests", "CLI Tools"],
+          "Parse structured text with regex, call JSON HTTP APIs, design classes and dataclasses, and write decorators and generators.",
+        topics: ["Regex", "APIs", "OOP", "Decorators & Generators"],
       },
     ],
   },

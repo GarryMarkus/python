@@ -205,9 +205,9 @@ __pycache__/
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "ByteByteGo: How Git Works in 4 Minutes",
-              meta: "Short visual walkthrough of Git snapshots, commits, and branches (4 min)",
-              href: "https://www.youtube.com/watch?v=e9lnsKot_SQ",
+              title: "freeCodeCamp: Git & GitHub for Beginners",
+              meta: "Walkthrough of git init, add, commit, push, and .gitignore",
+              href: "https://www.youtube.com/watch?v=RGOj5yH7evk",
             },
             {
               badgeLabel: "Practice",
@@ -374,9 +374,9 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Visually Explained: Python Variables",
-              meta: "Short animated intro to variables, assignments, and basic data (6 min)",
-              href: "https://www.youtube.com/watch?v=KQQ10D0lits",
+              title: "CS50P Lecture 0: Functions & Variables",
+              meta: "Clear walkthrough of print(), input(), variables, and f-strings",
+              href: "https://www.youtube.com/watch?v=nLRL_NcnK-4",
             },
           ]}
         />

@@ -8,10 +8,6 @@ import day06 from "./days/day06.js";
 import day07 from "./days/day07.js";
 import day08 from "./days/day08.js";
 import day09 from "./days/day09.js";
-import day10 from "./days/day10.js";
-import day11 from "./days/day11.js";
-import day12 from "./days/day12.js";
-import day13 from "./days/day13.js";
 import dsa01 from "./dsa/dsa01.js";
 import dsa02 from "./dsa/dsa02.js";
 import dsa03 from "./dsa/dsa03.js";
@@ -19,7 +15,7 @@ import dsa04 from "./dsa/dsa04.js";
 import dsa05 from "./dsa/dsa05.js";
 
 const lessons = [
-  day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13,
+  day01, day02, day03, day04, day05, day06, day07, day08, day09,
   dsa01, dsa02, dsa03, dsa04, dsa05,
 ];
 

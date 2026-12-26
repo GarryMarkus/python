@@ -308,9 +308,9 @@ print(alex == charles, alex is charles)  # True False`}
             {
               badgeLabel: "Video",
               badgeVariant: "video",
-              title: "Corey Schafer: Integers & Floats (Deep Dive)",
-              meta: "Step-by-step guide to +, -, *, /, //, %, **, PEMDAS, and +=",
-              href: "https://www.youtube.com/watch?v=khKv-8q7YmY",
+              title: "Python 3 Tutorial: Introduction (Numbers)",
+              meta: "Official guide to int, float, arithmetic operators, and division",
+              href: "https://docs.python.org/3/tutorial/introduction.html",
             },
             {
               badgeLabel: "Practice",

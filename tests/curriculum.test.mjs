@@ -54,8 +54,12 @@ test("search covers suggested terms, punctuation and section links", () => {
   for (const [track, number, query, href] of [
     ["python", 1, "quiz", "#practice"],
     ["python", 2, "modulo", "#arithmetic"],
+    ["python", 3, "leap", "#projects"],
     ["python", 4, "pep8", "#pep8"],
-    ["python", 5, "tip", "#calculator"],
+    ["python", 5, "watchlist", "#projects"],
+    ["python", 7, "pathlib", "#file-io"],
+    ["python", 8, "json", "#json"],
+    ["python", 9, "pytest", "#pytest-tools"],
     ["dsa", 1, "watermelon", "#parity-check"],
     ["dsa", 4, "217", "#duplicate-detection"],
     ["dsa", 5, "simulation", "#light-simulation"],
