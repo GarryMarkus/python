@@ -514,13 +514,19 @@ body {
   line-height: 1.02;
 }
 
-.book-hero-title code {
-  font-family: var(--book-mono);
-  font-size: 0.78em;
-  font-weight: 500;
+/* Keep headings in one consistent display serif font with no mixed monospace */
+.book-hero-title code,
+.ed-page :is(h1, h2, h3, h4, h5, h6, .problem-brief-title, .lesson-pager-title) code {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
   background: transparent;
+  color: inherit;
   border: 0;
-  padding: 0 0.04em;
+  border-radius: 0;
+  padding: 0;
 }
 
 .book-hero-deck {
@@ -1838,12 +1844,17 @@ body {
   text-underline-offset: 3px;
 }
 
-.lesson-reader-col .note-section h2 code,
-.lesson-reader-col .note-section h3 code {
+.lesson-reader-col .note-section :is(h1, h2, h3, h4, h5, h6) code {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  line-height: inherit;
   background: transparent;
+  color: inherit;
   border: 0;
-  padding: 0 0.05em;
-  font-size: 0.86em;
+  border-radius: 0;
+  padding: 0;
 }
 
 .lesson-reader-col :not(pre) > code {
