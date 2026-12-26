@@ -12,11 +12,10 @@ import dsa01 from "./dsa/dsa01.js";
 import dsa02 from "./dsa/dsa02.js";
 import dsa03 from "./dsa/dsa03.js";
 import dsa04 from "./dsa/dsa04.js";
-import dsa05 from "./dsa/dsa05.js";
 
 const lessons = [
   day01, day02, day03, day04, day05, day06, day07, day08, day09,
-  dsa01, dsa02, dsa03, dsa04, dsa05,
+  dsa01, dsa02, dsa03, dsa04,
 ];
 
 export const TRACKS = tracks.map((track) => {

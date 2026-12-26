@@ -230,8 +230,55 @@ False`}</div>
         />
       </section>
 
+      <section id="blind-recall" className="note-section">
+        <h2><span className="sec-num">04</span> Blind Recall: Two Sum (<code>O(n)</code> Dict)</h2>
+        <p>
+          <strong>Blind recall</strong> means closing your notes and re-solving
+          a problem from an empty Python file so you know the pattern truly
+          stuck. After finishing today&apos;s three set problems, try rewriting{" "}
+          <strong>LC #1 Two Sum</strong> from memory using a complement
+          dictionary (<code>needed = target - num</code>) in a single pass.
+        </p>
+        <article className="lab-card">
+          <div className="lab-head">
+            <h3>Recall Lab: Two Sum From Scratch</h3>
+            <span className="meta-chip blue">two_sum_recall.py</span>
+          </div>
+          <AlgoSteps
+            variant="panel"
+            verbs={["DICT", "NEED", "CHECK", "SAVE"]}
+            title="Recall Check · One-Pass Complement Map"
+            complexity="O(n) time · O(n) space"
+            steps={[
+              <>Create an empty dictionary <code>seen = &#123;&#125;</code> mapping visited values to their index.</>,
+              <>Compute <code>needed = target - nums[i]</code> for each element.</>,
+              <>Check <code>if needed in seen:</code> first and return <code>[seen[needed], i]</code> immediately.</>,
+              <>Only after the check fails, store <code>seen[nums[i]] = i</code>.</>,
+            ]}
+          />
+          <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/dsa-04/two_sum_recall.py
+[0, 1]
+[0, 1]`}</div>
+          <CodeReveal label="Only reveal after attempting Two Sum from a blank file.">
+            <ProjectCode file="dsa-04/two_sum_recall.py" />
+          </CodeReveal>
+        </article>
+        <ResourceRowsList
+          heading="Practice link"
+          items={[
+            {
+              badgeLabel: "Practice",
+              badgeVariant: "practice",
+              title: "LeetCode #1 · Two Sum (Blind Recall)",
+              meta: "Re-solve in one O(n) pass without peeking at DSA 03",
+              href: "https://leetcode.com/problems/two-sum/",
+            },
+          ]}
+        />
+      </section>
+
       <section id="extra-practice" className="note-section">
-        <h2><span className="sec-num">04</span> Quick Drills: Sets in Action</h2>
+        <h2><span className="sec-num">05</span> Quick Drills: Sets in Action</h2>
         <p>
           Think through both questions below before opening the answer drawer.
         </p>

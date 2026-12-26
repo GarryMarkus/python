@@ -17,25 +17,26 @@ export default {
     "leetcode", "217", "contains duplicate",
   ],
   metaChips: [
-    { label: "DSA 04 · SETS", tone: "blue" },
+    { label: "DSA 04 · SETS & RECALL", tone: "blue" },
     { label: "~45M–1H SESSION" },
-    { label: "4 FIGURES · 3 LABS" },
+    { label: "4 FIGURES · 4 LABS" },
   ],
-  heroHeading: ["Sets & Duplicates"],
+  heroHeading: ["Sets, Duplicates & Blind Recall"],
   heroLead: [
-    "Understand why banning duplicates changes insertion cost, how Python hash sets keep lookups O(1) average, and compare three ways to detect duplicates.",
+    "Understand why banning duplicates changes insertion cost, detect repeats in O(n) with a hash set, and verify retention with a blank-file recall of Two Sum.",
   ],
   dividerLabel: "DSA · MODULE 04",
   outline: [
     { href: "#why-sets", sideLabel: "01 · How Sets Enforce Uniqueness", pillLabel: "01 Sets", search: "set duplicate insert search array-based hash-based N+1" },
     { href: "#distinct-counting", sideLabel: "02 · Deduplication & Parity", pillLabel: "02 Uniqueness", search: "228A horseshoe 236A boy or girl distinct set parity" },
     { href: "#duplicate-detection", sideLabel: "03 · Duplicate Trade-Offs", pillLabel: "03 Duplicates", search: "217 contains duplicate time space sort O(n log n) O(n^2) O(n)" },
-    { href: "#extra-practice", sideLabel: "04 · Practice Drills", pillLabel: "04 Drills", search: "first duplicate missing letter set operations exercises" },
-    { href: "#practice", sideLabel: "05 · Quiz & Checklist", pillLabel: "05 Quiz" },
+    { href: "#blind-recall", sideLabel: "04 · Blind Recall: Two Sum", pillLabel: "04 Recall", search: "blind recall two sum leetcode 1 complement dict" },
+    { href: "#extra-practice", sideLabel: "05 · Practice Drills", pillLabel: "05 Drills", search: "first duplicate missing letter set operations exercises" },
+    { href: "#practice", sideLabel: "06 · Quiz & Checklist", pillLabel: "06 Quiz" },
   ],
-  cmdPlaceholder: "Jump to set rules, uniqueness, time-space trade-offs, duplicates or drills",
+  cmdPlaceholder: "Jump to set rules, uniqueness, time-space trade-offs, duplicates, recall or drills",
   quizTitle: "Quick Quiz & DSA 04 Checklist",
-  quizSectionNum: "05",
+  quizSectionNum: "06",
   quizQuestions: [
     {
       id: "dsa4-q1",
@@ -83,6 +84,7 @@ export default {
     { id: "dsa4-228a", label: ["Solve CF 228A (Horseshoe, 800) using 4 - len(set(colors))."] },
     { id: "dsa4-236a", label: ["Solve CF 236A (Boy or Girl, 800) using distinct character parity."] },
     { id: "dsa4-217", label: ["Solve LC #217 (Contains Duplicate, Easy) and compare its time/space trade-off."] },
+    { id: "dsa4-recall-ts", label: ["Re-solve LC #1 (Two Sum) from a blank file without notes."] },
     { id: "dsa4-tests", label: ["Pass python projects/dsa-04/check_dsa04.py cleanly."] },
   ],
   recapBullets: [

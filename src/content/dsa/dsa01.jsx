@@ -78,6 +78,13 @@ export default function Dsa01Content() {
               href: "https://www.bigocheatsheet.com/",
             },
             {
+              badgeLabel: "Reference",
+              badgeVariant: "article",
+              title: "NeetCode Roadmap",
+              meta: "Structured topic graph showing what to learn next in Python DSA",
+              href: "https://neetcode.io/roadmap",
+            },
+            {
               badgeLabel: "Docs",
               badgeVariant: "article",
               title: "Python Time Complexity Wiki",

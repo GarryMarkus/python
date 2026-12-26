@@ -62,7 +62,7 @@ test("search covers suggested terms, punctuation and section links", () => {
     ["python", 9, "pytest", "#pytest-tools"],
     ["dsa", 1, "watermelon", "#parity-check"],
     ["dsa", 4, "217", "#duplicate-detection"],
-    ["dsa", 5, "simulation", "#light-simulation"],
+    ["dsa", 4, "recall", "#blind-recall"],
   ]) {
     const day = DAYS.find((d) => d.track === track && d.dayNumber === number);
     assert.ok(filterCommands(lessonCommands(day), query).some((item) => item.href === href));

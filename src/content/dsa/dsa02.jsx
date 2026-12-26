@@ -48,6 +48,13 @@ export default function Dsa02Content() {
               href: "https://www.youtube.com/watch?v=11WrzU81q68",
             },
             {
+              badgeLabel: "Video",
+              badgeVariant: "video",
+              title: "Stoney Codes · 70 LeetCode Problems Walkthrough",
+              meta: "Beginner-friendly walkthrough of core list and array scan patterns",
+              href: "https://www.youtube.com/watch?v=pkYVOmU3MgA",
+            },
+            {
               badgeLabel: "Docs",
               badgeVariant: "article",
               title: "Python 3 Tutorial: Lists & Data Structures",
