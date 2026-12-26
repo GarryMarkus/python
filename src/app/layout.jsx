@@ -1,9 +1,9 @@
 import {
   Atkinson_Hyperlegible,
   Bricolage_Grotesque,
+  EB_Garamond,
   Fira_Code,
-  Inter,
-  Newsreader,
+  Literata,
 } from "next/font/google";
 import { SITE_URL } from "@/data/site";
 import { assetUrl } from "@/lib/assets";
@@ -35,17 +35,17 @@ const firaCode = Fira_Code({
   display: "swap",
 });
 
-const newsreader = Newsreader({
+const ebGaramond = EB_Garamond({
   subsets: ["latin"],
   style: ["normal"],
-  variable: "--font-newsreader",
+  variable: "--font-eb-garamond",
   display: "swap",
 });
 
-const inter = Inter({
+const literata = Literata({
   subsets: ["latin"],
   style: ["normal"],
-  variable: "--font-inter",
+  variable: "--font-literata",
   display: "swap",
 });
 
@@ -101,7 +101,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${firaCode.variable} ${newsreader.variable} ${inter.variable}`}
+      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${firaCode.variable} ${ebGaramond.variable} ${literata.variable}`}
     >
       <body>
         <PixelBackdrop />

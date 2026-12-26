@@ -2,9 +2,65 @@
 
 import { useState } from "react";
 import { useChecklist } from "@/lib/progress";
-import { resumeDay } from "@/lib/resume";
 import { GITHUB_REPO_URL } from "@/data/site";
 import { SiteLink as Link } from "@/components/SiteLink";
+
+function ChapterList({ items, checked }) {
+  return (
+    <ol className="book-toc-list">
+      {items.map((day) => {
+        const doneCount = day.checklistIds.filter((id) => checked.has(id)).length;
+        const totalCount = day.checklistIds.length;
+        const isComplete = doneCount === totalCount && totalCount > 0;
+        const isStarted = doneCount > 0 && !isComplete;
+        const shortNum = String(day.dayNumber).padStart(2, "0");
+
+        return (
+          <li key={day.slug} className="book-toc-row">
+            <span className="book-toc-index" aria-hidden="true">
+              {day.track === "dsa" ? `D${shortNum}` : shortNum}
+            </span>
+
+            <div className="book-toc-body">
+              <h4 className="book-toc-title">
+                <Link className="card-link" href={`/days/${day.slug}/`}>
+                  {day.hubTitle}
+                </Link>
+              </h4>
+              <p className="book-toc-summary">{day.hubSummary}</p>
+            </div>
+
+            <div className="book-toc-meta">
+              <span className="book-toc-stats">
+                {isComplete ? (
+                  <span className="book-status done">Completed</span>
+                ) : isStarted ? (
+                  <span className="book-status active">
+                    {doneCount}/{totalCount} done
+                  </span>
+                ) : (
+                  <span>
+                    {day.quizCount} Qs · {totalCount} checks
+                  </span>
+                )}
+              </span>
+
+              <a
+                className="book-toc-pdf"
+                href={day.pdfHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Open printable PDF for ${day.hubTitle}`}
+              >
+                PDF
+              </a>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 export function EditorialArchive({ days }) {
   const [filter, setFilter] = useState("all");
@@ -14,183 +70,92 @@ export function EditorialArchive({ days }) {
   const pythonDays = days.filter((d) => d.track === "python");
   const dsaDays = days.filter((d) => d.track === "dsa");
 
-  const visibleDays =
-    filter === "python"
-      ? [...pythonDays].reverse()
-      : filter === "dsa"
-        ? [...dsaDays].reverse()
-        : [...days].reverse();
-
-  const totalChecks = allIds.length;
-  const doneChecks = checked.size;
-  const percent = totalChecks ? Math.round((doneChecks / totalChecks) * 100) : 0;
-  const nextDay = resumeDay(days, checked);
-
   const tabs = [
-    { id: "all", label: "All Notes", count: days.length },
+    { id: "all", label: "All Chapters", count: days.length },
     { id: "python", label: "Python", count: pythonDays.length },
     { id: "dsa", label: "DSA", count: dsaDays.length },
   ];
 
+  const groups =
+    filter === "python"
+      ? [{ id: "python", numeral: "Part I", title: "Python Foundations", items: pythonDays }]
+      : filter === "dsa"
+        ? [{ id: "dsa", numeral: "Part II", title: "Data Structures & Algorithms", items: dsaDays }]
+        : [
+            { id: "python", numeral: "Part I", title: "Python Foundations", items: pythonDays },
+            { id: "dsa", numeral: "Part II", title: "Data Structures & Algorithms", items: dsaDays },
+          ];
+
   return (
-    <div className="sub-archive-layout">
-      <div className="sub-archive-main">
-        <div className="sub-tabs" role="group" aria-label="Filter notes by track">
+    <div className="book-toc-layout">
+      <div className="book-toc-main">
+        <div className="book-filter-bar" role="group" aria-label="Filter chapters by track">
           {tabs.map((tab) => (
             <button
               key={tab.id}
               type="button"
-              className="sub-tab"
+              className="book-filter-link"
               aria-pressed={filter === tab.id}
               onClick={() => setFilter(tab.id)}
             >
               <span>{tab.label}</span>
-              <span className="sub-tab-count">{tab.count}</span>
+              <span className="book-filter-count">({tab.count})</span>
             </button>
           ))}
         </div>
 
-        <div className="sub-feed-list">
-          {visibleDays.map((day) => {
-            const doneCount = day.checklistIds.filter((id) => checked.has(id)).length;
-            const totalCount = day.checklistIds.length;
-            const isComplete = doneCount === totalCount && totalCount > 0;
-            const isStarted = doneCount > 0 && !isComplete;
-            const trackLabel = day.track === "dsa" ? "DSA" : "Python";
-
-            return (
-              <article key={day.slug} className="sub-post-row">
-                <div className="sub-post-kicker-row">
-                  <span className="sub-post-kicker">
-                    <span className="sub-post-track-tag">{trackLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{day.dayCode}</span>
-                  </span>
-
-                  {isComplete ? (
-                    <span className="sub-status-chip">
-                      <span className="sub-status-dot" aria-hidden="true" />
-                      <span>Completed</span>
-                    </span>
-                  ) : isStarted ? (
-                    <span className="sub-status-chip is-progress">
-                      <span className="sub-status-dot" aria-hidden="true" />
-                      <span>
-                        {doneCount}/{totalCount} done
-                      </span>
-                    </span>
-                  ) : null}
-                </div>
-
-                <h3 className="sub-post-title">
-                  <Link className="card-link" href={`/days/${day.slug}/`}>
-                    {day.hubTitle}
-                  </Link>
-                </h3>
-
-                <p className="sub-post-summary">{day.hubSummary}</p>
-
-                <footer className="sub-post-footer">
-                  <span className="sub-post-stats">
-                    <span>{day.quizCount} quiz Qs</span>
-                    <span aria-hidden="true">·</span>
-                    <span>{totalCount} checks</span>
-                  </span>
-
-                  <a
-                    className="sub-pdf-link"
-                    href={day.pdfHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Open printable PDF for ${day.hubTitle}`}
-                  >
-                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <path d="M14 2v6h6M12 18v-6m-3 3 3 3 3-3" />
-                    </svg>
-                    <span>PDF</span>
-                  </a>
-                </footer>
-              </article>
-            );
-          })}
+        <div className="book-toc-groups">
+          {groups.map((group) => (
+            <div key={group.id} className="book-toc-group">
+              <div className="book-toc-group-head">
+                <span className="book-part-label">{group.numeral}</span>
+                <h3>{group.title}</h3>
+              </div>
+              <ChapterList items={group.items} checked={checked} />
+            </div>
+          ))}
         </div>
       </div>
 
-      <aside className="sub-sidebar" aria-label="Study overview and resources">
-        <div className="sub-side-card">
-          <p className="sub-side-label">Your Progress</p>
-          <div className="sub-progress-meter">
-            <div className="sub-progress-numbers">
-              <strong>{percent}%</strong>
-              <span>
-                {doneChecks} / {totalChecks} checks
-              </span>
-            </div>
-            <div
-              className="sub-progress-track"
-              role="progressbar"
-              aria-valuenow={percent}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-label="Overall checklist progress"
-            >
-              <div
-                className="sub-progress-fill"
-                style={{ inlineSize: `${percent}%` }}
-              />
-            </div>
-          </div>
-          {nextDay ? (
-            <Link className="sub-side-link" href={`/days/${nextDay.slug}/`}>
-              <span>Resume {nextDay.dayCode}</span>
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14m-6-6 6 6-6 6" />
-              </svg>
-            </Link>
-          ) : null}
-        </div>
-
-        <div className="sub-side-card">
-          <p className="sub-side-label">Printable Editions</p>
-          <h3 className="sub-side-title">Chapter Index</h3>
-          <p className="sub-side-copy">
-            Color and grayscale PDF booklets matching every published note.
+      <aside className="book-marginalia" aria-label="Companion editions and notes">
+        <div className="book-margin-note">
+          <p className="book-kicker-plain">Printable Editions</p>
+          <h4>Chapter Index</h4>
+          <p>
+            Every published chapter ships with matching color and grayscale
+            printable PDF booklets.
           </p>
-          <Link className="sub-side-link" href="/booklets/">
+          <Link className="book-text-link" href="/booklets/">
             <span>Browse {days.length} booklets</span>
-            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M7 17 17 7M7 7h10v10" />
-            </svg>
+            <span aria-hidden="true">↗</span>
           </Link>
         </div>
 
-        <div className="sub-side-card">
-          <p className="sub-side-label">Quick Links</p>
-          <div className="sub-side-list">
-            <Link href="/tracks/python/">
-              <span>Python Roadmap</span>
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </Link>
-            <Link href="/tracks/dsa/">
-              <span>DSA Roadmap</span>
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 18l6-6-6-6" />
-              </svg>
-            </Link>
-            <a
-              href={`${GITHUB_REPO_URL}/tree/main/projects`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span>Practice Scripts</span>
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M7 17 17 7M7 7h10v10" />
-              </svg>
-            </a>
-          </div>
+        <div className="book-margin-note">
+          <p className="book-kicker-plain">Companion Code</p>
+          <h4>Practice Scripts</h4>
+          <p>
+            Runnable Python scripts and verification checks paired directly with
+            each lesson.
+          </p>
+          <a
+            className="book-text-link"
+            href={`${GITHUB_REPO_URL}/tree/main/projects`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Open repository</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div className="book-margin-note">
+          <p className="book-kicker-plain">Reading Method</p>
+          <h4>One chapter at a time</h4>
+          <p>
+            Read the diagrams first, run the paired script locally, then tick
+            off each checkpoint to save your place.
+          </p>
         </div>
       </aside>
     </div>

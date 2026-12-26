@@ -7,11 +7,14 @@ import {
   CommandPaletteTrigger,
 } from "@/components/CommandPalette";
 import { EditorialContinueButton } from "@/components/EditorialProgress";
+import { EditorialReadingDesk } from "@/components/EditorialReadingDesk";
 import { EditorialArchive } from "@/components/EditorialArchive";
 import { SiteLink as Link } from "@/components/SiteLink";
 import "./home-editorial.css";
 
 export const metadata = { alternates: { canonical: SITE_URL } };
+
+const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
 function getLatestNotes(days, limit = 5) {
   const pythonDesc = days.filter((d) => d.track === "python").reverse();
@@ -31,14 +34,16 @@ export default function HomePage() {
   const leadDims = getImageDimensions(leadTrack.coverSrc);
   const latestNotes = getLatestNotes(DAYS, 5);
 
-  const resumeItems = DAYS.map(({ slug, checklistIds }) => ({
+  const resumeItems = DAYS.map(({ slug, dayCode, checklistIds }) => ({
     slug,
+    dayCode,
     checklistIds,
   }));
 
   const archiveDays = DAYS.map((day) => ({
     slug: day.slug,
     track: day.track,
+    dayNumber: day.dayNumber,
     dayCode: day.dayCode,
     hubTitle: day.hubTitle,
     hubSummary: day.hubSummary,
@@ -50,19 +55,17 @@ export default function HomePage() {
   return (
     <div className="sub-home">
       <CommandPaletteProvider
-        cmdPlaceholder="Search tracks, notes, or concepts..."
+        cmdPlaceholder="Search chapters, tracks, or concepts..."
         cmdItems={HUB_CMD_ITEMS}
       >
-        <header className="sub-masthead">
-          <div className="sub-masthead-inner">
-            <div className="sub-masthead-brand">
-              <BrandMark />
-            </div>
+        <header className="book-topbar">
+          <div className="book-topbar-inner">
+            <BrandMark />
 
-            <nav className="sub-nav" aria-label="Primary">
-              <a href="#latest">Latest</a>
-              <a href="#tracks">Tracks</a>
-              <a href="#notes">Archive</a>
+            <nav className="book-nav" aria-label="Primary">
+              <a href="#featured">Featured</a>
+              <a href="#tracks">Curriculum</a>
+              <a href="#contents">Contents</a>
               <Link href="/booklets/">Booklets</Link>
               <a
                 href={`${GITHUB_REPO_URL}/tree/main/projects`}
@@ -73,24 +76,24 @@ export default function HomePage() {
               </a>
             </nav>
 
-            <div className="sub-masthead-actions">
+            <div className="book-topbar-actions">
               <CommandPaletteTrigger
-                label={<span className="sub-search-label">Search</span>}
-                className="sub-search-trigger"
+                label={<span className="book-search-label">Search</span>}
+                className="book-search-trigger"
               />
               <EditorialContinueButton
                 days={resumeItems}
                 label="Continue"
-                className="sub-btn-primary"
+                className="book-btn-ink"
                 showArrow={false}
               />
             </div>
           </div>
 
-          <nav className="sub-nav-mobile" aria-label="Sections">
-            <a href="#latest">Latest</a>
-            <a href="#tracks">Tracks</a>
-            <a href="#notes">Archive</a>
+          <nav className="book-nav-mobile" aria-label="Sections">
+            <a href="#featured">Featured</a>
+            <a href="#tracks">Curriculum</a>
+            <a href="#contents">Contents</a>
             <Link href="/booklets/">Booklets</Link>
             <a
               href={`${GITHUB_REPO_URL}/tree/main/projects`}
@@ -102,174 +105,223 @@ export default function HomePage() {
           </nav>
         </header>
 
-        <main className="sub-page-shell">
-          <section className="sub-hero" aria-label="Publication introduction">
-            <p className="sub-kicker">Python · DSA · SQL · AI/ML</p>
-            <h1 className="sub-hero-title">Learn deeper. Build sharper.</h1>
-            <p className="sub-hero-lead">
-              Structured visual study notes, worked diagrams, printable PDF
-              booklets, and runnable scripts.
-            </p>
-            <div className="sub-hero-actions">
-              <EditorialContinueButton days={resumeItems} />
-              <Link className="sub-btn-quiet" href="/booklets/">
-                <span>Browse Booklets</span>
-              </Link>
+        <main className="book-page-shell">
+          <section className="book-hero" aria-label="Edition title">
+            <div className="book-edition-row">
+              <span className="book-edition-label">
+                Python · DSA · SQL · AI/ML
+              </span>
             </div>
-            <div className="sub-hero-meta">
-              <span>{DAYS.length} published notes</span>
-              <span className="sub-meta-dot" aria-hidden="true">·</span>
-              <span>{activeCount} of {TRACKS.length} tracks active</span>
-              <span className="sub-meta-dot" aria-hidden="true">·</span>
+            <h1 className="book-hero-title">Learn deeper. Build sharper.</h1>
+            <p className="book-hero-deck">
+              A visual study edition of worked diagrams, runnable scripts, and
+              printable chapter booklets.
+            </p>
+            <div className="book-hero-actions">
+              <EditorialContinueButton
+                days={resumeItems}
+                label="Continue Learning"
+                className="book-btn-ink is-lg"
+              />
+              <a className="book-text-link" href="#contents">
+                <span>Read the Contents</span>
+                <span aria-hidden="true">↓</span>
+              </a>
+            </div>
+            <div className="book-hero-facts">
+              <span>{DAYS.length} chapters published</span>
+              <span aria-hidden="true">·</span>
+              <span>
+                {activeCount} of {TRACKS.length} tracks active
+              </span>
+              <span aria-hidden="true">·</span>
               <span>Color &amp; grayscale PDFs</span>
             </div>
           </section>
 
-          <section className="sub-section" id="latest" aria-label="Featured track and latest notes">
-            <div className="sub-featured-grid">
-              <Link className="sub-lead-link" href={`/tracks/${leadTrack.id}/`}>
-                <article className="sub-lead-card">
-                  <div className="sub-lead-media">
+          <div className="book-double-rule" aria-hidden="true" />
+
+          <section
+            className="book-frontispiece"
+            id="featured"
+            aria-label="Featured track and latest chapters"
+          >
+            <div className="book-lead-col">
+              <Link className="book-lead-link" href={`/tracks/${leadTrack.id}/`}>
+                <div className="book-lead-meta">
+                  <span>Featured Part</span>
+                  <span aria-hidden="true">·</span>
+                  <span className="book-meta-live">{leadTrack.moduleMeta}</span>
+                </div>
+                <h2 className="book-lead-title">{leadTrack.moduleTitle}</h2>
+                <figure className="book-lead-figure">
+                  <span className="book-plate-frame">
                     <img
+                      className="book-plate-img"
                       src={assetUrl(leadTrack.coverSrc)}
                       alt={leadTrack.coverAlt}
                       width={leadDims?.width}
                       height={leadDims?.height}
                     />
-                  </div>
-                  <div className="sub-lead-kicker">
-                    <span>{leadTrack.numLabel}</span>
-                    <span aria-hidden="true">·</span>
-                    <span className="sub-status-inline">
-                      {leadTrack.moduleMeta}
-                    </span>
-                  </div>
-                  <h2 className="sub-lead-title">{leadTrack.moduleTitle}</h2>
-                  <p className="sub-lead-excerpt">{leadTrack.tagline}</p>
-                  <footer className="sub-lead-foot">
-                    <span>{leadTrack.roadmapSub}</span>
-                    <span className="sub-lead-cta">
-                      <span>Open track</span>
-                      <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14m-6-6 6 6-6 6" />
-                      </svg>
-                    </span>
-                  </footer>
-                </article>
+                  </span>
+                  <figcaption className="book-plate-caption">
+                    Plate 01 — {leadTrack.coverAlt}.
+                  </figcaption>
+                </figure>
+                <p className="book-lead-excerpt">{leadTrack.tagline}</p>
               </Link>
 
-              <aside className="sub-latest-rail" aria-label="Latest published notes">
-                <div className="sub-rail-heading">
-                  <h2>Latest Notes</h2>
-                  <a href="#notes">See all</a>
+              <div className="book-lead-foot">
+                <span>
+                  {leadTrack.roadmapSub.replace(
+                    /\s*·\s*\d+\s+(Days?|Modules?)\s+Open$/i,
+                    ""
+                  )}
+                </span>
+                <Link className="book-text-link" href={`/tracks/${leadTrack.id}/`}>
+                  <span>Open track</span>
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </div>
+
+            <div className="book-rail-col">
+              <EditorialReadingDesk days={resumeItems} />
+
+              <div className="book-latest-block">
+                <div className="book-latest-head">
+                  <h2>Recently Added</h2>
+                  <a href="#contents">Full contents</a>
                 </div>
-                <ol className="sub-latest-list">
-                  {latestNotes.map((day) => (
-                    <li key={day.slug} className="sub-latest-item">
-                      <Link className="sub-latest-link" href={`/days/${day.slug}/`}>
-                        <span className="sub-latest-meta">
-                          <span>{day.track === "dsa" ? "DSA" : "Python"}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{day.dayCode}</span>
+                <ol className="book-dispatch-list">
+                  {latestNotes.map((day, idx) => (
+                    <li key={day.slug} className="book-dispatch-item">
+                      <Link
+                        className="book-dispatch-link"
+                        href={`/days/${day.slug}/`}
+                      >
+                        <span className="book-dispatch-num" aria-hidden="true">
+                          {String(idx + 1).padStart(2, "0")}
                         </span>
-                        <span className="sub-latest-title">{day.hubTitle}</span>
-                        <p className="sub-latest-summary">{day.hubSummary}</p>
+                        <div className="book-dispatch-body">
+                          <span className="book-dispatch-meta">
+                            {day.track === "dsa" ? "DSA" : "Python"} · {day.dayCode}
+                          </span>
+                          <span className="book-dispatch-title">
+                            {day.hubTitle}
+                          </span>
+                          <p className="book-dispatch-summary">{day.hubSummary}</p>
+                        </div>
                       </Link>
                     </li>
                   ))}
                 </ol>
-              </aside>
+              </div>
             </div>
           </section>
 
-          <section className="sub-section" id="tracks" aria-label="Learning tracks">
-            <div className="sub-section-head">
-              <h2>Curriculum Tracks</h2>
-              <span className="sub-section-count">
-                {activeCount} / {TRACKS.length} active
-              </span>
+          <div className="book-single-rule" aria-hidden="true" />
+
+          <section
+            className="book-section"
+            id="tracks"
+            aria-label="Four-part curriculum"
+          >
+            <div className="book-section-head">
+              <h2>Four-Part Curriculum</h2>
+              <p>
+                {activeCount} of {TRACKS.length} parts open — follow in sequence
+                or jump to any roadmap.
+              </p>
             </div>
 
-            <div className="sub-tracks-grid">
-              {TRACKS.map((track) => {
+            <ol className="book-syllabus">
+              {TRACKS.map((track, idx) => {
                 const dims = getImageDimensions(track.coverSrc);
                 const isActive = track.roadmapTag === "ACTIVE";
                 const cleanTitle = track.roadmapTitle.replace(/^\d+\s*·\s*/, "");
 
                 return (
-                  <Link
-                    key={track.id}
-                    className={`sub-track-link${isActive ? " is-active" : " is-queued"}`}
-                    href={`/tracks/${track.id}/`}
-                  >
-                    <article className="sub-track-card">
-                      <img
-                        className="sub-track-media"
-                        src={assetUrl(track.coverSrc)}
-                        alt={track.coverAlt}
-                        width={dims?.width}
-                        height={dims?.height}
-                      />
-                      <header className="sub-track-header">
-                        <div className="sub-track-kicker">
-                          <span>{track.numLabel}</span>
-                          <span
-                            className={`sub-track-pill${isActive ? " is-active" : ""}`}
-                          >
-                            {isActive ? (
-                              <span className="sub-track-pill-dot" aria-hidden="true" />
-                            ) : null}
-                            <span>{isActive ? "Active" : "Queued"}</span>
+                  <li key={track.id} className="book-syllabus-row">
+                    <Link
+                      className={`book-syllabus-link${isActive ? " is-active" : " is-queued"}`}
+                      href={`/tracks/${track.id}/`}
+                    >
+                      <div className="book-syllabus-roman">
+                        <span className="book-roman-num">{ROMAN[idx] ?? idx + 1}</span>
+                        <span
+                          className={`book-syllabus-status${isActive ? " is-active" : ""}`}
+                        >
+                          {isActive ? "Active" : "Queued"}
+                        </span>
+                      </div>
+
+                      <div className="book-syllabus-copy">
+                        <h3 className="book-syllabus-title">{cleanTitle}</h3>
+                        <p className="book-syllabus-desc">{track.tagline}</p>
+                        <div className="book-syllabus-meta">
+                          <span>{track.moduleMeta}</span>
+                          <span className="book-meta-sep" aria-hidden="true">·</span>
+                          <span>
+                            {track.roadmapSub.replace(
+                              /\s*·\s*\d+\s+(Days?|Modules?)\s+Open$/i,
+                              ""
+                            )}
                           </span>
                         </div>
-                        <h3 className="sub-track-title">{cleanTitle}</h3>
-                      </header>
-                      <p className="sub-track-desc">{track.tagline}</p>
-                      <footer className="sub-track-footer">
-                        <span>{track.moduleMeta}</span>
-                        <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                          <path d="M7 17 17 7M7 7h10v10" />
-                        </svg>
-                      </footer>
-                    </article>
-                  </Link>
+                      </div>
+
+                      <span className="book-plate-frame book-syllabus-plate-wrap">
+                        <img
+                          className="book-syllabus-plate"
+                          src={assetUrl(track.coverSrc)}
+                          alt={track.coverAlt}
+                          width={dims?.width}
+                          height={dims?.height}
+                        />
+                      </span>
+                    </Link>
+                  </li>
                 );
               })}
-            </div>
+            </ol>
           </section>
 
-          <section className="sub-section" id="notes" aria-label="Notes archive">
-            <div className="sub-section-head">
-              <h2>Notes Archive</h2>
-              <Link className="sub-section-link" href="/booklets/">
-                <span>Printable index</span>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M7 17 17 7M7 7h10v10" />
-                </svg>
+          <section
+            className="book-section"
+            id="contents"
+            aria-label="Table of contents"
+          >
+            <div className="book-section-head">
+              <h2>Table of Contents</h2>
+              <Link className="book-text-link" href="/booklets/">
+                <span>Printable booklets</span>
+                <span aria-hidden="true">↗</span>
               </Link>
             </div>
 
             <EditorialArchive days={archiveDays} />
           </section>
 
-          <footer className="sub-footer">
-            <div className="sub-footer-brand">
+          <footer className="book-colophon">
+            <div className="book-colophon-brand">
               <BrandMark />
-              <span className="sub-footer-motto">
-                Keep building. Visual study notes for Python &amp; AI/ML.
+              <span className="book-colophon-note">
+                Keep building. Visual study notes for Python, DSA, SQL &amp; AI/ML.
               </span>
             </div>
 
-            <nav className="sub-footer-links" aria-label="Footer links">
-              <a href="#tracks">Tracks</a>
-              <a href="#notes">Archive</a>
-              <Link href="/booklets/">Chapter Index</Link>
+            <nav className="book-colophon-links" aria-label="Footer links">
+              <a href="#featured">Featured</a>
+              <a href="#tracks">Curriculum</a>
+              <a href="#contents">Contents</a>
+              <Link href="/booklets/">Booklets</Link>
               <a
                 href={`${GITHUB_REPO_URL}/tree/main/projects`}
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Practice Scripts
+                Scripts
               </a>
             </nav>
           </footer>
