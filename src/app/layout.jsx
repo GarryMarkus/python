@@ -2,6 +2,8 @@ import {
   Atkinson_Hyperlegible,
   Bricolage_Grotesque,
   Fira_Code,
+  Inter,
+  Newsreader,
 } from "next/font/google";
 import { SITE_URL } from "@/data/site";
 import { assetUrl } from "@/lib/assets";
@@ -30,6 +32,20 @@ const firaCode = Fira_Code({
   weight: ["400", "500", "600", "700"],
   style: ["normal"],
   variable: "--font-fira-code",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  style: ["normal"],
+  variable: "--font-newsreader",
+  display: "swap",
+});
+
+const inter = Inter({
+  subsets: ["latin"],
+  style: ["normal"],
+  variable: "--font-inter",
   display: "swap",
 });
 
@@ -85,7 +101,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${firaCode.variable}`}
+      className={`${bricolageGrotesque.variable} ${atkinsonHyperlegible.variable} ${firaCode.variable} ${newsreader.variable} ${inter.variable}`}
     >
       <body>
         <PixelBackdrop />
