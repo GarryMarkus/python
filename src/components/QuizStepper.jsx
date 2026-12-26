@@ -110,7 +110,7 @@ export function QuizStepper({ questions, slug }) {
           disabled={currentIdx === 0}
           onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
         >
-          &lt;- Prev
+          &larr; Prev
         </button>
         <button className="btn-secondary" type="button" onClick={reset}>
           Reset quiz
@@ -123,7 +123,7 @@ export function QuizStepper({ questions, slug }) {
             setCurrentIdx((i) => Math.min(questions.length - 1, i + 1))
           }
         >
-          Next -&gt;
+          Next &rarr;
         </button>
       </div>
     </div>

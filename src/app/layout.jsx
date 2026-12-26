@@ -10,6 +10,7 @@ import { assetUrl } from "@/lib/assets";
 import { PixelBackdrop } from "@/components/PixelBackdrop";
 import { BackToTop } from "@/components/BackToTop";
 import "./globals.css";
+import "./editorial.css";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],
@@ -50,7 +51,7 @@ const literata = Literata({
 });
 
 export const viewport = {
-  themeColor: "#fafaf9",
+  themeColor: "#f7f3eb",
 };
 
 export const metadata = {

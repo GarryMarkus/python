@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { EDITORIAL_PLATES } from "@/data/plates";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { assetUrl } from "@/lib/assets";
 
@@ -16,14 +17,6 @@ export function BookletsIndex({ groups }) {
 
   const totalCount = useMemo(
     () => groups.reduce((sum, g) => sum + g.booklets.length, 0),
-    [groups]
-  );
-  const totalBytes = useMemo(
-    () =>
-      groups.reduce(
-        (sum, g) => sum + g.booklets.reduce((s, b) => s + (b.sizeBytes || 0), 0),
-        0
-      ),
     [groups]
   );
 
@@ -49,64 +42,33 @@ export function BookletsIndex({ groups }) {
   const isFiltered = selectedTrack !== "all" || Boolean(normalizedQuery);
 
   return (
-    <div className="booklets-shell">
-      <header className="booklets-hero">
-        <div className="booklets-hero-row">
-          <div>
-            <h1 className="booklets-title">
-              Chapter <span>Index</span>
-            </h1>
-            <p className="booklets-sub">
-              Print-ready LaTeX PDF booklets synced with every published day course.
-            </p>
-          </div>
-
-          <div className="booklets-stats" aria-label="Library summary">
-            <div className="booklets-stat">
-              <strong>{totalCount}</strong>
-              <span>PDFs</span>
-            </div>
-            <div className="booklets-stat">
-              <strong>{groups.length}</strong>
-              <span>{groups.length === 1 ? "Track" : "Tracks"}</span>
-            </div>
-            {totalBytes > 0 && (
-              <div className="booklets-stat">
-                <strong>{formatBytes(totalBytes)}</strong>
-                <span>Total</span>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <div className="booklets-toolbar">
-        <div className="booklets-filters" role="group" aria-label="Filter by track">
+    <div>
+      <div className="booklets-toolbar-ed">
+        <div className="book-filter-bar" style={{ marginBlockEnd: 0 }} role="group" aria-label="Filter by track">
           <button
             type="button"
+            className="book-filter-link"
+            aria-pressed={selectedTrack === "all"}
             onClick={() => setSelectedTrack("all")}
-            className={`booklets-pill${selectedTrack === "all" ? " is-active" : ""}`}
           >
-            <span>All</span>
-            <span className="booklets-pill-count">{totalCount}</span>
+            <span>All Booklets</span>
+            <span className="book-filter-count">({totalCount})</span>
           </button>
-          {groups.map((group) => {
-            const active = selectedTrack === group.trackId;
-            return (
-              <button
-                key={group.trackId}
-                type="button"
-                onClick={() => setSelectedTrack(group.trackId)}
-                className={`booklets-pill${active ? " is-active" : ""}`}
-              >
-                <span>{group.filterTabLabel}</span>
-                <span className="booklets-pill-count">{group.booklets.length}</span>
-              </button>
-            );
-          })}
+          {groups.map((group) => (
+            <button
+              key={group.trackId}
+              type="button"
+              className="book-filter-link"
+              aria-pressed={selectedTrack === group.trackId}
+              onClick={() => setSelectedTrack(group.trackId)}
+            >
+              <span>{group.filterTabLabel.replace(/^\d+\s+/, "")}</span>
+              <span className="book-filter-count">({group.booklets.length})</span>
+            </button>
+          ))}
         </div>
 
-        <div className="booklets-search">
+        <div className="booklets-search-ed">
           <svg className="ico booklets-search-ico" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="11" cy="11" r="8" />
             <path d="m21 21-4.3-4.3" />
@@ -115,26 +77,24 @@ export function BookletsIndex({ groups }) {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search chapters..."
+            placeholder="Filter chapters..."
             aria-label="Filter chapter booklets"
           />
-          {query && (
+          {query ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
               className="booklets-search-clear"
             >
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M18 6 6 18M6 6l12 12" />
-              </svg>
+              ×
             </button>
-          )}
+          ) : null}
         </div>
       </div>
 
-      {isFiltered && (
-        <div className="booklets-result-bar">
+      {isFiltered ? (
+        <div className="booklets-result-ed">
           <span>
             Showing <strong>{shownCount}</strong> of {totalCount} booklets
           </span>
@@ -148,14 +108,14 @@ export function BookletsIndex({ groups }) {
             Reset filters
           </button>
         </div>
-      )}
+      ) : null}
 
       {visibleGroups.length === 0 ? (
-        <div className="booklets-empty">
+        <div className="booklets-empty-ed">
           <p>No chapter booklets match your filter.</p>
           <button
             type="button"
-            className="btn-secondary"
+            className="book-btn-quiet"
             onClick={() => {
               setSelectedTrack("all");
               setQuery("");
@@ -165,154 +125,118 @@ export function BookletsIndex({ groups }) {
           </button>
         </div>
       ) : (
-        <div className="booklets-groups">
-          {visibleGroups.map((group) => {
-            const groupBytes = group.booklets.reduce(
-              (sum, b) => sum + (b.sizeBytes || 0),
-              0
-            );
+        visibleGroups.map((group) => {
+          const groupBytes = group.booklets.reduce(
+            (sum, b) => sum + (b.sizeBytes || 0),
+            0
+          );
+          const plate = EDITORIAL_PLATES[group.trackId];
 
-            return (
-              <section
-                key={group.trackId}
-                id={`track-${group.trackId}`}
-                aria-labelledby={`booklet-group-${group.trackId}`}
-                className="booklets-group"
-              >
-                <div className="booklets-group-head">
-                  <img
-                    src={assetUrl(group.coverSrc)}
-                    alt=""
-                    aria-hidden="true"
-                    className="booklets-group-cover"
-                  />
-                  <div className="booklets-group-scrim" aria-hidden="true" />
-
-                  <div className="booklets-group-meta">
-                    <div className="booklets-group-badges">
-                      <span className="meta-chip blue">{group.numLabel}</span>
-                      <span className="booklets-group-stat">
-                        {group.booklets.length}{" "}
-                        {group.booklets.length === 1 ? "PDF" : "PDFs"}
-                      </span>
-                      {groupBytes > 0 && (
-                        <span className="booklets-group-stat">
-                          {formatBytes(groupBytes)}
-                        </span>
-                      )}
-                    </div>
-                    <h2 id={`booklet-group-${group.trackId}`}>
-                      {group.moduleTitle}
-                    </h2>
+          return (
+            <section
+              key={group.trackId}
+              id={`track-${group.trackId}`}
+              aria-labelledby={`booklet-group-${group.trackId}`}
+              className="booklets-group-ed"
+            >
+              <div className="booklets-group-banner">
+                <div className="booklets-group-copy">
+                  <span className="book-part-label">{group.numLabel}</span>
+                  <h2 id={`booklet-group-${group.trackId}`}>
+                    {group.moduleTitle}
+                  </h2>
+                  <div className="booklets-group-meta-line">
+                    <span>
+                      {group.booklets.length}{" "}
+                      {group.booklets.length === 1 ? "PDF" : "PDFs"}
+                    </span>
+                    {groupBytes > 0 ? (
+                      <>
+                        <span aria-hidden="true">·</span>
+                        <span>{formatBytes(groupBytes)}</span>
+                      </>
+                    ) : null}
+                    <span aria-hidden="true">·</span>
                     <Link
                       href={`/tracks/${group.trackId}/`}
-                      className="booklets-group-link"
+                      className="book-text-link"
+                      style={{ fontSize: "0.84rem" }}
                     >
                       <span>Open roadmap</span>
-                      <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M5 12h14m-6-6 6 6-6 6" />
-                      </svg>
+                      <span aria-hidden="true">→</span>
                     </Link>
                   </div>
                 </div>
 
-                <div className="booklets-grid">
-                  {group.booklets.map((booklet) => {
-                    const sizeLabel = formatBytes(booklet.sizeBytes);
-                    const num = String(booklet.dayNumber).padStart(2, "0");
+                {plate ? (
+                  <div className="booklets-group-plate">
+                    <img src={assetUrl(plate.src)} alt="" aria-hidden="true" />
+                  </div>
+                ) : null}
+              </div>
 
-                    return (
-                      <article key={booklet.slug} className="booklet-card">
-                        <div className="booklet-card-main">
+              <ol className="book-toc-list">
+                {group.booklets.map((booklet) => {
+                  const sizeLabel = formatBytes(booklet.sizeBytes);
+                  const num = String(booklet.dayNumber).padStart(2, "0");
+
+                  return (
+                    <li key={booklet.slug} className="book-toc-row">
+                      <span className="book-toc-index" aria-hidden="true">
+                        {group.trackId === "dsa" ? `D${num}` : num}
+                      </span>
+
+                      <div className="book-toc-body">
+                        <h3 className="book-toc-title">
                           <a
                             href={assetUrl(booklet.pdfHref)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="booklet-num"
+                            className="card-link"
                             title={`Open PDF: ${booklet.dayCode} · ${booklet.title}`}
                           >
-                            {num}
+                            {booklet.title}
                           </a>
-                          <div className="booklet-body">
-                            <h3>
-                              <a
-                                href={assetUrl(booklet.pdfHref)}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="booklet-title-link"
-                                title={`Open PDF: ${booklet.dayCode} · ${booklet.title}`}
-                              >
-                                {booklet.title}
-                              </a>
-                            </h3>
-                            <p>{booklet.summary}</p>
-                            <div className="booklet-size-row">
-                              <span>{sizeLabel || "PDF"}</span>
-                              {booklet.pdfGrayscaleHref && (
-                                <>
-                                  <span aria-hidden="true">·</span>
-                                  <a
-                                    href={assetUrl(booklet.pdfGrayscaleHref)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="booklet-gs-link"
-                                    title={`Open grayscale PDF: ${booklet.dayCode}`}
-                                  >
-                                    Grayscale
-                                  </a>
-                                </>
-                              )}
-                            </div>
-                          </div>
-                        </div>
+                        </h3>
+                        <p className="book-toc-summary">{booklet.summary}</p>
+                      </div>
 
-                        <div className="booklet-actions">
+                      <div className="booklet-actions-ed">
+                        <span>{sizeLabel || "PDF"}</span>
+                        {booklet.pdfGrayscaleHref ? (
                           <a
-                            href={assetUrl(booklet.pdfHref)}
+                            href={assetUrl(booklet.pdfGrayscaleHref)}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="booklet-act is-open"
-                            aria-label={`Open ${booklet.dayCode} PDF`}
-                            title="Open PDF"
+                            className="booklet-action-link"
+                            title={`Open grayscale PDF: ${booklet.dayCode}`}
                           >
-                            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                              <polyline points="15 3 21 3 21 9" />
-                              <line x1="10" y1="14" x2="21" y2="3" />
-                            </svg>
+                            Grayscale
                           </a>
-                          <a
-                            href={assetUrl(booklet.pdfHref)}
-                            download
-                            className="booklet-act is-dl"
-                            aria-label={`Download ${booklet.dayCode} PDF`}
-                            title="Download PDF"
-                          >
-                            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                              <polyline points="7 10 12 15 17 10" />
-                              <line x1="12" y1="15" x2="12" y2="3" />
-                            </svg>
-                          </a>
-                          <Link
-                            href={`/days/${booklet.slug}/`}
-                            className="booklet-act is-lesson"
-                            aria-label={`Study ${booklet.dayCode} lesson`}
-                            title="Open day lesson"
-                          >
-                            <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                              <path d="M5 12h14m-6-6 6 6-6 6" />
-                            </svg>
-                          </Link>
-                        </div>
-                      </article>
-                    );
-                  })}
-                </div>
-              </section>
-            );
-          })}
-        </div>
+                        ) : null}
+                        <a
+                          href={assetUrl(booklet.pdfHref)}
+                          download
+                          className="booklet-action-link"
+                          aria-label={`Download ${booklet.dayCode} PDF`}
+                        >
+                          Download
+                        </a>
+                        <Link
+                          href={`/days/${booklet.slug}/`}
+                          className="booklet-action-link is-primary"
+                          aria-label={`Study ${booklet.dayCode} lesson`}
+                        >
+                          Read →
+                        </Link>
+                      </div>
+                    </li>
+                  );
+                })}
+              </ol>
+            </section>
+          );
+        })
       )}
     </div>
   );

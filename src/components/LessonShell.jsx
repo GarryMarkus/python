@@ -1,12 +1,13 @@
 import { DAYS, getTrackById, lessonCommands } from "@/data/curriculum";
+import { GITHUB_REPO_URL } from "@/data/site";
 import { assetUrl } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 import {
   BrandMark,
   CommandPaletteProvider,
   CommandPaletteTrigger,
-  GitHubIconButton,
 } from "@/components/CommandPalette";
+import { EditorialTopbar } from "@/components/EditorialTopbar";
 import { SidebarCheckpoint } from "@/components/CheckpointMeter";
 import { SideOutline } from "@/components/SideOutline";
 import { InlineText } from "@/components/InlineText";
@@ -26,212 +27,223 @@ export function LessonShell({ day, pdfSizeBytes = null, children }) {
       : null;
 
   return (
-    <CommandPaletteProvider
-      cmdPlaceholder={day.cmdPlaceholder}
-      cmdItems={lessonCommands(day)}
-    >
-      <div className="lesson-shell">
-        <aside className="lesson-sidebar" aria-label="Lesson navigation">
-          <div className="side-top-row">
+    <div className="ed-page">
+      <CommandPaletteProvider
+        cmdPlaceholder={day.cmdPlaceholder}
+        cmdItems={lessonCommands(day)}
+      >
+        <EditorialTopbar>
+          <div className="book-topbar-inner">
             <BrandMark />
-            <CommandPaletteTrigger
-              label="Jump"
-              className="btn-icon side-jump-btn"
-            />
-          </div>
 
-          <nav className="side-day-strip" aria-label={`${track.numLabel} days`}>
-            <Link
-              className="side-roadmap-btn"
-              href={`/tracks/${day.track}/`}
-              title={`Back to ${track.numLabel} roadmap`}
-              aria-label={`Back to ${track.numLabel} roadmap`}
-            >
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M15 18l-6-6 6-6" />
-              </svg>
-            </Link>
-            <div className="side-day-pills">
-              {sameTrackDays.map((item) => {
-                const isCurrent = item.slug === day.slug;
-                const num = String(item.dayNumber).padStart(2, "0");
-                return (
-                  <Link
-                    key={item.slug}
-                    href={`/days/${item.slug}/`}
-                    className={`side-day-pill${isCurrent ? " current" : ""}`}
-                    aria-current={isCurrent ? "page" : undefined}
-                    title={`${item.dayCode}: ${item.hubTitle}`}
-                    aria-label={`${item.dayCode}: ${item.hubTitle}`}
-                  >
-                    {num}
-                  </Link>
-                );
-              })}
-            </div>
-          </nav>
-
-          <div className="side-outline-head">
-            <span>{day.dayCode}</span>
-            <SidebarCheckpoint ids={day.checklistIds} />
-          </div>
-
-          <SideOutline items={day.outline} />
-        </aside>
-
-        <main className="lesson-main">
-          <div className="lesson-mobile-masthead">
-            <div className="page-masthead-left">
-              <BrandMark pill={day.pillCode} />
-              <Link className="page-masthead-back" href={`/tracks/${day.track}/`}>
-                &lt;- {track.numLabel}
-              </Link>
-            </div>
-            <div className="hero-masthead-actions">
-              <GitHubIconButton />
-              <CommandPaletteTrigger label="Jump" />
-            </div>
-          </div>
-
-          <nav className="pill-nav" aria-label="Jump to section">
-            {day.outline.map((item) => (
-              <a key={item.href} href={item.href}>
-                {item.pillLabel}
+            <nav className="book-nav" aria-label="Primary">
+              <Link href="/">Home</Link>
+              <Link href={`/tracks/${day.track}/`}>{track.filterTabLabel.replace(/^\d+\s+/, "")}</Link>
+              <Link href="/booklets/">Booklets</Link>
+              <a
+                href={`${GITHUB_REPO_URL}/tree/main/projects`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Scripts
               </a>
-            ))}
-          </nav>
+            </nav>
 
-          <section className="lesson-header-card">
-            <div className="lesson-header-top">
-              <div className="meta-row">
-                {day.metaChips.map((chip) => (
-                  <span
-                    key={chip.label}
-                    className={`meta-chip${chip.tone ? ` ${chip.tone}` : ""}`}
-                  >
-                    {chip.label}
-                  </span>
-                ))}
-              </div>
-              {pdfSizeBytes && day.pdfHref && (
-                <div className="lesson-pdf-actions">
-                  <a
-                    className="lesson-pdf-btn"
-                    href={assetUrl(day.pdfHref)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Open printable chapter PDF in a new tab"
-                  >
-                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                      <polyline points="14 2 14 8 20 8" />
-                    </svg>
-                    <span>Open PDF{pdfLabel ? ` (${pdfLabel})` : ""}</span>
-                  </a>
-                  <a
-                    className="lesson-pdf-btn"
-                    href={assetUrl(day.pdfGrayscaleHref)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Open printable grayscale chapter PDF"
-                  >
-                    <span>B&amp;W</span>
-                  </a>
-                  <a
-                    className="lesson-pdf-btn is-icon"
-                    href={assetUrl(day.pdfHref)}
-                    download
-                    aria-label="Download chapter PDF"
-                    title="Download PDF"
-                  >
-                    <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                      <polyline points="7 10 12 15 17 10" />
-                      <line x1="12" y1="15" x2="12" y2="3" />
-                    </svg>
-                  </a>
-                </div>
+            <div className="book-topbar-actions">
+              <CommandPaletteTrigger
+                label={<span className="book-search-label">Jump</span>}
+                className="book-search-trigger"
+              />
+              {day.pagerNext ? (
+                <Link className="book-btn-ink" href={day.pagerNext.href}>
+                  Next
+                </Link>
+              ) : (
+                <Link className="book-btn-ink" href={`/tracks/${day.track}/`}>
+                  Roadmap
+                </Link>
               )}
             </div>
-            <h1>
+          </div>
+
+          <nav className="book-nav-mobile" aria-label="Navigation">
+            <Link href="/">Home</Link>
+            <Link href={`/tracks/${day.track}/`}>{track.numLabel}</Link>
+            <Link href="/booklets/">Booklets</Link>
+            <a href="#practice">Quiz</a>
+          </nav>
+        </EditorialTopbar>
+
+        <main className="book-page-shell is-wide">
+          <section className="book-hero is-subpage" aria-label={day.pageTitle}>
+            <p className="book-edition-label">
+              {day.dayCode} · {track.filterTabLabel.replace(/^\d+\s+/, "")}
+            </p>
+            <h1 className="book-hero-title">
               <InlineText parts={day.heroHeading} />
             </h1>
+            {day.heroLead ? (
+              <p className="book-hero-deck">
+                <InlineText parts={day.heroLead} />
+              </p>
+            ) : null}
+
+            <div className="lesson-hero-meta">
+              {day.metaChips.map((chip, idx) => (
+                <span key={chip.label}>
+                  {idx > 0 ? <span className="lesson-meta-sep" aria-hidden="true">·</span> : null}
+                  {chip.label}
+                </span>
+              ))}
+            </div>
+
+            {pdfSizeBytes && day.pdfHref ? (
+              <div className="lesson-pdf-links">
+                <a
+                  className="book-text-link"
+                  href={assetUrl(day.pdfHref)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Open PDF{pdfLabel ? ` (${pdfLabel})` : ""}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  className="book-text-link"
+                  href={assetUrl(day.pdfGrayscaleHref)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>Grayscale</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+                <a
+                  className="book-text-link"
+                  href={assetUrl(day.pdfHref)}
+                  download
+                >
+                  <span>Download</span>
+                  <span aria-hidden="true">↓</span>
+                </a>
+              </div>
+            ) : null}
           </section>
 
-          <div className="wavy-divider">{day.dividerLabel}</div>
+          <div className="book-folio">
+            <nav className="lesson-mobile-pills" aria-label="Jump to section">
+              {day.outline.map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.pillLabel}
+                </a>
+              ))}
+            </nav>
 
-          {children}
+            <div className="lesson-folio-grid">
+              <aside className="lesson-margin-nav" aria-label="Chapter outline">
+                <Link className="lesson-margin-back" href={`/tracks/${day.track}/`}>
+                  ← Back to {track.numLabel}
+                </Link>
 
-          <section id="practice" className="note-section">
-            <h2>
-              <span className="sec-num">{day.quizSectionNum}</span>
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M9 11l3 3L22 4" />
-                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
-              </svg>
-              {day.quizTitle}
-            </h2>
+                <nav className="lesson-day-strip-ed" aria-label={`${track.numLabel} chapters`}>
+                  {sameTrackDays.map((item) => {
+                    const isCurrent = item.slug === day.slug;
+                    const num = String(item.dayNumber).padStart(2, "0");
+                    return (
+                      <Link
+                        key={item.slug}
+                        href={`/days/${item.slug}/`}
+                        className={`lesson-day-link${isCurrent ? " current" : ""}`}
+                        aria-current={isCurrent ? "page" : undefined}
+                        title={`${item.dayCode}: ${item.hubTitle}`}
+                      >
+                        {num}
+                      </Link>
+                    );
+                  })}
+                </nav>
 
-            <QuizStepper key={day.slug} slug={day.slug} questions={day.quizQuestions} />
+                <div className="lesson-progress-ed">
+                  <div className="lesson-progress-head">
+                    <span>{day.dayCode}</span>
+                  </div>
+                  <SidebarCheckpoint ids={day.checklistIds} />
+                </div>
 
-            <h3>Today&apos;s To-Do Checklist</h3>
-            <LessonChecklist items={day.checklistItems} />
+                <SideOutline items={day.outline} />
+              </aside>
 
-            <SleekDrawer title="Quick Revision Summary" pill="RECAP">
-              <ul style={{ marginBottom: 0 }}>
-                {day.recapBullets.map((item, idx) => (
-                  <li key={idx}>
-                    <InlineText parts={item.lead} />{" "}
-                    <InlineText parts={item.body} />
-                  </li>
-                ))}
-              </ul>
-            </SleekDrawer>
-          </section>
+              <article className="lesson-reader-col">
+                <div className="wavy-divider">{day.dividerLabel}</div>
 
-          <nav className="lesson-pager" aria-label="Lesson navigation">
-            {day.pagerPrev ? (
-              <Link className="pager-card" href={day.pagerPrev.href}>
-                <span className="pager-dir" aria-hidden="true">&lt;-</span>
-                <span className="pager-title">{day.pagerPrev.title}</span>
-              </Link>
-            ) : (
-              <div className="pager-card disabled">
-                <span className="pager-dir" aria-hidden="true">&lt;-</span>
-                <span className="pager-title">{track.numLabel}</span>
-              </div>
-            )}
+                {children}
 
-            <Link
-              className="pager-card center"
-              href={`/tracks/${day.track}/`}
-              aria-label="Track Roadmap"
-              title="Track Roadmap"
-            >
-              <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-              </svg>
-            </Link>
+                <section id="practice" className="note-section">
+                  <h2>
+                    <span className="sec-num">{day.quizSectionNum}</span>
+                    {day.quizTitle}
+                  </h2>
 
-            {day.pagerNext ? (
-              <Link className="pager-card right" href={day.pagerNext.href}>
-                <span className="pager-dir" aria-hidden="true">-&gt;</span>
-                <span className="pager-title">{day.pagerNext.title}</span>
-              </Link>
-            ) : (
-              <div className="pager-card right disabled">
-                <span className="pager-dir" aria-hidden="true">-&gt;</span>
-                <span className="pager-title">Soon</span>
-              </div>
-            )}
-          </nav>
+                  <QuizStepper
+                    key={day.slug}
+                    slug={day.slug}
+                    questions={day.quizQuestions}
+                  />
 
-          <SiteFooter />
+                  <h3>To-Do Checklist</h3>
+                  <LessonChecklist items={day.checklistItems} />
+
+                  <SleekDrawer title="Quick Revision Summary" pill="Recap">
+                    <ul style={{ marginBottom: 0 }}>
+                      {day.recapBullets.map((item, idx) => (
+                        <li key={idx}>
+                          <InlineText parts={item.lead} />{" "}
+                          <InlineText parts={item.body} />
+                        </li>
+                      ))}
+                    </ul>
+                  </SleekDrawer>
+                </section>
+
+                <nav className="lesson-pager-ed" aria-label="Lesson navigation">
+                  {day.pagerPrev ? (
+                    <Link className="lesson-pager-link" href={day.pagerPrev.href}>
+                      <span className="lesson-pager-dir">← Previous</span>
+                      <span className="lesson-pager-title">{day.pagerPrev.title}</span>
+                    </Link>
+                  ) : (
+                    <div className="lesson-pager-link is-muted">
+                      <span className="lesson-pager-dir">Start of Track</span>
+                      <span className="lesson-pager-title">{track.moduleTitle}</span>
+                    </div>
+                  )}
+
+                  <Link
+                    className="lesson-pager-link is-center"
+                    href={`/tracks/${day.track}/`}
+                  >
+                    Roadmap
+                  </Link>
+
+                  {day.pagerNext ? (
+                    <Link className="lesson-pager-link is-right" href={day.pagerNext.href}>
+                      <span className="lesson-pager-dir">Next →</span>
+                      <span className="lesson-pager-title">{day.pagerNext.title}</span>
+                    </Link>
+                  ) : (
+                    <div className="lesson-pager-link is-right is-muted">
+                      <span className="lesson-pager-dir">End of Published</span>
+                      <span className="lesson-pager-title">More coming soon</span>
+                    </div>
+                  )}
+                </nav>
+              </article>
+            </div>
+
+            <SiteFooter />
+          </div>
+          <div className="book-horizon-stage" aria-hidden="true" />
         </main>
-      </div>
-    </CommandPaletteProvider>
+      </CommandPaletteProvider>
+    </div>
   );
 }

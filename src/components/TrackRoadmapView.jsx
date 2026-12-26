@@ -2,14 +2,14 @@
 
 import { resumeDay } from "@/lib/resume";
 import { useChecklist } from "@/lib/progress";
-import { assetUrl, getImageDimensions } from "@/lib/assets";
+import { EDITORIAL_PLATES } from "@/data/plates";
+import { assetUrl } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
 
 export function TrackRoadmapView({ track, days, tracks }) {
   const allIds = days.flatMap((day) => day.checklistIds);
   const checked = useChecklist(allIds);
-  const coverDims = getImageDimensions(track.coverSrc);
-  const firstDay = days[0];
+  const plate = EDITORIAL_PLATES[track.id];
   const nextDay = resumeDay(days, checked);
   const isLive = days.length > 0;
   const doneTotal = checked.size;
@@ -17,192 +17,173 @@ export function TrackRoadmapView({ track, days, tracks }) {
 
   return (
     <>
-      <nav className="track-switcher" aria-label="Switch learning track">
-        {tracks.map((item) => (
-          <Link
-            key={item.id}
-            href={`/tracks/${item.id}/`}
-            className={`filter-tab${item.id === track.id ? " active" : ""}`}
-            aria-current={item.id === track.id ? "page" : undefined}
-          >
-            {item.filterTabLabel}
-          </Link>
-        ))}
-      </nav>
-
-      <section className="track-hero-card">
-        <div className="track-hero-copy">
-          <div className="meta-row">
-            <span className={`meta-chip${isLive ? " blue" : ""}`}>
-              {track.numLabel}
-            </span>
-            <span className={`tag${isLive ? " live" : ""}`}>
-              {track.roadmapTag}
-            </span>
+      <section className="track-spread" aria-label="Track overview">
+        {plate ? (
+          <div className="book-plate-frame is-interactive">
+            <img
+              className="book-plate-img"
+              src={assetUrl(plate.src)}
+              alt={plate.alt}
+              width={1200}
+              height={800}
+            />
           </div>
+        ) : null}
 
-          <h1>{track.moduleTitle}</h1>
-
-          {isLive && (
-            <div className="track-overall-progress" aria-label={`Overall progress: ${doneTotal} of ${allIds.length} tasks`}>
-              <div className="track-overall-bar">
-                <span style={{ width: `${pct}%` }} />
+        <div className="track-summary-col">
+          {isLive ? (
+            <div className="book-desk">
+              <div className="book-desk-top">
+                <span className="book-kicker-plain">Track Progress</span>
+                <span className="book-desk-stat">
+                  {doneTotal} / {allIds.length} checks
+                </span>
               </div>
-              <span className="track-overall-count">
-                {doneTotal}/{allIds.length}
-              </span>
+
+              <p className="book-desk-reading">{pct}%</p>
+
+              <div
+                className="book-desk-rule"
+                role="progressbar"
+                aria-valuenow={pct}
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-label="Track checklist progress"
+              >
+                <div
+                  className="book-desk-rule-fill"
+                  style={{ inlineSize: `${pct}%` }}
+                />
+              </div>
+
+              <div className="book-desk-bottom">
+                <span className="book-desk-pct">
+                  {days.length} {track.id === "python" ? "days" : "modules"} published
+                </span>
+                {nextDay ? (
+                  <Link className="book-text-link" href={`/days/${nextDay.slug}/`}>
+                    <span>Resume {nextDay.dayCode}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+          ) : (
+            <div className="book-desk">
+              <span className="book-kicker-plain">Upcoming Edition</span>
+              <p className="book-desk-reading">{track.milestones.length}</p>
+              <span className="book-desk-pct">Planned phases in this volume</span>
             </div>
           )}
 
-          <div className="track-hero-actions">
-            {nextDay ? (
-              <>
+          <div>
+            <p className="book-kicker-plain" style={{ marginBlockEnd: "0.45rem" }}>
+              Switch Part
+            </p>
+            <nav className="book-filter-bar" style={{ marginBlockEnd: 0 }} aria-label="Switch learning track">
+              {tracks.map((item) => (
                 <Link
-                  className="btn-primary-dark"
-                  href={`/days/${nextDay.slug}/`}
+                  key={item.id}
+                  href={`/tracks/${item.id}/`}
+                  className="book-filter-link"
+                  aria-current={item.id === track.id ? "page" : undefined}
                 >
-                  <span>
-                    Continue {nextDay.dayCode.startsWith("DAY ") ? nextDay.dayCode.replace("DAY ", "D") : nextDay.dayCode}
-                  </span>
-                  <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M5 12h14m-6-6 6 6-6 6" />
-                  </svg>
+                  {item.filterTabLabel}
                 </Link>
-                {firstDay && firstDay !== nextDay && (
-                  <Link
-                    className="btn-secondary"
-                    href={`/days/${firstDay.slug}/`}
-                  >
-                    <span>
-                      {firstDay.dayCode.startsWith("DAY ") ? firstDay.dayCode.replace("DAY ", "D") : firstDay.dayCode}
-                    </span>
-                  </Link>
-                )}
-              </>
-            ) : (
-              <Link className="btn-primary-dark" href="/tracks/python/">
-                <span>Track 01</span>
-                <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14m-6-6 6 6-6 6" />
-                </svg>
-              </Link>
-            )}
-          </div>
-        </div>
-
-        <div className="track-hero-media">
-          <div className="roadmap-cover">
-            <img
-              src={assetUrl(track.coverSrc)}
-              alt={track.coverAlt}
-              width={coverDims?.width}
-              height={coverDims?.height}
-            />
+              ))}
+            </nav>
           </div>
         </div>
       </section>
 
-      <div id="roadmap" className="section-head" style={{ marginTop: "1.75rem" }}>
-        <h2>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-          </svg>
-          <span>Roadmap</span>
-        </h2>
-        <span className="section-count-pill">
-          {isLive
-            ? `${days.length} ${track.id === "python" ? "DAYS" : "MODULES"}`
-            : `${track.milestones.length} PLANNED`}
-        </span>
-      </div>
+      <section className="track-syllabus-section" id="roadmap" aria-label="Chapter sequence">
+        <div className="book-toc-group-head">
+          <span className="book-part-label">Syllabus</span>
+          <h2>
+            {isLive
+              ? `${days.length} Published ${track.id === "python" ? "Days" : "Modules"}`
+              : `${track.milestones.length} Planned Phases`}
+          </h2>
+        </div>
 
-      <ol className="roadmap-timeline">
-        {days.map((day) => {
-          const total = day.checklistIds.length;
-          const done = day.checklistIds.filter((id) => checked.has(id)).length;
-          const isCompleted = total > 0 && done >= total;
+        <ol className="book-toc-list">
+          {days.map((day) => {
+            const total = day.checklistIds.length;
+            const done = day.checklistIds.filter((id) => checked.has(id)).length;
+            const isCompleted = total > 0 && done >= total;
+            const isStarted = done > 0 && !isCompleted;
+            const num = String(day.dayNumber).padStart(2, "0");
 
-          return (
-            <li key={day.slug} className="roadmap-step">
-              <div
-                className={`roadmap-node${isCompleted ? " complete" : " live"}`}
-                aria-hidden="true"
-              >
-                {String(day.dayNumber).padStart(2, "0")}
-              </div>
+            return (
+              <li key={day.slug} className="book-toc-row">
+                <span className="book-toc-index" aria-hidden="true">
+                  {track.id === "dsa" ? `D${num}` : num}
+                </span>
 
-              <Link
-                className="roadmap-step-card"
-                href={`/days/${day.slug}/`}
-                title={day.hubSummary}
-              >
-                <div className="roadmap-step-top">
-                  <div className="roadmap-step-badges">
-                    <span className="lesson-day-code">{day.dayCode}</span>
-                    <span className="roadmap-mini-progress" aria-label={`${done} of ${total} tasks done`}>
-                      <span className="side-progress-bars">
-                        {day.checklistIds.map((id, idx) => (
-                          <span
-                            key={id}
-                            className={`cp-seg${idx < done ? " done" : ""}`}
-                          />
-                        ))}
+                <div className="book-toc-body">
+                  <h3 className="book-toc-title">
+                    <Link className="card-link" href={`/days/${day.slug}/`}>
+                      {day.hubTitle}
+                    </Link>
+                  </h3>
+                  <p className="book-toc-summary">{day.hubSummary}</p>
+                  <p className="track-step-topics">{day.topics.join(" · ")}</p>
+                </div>
+
+                <div className="book-toc-meta">
+                  <span>
+                    {isCompleted ? (
+                      <span className="book-status done">Completed</span>
+                    ) : isStarted ? (
+                      <span className="book-status active">
+                        {done}/{total} done
                       </span>
-                      <span className="side-progress-count">
-                        {done}/{total}
+                    ) : (
+                      <span>
+                        {day.quizCount} Qs · {total} checks
                       </span>
-                    </span>
-                  </div>
-                  <svg className="ico roadmap-step-chevron" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="m9 6 6 6-6 6" />
-                  </svg>
+                    )}
+                  </span>
+
+                  <a
+                    className="book-toc-pdf"
+                    href={assetUrl(day.pdfHref)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Open printable PDF for ${day.hubTitle}`}
+                  >
+                    PDF
+                  </a>
+                </div>
+              </li>
+            );
+          })}
+
+          {track.milestones.map((milestone, index) => {
+            const stepLabel = isLive
+              ? String(days.length + index + 1).padStart(2, "0")
+              : `P${index + 1}`;
+
+            return (
+              <li key={milestone.stepCode} className="book-toc-row is-upcoming">
+                <span className="book-toc-index" aria-hidden="true">
+                  {stepLabel}
+                </span>
+
+                <div className="book-toc-body">
+                  <h3 className="book-toc-title">{milestone.title}</h3>
+                  <p className="book-toc-summary">{milestone.summary}</p>
+                  <p className="track-step-topics">{milestone.topics.join(" · ")}</p>
                 </div>
 
-                <h3 className="roadmap-step-title">{day.hubTitle}</h3>
-
-                <div className="roadmap-topic-list">
-                  {day.topics.map((topic) => (
-                    <span key={topic} className="roadmap-topic-chip">
-                      {topic}
-                    </span>
-                  ))}
+                <div className="book-toc-meta">
+                  <span>Upcoming</span>
                 </div>
-              </Link>
-            </li>
-          );
-        })}
-
-        {track.milestones.map((milestone, index) => {
-          const stepLabel = isLive
-            ? String(days.length + index + 1).padStart(2, "0")
-            : `P${index + 1}`;
-
-          return (
-            <li key={milestone.stepCode} className="roadmap-step">
-              <div className="roadmap-node" aria-hidden="true">
-                {stepLabel}
-              </div>
-
-              <div className="roadmap-step-card upcoming" title={milestone.summary}>
-                <div className="roadmap-step-top">
-                  <span className="lesson-day-code">{milestone.stepCode}</span>
-                  <span className="roadmap-upcoming-label">Soon</span>
-                </div>
-
-                <h3 className="roadmap-step-title">{milestone.title}</h3>
-
-                <div className="roadmap-topic-list">
-                  {milestone.topics.map((topic) => (
-                    <span key={topic} className="roadmap-topic-chip">
-                      {topic}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
     </>
   );
 }
