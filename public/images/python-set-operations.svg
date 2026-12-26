@@ -2,74 +2,60 @@
   <title id="title">Python set operations: union, intersection, difference, and symmetric difference</title>
   <rect width="840" height="230" fill="#ffffff"/>
   <defs>
-    <clipPath id="clipA1"><circle cx="82" cy="100" r="46"/></clipPath>
-    <clipPath id="clipA2"><circle cx="292" cy="100" r="46"/></clipPath>
-    <clipPath id="clipA3"><circle cx="502" cy="100" r="46"/></clipPath>
-    <clipPath id="clipA4"><circle cx="712" cy="100" r="46"/></clipPath>
+    <clipPath id="clipA2"><circle cx="292" cy="100" r="44"/></clipPath>
+    <clipPath id="clipA4"><circle cx="712" cy="100" r="44"/></clipPath>
     <mask id="maskOnlyA">
       <rect x="440" y="40" width="180" height="120" fill="white"/>
-      <circle cx="548" cy="100" r="46" fill="black"/>
+      <circle cx="548" cy="100" r="44" fill="black"/>
     </mask>
     <mask id="maskSym">
       <rect x="650" y="40" width="180" height="120" fill="white"/>
       <g clip-path="url(#clipA4)">
-        <circle cx="758" cy="100" r="46" fill="black"/>
+        <circle cx="758" cy="100" r="44" fill="black"/>
       </g>
     </mask>
   </defs>
 
-  <!-- 1. Union A | B -->
-  <g>
-    <circle cx="82" cy="100" r="46" fill="#baded1"/>
-    <circle cx="128" cy="100" r="46" fill="#baded1"/>
-    <circle cx="82" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
-    <circle cx="128" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
+  <circle cx="82" cy="100" r="44" fill="#d7e8e0"/>
+  <circle cx="128" cy="100" r="44" fill="#d7e8e0"/>
+  <circle cx="82" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+  <circle cx="128" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+
+  <circle cx="292" cy="100" r="44" fill="#fafaf9"/>
+  <circle cx="338" cy="100" r="44" fill="#fafaf9"/>
+  <circle cx="338" cy="100" r="44" fill="#cfe2da" clip-path="url(#clipA2)"/>
+  <circle cx="292" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+  <circle cx="338" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+
+  <circle cx="502" cy="100" r="44" fill="#fafaf9"/>
+  <circle cx="548" cy="100" r="44" fill="#fafaf9"/>
+  <circle cx="502" cy="100" r="44" fill="#f6e7ce" mask="url(#maskOnlyA)"/>
+  <circle cx="502" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+  <circle cx="548" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+
+  <circle cx="712" cy="100" r="44" fill="#d6e1f2" mask="url(#maskSym)"/>
+  <circle cx="758" cy="100" r="44" fill="#d6e1f2" mask="url(#maskSym)"/>
+  <circle cx="712" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+  <circle cx="758" cy="100" r="44" fill="none" stroke="#1c1917" stroke-width="1.35"/>
+
+  <g font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" font-weight="600" fill="#574f46" text-anchor="middle">
+    <text x="68" y="42">A</text><text x="142" y="42">B</text>
+    <text x="278" y="42">A</text><text x="352" y="42">B</text>
+    <text x="488" y="42">A</text><text x="562" y="42">B</text>
+    <text x="698" y="42">A</text><text x="772" y="42">B</text>
   </g>
 
-  <!-- 2. Intersection A & B -->
-  <g>
-    <circle cx="292" cy="100" r="46" fill="#f8fafc"/>
-    <circle cx="338" cy="100" r="46" fill="#f8fafc"/>
-    <circle cx="338" cy="100" r="46" fill="#baded1" clip-path="url(#clipA2)"/>
-    <circle cx="292" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
-    <circle cx="338" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
+  <g font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="16" font-weight="700" text-anchor="middle">
+    <text x="105" y="176" fill="#065f46">A | B</text>
+    <text x="315" y="176" fill="#065f46">A &amp; B</text>
+    <text x="525" y="176" fill="#92400e">A - B</text>
+    <text x="735" y="176" fill="#1e3a8a">A ^ B</text>
   </g>
 
-  <!-- 3. Difference A - B -->
-  <g>
-    <circle cx="502" cy="100" r="46" fill="#f8fafc"/>
-    <circle cx="548" cy="100" r="46" fill="#f8fafc"/>
-    <circle cx="502" cy="100" r="46" fill="#ffedb6" mask="url(#maskOnlyA)"/>
-    <circle cx="502" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
-    <circle cx="548" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
-  </g>
-
-  <!-- 4. Symmetric Difference A ^ B -->
-  <g>
-    <circle cx="712" cy="100" r="46" fill="#bfd9fc" mask="url(#maskSym)"/>
-    <circle cx="758" cy="100" r="46" fill="#bfd9fc" mask="url(#maskSym)"/>
-    <circle cx="712" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
-    <circle cx="758" cy="100" r="46" fill="none" stroke="#20304c" stroke-width="2.4"/>
-  </g>
-
-  <g fill="#20304c" font-family="Consolas, 'Courier Prime', 'JetBrains Mono', monospace" font-weight="700" text-anchor="middle">
-    <!-- Top A / B tags -->
-    <text x="68" y="42" font-size="13" fill="#64748b">A</text><text x="142" y="42" font-size="13" fill="#64748b">B</text>
-    <text x="278" y="42" font-size="13" fill="#64748b">A</text><text x="352" y="42" font-size="13" fill="#64748b">B</text>
-    <text x="488" y="42" font-size="13" fill="#64748b">A</text><text x="562" y="42" font-size="13" fill="#64748b">B</text>
-    <text x="698" y="42" font-size="13" fill="#64748b">A</text><text x="772" y="42" font-size="13" fill="#64748b">B</text>
-
-    <!-- Operator labels -->
-    <text x="105" y="176" font-size="17" fill="#047857">A | B</text>
-    <text x="105" y="198" font-size="13" font-weight="400">union (all items)</text>
-
-    <text x="315" y="176" font-size="17" fill="#047857">A &amp; B</text>
-    <text x="315" y="198" font-size="13" font-weight="400">intersection (both)</text>
-
-    <text x="525" y="176" font-size="17" fill="#9a3412">A - B</text>
-    <text x="525" y="198" font-size="13" font-weight="400">difference (only A)</text>
-
-    <text x="735" y="176" font-size="17" fill="#3762af">A ^ B</text>
-    <text x="735" y="198" font-size="13" font-weight="400">symmetric diff (either)</text>
+  <g font-family="EB Garamond, Garamond, Georgia, serif" font-size="14.5" fill="#332e29" text-anchor="middle">
+    <text x="105" y="200">Union (all items)</text>
+    <text x="315" y="200">Intersection (both)</text>
+    <text x="525" y="200">Difference (only A)</text>
+    <text x="735" y="200">Symmetric diff (either)</text>
   </g>
 </svg>

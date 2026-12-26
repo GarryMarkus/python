@@ -1,37 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 246" width="840" height="246" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="246" viewBox="0 0 840 246" role="img" aria-labelledby="title">
   <title id="title">Duplicate Detection: Time vs Space Trade-Off</title>
-  <desc>Three cards comparing Nested Loops (O(n^2) time, O(1) space), Sort + Scan (O(n log n) time, O(log n) space), and Seen Hash Set (O(n) time, O(n) space).</desc>
+  <rect width="840" height="246" fill="#ffffff"/>
 
-  <rect x="0" y="0" width="840" height="246" fill="#ffffff"/>
-  <text x="28" y="30" font-family="Fira Code, Consolas, monospace" font-size="12" font-weight="700" fill="#57534e" letter-spacing="0.04em">THREE WAYS TO CHECK DUPLICATES · SPEED VS MEMORY</text>
+  <text x="28" y="30" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14.5" font-weight="600" fill="#574f46" letter-spacing="0.8">THREE WAYS TO CHECK FOR DUPLICATES: SPEED VS MEMORY</text>
+  <line x1="28" y1="42" x2="812" y2="42" stroke="#d6d3d1" stroke-width="0.9"/>
 
-  <!-- Card 1: Brute force -->
-  <rect x="28" y="50" width="246" height="170" rx="8" fill="#fff1f2" stroke="#be123c" stroke-width="1.5"/>
-  <text x="46" y="78" font-family="Fira Code, Consolas, monospace" font-size="12.5" font-weight="700" fill="#be123c">1. Nested Loops</text>
-  <text x="46" y="102" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Time : O(n^2)  (slowest)</text>
-  <rect x="46" y="110" width="208" height="10" rx="3" fill="#e11d48"/>
-  <text x="46" y="142" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Space: O(1)    (tiny)</text>
-  <rect x="46" y="150" width="20" height="10" rx="3" fill="#047857"/>
-  <text x="46" y="186" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#1c1917">Best when RAM is ultra-tight</text>
-  <text x="46" y="203" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#57534e">and input n is very small.</text>
+  <g transform="translate(28,64)">
+    <line x1="0" y1="0" x2="236" y2="0" stroke="#9f1239" stroke-width="2"/>
+    <text x="0" y="28" font-family="EB Garamond, Garamond, Georgia, serif" font-size="19" font-weight="600" fill="#9f1239">1. Nested Loops</text>
+    <text x="0" y="58" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" fill="#574f46">Time : O(n^2)  slowest</text>
+    <rect x="0" y="68" width="224" height="7" fill="#9f1239"/>
+    <text x="0" y="100" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" fill="#574f46">Space: O(1)    tiny</text>
+    <rect x="0" y="110" width="20" height="7" fill="#065f46"/>
+    <text x="0" y="146" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" fill="#332e29">Useful when memory is tight</text>
+    <text x="0" y="165" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" fill="#574f46">and the input list is small.</text>
+  </g>
 
-  <!-- Card 2: Sort + Scan -->
-  <rect x="297" y="50" width="246" height="170" rx="8" fill="#fefce8" stroke="#b45309" stroke-width="1.5"/>
-  <text x="315" y="78" font-family="Fira Code, Consolas, monospace" font-size="12.5" font-weight="700" fill="#b45309">2. Sort + Neighbors</text>
-  <text x="315" y="102" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Time : O(n log n)</text>
-  <rect x="315" y="110" width="126" height="10" rx="3" fill="#d97706"/>
-  <text x="315" y="142" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Space: O(log n)</text>
-  <rect x="315" y="150" width="58" height="10" rx="3" fill="#d97706"/>
-  <text x="315" y="186" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#1c1917">Balanced middle ground</text>
-  <text x="315" y="203" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#57534e">when sorting is acceptable.</text>
+  <g transform="translate(302,64)">
+    <line x1="0" y1="0" x2="236" y2="0" stroke="#92400e" stroke-width="2"/>
+    <text x="0" y="28" font-family="EB Garamond, Garamond, Georgia, serif" font-size="19" font-weight="600" fill="#92400e">2. Sort + Neighbors</text>
+    <text x="0" y="58" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" fill="#574f46">Time : O(n log n)</text>
+    <rect x="0" y="68" width="128" height="7" fill="#92400e"/>
+    <text x="0" y="100" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" fill="#574f46">Space: O(log n)</text>
+    <rect x="0" y="110" width="58" height="7" fill="#92400e"/>
+    <text x="0" y="146" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" fill="#332e29">Balanced middle choice when</text>
+    <text x="0" y="165" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" fill="#574f46">sorting the list is allowed.</text>
+  </g>
 
-  <!-- Card 3: Seen Hash Set -->
-  <rect x="566" y="50" width="246" height="170" rx="8" fill="#ecfdf5" stroke="#047857" stroke-width="1.8"/>
-  <text x="584" y="78" font-family="Fira Code, Consolas, monospace" font-size="12.5" font-weight="700" fill="#047857">3. Seen Hash Set</text>
-  <text x="584" y="102" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Time : O(n)    (fastest)</text>
-  <rect x="584" y="110" width="38" height="10" rx="3" fill="#047857"/>
-  <text x="584" y="142" font-family="Fira Code, Consolas, monospace" font-size="11" fill="#57534e">Space: O(n)    (extra set)</text>
-  <rect x="584" y="150" width="176" height="10" rx="3" fill="#1d4ed8"/>
-  <text x="584" y="186" font-family="Fira Code, Consolas, monospace" font-size="10.5" font-weight="700" fill="#047857">Default interview pick:</text>
-  <text x="584" y="203" font-family="Fira Code, Consolas, monospace" font-size="10.5" fill="#57534e">trades RAM for linear speed.</text>
+  <g transform="translate(576,64)">
+    <line x1="0" y1="0" x2="236" y2="0" stroke="#065f46" stroke-width="2"/>
+    <text x="0" y="28" font-family="EB Garamond, Garamond, Georgia, serif" font-size="19" font-weight="600" fill="#065f46">3. Seen Hash Set</text>
+    <text x="0" y="58" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" fill="#574f46">Time : O(n)    fastest</text>
+    <rect x="0" y="68" width="38" height="7" fill="#065f46"/>
+    <text x="0" y="100" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" fill="#574f46">Space: O(n)    extra set</text>
+    <rect x="0" y="110" width="180" height="7" fill="#1e3a8a"/>
+    <text x="0" y="146" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" font-weight="600" fill="#1c1917">Default practical choice:</text>
+    <text x="0" y="165" font-family="EB Garamond, Garamond, Georgia, serif" font-size="14" fill="#574f46">trades memory for fast speed.</text>
+  </g>
 </svg>

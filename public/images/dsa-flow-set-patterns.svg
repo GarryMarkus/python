@@ -1,95 +1,88 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" width="840" height="296" role="img" aria-labelledby="title desc">
-  <title id="title">Set Deduplication and Seen-Set Loop — Excalidraw Style</title>
-  <desc>Left: hand-drawn Excalidraw diagram showing set() dropping duplicates for missing count and even/odd check. Right: sketch loop checking a seen set with early return True on repeat.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="296" viewBox="0 0 840 296" role="img" aria-labelledby="title">
+  <title id="title">Set Deduplication and Seen-Set Loop</title>
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1c1917" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1e3a8a" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#065f46" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#9f1239" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
 
-  <rect x="0" y="0" width="840" height="296" fill="#ffffff"/>
+  <rect width="840" height="296" fill="#ffffff"/>
+  <line x1="420" y1="22" x2="420" y2="274" stroke="#d6d3d1" stroke-width="1" stroke-dasharray="4 4"/>
 
-  <!-- Subtle hand-drawn center divider -->
-  <path d="M420,24 Q422,148 419,274" fill="none" stroke="#dee2e6" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <!-- Left: Deduplicate -->
+  <text x="206" y="34" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="16.5" font-weight="600" fill="#1c1917">1. Deduplicate with set()  (O(n))</text>
 
-  <!-- ==================== LEFT: DEDUP WITH set() ==================== -->
-  <text x="206" y="34" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13.5" font-weight="700" fill="#1e1e1e">1. Deduplicate with set()  (O(n))</text>
+  <rect x="34" y="52" width="346" height="40" rx="2" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.15" stroke-dasharray="4 3"/>
+  <text x="58" y="77" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#574f46">in:</text>
+  <rect x="86" y="60" width="34" height="24" fill="#f0f6f3" stroke="#065f46" stroke-width="1.1"/>
+  <text x="103" y="77" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1c1917">1</text>
+  <rect x="128" y="60" width="34" height="24" fill="#f0f6f3" stroke="#065f46" stroke-width="1.1"/>
+  <text x="145" y="77" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1c1917">7</text>
+  <rect x="170" y="60" width="34" height="24" fill="#f0f6f3" stroke="#065f46" stroke-width="1.1"/>
+  <text x="187" y="77" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1c1917">3</text>
+  <rect x="212" y="60" width="34" height="24" fill="#fbf1f3" stroke="#9f1239" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <text x="229" y="77" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#9f1239">3</text>
+  <text x="310" y="76" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12.5" font-weight="600" fill="#9f1239">dropped</text>
 
-  <!-- Input strip -->
-  <path d="M36,52 Q206,50 376,52 Q378,72 376,92 Q206,94 36,92 Q34,72 36,52 Z" fill="#f8f9fa" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 4"/>
-  <text x="58" y="77" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11" fill="#495057">in:</text>
-  <path d="M84,60 L118,59 L118,84 L84,84 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.4"/>
-  <text x="101" y="77" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">1</text>
-  <path d="M126,60 L160,59 L160,84 L126,84 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.4"/>
-  <text x="143" y="77" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">7</text>
-  <path d="M168,60 L202,59 L202,84 L168,84 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.4"/>
-  <text x="185" y="77" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">3</text>
-  <path d="M210,60 L244,59 L244,84 L210,84 Z" fill="#ffe3e3" stroke="#c92a2a" stroke-width="1.4" stroke-dasharray="3 2"/>
-  <text x="227" y="77" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#c92a2a">3</text>
-  <text x="310" y="76" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#c92a2a">dropped!</text>
+  <line x1="206" y1="92" x2="206" y2="119" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <!-- Arrow down -->
-  <path d="M206,94 Q205,108 206,120" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M200,113 L206,121 L212,113" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="86" y="123" width="240" height="44" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.25"/>
+  <text x="206" y="144" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1c1917">set(items) = {1, 7, 3}</text>
+  <text x="206" y="160" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="10.5" fill="#065f46">k = len(unique) = 3</text>
 
-  <!-- Set box -->
-  <path d="M88,124 Q206,122 324,124 Q326,146 324,168 Q206,170 88,168 Q86,146 88,124 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="206" y="146" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13" font-weight="700" fill="#1e1e1e">set(items) = {1, 7, 3}</text>
-  <text x="206" y="162" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.2" fill="#2b8a3e">k = len(unique) = 3</text>
+  <path d="M168,167 L114,202" fill="none" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
+  <path d="M244,167 L298,202" fill="none" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <!-- Branch arrows -->
-  <path d="M170,170 Q116,184 114,202" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M108,195 L114,203 L120,195" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="34" y="206" width="160" height="68" rx="2" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1.2"/>
+  <text x="114" y="228" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12.5" fill="#1e3a8a">Missing count</text>
+  <text x="114" y="250" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="15" font-weight="700" fill="#1c1917">4 - k</text>
+  <text x="114" y="266" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="10.5" fill="#574f46">4 - 3 = buy 1</text>
 
-  <path d="M242,170 Q296,184 298,202" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M292,195 L298,203 L304,195" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="216" y="206" width="164" height="68" rx="2" fill="#fcf6ec" stroke="#92400e" stroke-width="1.2"/>
+  <text x="298" y="228" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12.5" fill="#92400e">Distinct parity</text>
+  <text x="298" y="250" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1c1917">k % 2 == 0 ?</text>
+  <text x="298" y="266" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="11.5" fill="#574f46">even: chat · odd: ignore</text>
 
-  <!-- Left output -->
-  <path d="M36,208 Q114,206 192,208 Q194,242 192,274 Q114,276 36,274 Q34,242 36,208 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7" stroke-linejoin="round"/>
-  <text x="114" y="230" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#1971c2">missing count</text>
-  <text x="114" y="250" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="15" font-weight="700" fill="#1e1e1e">4 - k</text>
-  <text x="114" y="266" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="9.8" fill="#495057">4 - 3 = buy 1</text>
+  <!-- Right: Early Exit Seen Set -->
+  <text x="630" y="34" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="16.5" font-weight="600" fill="#1c1917">2. Early-Exit Seen Set  (O(n))</text>
 
-  <!-- Right output -->
-  <path d="M214,208 Q298,206 382,208 Q384,242 382,274 Q298,276 214,274 Q212,242 214,208 Z" fill="#fff3bf" stroke="#1e1e1e" stroke-width="1.7" stroke-linejoin="round"/>
-  <text x="298" y="230" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#e67700">distinct parity</text>
-  <text x="298" y="250" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13" font-weight="700" fill="#1e1e1e">k % 2 == 0 ?</text>
-  <text x="298" y="266" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="9.5" fill="#495057">even: chat · odd: ignore</text>
+  <rect x="536" y="52" width="188" height="30" rx="2" fill="#fafaf9" stroke="#1c1917" stroke-width="1.2"/>
+  <text x="630" y="72" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" fill="#1c1917">seen = set()</text>
+  <line x1="630" y1="82" x2="630" y2="104" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <!-- ==================== RIGHT: EARLY-EXIT SEEN SET ==================== -->
-  <text x="630" y="34" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13.5" font-weight="700" fill="#1e1e1e">2. Early-Exit Seen Set  (O(n))</text>
+  <rect x="522" y="108" width="216" height="28" rx="2" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1.2"/>
+  <text x="630" y="126" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" font-weight="700" fill="#1c1917">next value v in nums</text>
+  <line x1="630" y1="136" x2="630" y2="156" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <!-- Init box -->
-  <path d="M538,52 Q630,50 722,52 Q724,68 722,82 Q630,84 538,82 Q536,68 538,52 Z" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="1.7"/>
-  <text x="630" y="72" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">seen = set()</text>
+  <polygon points="630,160 718,188 630,216 542,188" fill="#fcf6ec" stroke="#92400e" stroke-width="1.25"/>
+  <text x="630" y="192" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1c1917">v in seen ?</text>
 
-  <path d="M630,83 Q629,94 630,104" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M624,97 L630,105 L636,97" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M542,188 L484,188 L484,212" fill="none" stroke="#9f1239" stroke-width="1.25" marker-end="url(#arr-red)"/>
+  <text x="513" y="180" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12" fill="#9f1239">repeat</text>
 
-  <!-- Loop item box -->
-  <path d="M524,108 Q630,106 736,108 Q738,123 736,136 Q630,138 524,136 Q522,123 524,108 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.7"/>
-  <text x="630" y="127" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">next value v in nums</text>
+  <rect x="444" y="216" width="140" height="40" rx="2" fill="#fbf1f3" stroke="#9f1239" stroke-width="1.25"/>
+  <text x="514" y="235" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#9f1239">return True</text>
+  <text x="514" y="249" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="11" fill="#574f46">exit early</text>
 
-  <path d="M630,137 Q629,147 630,156" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M624,149 L630,157 L636,149" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M718,188 L776,188 L776,122 L742,122" fill="none" stroke="#065f46" stroke-width="1.25" marker-end="url(#arr-green)"/>
+  <text x="760" y="201" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12" fill="#065f46">new</text>
 
-  <!-- Diamond: v in seen? -->
-  <path d="M630,159 L716,188 L630,217 L544,188 Z" fill="#fff3bf" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="630" y="192" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" fill="#1e1e1e">v in seen ?</text>
+  <rect x="734" y="142" width="84" height="26" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.1"/>
+  <text x="776" y="159" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="10.2" font-weight="700" fill="#065f46">seen.add(v)</text>
 
-  <!-- YES left to exit -->
-  <path d="M544,188 Q484,188 482,208" fill="none" stroke="#c92a2a" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M476,201 L482,209 L488,201" fill="none" stroke="#c92a2a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="514" y="180" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#c92a2a">repeat!</text>
-
-  <path d="M446,213 Q514,211 582,213 Q584,234 582,254 Q514,256 446,254 Q444,234 446,213 Z" fill="#ffe3e3" stroke="#1e1e1e" stroke-width="1.8"/>
-  <text x="514" y="233" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" font-weight="700" fill="#c92a2a">return True</text>
-  <text x="514" y="248" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="9.5" fill="#495057">exit early</text>
-
-  <!-- NO loop right back up -->
-  <path d="M716,188 Q776,188 776,122 Q760,122 742,122" fill="none" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M749,116 L740,122 L749,128" fill="none" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="760" y="197" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#2b8a3e">new</text>
-
-  <path d="M738,142 Q776,141 814,142 Q815,155 814,167 Q776,168 738,167 Q737,155 738,142 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.4"/>
-  <text x="776" y="159" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.2" fill="#1e1e1e">seen.add(v)</text>
-
-  <!-- End caption -->
-  <path d="M614,236 Q710,234 806,236 Q808,254 806,272 Q710,274 614,272 Q612,254 614,236 Z" fill="#f8f9fa" stroke="#868e96" stroke-width="1.5" stroke-dasharray="5 3"/>
-  <text x="710" y="259" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11" fill="#495057">loop ends -&gt; return False</text>
+  <rect x="614" y="236" width="194" height="36" rx="2" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.15" stroke-dasharray="4 3"/>
+  <text x="711" y="259" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11" fill="#574f46">loop ends &#8594; return False</text>
 </svg>

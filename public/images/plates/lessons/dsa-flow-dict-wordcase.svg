@@ -1,84 +1,69 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 272" width="840" height="272" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="272" viewBox="0 0 840 272" role="img" aria-labelledby="title">
   <title id="title">Word Case Sorter and Tie-Break Scale</title>
-  <desc>Hand-drawn Excalidraw-style diagram sorting letters of maTRIx into lower and upper bins, then weighing them on a strict balance scale where ties pick lowercase.</desc>
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1c1917" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1e3a8a" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#065f46" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#9f1239" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
 
-  <rect x="0" y="0" width="840" height="272" fill="none"/>
+  <rect width="840" height="272" fill="#ffffff"/>
+  <text x="420" y="30" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="18" font-weight="600" fill="#1c1917">Case Count &amp; Strict Tie-Break  (O(n) time · O(1) space)</text>
 
-  <text x="420" y="32" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="14" font-weight="700" fill="#1c1917">Case Count &amp; Strict Tie-Break  (O(n) time · O(1) space)</text>
+  <text x="134" y="64" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" fill="#574f46">word = "maTRIx"</text>
+  <rect x="44" y="76" width="26" height="28" fill="#f2f5fb" stroke="#1c1917" stroke-width="1.15"/><text x="57" y="95" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">m</text><rect x="74" y="76" width="26" height="28" fill="#f2f5fb" stroke="#1c1917" stroke-width="1.15"/><text x="87" y="95" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">a</text><rect x="104" y="76" width="26" height="28" fill="#f0f6f3" stroke="#1c1917" stroke-width="1.15"/><text x="117" y="95" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">T</text><rect x="134" y="76" width="26" height="28" fill="#f0f6f3" stroke="#1c1917" stroke-width="1.15"/><text x="147" y="95" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">R</text><rect x="164" y="76" width="26" height="28" fill="#f0f6f3" stroke="#1c1917" stroke-width="1.15"/><text x="177" y="95" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">I</text><rect x="194" y="76" width="26" height="28" fill="#f2f5fb" stroke="#1c1917" stroke-width="1.15"/><text x="207" y="95" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">x</text>
 
-  <!-- Input word tiles -->
-  <text x="128" y="64" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="11.5" fill="#3d3730">word = "maTRIx"</text>
-  <g font-family="EB Garamond, Georgia, serif" font-size="14" font-weight="700" text-anchor="middle">
-    <path d="M44,76 L70,75 L70,104 L44,104 Z" fill="#e2e7f1" stroke="#1c1917" stroke-width="1.5"/>
-    <text x="57" y="95" fill="#1c1917">m</text>
-    <path d="M74,76 L100,75 L100,104 L74,104 Z" fill="#e2e7f1" stroke="#1c1917" stroke-width="1.5"/>
-    <text x="87" y="95" fill="#1c1917">a</text>
-    <path d="M104,76 L130,75 L130,104 L104,104 Z" fill="#e3eee8" stroke="#1c1917" stroke-width="1.5"/>
-    <text x="117" y="95" fill="#1c1917">T</text>
-    <path d="M134,76 L160,75 L160,104 L134,104 Z" fill="#e3eee8" stroke="#1c1917" stroke-width="1.5"/>
-    <text x="147" y="95" fill="#1c1917">R</text>
-    <path d="M164,76 L190,75 L190,104 L164,104 Z" fill="#e3eee8" stroke="#1c1917" stroke-width="1.5"/>
-    <text x="177" y="95" fill="#1c1917">I</text>
-    <path d="M194,76 L220,75 L220,104 L194,104 Z" fill="#e2e7f1" stroke="#1c1917" stroke-width="1.5"/>
-    <text x="207" y="95" fill="#1c1917">x</text>
-  </g>
+  <path d="M134,108 L134,126 L80,126 L80,152" fill="none" stroke="#1e3a8a" stroke-width="1.25" marker-end="url(#arr-blue)"/>
+  <path d="M134,108 L134,126 L186,126 L186,152" fill="none" stroke="#065f46" stroke-width="1.25" marker-end="url(#arr-green)"/>
 
-  <!-- Split sketch arrows -->
-  <path d="M132,108 Q130,128 82,130 Q79,140 80,152" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M74,144 L80,153 L86,144" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="38" y="156" width="84" height="62" rx="2" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1.2"/>
+  <text x="80" y="177" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#1e3a8a">lower</text>
+  <text x="80" y="206" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="24" font-weight="700" fill="#1c1917">3</text>
 
-  <path d="M132,108 Q134,128 180,130 Q183,140 182,152" fill="none" stroke="#065f46" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M176,144 L182,153 L188,144" fill="none" stroke="#065f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="144" y="156" width="84" height="62" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.2"/>
+  <text x="186" y="177" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#065f46">upper</text>
+  <text x="186" y="206" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="24" font-weight="700" fill="#1c1917">3</text>
 
-  <!-- Two counting bins -->
-  <path d="M36,156 Q80,154 124,156 Q126,188 124,220 Q80,222 36,220 Q34,188 36,156 Z" fill="#e2e7f1" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="80" y="177" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="11" fill="#1e3a8a">lower</text>
-  <text x="80" y="207" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="22" font-weight="700" fill="#1c1917">3</text>
+  <text x="134" y="242" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11" fill="#574f46">counts.get(k, 0) + 1</text>
 
-  <path d="M138,156 Q182,154 226,156 Q228,188 226,220 Q182,222 138,220 Q136,188 138,156 Z" fill="#e3eee8" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="182" y="177" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="11" fill="#065f46">upper</text>
-  <text x="182" y="207" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="22" font-weight="700" fill="#1c1917">3</text>
+  <line x1="238" y1="187" x2="290" y2="187" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <text x="132" y="244" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10.5" fill="#3d3730">counts.get(k, 0) + 1</text>
+  <text x="436" y="84" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12.5" font-weight="700" fill="#1c1917">upper &gt; lower ?</text>
+  <polygon points="436,166 414,204 458,204" fill="#f5f5f4" stroke="#1c1917" stroke-width="1.25"/>
+  <line x1="322" y1="171" x2="550" y2="157" stroke="#1c1917" stroke-width="2"/>
+  <circle cx="436" cy="164" r="4" fill="#ffffff" stroke="#1c1917" stroke-width="1.4"/>
 
-  <!-- Arrow to scale -->
-  <path d="M234,188 Q266,187 294,188" fill="none" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M286,182 L295,188 L286,194" fill="none" stroke="#1c1917" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="312" y="124" width="98" height="32" rx="2" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1.15"/>
+  <text x="361" y="144" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#1c1917">lower (3)</text>
 
-  <!-- Hand-drawn balance scale (no heavy outer box!) -->
-  <text x="436" y="84" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="12.5" font-weight="700" fill="#1c1917">strict scale: upper &gt; lower ?</text>
+  <rect x="462" y="118" width="98" height="32" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.15"/>
+  <text x="511" y="138" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#1c1917">upper (3)</text>
 
-  <!-- Fulcrum triangle -->
-  <path d="M436,166 L414,206 L458,206 Z" fill="#f5f0e6" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/>
-  <!-- Beam slightly tilted toward lower (ties go lower) -->
-  <path d="M326,170 Q436,164 546,158" fill="none" stroke="#1c1917" stroke-width="2.6" stroke-linecap="round"/>
-  <circle cx="436" cy="164" r="4.5" fill="#f2ead6" stroke="#1c1917" stroke-width="1.6"/>
+  <text x="436" y="230" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="13.5" font-weight="600" fill="#92400e">Tie tips toward lowercase</text>
 
-  <!-- Left pan: lower -->
-  <path d="M312,126 Q362,124 412,126 Q414,143 412,158 Q362,160 312,158 Q310,143 312,126 Z" fill="#e2e7f1" stroke="#1c1917" stroke-width="1.6"/>
-  <text x="362" y="147" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="12" fill="#1c1917">lower (3)</text>
+  <path d="M566,128 L636,112" fill="none" stroke="#065f46" stroke-width="1.25" marker-end="url(#arr-green)"/>
+  <text x="598" y="108" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12" fill="#065f46">yes</text>
 
-  <!-- Right pan: upper -->
-  <path d="M460,116 Q510,114 560,116 Q562,133 560,148 Q510,150 460,148 Q458,133 460,116 Z" fill="#e3eee8" stroke="#1c1917" stroke-width="1.6"/>
-  <text x="510" y="137" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="12" fill="#1c1917">upper (3)</text>
+  <path d="M566,174 L636,196" fill="none" stroke="#1e3a8a" stroke-width="1.25" marker-end="url(#arr-blue)"/>
+  <text x="596" y="207" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12" fill="#1e3a8a">no / tie</text>
 
-  <text x="436" y="230" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10.8" fill="#8c5a18">tie falls to lower!</text>
+  <rect x="642" y="84" width="166" height="54" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.25"/>
+  <text x="725" y="108" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1c1917">word.upper()</text>
+  <text x="725" y="126" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="10.5" fill="#065f46">"ViP" &#8594; "VIP"</text>
 
-  <!-- Output arrows -->
-  <path d="M566,126 Q602,112 634,111" fill="none" stroke="#065f46" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M626,105 L635,111 L626,117" fill="none" stroke="#065f46" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="600" y="106" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10.5" fill="#065f46">yes</text>
-
-  <path d="M566,178 Q602,196 634,198" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M626,192 L635,198 L626,204" fill="none" stroke="#1e3a8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="598" y="210" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10.5" fill="#1e3a8a">no / tie</text>
-
-  <!-- Output boxes -->
-  <path d="M642,84 Q724,82 806,84 Q808,112 806,138 Q724,140 642,138 Q640,112 642,84 Z" fill="#e3eee8" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="724" y="108" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="13" font-weight="700" fill="#1c1917">word.upper()</text>
-  <text x="724" y="126" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10" fill="#065f46">"ViP" -&gt; "VIP"</text>
-
-  <path d="M642,172 Q724,170 806,172 Q808,200 806,226 Q724,228 642,226 Q640,200 642,172 Z" fill="#e2e7f1" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="724" y="196" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="13" font-weight="700" fill="#1c1917">word.lower()</text>
-  <text x="724" y="214" text-anchor="middle" font-family="EB Garamond, Georgia, serif" font-size="10" fill="#1e3a8a">"maTRIx" -&gt; "matrix"</text>
+  <rect x="642" y="172" width="166" height="54" rx="2" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1.25"/>
+  <text x="725" y="196" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="13" font-weight="700" fill="#1c1917">word.lower()</text>
+  <text x="725" y="214" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="10.5" fill="#1e3a8a">"maTRIx" &#8594; "matrix"</text>
 </svg>

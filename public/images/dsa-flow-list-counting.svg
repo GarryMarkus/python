@@ -1,100 +1,87 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 296" width="840" height="296" role="img" aria-labelledby="title desc">
-  <title id="title">Row Vote Conveyor and Leaderboard Cutoff — Excalidraw Style</title>
-  <desc>Minimal hand-drawn Excalidraw-style flowcharts for 3-vote row counting and k-th place cutoff filtering with zero-score guard.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="296" viewBox="0 0 840 296" role="img" aria-labelledby="title">
+  <title id="title">Row Vote Conveyor and Leaderboard Cutoff</title>
+  
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1c1917" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#1e3a8a" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#065f46" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#9f1239" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+    <marker id="arr-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#92400e" stroke-width="1.4" stroke-linecap="square" stroke-linejoin="miter"/>
+    </marker>
+  </defs>
 
-  <rect x="0" y="0" width="840" height="296" fill="#ffffff"/>
+  <rect width="840" height="296" fill="#ffffff"/>
 
-  <!-- ==================== TOP: 3-VOTE ROW CONVEYOR ==================== -->
-  <text x="34" y="34" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13.5" font-weight="700" fill="#1e1e1e">1. 3-Vote Row Counter  (O(n) time · O(1) space)</text>
+  <text x="32" y="34" font-family="EB Garamond, Garamond, Georgia, serif" font-size="16.5" font-weight="600" fill="#1c1917">1. 3-Vote Row Counter  (O(n) time · O(1) space)</text>
 
-  <!-- Soft dashed conveyor frame -->
-  <path d="M36,56 Q214,54 392,56 Q395,84 392,110 Q214,112 36,110 Q33,84 36,56 Z" fill="#f8f9fa" stroke="#868e96" stroke-width="1.6" stroke-dasharray="6 5" stroke-linecap="round"/>
+  <rect x="32" y="54" width="364" height="58" rx="2" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.15" stroke-dasharray="5 4"/>
+  <rect x="46" y="66" width="100" height="34" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.15"/>
+  <text x="96" y="88" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#1c1917">[1,1,0] = 2</text>
+  <rect x="164" y="66" width="100" height="34" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.15"/>
+  <text x="214" y="88" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#1c1917">[1,1,1] = 3</text>
+  <rect x="282" y="66" width="100" height="34" rx="2" fill="#fbf1f3" stroke="#9f1239" stroke-width="1.15"/>
+  <text x="332" y="88" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11.5" fill="#9f1239">[1,0,0] = 1</text>
 
-  <!-- Vote card 1 -->
-  <path d="M50,67 Q98,65 146,67 Q148,83 146,98 Q98,100 50,98 Q48,83 50,67 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="98" y="87" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">[1, 1, 0] = 2</text>
+  <line x1="400" y1="83" x2="432" y2="83" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <!-- Vote card 2 -->
-  <path d="M162,67 Q210,65 258,67 Q260,83 258,98 Q210,100 162,98 Q160,83 162,67 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="210" y="87" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#1e1e1e">[1, 1, 1] = 3</text>
+  <polygon points="503,50 570,83 503,116 436,83" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1.25"/>
+  <text x="503" y="88" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#1c1917">sum &gt;= 2?</text>
 
-  <!-- Vote card 3 -->
-  <path d="M274,67 Q322,65 370,67 Q372,83 370,98 Q322,100 274,98 Q272,83 274,67 Z" fill="#ffe3e3" stroke="#1e1e1e" stroke-width="1.6" stroke-linejoin="round"/>
-  <text x="322" y="87" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12" fill="#c92a2a">[1, 0, 0] = 1</text>
+  <path d="M570,74 L630,74" fill="none" stroke="#065f46" stroke-width="1.25" marker-end="url(#arr-green)"/>
+  <text x="598" y="66" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12" fill="#065f46">yes</text>
+  <rect x="634" y="54" width="174" height="36" rx="2" fill="#f0f6f3" stroke="#065f46" stroke-width="1.25"/>
+  <text x="721" y="77" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="12" font-weight="700" fill="#065f46">keep (count += 1)</text>
 
-  <!-- Arrow to diamond -->
-  <path d="M398,83 Q418,82 436,83" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M428,77 L437,83 L428,89" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M570,94 L630,112" fill="none" stroke="#574f46" stroke-width="1.2" marker-end="url(#arr)"/>
+  <text x="592" y="116" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="12" fill="#574f46">no</text>
+  <rect x="634" y="98" width="174" height="30" rx="2" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.1"/>
+  <text x="721" y="118" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="13.5" fill="#574f46">skip row</text>
 
-  <!-- Decision diamond -->
-  <path d="M503,50 L568,83 L503,116 L438,83 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="503" y="88" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" fill="#1e1e1e">sum &gt;= 2?</text>
+  <line x1="32" y1="146" x2="808" y2="146" stroke="#d6d3d1" stroke-width="0.9" stroke-dasharray="4 4"/>
 
-  <!-- YES arrow + box -->
-  <path d="M568,72 Q598,70 626,71" fill="none" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M618,65 L627,71 L618,77" fill="none" stroke="#2b8a3e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="596" y="63" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#2b8a3e">yes</text>
+  <text x="32" y="172" font-family="EB Garamond, Garamond, Georgia, serif" font-size="16.5" font-weight="600" fill="#1c1917">2. Cutoff Qualifier  (k = 3 example · O(n) time)</text>
 
-  <path d="M634,53 Q718,51 802,53 Q805,71 802,88 Q718,90 634,88 Q631,71 634,53 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="718" y="75" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#1e1e1e">keep  (count += 1)</text>
+  <g font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11" fill="#78716c" text-anchor="middle">
+    <text x="76" y="196">0</text>
+    <text x="148" y="196">1</text>
+    <text x="220" y="196" font-weight="700" fill="#92400e">k-1 = 2</text>
+    <text x="292" y="196">3</text>
+    <text x="364" y="196">4</text>
+  </g>
 
-  <!-- NO arrow + box -->
-  <path d="M568,94 Q598,108 626,109" fill="none" stroke="#495057" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M618,103 L627,109 L618,115" fill="none" stroke="#495057" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="592" y="114" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#495057">no</text>
+  <rect x="44" y="206" width="64" height="34" fill="#f0f6f3" stroke="#065f46" stroke-width="1.15"/>
+  <text x="76" y="228" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">10</text>
+  <rect x="116" y="206" width="64" height="34" fill="#f0f6f3" stroke="#065f46" stroke-width="1.15"/>
+  <text x="148" y="228" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">9</text>
+  <rect x="188" y="206" width="64" height="34" fill="#fcf6ec" stroke="#92400e" stroke-width="1.6"/>
+  <text x="220" y="228" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#92400e">7</text>
+  <rect x="260" y="206" width="64" height="34" fill="#f0f6f3" stroke="#065f46" stroke-width="1.15"/>
+  <text x="292" y="228" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" font-weight="700" fill="#1c1917">7</text>
+  <rect x="332" y="206" width="64" height="34" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1.15"/>
+  <text x="364" y="228" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="14" fill="#78716c">0</text>
 
-  <path d="M634,96 Q718,94 802,96 Q805,111 802,124 Q718,126 634,124 Q631,111 634,96 Z" fill="#f1f3f5" stroke="#495057" stroke-width="1.5" stroke-linejoin="round"/>
-  <text x="718" y="115" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.5" fill="#495057">skip row</text>
+  <line x1="220" y1="242" x2="220" y2="255" stroke="#92400e" stroke-width="1.2"/>
+  <rect x="118" y="256" width="204" height="28" rx="2" fill="#fcf6ec" stroke="#92400e" stroke-width="1.1"/>
+  <text x="220" y="274" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11" font-weight="700" fill="#92400e">cutoff = scores[k - 1] (O(1))</text>
 
-  <!-- Subtle hand-drawn divider -->
-  <path d="M36,144 Q420,142 804,145" fill="none" stroke="#dee2e6" stroke-width="1.8" stroke-dasharray="6 6" stroke-linecap="round"/>
+  <line x1="402" y1="223" x2="458" y2="223" stroke="#1c1917" stroke-width="1.25" marker-end="url(#arr)"/>
 
-  <!-- ==================== BOTTOM: LEADERBOARD CUTOFF ==================== -->
-  <text x="34" y="172" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="13.5" font-weight="700" fill="#1e1e1e">2. Cutoff Qualifier  (k = 3 example · O(n) time)</text>
+  <rect x="466" y="190" width="342" height="66" rx="2" fill="#fafaf9" stroke="#1c1917" stroke-width="1.15"/>
+  <text x="637" y="211" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="13.5" font-weight="600" fill="#1c1917">Must pass both checks:</text>
+  <rect x="482" y="220" width="142" height="26" rx="2" fill="#f2f5fb" stroke="#1e3a8a" stroke-width="1"/>
+  <text x="553" y="237" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11" font-weight="700" fill="#1e3a8a">score &gt;= cutoff</text>
+  <text x="637" y="237" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="13.5" font-weight="600" fill="#1c1917">and</text>
+  <rect x="652" y="220" width="140" height="26" rx="2" fill="#fbf1f3" stroke="#9f1239" stroke-width="1"/>
+  <text x="722" y="237" text-anchor="middle" font-family="Courier Prime, Courier New, ui-monospace, monospace" font-size="11" font-weight="700" fill="#9f1239">score &gt; 0</text>
 
-  <!-- Index labels -->
-  <text x="78" y="196" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#868e96">0</text>
-  <text x="150" y="196" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#868e96">1</text>
-  <text x="222" y="196" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" font-weight="700" fill="#e67700">k-1 = 2</text>
-  <text x="294" y="196" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#868e96">3</text>
-  <text x="366" y="196" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#868e96">4</text>
-
-  <!-- Score boxes -->
-  <path d="M46,204 Q78,202 110,204 Q112,221 110,238 Q78,240 46,238 Q44,221 46,204 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.6"/>
-  <text x="78" y="226" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" fill="#1e1e1e">10</text>
-
-  <path d="M118,204 Q150,202 182,204 Q184,221 182,238 Q150,240 118,238 Q116,221 118,204 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.6"/>
-  <text x="150" y="226" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" fill="#1e1e1e">9</text>
-
-  <path d="M190,204 Q222,202 254,204 Q256,221 254,238 Q222,240 190,238 Q188,221 190,204 Z" fill="#fff3bf" stroke="#e67700" stroke-width="2.1"/>
-  <text x="222" y="226" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" font-weight="700" fill="#1e1e1e">7</text>
-
-  <path d="M262,204 Q294,202 326,204 Q328,221 326,238 Q294,240 262,238 Q260,221 262,204 Z" fill="#d3f9d8" stroke="#1e1e1e" stroke-width="1.6"/>
-  <text x="294" y="226" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" fill="#1e1e1e">7</text>
-
-  <path d="M334,204 Q366,202 398,204 Q400,221 398,238 Q366,240 334,238 Q332,221 334,204 Z" fill="#f1f3f5" stroke="#868e96" stroke-width="1.5"/>
-  <text x="366" y="226" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="14" fill="#868e96">0</text>
-
-  <!-- Cutoff callout note -->
-  <path d="M222,240 Q221,249 222,256" fill="none" stroke="#e67700" stroke-width="1.6" stroke-linecap="round"/>
-  <path d="M126,257 Q222,255 318,257 Q320,271 318,283 Q222,285 126,283 Q124,271 126,257 Z" fill="#fff3bf" stroke="#e67700" stroke-width="1.4"/>
-  <text x="222" y="274" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11" fill="#1e1e1e">cutoff = scores[k - 1]  (O(1))</text>
-
-  <!-- Arrow right to double-gate -->
-  <path d="M406,221 Q434,220 458,221" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M450,215 L459,221 L450,227" fill="none" stroke="#1e1e1e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-
-  <!-- Double-gate sketch box -->
-  <path d="M468,188 Q636,186 804,188 Q806,222 804,254 Q636,256 468,254 Q466,222 468,188 Z" fill="#f8f9fa" stroke="#1e1e1e" stroke-width="1.8" stroke-linejoin="round"/>
-  <text x="636" y="209" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.5" font-weight="700" fill="#1e1e1e">pass both gates:</text>
-
-  <path d="M484,218 Q554,216 624,218 Q626,232 624,244 Q554,246 484,244 Q482,232 484,218 Z" fill="#d0ebff" stroke="#1e1e1e" stroke-width="1.4"/>
-  <text x="554" y="236" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.5" fill="#1e1e1e">score &gt;= cutoff</text>
-
-  <text x="636" y="236" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="12.5" font-weight="700" fill="#1e1e1e">&amp;</text>
-
-  <path d="M648,218 Q718,216 788,218 Q790,232 788,244 Q718,246 648,244 Q646,232 648,218 Z" fill="#ffe3e3" stroke="#1e1e1e" stroke-width="1.4"/>
-  <text x="718" y="236" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="11.5" fill="#c92a2a">score &gt; 0</text>
-
-  <text x="636" y="274" text-anchor="middle" font-family="Segoe Print, Ink Free, Comic Sans MS, cursive" font-size="10.5" fill="#495057">ties pass (both 7s) · 0 never passes</text>
+  <text x="637" y="275" text-anchor="middle" font-family="EB Garamond, Garamond, Georgia, serif" font-size="13" fill="#574f46">Ties pass (both 7s) · 0 never advances</text>
 </svg>
