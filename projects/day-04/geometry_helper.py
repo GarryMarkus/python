@@ -1,8 +1,4 @@
-"""Geometry helper with clean scope, type hints, docstrings, and PEP 8.
-
-Pure calculation helpers accept typed dimensions and return float results
-without touching global state. All CLI interaction is isolated inside main().
-"""
+"""Geometry helper with clean scope, docstrings, type hints, and PEP 8."""
 
 PI: float = 3.14159
 DEFAULT_HEIGHT: float = 1.0
@@ -10,16 +6,22 @@ DEFAULT_HEIGHT: float = 1.0
 
 def rectangle_area(width: float, height: float) -> float:
     """Return the area of a rectangle rounded to 2 decimal places."""
+    if width < 0 or height < 0:
+        raise ValueError("Dimensions cannot be negative.")
     return round(width * height, 2)
 
 
 def circle_area(radius: float, pi: float = PI) -> float:
-    """Return the area of a circle using pi rounded to 2 decimal places."""
+    """Return the area of a circle rounded to 2 decimal places."""
+    if radius < 0:
+        raise ValueError("Radius cannot be negative.")
     return round(pi * (radius ** 2), 2)
 
 
 def triangle_area(base: float, height: float = DEFAULT_HEIGHT) -> float:
     """Return the area of a triangle given base and optional height."""
+    if base < 0 or height < 0:
+        raise ValueError("Dimensions cannot be negative.")
     return round(0.5 * base * height, 2)
 
 
@@ -29,59 +31,41 @@ def box_volume(
     height: float = DEFAULT_HEIGHT,
 ) -> float:
     """Return the volume of a 3D box using an optional default height."""
+    if length < 0 or width < 0 or height < 0:
+        raise ValueError("Dimensions cannot be negative.")
     return round(length * width * height, 2)
-
-
-def read_float(prompt: str) -> float:
-    """Prompt the user and return the input parsed as a float."""
-    raw_value: str = input(prompt).strip()
-    return float(raw_value)
-
-
-def calculate_shape(shape: str) -> str:
-    """Collect local dimensions for the chosen shape and format its output."""
-    if shape == "rectangle":
-        width: float = read_float("Width: ")
-        height: float = read_float("Height: ")
-        return f"Rectangle area = {rectangle_area(width, height)}"
-
-    if shape == "circle":
-        radius: float = read_float("Radius: ")
-        return f"Circle area = {circle_area(radius)}"
-
-    if shape == "triangle":
-        base: float = read_float("Base: ")
-        height = read_float("Height: ")
-        return f"Triangle area = {triangle_area(base, height)}"
-
-    if shape == "box":
-        length: float = read_float("Length: ")
-        width = read_float("Width: ")
-        height_prompt: str = (
-            f"Height (press Enter for default {DEFAULT_HEIGHT}): "
-        )
-        height_text: str = input(height_prompt).strip()
-        volume: float = (
-            box_volume(length, width)
-            if height_text == ""
-            else box_volume(length, width, float(height_text))
-        )
-        return f"Box volume = {volume}"
-
-    return "Unknown shape. Choose rectangle, circle, triangle, or box."
 
 
 def main() -> None:
     """Run the interactive CLI geometry helper."""
-    print("=== Geometry Helper (Day 4 Refactored) ===")
-    prompt: str = "Shape (rectangle / circle / triangle / box): "
-    shape: str = input(prompt).strip().lower()
+    print("=== Geometry Helper (Day 4) ===")
+    shape: str = input("Shape (rectangle / circle / triangle / box): ").strip().lower()
     try:
-        result_message: str = calculate_shape(shape)
-    except ValueError:
-        print("Enter a valid number.")
-        return
-    print(result_message)
+        if shape == "rectangle":
+            w = float(input("Width: ").strip())
+            h = float(input("Height: ").strip())
+            print(f"Rectangle area = {rectangle_area(w, h)}")
+        elif shape == "circle":
+            r = float(input("Radius: ").strip())
+            print(f"Circle area = {circle_area(r)}")
+        elif shape == "triangle":
+            b = float(input("Base: ").strip())
+            h = float(input("Height: ").strip())
+            print(f"Triangle area = {triangle_area(b, h)}")
+        elif shape == "box":
+            length = float(input("Length: ").strip())
+            width = float(input("Width: ").strip())
+            raw_h = input(f"Height (Enter for {DEFAULT_HEIGHT}): ").strip()
+            vol = (
+                box_volume(length, width)
+                if raw_h == ""
+                else box_volume(length, width, float(raw_h))
+            )
+            print(f"Box volume = {vol}")
+        else:
+            print("Unknown shape. Choose rectangle, circle, triangle, or box.")
+    except ValueError as error:
+        print(f"Check your input: {error}")
 
 
 if __name__ == "__main__":

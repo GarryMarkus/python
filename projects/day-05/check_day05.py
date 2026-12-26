@@ -1,34 +1,25 @@
-"""Run with Python to check the two practice programs."""
+"""Self-checks for Day 5 (guessing_game.py and watchlist.py)."""
 
-from smart_greeter import greet
-from split_tip_calculator import money, parse_bill, split_bill, tip_cents
+from guessing_game import evaluate_guess, play_round
+from watchlist import add_title, filter_titles, format_watchlist, remove_at, sort_titles
 
+assert evaluate_guess(25, 50) == "low"
+assert evaluate_guess(75, 50) == "high"
+assert evaluate_guess(50, 50) == "correct"
 
-assert greet("  aDA Lovelace ", " MORNING ") == "Good morning, Ada!"
-assert greet("  ", "midnight") == "Hello, Friend!"
-assert greet("Jo", goal="  ") == "Hello, Jo!"
-assert parse_bill("$8.5") == 850
-assert tip_cents(10, 15) == 2
-assert money(305) == "$3.05"
-assert split_bill(1150, 3) == (383, 1)
-assert split_bill(1200, 3) == (400, 0)
-for diners in range(1, 11):
-    for total in range(101):
-        base, extra = split_bill(total, diners)
-        assert 0 <= extra < diners
-        assert base * diners + extra == total
+inputs = iter(["bad", "200", "50", "75", "63"])
+logs = []
+assert play_round(63, read_input=lambda _: next(inputs), write_output=logs.append) is True
+assert any("You got 63 in 3 tries!" in line for line in logs)
 
-for function, args in [
-    (parse_bill, ("8.555",)),
-    (parse_bill, ("-1",)),
-    (tip_cents, (100, -1)),
-    (split_bill, (100, 0)),
-]:
-    try:
-        function(*args)
-    except ValueError:
-        pass
-    else:
-        raise AssertionError(f"{function.__name__} accepted {args}")
+items = []
+add_title(items, "  Dune  ")
+add_title(items, "Arrival")
+sort_titles(items)
+assert items == ["Arrival", "Dune"]
+assert filter_titles(items, "dune") == ["Dune"]
+assert format_watchlist(items) == "1. Arrival\n2. Dune"
+assert remove_at(items, 1) == "Arrival"
+assert items == ["Dune"]
 
-print("All checks passed.")
+print("All Day 5 checks passed.")

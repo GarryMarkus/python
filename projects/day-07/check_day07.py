@@ -1,74 +1,32 @@
-"""Run with Python to verify both Day 7 branching scripts and doctests."""
+"""Self-checks for Day 7 (safe_calculator.py and word_frequency_io.py)."""
 
-import doctest
+from pathlib import Path
+import tempfile
 
-import grade_evaluator
-import parity_leap_checker
-from grade_evaluator import grade_status, letter_grade
-from parity_leap_checker import (
-    describe_number,
-    describe_year,
-    is_even,
-    is_leap_year,
-)
+from safe_calculator import safe_calculate
+from word_frequency_io import save_word_report
 
-for module in (grade_evaluator, parity_leap_checker):
-    result = doctest.testmod(module)
-    assert result.failed == 0, f"Doctest failed in {module.__name__}"
+with tempfile.TemporaryDirectory() as tmp:
+    tmp_dir = Path(tmp)
+    log_file = tmp_dir / "history.txt"
+    assert safe_calculate("100", "/", "4", log_file) == "100.0 / 4.0 = 25.0"
+    assert "cannot divide by zero" in safe_calculate("10", "/", "0", log_file)
+    assert "Error:" in safe_calculate("oops", "+", "2", log_file)
+    lines = log_file.read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 3
 
-# Grade boundary checks
-for score, expected in [
-    (100, "A"),
-    (90, "A"),
-    (89.9, "B"),
-    (80, "B"),
-    (79.9, "C"),
-    (70, "C"),
-    (69.9, "D"),
-    (60, "D"),
-    (59.9, "F"),
-    (0, "F"),
-]:
-    assert letter_grade(score) == expected, f"Expected {expected} for {score}"
+    in_txt = tmp_dir / "notes.txt"
+    out_txt = tmp_dir / "report.txt"
+    in_txt.write_text("Python, Python! Test clean code and python.", encoding="utf-8")
+    ranked = save_word_report(in_txt, out_txt)
+    assert ranked[0] == ("python", 3)
+    assert "python: 3" in out_txt.read_text(encoding="utf-8")
 
-assert grade_status(90) == "Score 90 -> Grade A (Pass)"
-assert grade_status(55) == "Score 55 -> Grade F (Needs Retry)"
-
-# Parity & sign checks
-assert is_even(0) is True
-assert is_even(-4) is True
-assert is_even(-3) is False
-assert describe_number(12) == "12 is even and positive."
-assert describe_number(0) == "0 is even and zero."
-assert describe_number(-5) == "-5 is odd and negative."
-
-# Leap-year rule checks (400 / 100 / 4 / other)
-for year, expected in [
-    (2000, True),
-    (2400, True),
-    (1900, False),
-    (2100, False),
-    (2024, True),
-    (2025, False),
-    (1, False),
-]:
-    assert is_leap_year(year) is expected, f"Wrong leap result for {year}"
-
-assert "366 days" in describe_year(2024)
-assert "365 days" in describe_year(1900)
-
-# Invalid input guards
-for fn, bad in [
-    (letter_grade, -0.1),
-    (letter_grade, 100.1),
-    (is_leap_year, 0),
-    (is_leap_year, -2024),
-]:
     try:
-        fn(bad)
-    except ValueError:
+        save_word_report(tmp_dir / "missing.txt", out_txt)
+    except FileNotFoundError:
         pass
     else:
-        raise AssertionError(f"{fn.__name__} accepted {bad}")
+        raise AssertionError("missing input file did not raise FileNotFoundError")
 
 print("All Day 7 checks passed.")
