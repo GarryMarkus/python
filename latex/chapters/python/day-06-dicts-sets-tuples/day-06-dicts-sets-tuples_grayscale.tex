@@ -1,0 +1,75 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 06}{TRACK 01 --- PYTHON}%
+  {Dictionaries, Sets \& Tuples}%
+  {Store key-value pairs safely with dict.get() and .items(), remove duplicates with sets (union/intersection), unpack immutable tuples, and build a Word-Frequency Analyzer CLI.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 2 FIGURES \quad\textbullet\quad 1 LAB}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Dictionaries \& Safe Lookup (.get, .items)}
+
+A \textbf{dictionary} (\code{dict}) maps unique \textbf{hashable} keys to values in \code{O(1)} average time. Use \code{d.get(key, 0)} to avoid \code{KeyError} and \code{d.items()} to loop over \code{(key, value)} pairs.
+
+\refbtn[Read]{Docs}{Python 3 Tutorial: Data Structures}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html}
+
+\section{Sets \& Tuples (Uniqueness \& Unpacking)}
+
+A \textbf{set} holds unique items and supports \textbf{union} (\code{|}) and \textbf{intersection} (\code{\&}). Always use \code{set()} for an empty set. A \textbf{tuple} is an immutable sequence ideal for fixed records and clean \textbf{unpacking}.
+
+\lessonfig{../../../assets_grayscale/python-set-operations.png}{FIG 01 --- Set operators: | union, \& intersection, - difference, \^{} symmetric difference.}
+\lessonfig[0.52\linewidth]{../../../assets_grayscale/ref-tuple-unpacking.png}{FIG 02 --- Unpacking binds tuple fields directly into clear variable names.}
+
+\section{Word-Frequency Analyzer CLI}
+
+\begin{tipbox}[LAB --- WORD-FREQUENCY ANALYZER]
+Normalize text with \code{.casefold()}, strip punctuation, count words with \code{dict.get()}, rank via \code{(-count, word)}, and compare vocabularies with set union and intersection.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{What does \code{counts.get(word, 0)} return when \code{word} is missing?}%
+  {Raises \code{KeyError}}%
+  {Returns \code{0} without inserting the key.}%
+  {Inserts \code{word: 0} and returns \code{None}.}
+
+\quizitem{2}{How do you create an empty Python \code{set}?}%
+  {\code{\{\}}}%
+  {\code{set()}}%
+  {\code{()}}
+
+\quizitem{3}{With \code{head, *rest = (10, 20, 30)}, what type is \code{rest}?}%
+  {A \code{list}: \code{[20, 30]}}%
+  {A \code{tuple}: \code{(20, 30)}}%
+  {Raises \code{ValueError}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} \code{.get(key, default)} leaves the dict unchanged.\par
+\textbf{2: B.} \code{\{\}} creates an empty dict.\par
+\textbf{3: A.} Starred unpacking always produces a \code{list}.
+\end{notebox}
+
+\subsection{Day 6 Checklist}
+\begin{itemize}
+  \checkrow{Count safely with \code{dict.get()} and sort via \code{.items()}.}
+  \checkrow{Practice \code{|}, \code{\&}, \code{-}, and \code{set()} vs \code{\{\}}.}
+  \checkrow{Unpack a tuple directly into named variables.}
+  \checkrow{Pass \code{python projects/day-06/check\_day06.py} cleanly.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{Analyzer --- projects/day-06/word\_frequency.py}{../../../../projects/day-06/word_frequency.py}
+\pyfile{Test Suite --- projects/day-06/check\_day06.py}{../../../../projects/day-06/check_day06.py}
+
+\modulefooterlink{End of Day 06 --- Dictionaries, Sets \& Tuples}{https://python.garrymarkus.xyz/days/day-06-dicts-sets-tuples/}
+
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 05}{TRACK 01 --- PYTHON}%
+  {while \& for Loops, Slicing \\ \& Lists}%
+  {Repeat work with while/for/break/continue, slice strings with [start:stop:step], manage ordered lists with .append/.pop/.sort/enumerate/comprehensions, and build 2 CLI apps.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 2 SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{while Loops, break \& continue}
+
+A \textbf{while loop} repeats while a condition remains true. Always include an \textbf{infinite-loop guard} so it terminates. Use \code{continue} to skip to the next check and \code{break} to exit early.
+
+\lessonfig{../../../assets/python-while-loop-flow.png}{FIG 01 --- continue jumps back without incrementing attempts; break exits straight out of the loop.}
+\lessonfig[0.64\linewidth]{../../../../public/images/ref-while-binary-search.png}{FIG 02 --- Every safe while loop moves closer to its stopping condition.}
+
+\refbtn[Watch]{Video}{CS50P Lecture 2: Loops}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/-7xg8pGcP6w}
+
+\section{for Loops, range() \& Slicing}
+
+\textbf{Iteration} steps through a sequence with a \code{for} loop. Both \code{range()} and \textbf{slicing} (\code{[start:stop:step]}) follow the \textbf{half-open} rule: \code{start} is included and \code{stop} is excluded.
+
+\lessonfig{../../../assets/python-slice-ruler.png}{FIG 03 --- s[1:5] stops before index 5, yielding 'icyc' (length 4).}
+
+\section{Lists, Methods \& Comprehensions}
+
+A Python \textbf{list} is an ordered, \textbf{mutable} sequence. In-place methods (\code{.append()}, \code{.sort()}) return \code{None}, while \code{sorted()} and \textbf{list comprehensions} build a brand-new list.
+
+\lessonfig[0.62\linewidth]{../../../../public/images/ref-listcomp-codes.png}{FIG 04 --- List comprehensions express a transformation or filter in one clear line.}
+
+\section{Number Guessing Game \& Watchlist Manager}
+
+\begin{tipbox}[DAY 5 LABS]
+Build \code{guessing\_game.py} (skip bad guesses with \code{continue}, replay with \code{while True}/\code{break}) and \code{watchlist.py} (\code{.append}, \code{.pop}, \code{.sort}, \code{enumerate}, and list comprehensions).
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{What does \code{continue} do inside a \code{while} loop?}%
+  {Exits the entire loop immediately.}%
+  {Skips the rest of the current turn and re-checks the guard.}%
+  {Restarts the script.}
+
+\quizitem{2}{For \code{s = "bicycle"}, what does \code{s[::-2]} return?}%
+  {\code{'elcycib'}}%
+  {\code{'eccb'}}%
+  {\code{'bcl'}}
+
+\quizitem{3}{What does \code{items.sort()} return?}%
+  {A new sorted list}%
+  {\code{None} (sorts in place)}%
+  {A sorted tuple}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} \code{continue} ends only the current iteration.\par
+\textbf{2: B.} Stepping by \code{-2} walks backward: \code{e, c, c, b}.\par
+\textbf{3: B.} In-place list mutations return \code{None}.
+\end{notebox}
+
+\subsection{Day 5 Checklist}
+\begin{itemize}
+  \checkrow{Trace a \code{while} loop using \code{continue} and \code{break}.}
+  \checkrow{Use half-open \code{range()} bounds and \code{[start:stop:step]} slicing.}
+  \checkrow{Build \code{guessing\_game.py} and \code{watchlist.py}.}
+  \checkrow{Pass \code{python projects/day-05/check\_day05.py} cleanly.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{Guessing Game --- projects/day-05/guessing\_game.py}{../../../../projects/day-05/guessing_game.py}
+\pyfile{Watchlist --- projects/day-05/watchlist.py}{../../../../projects/day-05/watchlist.py}
+\pyfile{Test Suite --- projects/day-05/check\_day05.py}{../../../../projects/day-05/check_day05.py}
+
+\modulefooterlink{End of Day 05 --- Loops, Slicing \& Lists}{https://python.garrymarkus.xyz/days/day-05-loops-slicing-lists/}
+
+\end{document}

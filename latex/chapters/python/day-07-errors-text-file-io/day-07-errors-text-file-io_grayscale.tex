@@ -1,0 +1,76 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 07}{TRACK 01 --- PYTHON}%
+  {Error Handling \& Text File I/O}%
+  {Catch narrow exceptions (ValueError, ZeroDivisionError, FileNotFoundError), save text files safely with with open() and pathlib, and upgrade Calculator and Word-Frequency with .txt persistence.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 1 FIGURE \quad\textbullet\quad 2 SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Error Handling: try, except, else \& finally}
+
+\textbf{Exceptions} happen when valid syntax hits bad data or missing files. Keep \code{try:} blocks narrow, handle specific errors (\code{ValueError}, \code{ZeroDivisionError}, \code{FileNotFoundError}), put clean follow-up code in \code{else:}, and put logging or cleanup in \code{finally:}.
+
+\lessonfig[0.42\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep try blocks narrow so except catches only the expected error.}
+
+\refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
+\refbtn[Watch]{Video}{CS50P Lecture 6: File I/O}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/KD-Yoel6EVQ}
+
+\section{Text File I/O (with open \& pathlib)}
+
+\textbf{File I/O} persists data on disk after a program exits. Use \code{with open(...)} so Python closes files automatically even if an error happens, and use \code{pathlib.Path} for clean cross-platform paths.
+
+\section{Upgrade 2 Scripts With .txt Persistence}
+
+\begin{tipbox}[DAY 7 LABS]
+\code{safe\_calculator.py} appends every calculation and error to \code{calc\_history.txt} inside \code{finally:}. \code{word\_frequency\_io.py} reads a UTF-8 \code{.txt} file safely and saves ranked counts to a report file.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{When does the \code{else:} block inside \code{try/except/else/finally} run?}%
+  {Only when \code{try} succeeded with no error.}%
+  {Only when \code{except} ran.}%
+  {Always.}
+
+\quizitem{2}{Why prefer \code{with open(path) as f:}?}%
+  {It closes the file automatically even on errors.}%
+  {It converts text into JSON automatically.}%
+  {It prevents \code{FileNotFoundError}.}
+
+\quizitem{3}{Which mode appends new lines without erasing old history?}%
+  {\code{"r"}}%
+  {\code{"w"}}%
+  {\code{"a"}}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} \code{else} runs only on the clean path; \code{finally} always runs.\par
+\textbf{2: A.} Context managers guarantee cleanup.\par
+\textbf{3: C.} Mode \code{"a"} appends to the end of the file.
+\end{notebox}
+
+\subsection{Day 7 Checklist}
+\begin{itemize}
+  \checkrow{Catch narrow exception types instead of bare \code{except:}.}
+  \checkrow{Read and write UTF-8 \code{.txt} files with \code{with open()} and \code{pathlib}.}
+  \checkrow{Run \code{safe\_calculator.py} and \code{word\_frequency\_io.py}.}
+  \checkrow{Pass \code{python projects/day-07/check\_day07.py} cleanly.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{Safe Calculator --- projects/day-07/safe\_calculator.py}{../../../../projects/day-07/safe_calculator.py}
+\pyfile{Word-Frequency I/O --- projects/day-07/word\_frequency\_io.py}{../../../../projects/day-07/word_frequency_io.py}
+\pyfile{Test Suite --- projects/day-07/check\_day07.py}{../../../../projects/day-07/check_day07.py}
+
+\modulefooterlink{End of Day 07 --- Error Handling \& Text File I/O}{https://python.garrymarkus.xyz/days/day-07-errors-text-file-io/}
+
+\end{document}

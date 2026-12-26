@@ -1,0 +1,86 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 04}{TRACK 01 --- PYTHON}%
+  {Functions, Scope, Docstrings, \\ Type Hints \& PEP 8}%
+  {Write reusable functions with def, return, default arguments, clean LEGB scope, docstrings, type hints, and PEP 8 style --- then build Converter, Geometry Helper, and refactor Day 2 calculators.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 4 FIGURES \quad\textbullet\quad 3 SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Functions (def, return \& Defaults)}
+
+A \textbf{function} is a named, reusable block defined with \code{def}. Keep calculation helpers pure by returning values with \code{return} instead of printing inside them.
+
+\lessonfig{../../../assets/python-function-anatomy.png}{FIG 01 --- Anatomy of a Python function: def, name, parameters, default values, docstring, body, and return.}
+\lessonfig{../../../assets/python-return-vs-print.png}{FIG 02 --- return sends a reusable value back to the caller; print only displays text and returns None.}
+
+\section{Local vs Global Scope}
+
+\textbf{Scope} decides where a variable exists. Python looks up names in \textbf{LEGB} order: Local, Enclosing, Global, then Built-in. Keep unchanging constants \code{UPPER\_CASE} at module level and keep working variables local.
+
+\lessonfig{../../../assets/python-scope-legb.png}{FIG 03 --- LEGB scope resolution order in Python.}
+
+\section{Docstrings, Type Hints \& PEP 8}
+
+A \textbf{docstring} explains what a function does right beneath \code{def}, \textbf{type hints} annotate expected parameter and return types, and \textbf{PEP 8} defines Python's official naming and formatting conventions.
+
+\lessonfig{../../../assets/python-type-hints-pep8.png}{FIG 04 --- Type hints, docstring, snake\_case naming, and 4-space indentation following PEP 8.}
+
+\refbtn[Read]{Docs}{PEP 8 --- Style Guide for Python Code}{Python Enhancement Proposals (peps.python.org)}{https://peps.python.org/pep-0008/}
+\refbtn[Read]{Docs}{Python Documentation: typing Module}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/typing.html}
+
+\section{Converter, Geometry Helper \& Day 2 Refactor}
+
+\begin{tipbox}[DAY 4 LABS]
+Build \code{unit\_currency\_converter.py} and \code{geometry\_helper.py} with \code{main()} and type hints, and refactor Day 2's calculator and split-tip scripts into pure testable helpers inside \code{calculator\_refactored.py}.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{What does a function return if it has no \code{return} statement?}%
+  {\code{0}}%
+  {\code{None}}%
+  {The last printed string}
+
+\quizitem{2}{What is Python's scope lookup order?}%
+  {Local, Enclosing, Global, Built-in}%
+  {Global, Local, Built-in, Enclosing}%
+  {Built-in, Global, Enclosing, Local}
+
+\quizitem{3}{Does Python enforce type hints automatically at runtime?}%
+  {Yes, it raises TypeError immediately.}%
+  {No, they help editors, linters, and readers.}%
+  {Only inside \code{main()}.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} Functions without an explicit return value return \code{None}.\par
+\textbf{2: A.} Python searches Local, Enclosing, Global, then Built-in (LEGB).\par
+\textbf{3: B.} Type hints are documentation and static-analysis metadata, not runtime enforcement.
+\end{notebox}
+
+\subsection{Day 4 Checklist}
+\begin{itemize}
+  \checkrow{Write pure typed helpers returning values instead of printing inside calculations.}
+  \checkrow{Keep constants \code{UPPER\_CASE} and prompts isolated inside \code{main()}.}
+  \checkrow{Refactor Day 2 calculators into \code{calculator\_refactored.py}.}
+  \checkrow{Pass \code{python projects/day-04/check\_day04.py} cleanly.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{Converter --- projects/day-04/unit\_currency\_converter.py}{../../../../projects/day-04/unit_currency_converter.py}
+\pyfile{Geometry --- projects/day-04/geometry\_helper.py}{../../../../projects/day-04/geometry_helper.py}
+\pyfile{Refactored Calculators --- projects/day-04/calculator\_refactored.py}{../../../../projects/day-04/calculator_refactored.py}
+\pyfile{Test Suite --- projects/day-04/check\_day04.py}{../../../../projects/day-04/check_day04.py}
+
+\modulefooterlink{End of Day 04 --- Functions, Scope, Typing \& PEP 8}{https://python.garrymarkus.xyz/days/day-04-functions-scope-typing-pep8/}
+
+\end{document}

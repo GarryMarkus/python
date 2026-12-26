@@ -1,0 +1,87 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 03}{TRACK 01 --- PYTHON}%
+  {Conditionals (if, elif, else), \\ Comparisons \& Logical Operators}%
+  {Make decisions in Python with ordered if/elif/else branches, comparison chaining, and/or/not truthiness, then build Grade Evaluator and Parity/Leap-Year CLIs.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 3 FIGURES \quad\textbullet\quad 2 SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Branching with if, elif \& else}
+
+\textbf{Branching} (control flow) means teaching your script to pick one path over another based on a true or false condition. Python evaluates an \code{if} / \code{elif} / \code{else} chain from top to bottom, executes the \textbf{first} matching branch, and skips the rest. Place narrower checks (like \code{score >= 90}) before broader ones (like \code{score >= 60}).
+
+\lessonfig[0.64\linewidth]{../../../assets_grayscale/ref-if-elif-branching.png}{FIG 01 --- Only one branch runs per call when conditions are chained with elif.}
+
+\refbtn[Watch]{Video}{CS50P Lecture 1: Conditionals}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/_b6NgY_pMdw}
+
+\section{Comparison Operators \& Chaining}
+
+\textbf{Comparison operators} test how two values relate and return \code{True} or \code{False}. \textbf{Chaining} combines two comparisons into one readable expression such as \code{0 <= score <= 100}. Never confuse \code{=} (assignment) with \code{==} (equality).
+
+\lessonfig[0.54\linewidth]{../../../assets_grayscale/ref-is-none-check.png}{FIG 02 --- Reserve is and is not for None checks; use == and != for numbers and strings.}
+
+\section{Logical Operators \& Truthiness}
+
+\textbf{Logical operators} (\code{and}, \code{or}, \code{not}) combine multiple conditions, while \textbf{truthiness} treats empty values like \code{0}, \code{""}, \code{[]}, and \code{None} as \code{False} inside an \code{if} check. Add parentheses whenever mixing \code{and} with \code{or}.
+
+\section{Build 2 Branching CLI Scripts}
+
+\lessonfig{../../../assets_grayscale/python-leap-year-tree.png}{FIG 03 --- 2000 is a leap year (divisible by 400), 1900 is common (divisible by 100 only), and 2024 is a leap year (divisible by 4).}
+
+\begin{tipbox}[LAB 01 --- GRADE EVALUATOR]
+Validate \code{0 <= score <= 100}, check thresholds descending (90, 80, 70, 60), and return \code{Pass} or \code{Needs Retry}.
+\end{tipbox}
+
+\begin{tipbox}[LAB 02 --- PARITY \& LEAP-YEAR CHECKER]
+Return \code{number \% 2 == 0} directly, classify sign, and apply \code{(year \% 4 == 0 and year \% 100 != 0) or (year \% 400 == 0)}.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{If \code{if score >= 60:} comes before \code{elif score >= 90:}, what happens when \code{score = 95}?}%
+  {It matches \code{>= 90}.}%
+  {It matches \code{>= 60} and skips the rest.}%
+  {Python raises \code{SyntaxError}.}
+
+\quizitem{2}{Which expression checks that \code{score} sits inside 0 to 100 inclusive?}%
+  {\code{0 <= score <= 100}}%
+  {\code{0 <= score or score <= 100}}%
+  {\code{score = 0..100}}
+
+\quizitem{3}{Why is 1900 not a leap year?}%
+  {It is not divisible by 4.}%
+  {It is divisible by 100, and not divisible by 400.}%
+  {Odd centuries cannot be leap years.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: B.} Python stops at the first matching branch.\par
+\textbf{2: A.} Chained comparisons check both bounds while evaluating \code{score} once.\par
+\textbf{3: B.} Century years require divisibility by 400 to be leap years.
+\end{notebox}
+
+\subsection{Day 3 Checklist}
+\begin{itemize}
+  \checkrow{Trace an ordered \code{if/elif/else} chain without shadowing branches.}
+  \checkrow{Use comparison chaining and \code{is None} checks accurately.}
+  \checkrow{Build \code{grade\_evaluator.py} and \code{parity\_leap\_checker.py}.}
+  \checkrow{Pass \code{python projects/day-03/check\_day03.py} cleanly.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{Lab 01 --- projects/day-03/grade\_evaluator.py}{../../../../projects/day-03/grade_evaluator.py}
+\pyfile{Lab 02 --- projects/day-03/parity\_leap\_checker.py}{../../../../projects/day-03/parity_leap_checker.py}
+\pyfile{Test Suite --- projects/day-03/check\_day03.py}{../../../../projects/day-03/check_day03.py}
+
+\modulefooterlink{End of Day 03 --- Conditionals, Comparisons \& Logic}{https://python.garrymarkus.xyz/days/day-03-conditionals-comparisons-logic/}
+
+\end{document}

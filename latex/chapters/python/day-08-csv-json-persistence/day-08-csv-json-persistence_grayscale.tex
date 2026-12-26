@@ -1,0 +1,73 @@
+\documentclass[11pt,twoside]{article}
+\usepackage[grayscale]{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 08}{TRACK 01 --- PYTHON}%
+  {CSV \& JSON Persistence}%
+  {Work safely with tabular CSV files (DictReader/DictWriter) and structured JSON records (json.dump, json.load, JSONDecodeError), then build a persistent JSON Expense helper.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 2 SCRIPTS}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{CSV Tables (DictReader \& DictWriter)}
+
+\textbf{CSV} stores flat tabular rows. Always use Python's \code{csv} module (passing \code{newline=""}) so commas inside quoted fields like \code{"Tea, Lemon"} parse correctly.
+
+\section{JSON Persistence \& JSONDecodeError}
+
+\textbf{JSON} saves nested lists, dicts, numbers, and booleans cleanly as text. Use \code{json.dump(..., indent=2)} to write readable files, \code{json.load()} to read them back, and catch \code{json.JSONDecodeError} so broken files return \code{[]} safely.
+
+\refbtn[Read]{Docs}{Python Standard Library: json Module}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/json.html}
+
+\section{Persistent JSON Expense Helper}
+
+\begin{tipbox}[LAB --- JSON EXPENSE HELPER]
+Load records defensively, reject blank titles and non-positive amounts, append the new record, save with \code{indent=2}, and compute the total spent.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{Why use \code{csv.DictReader} instead of \code{line.split(",")}?}%
+  {It handles quoted commas and maps columns by header name.}%
+  {It writes binary files.}%
+  {It removes duplicates automatically.}
+
+\quizitem{2}{Which error does \code{json.load()} raise on broken JSON?}%
+  {\code{json.JSONDecodeError}}%
+  {\code{ZeroDivisionError}}%
+  {\code{KeyError}}
+
+\quizitem{3}{What does \code{indent=2} do in \code{json.dump()}?}%
+  {Minifies output to one line.}%
+  {Pretty-prints JSON with 2-space indentation.}%
+  {Limits output to 2 items.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} The \code{csv} module parses quoted values cleanly.\par
+\textbf{2: A.} Catching \code{JSONDecodeError} lets you recover cleanly.\par
+\textbf{3: B.} Indentation makes JSON easy to read and debug.
+\end{notebox}
+
+\subsection{Day 8 Checklist}
+\begin{itemize}
+  \checkrow{Read and write CSV files using \code{DictReader} and \code{DictWriter} with \code{newline=""}.}
+  \checkrow{Persist structured records using \code{json.dump()} and \code{json.load()}.}
+  \checkrow{Handle missing and corrupt JSON files safely.}
+  \checkrow{Pass \code{python projects/day-08/check\_day08.py} cleanly.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{CSV Helper --- projects/day-08/csv\_demo.py}{../../../../projects/day-08/csv_demo.py}
+\pyfile{Expense Tracker --- projects/day-08/expense\_tracker.py}{../../../../projects/day-08/expense_tracker.py}
+\pyfile{Test Suite --- projects/day-08/check\_day08.py}{../../../../projects/day-08/check_day08.py}
+
+\modulefooterlink{End of Day 08 --- CSV \& JSON Persistence}{https://python.garrymarkus.xyz/days/day-08-csv-json-persistence/}
+
+\end{document}

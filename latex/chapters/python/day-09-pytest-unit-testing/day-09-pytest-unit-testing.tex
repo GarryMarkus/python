@@ -1,0 +1,77 @@
+\documentclass[11pt,twoside]{article}
+\usepackage{python_booklet}
+
+\begin{document}
+
+\chaptercover{DAY 09}{TRACK 01 --- PYTHON}%
+  {Unit Testing with pytest}%
+  {Automate checks for your Calculator, Converter, and JSON persistence helpers using assert, pytest.raises, and isolated tmp\_path fixtures.}%
+  {LEVEL: BEGINNER \quad\textbullet\quad 1 TEST SUITE}
+
+\clearpage
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+\section{Unit Tests \& assert}
+
+A \textbf{unit test} verifies one helper automatically. Python's \code{assert} raises \code{AssertionError} on failure, and \textbf{pytest} auto-discovers \code{test\_*.py} files and \code{test\_*()} functions with readable failure diffs.
+
+\begin{shcode}[Terminal --- Install and Run pytest]
+pip install pytest
+pytest projects/day-09/test_helpers.py -v
+\end{shcode}
+
+\refbtn[Watch]{Video}{CS50P Lecture 5: Unit Tests}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/tIrcxwLqzjQ}
+
+\section{pytest.raises \& tmp\_path}
+
+Use \code{with pytest.raises(ValueError):} to test expected failures cleanly. Use the built-in \code{tmp\_path} \textbf{fixture} so file and JSON tests run inside disposable temporary directories without touching real user files.
+
+\section{Calculator \& Converter Test Suite}
+
+\begin{tipbox}[LAB --- PYTEST SUITE]
+Verify normal arithmetic, division by zero, invalid operators, split-bill validation, unit conversions, and JSON persistence inside \code{test\_helpers.py}.
+\end{tipbox}
+
+\section{Quiz, Checklist \& Recap}
+
+\subsection{Quick Quiz}
+\quizitem{1}{How should test files and functions be named for pytest auto-discovery?}%
+  {\code{test\_*.py} and \code{def test\_...():}}%
+  {\code{check\_*.py} and \code{def run\_...():}}%
+  {Any file with \code{main()}}
+
+\quizitem{2}{How do you assert that \code{calculate(10, "/", 0)} raises \code{ZeroDivisionError}?}%
+  {\code{assert calculate(10, "/", 0) == ZeroDivisionError}}%
+  {\code{with pytest.raises(ZeroDivisionError):}}%
+  {\code{try: pass except: pass}}
+
+\quizitem{3}{Why use \code{tmp\_path} for file tests?}%
+  {It isolates each test in a temporary folder cleaned up afterward.}%
+  {It uploads outputs to GitHub.}%
+  {It speeds up arithmetic.}
+
+\begin{notebox}[ANSWER KEY]
+\textbf{1: A.} pytest searches for \code{test\_} prefixes.\par
+\textbf{2: B.} \code{pytest.raises} passes only if that exact error is raised.\par
+\textbf{3: A.} Temporary directories prevent test runs from polluting real files.
+\end{notebox}
+
+\subsection{Day 9 Checklist}
+\begin{itemize}
+  \checkrow{Write \code{test\_} functions using plain \code{assert} checks.}
+  \checkrow{Test error cases using \code{with pytest.raises(...)}.}
+  \checkrow{Use \code{tmp\_path} for isolated JSON persistence tests.}
+  \checkrow{Run \code{pytest projects/day-09/test\_helpers.py -v} or \code{check\_day09.py}.}
+\end{itemize}
+
+\section{Reference Code Appendix (Peek After Trying)}
+\pyfile{pytest Suite --- projects/day-09/test\_helpers.py}{../../../../projects/day-09/test_helpers.py}
+\pyfile{Stdlib Runner --- projects/day-09/check\_day09.py}{../../../../projects/day-09/check_day09.py}
+
+\modulefooterlink{End of Day 09 --- Unit Testing with pytest}{https://python.garrymarkus.xyz/days/day-09-pytest-unit-testing/}
+
+\end{document}
