@@ -51,7 +51,7 @@ const literata = Literata({
 });
 
 export const viewport = {
-  themeColor: "#f7f3eb",
+  themeColor: "#fafaf9",
 };
 
 export const metadata = {

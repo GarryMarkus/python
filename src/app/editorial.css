@@ -12,9 +12,9 @@
   --book-body: var(--font-literata), "Literata", Georgia, Cambria, serif;
   --book-mono: var(--font-courier-prime), "Courier Prime", ui-monospace, "Courier New", Courier, monospace;
 
-  --book-paper: #f7f3eb;
-  --book-folio: rgba(250, 247, 240, 0.87);
-  --book-folio-strong: rgba(250, 247, 240, 0.94);
+  --book-paper: #fafaf9;
+  --book-folio: rgba(255, 255, 255, 0.88);
+  --book-folio-strong: rgba(255, 255, 255, 0.95);
   --book-ink: #1c1917;
   --book-ink-soft: #332e29;
   --book-muted: #574f46;
@@ -39,13 +39,13 @@
   --book-code-head: #26221e;
   --book-code-ink: #f3efe6;
 
-  /* Map legacy globals.css tokens to warm paper palette */
+  /* Map legacy globals.css tokens to clean neutral paper palette */
   --bg: var(--book-paper);
-  --surface: #fbf8f1;
-  --sidebar: #f2ede2;
-  --elevated: #f5f0e6;
-  --hover: #ebe5d8;
-  --chip: #efe9dc;
+  --surface: #ffffff;
+  --sidebar: #f4f4f2;
+  --elevated: #f7f7f5;
+  --hover: #efefec;
+  --chip: #f2f2ef;
   --divider: var(--book-hairline);
   --border: var(--book-rule);
   --border-strong: rgba(28, 25, 23, 0.28);
@@ -107,10 +107,10 @@ body {
   overflow-wrap: break-word;
 }
 
-/* Warm sepia grade so the animated pixel panorama harmonizes cleanly with cotton paper */
+/* Keep the original clean white animated pixel panorama unfiltered */
 .site-pixel-backdrop {
-  opacity: 0.86;
-  filter: sepia(0.16) saturate(0.88) contrast(0.96);
+  opacity: 1;
+  filter: none;
 }
 
 .ed-page {
@@ -122,17 +122,7 @@ body {
 }
 
 .ed-page::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(247, 243, 235, 0.14) 0%,
-    rgba(247, 243, 235, 0.08) 50%,
-    rgba(247, 243, 235, 0) 100%
-  );
+  content: none;
 }
 
 .ed-page :focus-visible {
@@ -151,7 +141,7 @@ body {
 
 ::selection {
   background: var(--book-accent);
-  color: #f7f3eb;
+  color: #ffffff;
 }
 
 /* --- Solid Opaque Auto-Hiding Running Header --- */
@@ -338,7 +328,7 @@ body {
   border-radius: 2px;
   border: 1px solid var(--book-ink);
   background: var(--book-ink);
-  color: #f7f3eb;
+  color: #ffffff;
   font-family: var(--book-body);
   font-size: 0.8125rem;
   font-weight: 500;
@@ -350,13 +340,13 @@ body {
 
 .ed-page .book-btn-ink,
 .book-btn-ink:visited {
-  color: #f7f3eb;
+  color: #ffffff;
 }
 
 .book-btn-ink:hover {
   background: var(--book-accent);
   border-color: var(--book-accent);
-  color: #f7f3eb;
+  color: #ffffff;
 }
 
 .book-btn-ink:disabled {
@@ -498,7 +488,7 @@ body {
   text-transform: uppercase;
   color: var(--book-accent);
   margin: 0;
-  text-shadow: 0 0 18px rgba(247, 243, 235, 0.96), 0 0 8px rgba(247, 243, 235, 0.96);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.96), 0 0 8px rgba(255, 255, 255, 0.96);
 }
 
 .book-hero-title {
@@ -511,7 +501,7 @@ body {
   letter-spacing: -0.025em;
   color: var(--book-ink);
   text-wrap: balance;
-  text-shadow: 0 2px 24px rgba(247, 243, 235, 0.95), 0 0 10px rgba(247, 243, 235, 0.92);
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.95), 0 0 10px rgba(255, 255, 255, 0.92);
 }
 
 .book-hero.is-subpage .book-hero-title {
@@ -544,7 +534,7 @@ body {
   line-height: 1.62;
   color: #3d3730;
   text-wrap: pretty;
-  text-shadow: 0 1px 16px rgba(247, 243, 235, 0.96), 0 0 8px rgba(247, 243, 235, 0.94);
+  text-shadow: 0 1px 16px rgba(255, 255, 255, 0.96), 0 0 8px rgba(255, 255, 255, 0.94);
 }
 
 .book-hero-actions {
@@ -566,7 +556,7 @@ body {
   font-family: var(--book-body);
   font-size: 0.8125rem;
   color: #4f473e;
-  text-shadow: 0 1px 12px rgba(247, 243, 235, 0.98), 0 0 6px rgba(247, 243, 235, 0.98);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.98), 0 0 6px rgba(255, 255, 255, 0.98);
 }
 
 .book-fact-sep {
@@ -1507,7 +1497,7 @@ body {
   font-family: var(--book-body);
   font-size: 0.82rem;
   color: var(--book-muted);
-  text-shadow: 0 1px 12px rgba(247, 243, 235, 0.98);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.98);
 }
 
 .lesson-meta-sep {
@@ -2511,7 +2501,7 @@ body {
 
 .lesson-reader-col .quiz-stepper-foot .btn-primary-dark {
   background: var(--book-ink);
-  color: #f7f3eb;
+  color: #ffffff;
   border: 1px solid var(--book-ink);
 }
 
@@ -2624,7 +2614,7 @@ a.lesson-pager-link:hover .lesson-pager-title {
   line-height: 0.88;
   letter-spacing: -0.03em;
   color: var(--book-ink);
-  text-shadow: 0 2px 24px rgba(247, 243, 235, 0.96);
+  text-shadow: 0 2px 24px rgba(255, 255, 255, 0.96);
 }
 
 .errata-title {
@@ -2634,7 +2624,7 @@ a.lesson-pager-link:hover .lesson-pager-title {
   font-weight: 500;
   line-height: 1.08;
   color: var(--book-ink);
-  text-shadow: 0 2px 18px rgba(247, 243, 235, 0.96);
+  text-shadow: 0 2px 18px rgba(255, 255, 255, 0.96);
 }
 
 .errata-copy {
@@ -2645,7 +2635,7 @@ a.lesson-pager-link:hover .lesson-pager-title {
   line-height: 1.62;
   color: #3d3730;
   text-wrap: balance;
-  text-shadow: 0 1px 14px rgba(247, 243, 235, 0.96);
+  text-shadow: 0 1px 14px rgba(255, 255, 255, 0.96);
 }
 
 .errata-links {
@@ -2775,7 +2765,7 @@ a.lesson-pager-link:hover .lesson-pager-title {
 
 /* --- Back to Top Floating Button (warm paper edition) --- */
 .back-top-btn {
-  background: rgba(247, 243, 235, 0.94);
+  background: rgba(255, 255, 255, 0.94);
   color: var(--book-ink);
   border: 1px solid var(--book-rule);
   border-radius: 2px;
