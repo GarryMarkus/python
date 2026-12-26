@@ -9,6 +9,7 @@ from pathlib import Path
 import sys
 import pytest
 
+# Let Python find the scripts inside projects/day-04 and projects/day-08
 PROJECTS_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PROJECTS_ROOT / "day-04"))
 sys.path.insert(0, str(PROJECTS_ROOT / "day-08"))

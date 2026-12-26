@@ -1,45 +1,33 @@
-"""
-Day 2 Project 1: Interactive Calculator
-Concepts used: float(), input(), +, -, *, /, //, %, **, round(), f-strings
-"""
+"""Day 2 Lab 1: Interactive Calculator."""
 
 print("=== Interactive Calculator ===")
 
-try:
-    num1 = float(input("Enter first number: "))
-    op = input("Choose operator (+, -, *, /, //, %, **): ").strip()
-    num2 = float(input("Enter second number: "))
-except ValueError:
-    raise SystemExit("Enter a number for each operand.")
+num1 = float(input("Enter first number: "))
+op = input("Operator (+, -, *, /, //, %, **): ").strip()
+num2 = float(input("Enter second number: "))
 
 if op == "+":
-    result = num1 + num2
+    print(f"{num1} + {num2} = {round(num1 + num2, 4)}")
 elif op == "-":
-    result = num1 - num2
+    print(f"{num1} - {num2} = {round(num1 - num2, 4)}")
 elif op == "*":
-    result = num1 * num2
+    print(f"{num1} * {num2} = {round(num1 * num2, 4)}")
 elif op == "/":
-    result = "Error: cannot divide by 0" if num2 == 0 else num1 / num2
-elif op == "//":
-    result = "Error: cannot divide by 0" if num2 == 0 else num1 // num2
-elif op == "%":
-    result = "Error: cannot modulo by 0" if num2 == 0 else num1 % num2
-elif op == "**":
-    if num1 == 0 and num2 < 0:
-        result = "Error: zero cannot have a negative exponent"
-    elif num1 < 0 and not num2.is_integer():
-        result = "Error: use a whole exponent for a negative base"
+    if num2 == 0:
+        print("Error: cannot divide by 0.")
     else:
-        try:
-            result = num1 ** num2
-        except OverflowError:
-            result = "Error: result is too large"
+        print(f"{num1} / {num2} = {round(num1 / num2, 4)}")
+elif op == "//":
+    if num2 == 0:
+        print("Error: cannot divide by 0.")
+    else:
+        print(f"{num1} // {num2} = {round(num1 // num2, 4)}")
+elif op == "%":
+    if num2 == 0:
+        print("Error: cannot use modulo with 0.")
+    else:
+        print(f"{num1} % {num2} = {round(num1 % num2, 4)}")
+elif op == "**":
+    print(f"{num1} ** {num2} = {round(num1 ** num2, 4)}")
 else:
-    result = f"Unknown operator: {op}"
-
-print("\n" + "-" * 36)
-if isinstance(result, str):
-    print(result)
-else:
-    print(f"{num1} {op} {num2} = {round(result, 4)}")
-print("-" * 36)
+    print(f"Unknown operator: {op}")

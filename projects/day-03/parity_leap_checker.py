@@ -1,4 +1,4 @@
-"""Day 3 Lab 02: Parity & Leap-Year Checker using logical operators."""
+"""Day 3 Lab 2: Parity & Leap-Year Checker."""
 
 
 def is_even(number):
@@ -12,13 +12,18 @@ def is_leap_year(year):
 
 
 def describe_number(number):
-    parity = "even" if is_even(number) else "odd"
+    if is_even(number):
+        parity = "even"
+    else:
+        parity = "odd"
+
     if number > 0:
         sign = "positive"
     elif number < 0:
         sign = "negative"
     else:
         sign = "zero"
+
     return f"{number} is {parity} and {sign}."
 
 
@@ -29,17 +34,16 @@ def describe_year(year):
 
 
 def main():
-    print("=== Parity & Leap-Year Checker (Day 3) ===")
+    print("=== Parity & Leap-Year Checker ===")
     choice = input("Choose (1) Number parity, (2) Leap year: ").strip()
-    try:
-        if choice == "1":
-            print(describe_number(int(input("Enter a whole number: ").strip())))
-        elif choice == "2":
-            print(describe_year(int(input("Enter a year (e.g. 2024): ").strip())))
-        else:
-            print("Invalid choice. Enter 1 or 2.")
-    except ValueError as err:
-        print(f"Check your input: {err}")
+    if choice == "1":
+        number = int(input("Enter a whole number: ").strip())
+        print(describe_number(number))
+    elif choice == "2":
+        year = int(input("Enter a year (e.g. 2024): ").strip())
+        print(describe_year(year))
+    else:
+        print("Invalid choice. Enter 1 or 2.")
 
 
 if __name__ == "__main__":

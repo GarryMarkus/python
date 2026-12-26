@@ -1,4 +1,4 @@
-"""Day 3 Lab 01: Grade Evaluator using chained comparisons and elif order."""
+"""Day 3 Lab 1: Grade Evaluator."""
 
 
 def letter_grade(score):
@@ -18,17 +18,17 @@ def letter_grade(score):
 
 def grade_status(score):
     grade = letter_grade(score)
-    status = "Pass" if grade != "F" else "Needs Retry"
+    if grade == "F":
+        status = "Needs Retry"
+    else:
+        status = "Pass"
     return f"Score {score} -> Grade {grade} ({status})"
 
 
 def main():
-    print("=== Grade Evaluator (Day 3) ===")
+    print("=== Grade Evaluator ===")
     raw = input("Enter score (0-100): ").strip()
-    try:
-        print(grade_status(float(raw)))
-    except ValueError as err:
-        print(f"Check your input: {err}")
+    print(grade_status(float(raw)))
 
 
 if __name__ == "__main__":

@@ -1,4 +1,4 @@
-"""Day 8 Lab 01: Persistent JSON Expense & Bookmark Helper."""
+"""Day 8 Lab 2: Persistent JSON Expense Helper."""
 
 import json
 from pathlib import Path
@@ -13,24 +13,25 @@ def load_records(path=DEFAULT_STORE):
     try:
         with open(store, "r", encoding="utf-8") as file:
             data = json.load(file)
-            return data if isinstance(data, list) else []
     except json.JSONDecodeError:
         return []
+    if isinstance(data, list):
+        return data
+    return []
 
 
 def save_records(records, path=DEFAULT_STORE):
-    store = Path(path)
-    store.parent.mkdir(parents=True, exist_ok=True)
-    with open(store, "w", encoding="utf-8") as file:
+    with open(path, "w", encoding="utf-8") as file:
         json.dump(records, file, indent=2)
 
 
 def add_expense(title, amount, category="general", path=DEFAULT_STORE):
     clean_title = title.strip()
-    if not clean_title:
+    if clean_title == "":
         raise ValueError("Title cannot be blank.")
     if amount <= 0:
         raise ValueError("Amount must be greater than zero.")
+
     records = load_records(path)
     record = {
         "id": len(records) + 1,
@@ -44,12 +45,16 @@ def add_expense(title, amount, category="general", path=DEFAULT_STORE):
 
 
 def total_spent(path=DEFAULT_STORE):
-    return round(sum(item["amount"] for item in load_records(path)), 2)
+    total = 0.0
+    for item in load_records(path):
+        total += item["amount"]
+    return round(total, 2)
 
 
 def main():
-    print("=== JSON Expense Helper (Day 8) ===")
+    # Uses a temporary folder so running this demo leaves no extra files behind
     import tempfile
+
     with tempfile.TemporaryDirectory() as tmp:
         demo = Path(tmp) / "expenses.json"
         add_expense("Coffee", 4.5, "food", demo)

@@ -1,9 +1,9 @@
-"""Day 5 Lab 02: In-Memory Watchlist Manager (list methods & comprehensions)."""
+"""Day 5 Lab 2: In-Memory Watchlist Manager (lists and comprehensions)."""
 
 
 def add_title(watchlist, title):
-    cleaned = " ".join(title.strip().split())
-    if not cleaned:
+    cleaned = title.strip()
+    if cleaned == "":
         raise ValueError("Title cannot be blank.")
     watchlist.append(cleaned)
     return cleaned
@@ -16,30 +16,31 @@ def remove_at(watchlist, position):
 
 
 def sort_titles(watchlist):
-    watchlist.sort(key=str.casefold)
+    watchlist.sort(key=str.lower)
     return watchlist
 
 
 def filter_titles(watchlist, query):
-    needle = query.strip().casefold()
-    return [title for title in watchlist if needle in title.casefold()]
+    needle = query.strip().lower()
+    return [title for title in watchlist if needle in title.lower()]
 
 
 def format_watchlist(watchlist):
     if not watchlist:
         return "(Watchlist is empty)"
-    return "\n".join(f"{idx}. {title}" for idx, title in enumerate(watchlist, start=1))
+    lines = []
+    for number, title in enumerate(watchlist, start=1):
+        lines.append(f"{number}. {title}")
+    return "\n".join(lines)
 
 
 def main():
     items = ["Interstellar", "Arrival", "Dune"]
-    print("=== Watchlist Manager (Day 5) ===")
     add_title(items, "  Blade Runner 2049 ")
     sort_titles(items)
     print(format_watchlist(items))
-    removed = remove_at(items, 2)
-    print(f"\nWatched & popped: {removed}")
-    print(f"Matches for 'dune': {filter_titles(items, 'dune')}")
+    print("\nWatched & popped:", remove_at(items, 2))
+    print("Matches for 'dune':", filter_titles(items, "dune"))
 
 
 if __name__ == "__main__":

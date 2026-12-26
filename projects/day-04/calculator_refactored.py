@@ -1,8 +1,8 @@
-"""Day 2 calculator refactored with pure typed functions and main()."""
+"""Day 4 Lab 3: Day 2 calculator refactored into pure typed functions."""
 
 
 def calculate(num1: float, op: str, num2: float) -> float:
-    """Evaluate a binary arithmetic expression and raise clear errors."""
+    """Calculate a simple math expression and return the rounded answer."""
     if op == "+":
         return round(num1 + num2, 4)
     if op == "-":
@@ -36,32 +36,17 @@ def split_bill(
         raise ValueError("Bill and tip percentage cannot be negative.")
     if people < 1:
         raise ValueError("Number of people must be at least 1.")
-    tip_amount: float = round(bill * (tip_percent / 100), 2)
-    total_bill: float = round(bill + tip_amount, 2)
-    per_person: float = round(total_bill / people, 2)
+    tip_amount = round(bill * (tip_percent / 100), 2)
+    total_bill = round(bill + tip_amount, 2)
+    per_person = round(total_bill / people, 2)
     return tip_amount, total_bill, per_person
 
 
 def main() -> None:
-    """Run the refactored calculator and split-tip CLI."""
-    print("=== Calculator & Split-Tip (Day 4 Refactored) ===")
-    mode: str = input("Choose (1) Calculator, (2) Split & Tip: ").strip()
-    try:
-        if mode == "1":
-            a = float(input("First number: ").strip())
-            op = input("Operator (+, -, *, /, //, %, **): ").strip()
-            b = float(input("Second number: ").strip())
-            print(f"{a} {op} {b} = {calculate(a, op, b)}")
-        elif mode == "2":
-            bill = float(input("Bill amount ($): ").strip().replace("$", ""))
-            tip = float(input("Tip % (e.g. 15): ").strip().replace("%", ""))
-            people = int(input("People splitting: ").strip())
-            tip_amt, total, each = split_bill(bill, tip, people)
-            print(f"Tip: ${tip_amt:.2f} | Total: ${total:.2f} | Each: ${each:.2f}")
-        else:
-            print("Invalid choice. Enter 1 or 2.")
-    except (ValueError, ZeroDivisionError) as error:
-        print(f"Error: {error}")
+    print("=== Calculator & Split-Tip (Refactored) ===")
+    print("10 / 4 =", calculate(10, "/", 4))
+    tip, total, each = split_bill(100, tip_percent=15, people=2)
+    print(f"Tip: ${tip:.2f} | Total: ${total:.2f} | Each: ${each:.2f}")
 
 
 if __name__ == "__main__":

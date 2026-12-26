@@ -1,21 +1,18 @@
-"""
-Day 1 Project 2: CLI Greeting Generator
-Concepts used: input(), variables, .strip(), .lower(), .title(), .split(), f-strings, print()
-"""
+"""Day 1 Lab 2: CLI Greeting Generator."""
 
 print("=== CLI Greeting Generator ===")
 
 name_input = input("What is your name? ")
 period_input = input("Time of day (morning / afternoon / evening): ")
-goal_input = input("What is one thing you are studying today? ")
+goal_input = input("What are you studying today? ")
 
-# Normalize text so messy spacing or CAPS still look neat
+# Clean up spaces and letter case before printing
 clean_name = name_input.strip().title()
-first_name = clean_name.split()[0] if clean_name.split() else "Friend"
+first_name = clean_name.split()[0]
 period = period_input.strip().lower()
 clean_goal = goal_input.strip()
 
-# Pick a greeting based on the normalized time of day
+# Pick the matching greeting (you will practice if/elif/else on Day 3)
 if period == "morning":
     greeting = "Good morning"
 elif period == "afternoon":
@@ -25,8 +22,8 @@ elif period == "evening":
 else:
     greeting = "Hello"
 
-print("\n" + "=" * 44)
+print("\n" + "=" * 40)
 print(f"{greeting}, {first_name}!")
-print(f"Today's focus : {clean_goal}")
-print(f"Quick tip     : Keep going, {clean_name}. Small steps daily!")
-print("=" * 44)
+print(f"Today's focus: {clean_goal}")
+print(f"Keep going, {clean_name}. Small steps daily!")
+print("=" * 40)

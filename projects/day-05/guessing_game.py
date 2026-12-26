@@ -1,9 +1,7 @@
-"""Day 5 Lab 01: Number Guessing Game CLI (while loop, break, continue)."""
+"""Day 5 Lab 1: Number Guessing Game (while loop, break, continue)."""
 
 import random
 
-MIN_NUMBER = 1
-MAX_NUMBER = 100
 MAX_ATTEMPTS = 7
 
 
@@ -15,39 +13,43 @@ def evaluate_guess(guess, secret):
     return "correct"
 
 
-def play_round(secret, max_attempts=MAX_ATTEMPTS, read_input=input, write_output=print):
+def play_round(secret, max_attempts=MAX_ATTEMPTS):
     attempts = 0
     while attempts < max_attempts:
-        raw = read_input(f"Guess {attempts + 1}/{max_attempts} ({MIN_NUMBER}-{MAX_NUMBER}): ")
-        try:
-            guess = int(raw.strip())
-            if not (MIN_NUMBER <= guess <= MAX_NUMBER):
-                raise ValueError(f"Enter a number from {MIN_NUMBER} to {MAX_NUMBER}.")
-        except ValueError as err:
-            write_output(f"Skipped: {err}")
+        raw = input(f"Guess {attempts + 1}/{max_attempts} (1-100): ").strip()
+        if not raw.isdigit():
+            print("Skipped: enter a whole number.")
+            continue
+
+        guess = int(raw)
+        if not (1 <= guess <= 100):
+            print("Skipped: enter a number from 1 to 100.")
             continue
 
         attempts += 1
         result = evaluate_guess(guess, secret)
         if result == "correct":
-            write_output(f"You got {secret} in {attempts} tries!")
+            print(f"You got {secret} in {attempts} tries!")
             return True
 
         left = max_attempts - attempts
         if left > 0:
-            hint = "Too low" if result == "low" else "Too high"
-            write_output(f"{hint}! {left} left.")
+            if result == "low":
+                print(f"Too low! {left} left.")
+            else:
+                print(f"Too high! {left} left.")
 
-    write_output(f"Out of attempts! The secret was {secret}.")
+    print(f"Out of attempts! The secret was {secret}.")
     return False
 
 
 def main():
-    print("=== Number Guessing Game (Day 5) ===")
+    print("=== Number Guessing Game ===")
     while True:
-        play_round(random.randint(MIN_NUMBER, MAX_NUMBER))
+        secret = random.randint(1, 100)
+        play_round(secret)
         again = input("Play again? (y/n): ").strip().lower()
-        if again not in ("y", "yes"):
+        if again != "y":
             print("Thanks for playing!")
             break
 
