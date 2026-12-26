@@ -25,7 +25,11 @@ When developers ask how fast an algorithm is, they do not measure it in seconds.
 
 \lessonfig[0.62\linewidth]{../../../assets_grayscale/ref-big-o-quadratic-vs-linear.png}{FIG 02 --- Even a line like 4n still grows at a steady straight-line pace, whereas n\^{}2 bends sharply upward and eventually overtakes it.}
 
-You might wonder why Big-O ignores numbers like \code{2} or \code{4} in front of \code{n}. Because Big-O describes the \textbf{shape} of growth over large inputs, both \code{n} and \code{4n} form straight lines that belong to the same linear category called \code{O(n)}. A curving \code{O(n\^{}2)} algorithm grows so much faster that it quickly leaves any straight-line algorithm behind.
+You might wonder why Big-O ignores numbers like \code{2} or \code{4} in front of \code{n}. Because Big-O describes the \textbf{shape} of growth over large inputs, both \code{n} and \code{4n} form straight lines that belong to the same linear category called \code{O(n)}. A curving \code{O(n\^{}2)} algorithm grows so much faster that it quickly leaves any straight-line algorithm behind. Even repeated wall-clock runs on one machine fluctuate due to background OS tasks, which is why step-counting beats stopwatch timing.
+
+\begin{notebox}[QUICK CODE-READING RULE]
+Fixed math or direct index read is \code{O(1)}; halving \code{n} repeatedly is \code{O(log n)}; sequential separate loops add (\code{n + n = O(n)}); nested loops over \code{n} multiply (\code{O(n\^{}2)}).
+\end{notebox}
 
 \begin{tipbox}[UNDERSTANDING O(log n) IN PLAIN ENGLISH]
 To picture \code{O(log n)}, count how many times you can cut \code{n} in half until you reach \code{1}. For example, \code{8} becomes \code{4}, then \code{2}, then \code{1}, which takes just 3 steps. That is why doubling your input size only adds one single extra step.

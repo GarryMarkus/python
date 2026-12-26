@@ -27,6 +27,10 @@ For a hash table to work reliably, its hash function must always return the exac
 
 \lessonfig[0.90\linewidth]{../../../../public/images/ref-mit-hash-ops-table.png}{FIG 03 --- Hash tables trade ordering for speed: find, insert, and delete run in expected (e) amortized (a) O(1), while sorted order queries remain O(n).}
 
+\begin{notebox}[WHY A LIST OF PAIRS CANNOT MATCH A DICT]
+Storing \code{(key, value)} entries inside a plain list forces every lookup and update to scan all entries in \code{O(n)} time. A hash table trades key ordering for direct slot jumps, giving expected \code{O(1)} find, insert, and delete while order queries (min/max/next sorted key) remain \code{O(n)}.
+\end{notebox}
+
 \refbtn[Watch]{Video}{Hash Tables in 4 Minutes}{Michael Sambol on YouTube (youtube.com)}{https://www.youtube.com/watch?v=knV86FlSXJ8}
 \refbtn[Read]{Docs}{Python 3 Tutorial: Dictionaries}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/tutorial/datastructures.html\#dictionaries}
 

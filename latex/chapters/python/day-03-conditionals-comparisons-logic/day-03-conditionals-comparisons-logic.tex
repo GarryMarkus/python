@@ -31,7 +31,11 @@
 
 \section{Logical Operators \& Truthiness}
 
-\textbf{Logical operators} (\code{and}, \code{or}, \code{not}) combine multiple conditions, while \textbf{truthiness} treats empty values like \code{0}, \code{""}, \code{[]}, and \code{None} as \code{False} inside an \code{if} check. Add parentheses whenever mixing \code{and} with \code{or}.
+\textbf{Logical operators} (\code{and}, \code{or}, \code{not}) combine multiple conditions, while \textbf{truthiness} treats empty values like \code{0}, \code{0.0}, \code{""}, \code{[]}, \code{\{\}}, \code{set()}, and \code{None} as \code{False} inside an \code{if} check. Add parentheses whenever mixing \code{and} with \code{or}, and use the short-circuit guard pattern (\code{x != 0 and (y / x) > 2}) to avoid division by zero.
+
+\begin{notebox}[MATCH / CASE FOR EXACT CHOICES (PYTHON 3.10+)]
+When matching one variable against exact choices such as menu options or role names, \code{match role:} with \code{case "admin" | "owner":} and a catch-all \code{case \_:} reads more cleanly than repeating \code{elif role == ...}.
+\end{notebox}
 
 \section{Build 2 Branching CLI Scripts}
 

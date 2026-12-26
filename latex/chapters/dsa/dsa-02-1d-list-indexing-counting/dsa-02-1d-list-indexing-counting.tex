@@ -37,6 +37,10 @@ Inserting or removing at the \textbf{front} of a list is also slow because every
 
 \lessonfig[0.90\linewidth]{../../../../public/images/ref-mit-array-ops-table.png}{FIG 03 --- Python lists behave like dynamic arrays: random indexing and end append/pop are O(1) amortized (marked a), while front or middle changes cost O(n).}
 
+\begin{notebox}[WHY .append() IS AMORTIZED O(1)]
+When a dynamic array fills up, Python allocates a larger block (roughly doubling capacity) and copies items once. Spreading those rare copies across many cheap appends keeps the average cost per append \code{O(1)} amortized. Remember that \code{value in my\_list} performs a hidden \code{O(n)} linear scan --- switch to a \code{set} or \code{dict} for repeated membership checks.
+\end{notebox}
+
 \begin{table}[htbp]
   \centering
   \small

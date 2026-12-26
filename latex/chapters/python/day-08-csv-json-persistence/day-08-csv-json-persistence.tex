@@ -17,13 +17,17 @@
 
 \section{CSV Tables (DictReader \& DictWriter)}
 
-\textbf{CSV} stores flat tabular rows. Always use Python's \code{csv} module (passing \code{newline=""}) so commas inside quoted fields like \code{"Tea, Lemon"} parse correctly.
+\textbf{CSV} stores flat tabular rows. Always use Python's \code{csv} module (passing \code{newline=""}) so commas inside quoted fields like \code{"Tea, Lemon"} parse correctly. To filter columns or convert delimiters (such as \code{delimiter="\textbackslash t"}), open both reader and writer with \code{with}, drop unwanted keys per row, and write the remaining \code{fieldnames}.
 
 \section{JSON Persistence \& JSONDecodeError}
 
 \textbf{JSON} saves nested lists, dicts, numbers, and booleans cleanly as text. Use \code{json.dump(..., indent=2)} to write readable files, \code{json.load()} to read them back, and catch \code{json.JSONDecodeError} so broken files return \code{[]} safely.
 
 \lessonfig[0.86\linewidth]{../../../../public/images/ref-py4e-json-wire.png}{FIG 01 --- JSON acts as a universal wire format: serialize a Python dict or list into text, save or send it, and deserialize it anywhere.}
+
+\begin{notebox}[JSON FUNCTIONS \& TYPE MAPPING]
+Use \code{dump}/\code{load} for file handles and \code{dumps}/\code{loads} for in-memory strings. Python \code{dict} maps to JSON object, \code{list}/\code{tuple} to array (so tuples reload as lists), \code{True}/\code{False} to \code{true}/\code{false}, and \code{None} to \code{null}.
+\end{notebox}
 
 \refbtn[Read]{Docs}{Python Standard Library: json Module}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/json.html}
 

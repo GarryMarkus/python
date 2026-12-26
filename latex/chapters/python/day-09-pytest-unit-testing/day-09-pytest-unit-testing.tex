@@ -24,11 +24,15 @@ pip install pytest
 pytest projects/day-09/test_helpers.py -v
 \end{shcode}
 
+\begin{notebox}[TEST BEHAVIOR, NOT IMPLEMENTATION --- RED, GREEN, REFACTOR]
+Test what a function returns or raises rather than its internal loop so you can refactor safely. Follow \textbf{Red} (write a failing test first), \textbf{Green} (write minimal code to pass), and \textbf{Refactor} (remove duplication while staying green), adopting the ``Oh Good, An Error!'' mindset whenever a test catches a flaw early.
+\end{notebox}
+
 \refbtn[Watch]{Video}{CS50P Lecture 5: Unit Tests}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/tIrcxwLqzjQ}
 
 \section{pytest.raises \& tmp\_path}
 
-Use \code{with pytest.raises(ValueError):} to test expected failures cleanly. Use the built-in \code{tmp\_path} \textbf{fixture} so file and JSON tests run inside disposable temporary directories without touching real user files.
+Use \code{with pytest.raises(ValueError):} to test expected failures cleanly. Use the built-in \code{tmp\_path} \textbf{fixture} so file and JSON tests run inside disposable temporary directories without touching real user files. Always cover positive, negative, zero, decimal, and invalid inputs; as projects grow, group tests inside a \code{tests/} folder with an empty \code{\_\_init\_\_.py}.
 
 \section{Calculator \& Converter Test Suite}
 

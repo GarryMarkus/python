@@ -22,6 +22,10 @@ A \textbf{function} is a named, reusable block defined with \code{def}. Keep cal
 \lessonfig[0.86\linewidth]{../../../../public/images/ref-py4e-func-io.png}{FIG 01 --- A function is stored code that accepts input values, runs its body, and returns an output value you can reuse.}
 \lessonfig{../../../assets/python-return-vs-print.png}{FIG 02 --- return sends a reusable value back to the caller; print only displays text and returns None.}
 
+\begin{notebox}[AVOID MUTABLE DEFAULT ARGUMENTS]
+Never write \code{def add\_item(item, bucket=[]):} --- Python creates that default list once at definition time, so every call shares it. Default to \code{None} instead and allocate inside the body: \code{if bucket is None: bucket = []}.
+\end{notebox}
+
 \section{Local vs Global Scope}
 
 \textbf{Scope} decides where a variable exists. Python looks up names in \textbf{LEGB} order: Local, Enclosing, Global, then Built-in. Keep unchanging constants \code{UPPER\_CASE} at module level and keep working variables local.
@@ -33,6 +37,8 @@ A \textbf{function} is a named, reusable block defined with \code{def}. Keep cal
 A \textbf{docstring} explains what a function does right beneath \code{def}, \textbf{type hints} annotate expected parameter and return types, and \textbf{PEP 8} defines Python's official naming and formatting conventions.
 
 \lessonfig{../../../assets/python-type-hints-pep8.png}{FIG 04 --- Type hints, docstring, snake\_case naming, and 4-space indentation following PEP 8.}
+
+\textbf{PEP 8 quick rules:} \code{snake\_case} for functions and variables, \code{UPPER\_SNAKE\_CASE} for module constants, \code{PascalCase} for classes, 4-space indentation (no tabs), and 2 blank lines around top-level definitions.
 
 \refbtn[Read]{Docs}{PEP 8 --- Style Guide for Python Code}{Python Enhancement Proposals (peps.python.org)}{https://peps.python.org/pep-0008/}
 \refbtn[Read]{Docs}{Python Documentation: typing Module}{Python 3 Official Docs (docs.python.org)}{https://docs.python.org/3/library/typing.html}

@@ -30,6 +30,8 @@ A \textbf{set} holds unique items and supports \textbf{union} (\code{|}) and \te
 \lessonfig{../../../assets/python-set-operations.png}{FIG 02 --- Set operators: | union, \& intersection, - difference, \^{} symmetric difference.}
 \lessonfig[0.52\linewidth]{../../../../public/images/ref-tuple-unpacking.png}{FIG 03 --- Unpacking binds tuple fields directly into clear variable names.}
 
+Tuples also enable clean swapping (\code{a, b = b, a}) and starred unpacking (\code{head, *middle, tail = (1, 2, 3, 4, 5)}). Remember that dictionary keys and set elements must be hashable (immutable): a list like \code{[1, 2]} raises \code{TypeError}, whereas a tuple of immutables like \code{(1, 2)} works cleanly.
+
 \section{Word-Frequency Analyzer CLI}
 
 \begin{tipbox}[LAB --- WORD-FREQUENCY ANALYZER]

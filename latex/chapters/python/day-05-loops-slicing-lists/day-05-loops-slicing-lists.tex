@@ -22,6 +22,8 @@ A \textbf{while loop} repeats while a condition remains true. Always include an 
 \lessonfig[0.86\linewidth]{../../../../public/images/ref-py4e-while-break.png}{FIG 01 --- break ends the current loop immediately and jumps straight to the first line after the loop.}
 \lessonfig[0.86\linewidth]{../../../../public/images/ref-py4e-while-continue.png}{FIG 02 --- continue skips the rest of the current turn and jumps right back to the top of the loop.}
 
+In the sentinel loop above, typing \code{"done"} exits via \code{break} and comments starting with \code{"\#"} jump back via \code{continue}. On empty lines, \code{line[0]} raises \code{IndexError}, so prefer \code{line.startswith("\#")} in real scripts.
+
 \refbtn[Watch]{Video}{CS50P Lecture 2: Loops}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/-7xg8pGcP6w}
 
 \section{for Loops, range() \& Slicing}
@@ -35,6 +37,10 @@ A \textbf{while loop} repeats while a condition remains true. Always include an 
 A Python \textbf{list} is an ordered, \textbf{mutable} sequence. In-place methods (\code{.append()}, \code{.sort()}) return \code{None}, while \code{sorted()} and \textbf{list comprehensions} build a brand-new list.
 
 \lessonfig[0.62\linewidth]{../../../../public/images/ref-listcomp-codes.png}{FIG 04 --- List comprehensions express a transformation or filter in one clear line.}
+
+\begin{notebox}[WATCH OUT FOR LIST ALIASING]
+Writing \code{backup = items} does not copy a list --- both names refer to the exact same object. Use \code{items.copy()} or \code{items[:]} when you need an independent shallow copy.
+\end{notebox}
 
 \section{Number Guessing Game \& Watchlist Manager}
 

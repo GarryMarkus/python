@@ -21,6 +21,10 @@
 
 \lessonfig[0.42\linewidth]{../../../assets_grayscale/ref-try-except-else.png}{FIG 01 --- Keep try blocks narrow so except catches only the expected error.}
 
+\begin{notebox}[LBYL VS EAFP]
+\textbf{LBYL} (``Look Before You Leap'') checks every condition upfront with nested \code{if} statements. \textbf{EAFP} (``Easier to Ask Forgiveness than Permission'') tries the operation directly and catches the specific exception if it fails. Always list narrower errors (like \code{FileNotFoundError}) before broader ones (like \code{OSError}).
+\end{notebox}
+
 \refbtn[Watch]{Video}{CS50P Lecture 3: Exceptions}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/LW7g1169v7w}
 \refbtn[Watch]{Video}{CS50P Lecture 6: File I/O}{Harvard CS50P on YouTube (youtu.be)}{https://youtu.be/KD-Yoel6EVQ}
 
@@ -29,6 +33,8 @@
 \textbf{File I/O} persists data on disk after a program exits. Use \code{with open(...)} so Python closes files automatically even if an error happens, and use \code{pathlib.Path} for clean cross-platform paths.
 
 \lessonfig[0.64\linewidth]{../../../assets_grayscale/ref-pl-file-handle.png}{FIG 02 --- open() returns a file handle rather than loading the entire file at once --- you read, write, and close through that handle.}
+
+Common modes: \code{"r"} (read existing), \code{"w"} (overwrite/create), \code{"a"} (append/create), and \code{"x"} (create new only). For large files, iterate line by line (\code{for line in file:}) instead of calling \code{file.read()} to keep memory usage tiny.
 
 \section{Upgrade 2 Scripts With .txt Persistence}
 

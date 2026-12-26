@@ -69,6 +69,8 @@ You are given a list of integers called \code{nums}. Return \code{True} as soon 
 
 \lessonfig{../../../assets_grayscale/dsa-duplicate-tradeoffs.png}{FIG 04 --- Every optimization trades one resource for another: a hash set spends extra memory to achieve linear O(n) speed.}
 
+The same problem evolves through three clear stages: nested loops with \code{j < i} cut duplicate comparisons in half yet stay \code{O(n\^{}2)} (wrapping them in \code{any(...)} shortens the code, not the speed); sorting plus checking adjacent pairs reaches \code{O(n log n)}; and a hash set \code{seen} finishes in one \code{O(n)} pass with early exit.
+
 \begin{notebox}[ALGORITHM --- EARLY-EXIT SEEN SET (O(n) TIME, O(n) SPACE)]
 01. Start with an empty set named \code{seen = set()} to remember visited values.\par
 02. Loop through each value in \code{nums} and check whether it is already inside \code{seen} (\code{O(1)} avg).\par
