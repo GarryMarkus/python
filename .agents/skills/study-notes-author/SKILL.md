@@ -12,21 +12,22 @@ description: >-
 
 Turn the user's daily topics into self-contained, deeply explained Next.js study pages so this site is the single place they study concepts from.
 
-## Step 1: Consult Local Books in `resources/`
+## Step 1: Consult ALL Local Resources in `resources/`
 
-1. Read [references/book_catalog.md](./references/book_catalog.md) to identify which textbooks in `resources/` cover the requested topics:
-   - **Python core & internals**: *Fluent Python (2nd Ed.)*
-   - **Data structures, Big O, algorithms, caching, Bloom filters**: *A Common-Sense Guide to Data Structures and Algorithms in Python (Vol 1 & Vol 2)*
-   - **SQL, indexing, query plans**: *SQL Performance Explained*
-   - **System design, storage, replication, partitioning, streams**: *Designing Data-Intensive Applications*
-   - **LLMs, RAG, agents, prompting, evals, fine-tuning, inference**: *AI Engineering (Chip Huyen)*
-2. Search and read exact pages from the relevant PDFs before writing notes:
+1. Read [references/book_catalog.md](./references/book_catalog.md) and `resources/catalog.md` to identify **every** matching textbook and course pack inside `resources/`:
+   - **Textbooks (`resources/books/`)**: Python core & internals, DSA (Vol 1 & Vol 2), SQL indexing & query plans, distributed/data-intensive systems, and AI engineering.
+   - **Course packs (`resources/courses/`)**:
+     - `python/`: `cs50p/` (Markdown notes, slides, problem sets), `py4e/` (full PDF textbook, slides, code), `corey-schafer/` (topic code snippets)
+     - `dsa/`: `mit-6006/` (lecture PDFs, recitations, problem sets & solutions), `sheehy-ds2/` (fullbook PDF, Markdown prose, exercises, `ds2` code), `neetcode/` (Python solutions, hints, articles)
+     - `systems/`: `cs50-sql/` (Markdown notes, slides, psets), `cmu-15445/` (notes & PDFs), `de-zoomcamp/` (modules & diagrams)
+     - `ai/`: `stanford-cs224n/` (lecture PDFs, readings, assignments), `karpathy-zero-to-hero/` (code & notebooks), `deeplearning-ai/` (short-course notebooks)
+2. Search and read exact pages from **all** relevant PDFs (`books/` AND `courses/`) plus matching Markdown/Python files before writing notes:
    ```powershell
    python .agents/skills/study-notes-author/scripts/search_books.py "keyword1" "keyword2" --max-hits 5
    python .agents/skills/study-notes-author/scripts/search_books.py --book "Book Name" --pages 45-50
    ```
-3. Distill the book concepts into **simple, beginner-friendly English**, and turn useful exercises, code examples, and quiz questions from the books directly into lesson sections and practice tasks—**without** mentioning the book titles, authors, chapters, or page numbers in the visible course content.
-4. Where a PDF page contains a clear diagram, memory model, or visual aid, crop the clean diagram rectangle from the PDF using `pymupdf` into `public/images/` (without book titles, headers, or page footers) and embed it via `<SectionFigure src="/images/..." />`.
+3. Synthesize concepts, worked examples, edge cases, gotchas, and practice exercises from **every matching resource** (both books and course packs) into **simple, beginner-friendly English**—**without** mentioning book titles, course names, authors, chapters, page numbers, or `resources/` paths in visible website or PDF content.
+4. Where any PDF in `resources/` contains a clear diagram, table, memory model, or worked trace, crop the clean rectangle using `pymupdf` into `public/images/ref-*.png` (without titles, headers, or page footers) and embed it via `<SectionFigure src="/images/..." />`.
 
 ## Step 2: Gather Verified In-Depth Video & Practice References
 
