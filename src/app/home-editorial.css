@@ -111,8 +111,21 @@ body:has(.sub-home) .site-pixel-backdrop {
   height: 21px;
 }
 
+.sub-home .brand-logo-stroke {
+  stroke: var(--book-ink);
+  stroke-width: 3.8;
+}
+
+.sub-home .brand-logo-guide {
+  fill: var(--book-accent);
+}
+
 .sub-home .brand:hover {
   color: var(--book-ink);
+}
+
+.sub-home .brand:hover .brand-logo-stroke {
+  stroke: var(--book-accent);
 }
 
 .book-nav {
@@ -453,12 +466,13 @@ body:has(.sub-home) .site-pixel-backdrop {
   transition: opacity 0.2s ease;
 }
 
-/* Blended engraving frame: exact paper tone + multiply eliminates every edge */
+/* Transparent two-ink textbook plates float straight on warm cotton paper —
+   zero white rectangles, zero darker matte box. */
 .book-plate-frame {
   display: block;
   inline-size: 100%;
   aspect-ratio: 3 / 2;
-  background-color: var(--book-paper);
+  background: transparent;
   overflow: clip;
 }
 
@@ -467,7 +481,6 @@ body:has(.sub-home) .site-pixel-backdrop {
   block-size: 100%;
   object-fit: contain;
   display: block;
-  mix-blend-mode: multiply;
   transition: transform 0.35s ease, opacity 0.25s ease;
 }
 

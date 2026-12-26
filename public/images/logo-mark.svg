@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="python study hub logo">
   <style>
-    .body { fill: none; stroke: #090a0d; stroke-width: 4.4; stroke-linecap: square; stroke-linejoin: miter; }
-    .eye { fill: #1d4ed8; }
+    .body { fill: none; stroke: #1c1917; stroke-width: 3.8; stroke-linecap: square; stroke-linejoin: miter; }
+    .eye { fill: #1e3a8a; }
     @media (prefers-color-scheme: dark) {
-      .body { stroke: #f3f4f6; }
+      .body { stroke: #f7f3eb; }
       .eye { fill: #60a5fa; }
     }
   </style>

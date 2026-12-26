@@ -18,20 +18,20 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI"];
 
 const EDITORIAL_PLATES = {
   python: {
-    src: "/images/editorial/plate-python.jpg",
-    alt: "Fine ink engraving of interlocking geometric nodes and coiled ribbon curves",
+    src: "/images/plates/plate-python.png",
+    alt: "Memory diagram comparing a Python tuple of object references with a flat array of floats",
   },
   dsa: {
-    src: "/images/editorial/plate-dsa.jpg",
-    alt: "Fine ink engraving of a balanced branching tree within a cobalt logarithmic spiral",
+    src: "/images/plates/plate-dsa.png",
+    alt: "Balanced binary search tree starting at root node 50 branching down to leaf values",
   },
   systems: {
-    src: "/images/editorial/plate-systems.svg",
-    alt: "Fine ink engraving of a central archive cylinder connected to twin storage vessels",
+    src: "/images/plates/plate-systems.png",
+    alt: "Magnified B-Tree index cross-section showing a branch node pointing to sorted leaf nodes",
   },
   ai: {
-    src: "/images/editorial/plate-ai.jpg",
-    alt: "Fine ink engraving of a layered armillary sphere with constellation bands",
+    src: "/images/plates/plate-ai.png",
+    alt: "Transformer block architecture showing embedding, Q/K/V/O attention matrices, MLP, and output layer",
   },
 };
 
