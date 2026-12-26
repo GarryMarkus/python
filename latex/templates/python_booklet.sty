@@ -144,14 +144,26 @@
   {\setlength{\fboxsep}{1.2pt}\colorbox{inlinebg}{\vphantom{Ag}\texttt{\small\color{ink}#1}}}%
 }
 
-% Minimalist centered cover page matching chess booklet.tex (heading + Garry Markus only)
+% Vector serpent-P emblem (auto-adapts between color and [grayscale] palettes)
+\newcommand{\pythonlogo}[1][0.055cm]{%
+  \begin{tikzpicture}[x=#1,y=#1,baseline=0pt]
+    \draw[color=ink, line width=4.4*#1, line cap=rect, line join=miter]
+      (7.75,5.35) -- (7.75,21.15) -- (13.25,26.65) -- (20.45,26.65)
+      -- (24.25,22.85) -- (24.25,17.15) -- (20.45,13.35) -- (13.25,13.35);
+    \fill[accent] (16.45,17.95) rectangle (20.65,22.15);
+  \end{tikzpicture}%
+}
+
+% Minimalist centered cover page matching chess booklet.tex (emblem + heading + Garry Markus)
 \newcommand{\chaptercover}[5]{%
   % #1 = Day code, #2 = Track label, #3 = Title, #4 = Lead summary, #5 = Meta line
   \begin{titlepage}
     \hypersetup{pageanchor=false}
     \thispagestyle{empty}
     \centering
-    \vspace*{7.5cm}
+    \vspace*{6.0cm}
+    \pythonlogo[0.055cm]\par
+    \vspace{1.2cm}
     {\Huge\textbf{\color{ink}#3}\par}
     \vspace{1.5cm}
     {\Large Garry Markus\par}
