@@ -83,6 +83,12 @@ False
 
 \refbtn[Solve]{Practice}{LeetCode \#217 --- Contains Duplicate (Easy)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/contains-duplicate/}
 
+\section{Blind Recall: Two Sum (O(n) Dict)}
+
+\textbf{Blind recall} means closing your notes and re-solving a core problem from a blank Python file so you prove the pattern truly stuck. After finishing today's three set problems, rewrite \textbf{LC \#1 Two Sum} using a complement dictionary (\code{needed = target - nums[i]}) in one \code{O(n)} pass, checking \code{if needed in seen:} before storing \code{seen[nums[i]] = i}.
+
+\refbtn[Recall]{Practice}{LeetCode \#1 --- Two Sum (Blind Recall)}{LeetCode (leetcode.com)}{https://leetcode.com/problems/two-sum/}
+
 \section{Extra Practice Drills: Sets in Action}
 
 \begin{enumerate}
@@ -132,6 +138,7 @@ False
   \checkrow{Solve CF 228A (Horseshoe, 800) using \code{4 - len(set(colors))}.}
   \checkrow{Solve CF 236A (Boy or Girl, 800) using distinct character parity.}
   \checkrow{Solve LC \#217 (Contains Duplicate, Easy) and compare its time/space trade-off.}
+  \checkrow{Re-solve LC \#1 (Two Sum) from a blank file without notes.}
   \checkrow{Pass \code{python projects/dsa-04/check\_dsa04.py} cleanly.}
 \end{itemize}
 
@@ -152,6 +159,8 @@ Try implementing all three set problems from the flowcharts above before checkin
 \pyfile{Reference Solution --- projects/dsa-04/boy\_or\_girl.py}{../../../../projects/dsa-04/boy_or_girl.py}
 
 \pyfile{Reference Solution --- projects/dsa-04/contains\_duplicate.py}{../../../../projects/dsa-04/contains_duplicate.py}
+
+\pyfile{Blind Recall --- projects/dsa-04/two\_sum\_recall.py}{../../../../projects/dsa-04/two_sum_recall.py}
 
 \pyfile{Test Suite --- projects/dsa-04/check\_dsa04.py}{../../../../projects/dsa-04/check_dsa04.py}
 
