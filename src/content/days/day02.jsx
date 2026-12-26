@@ -11,12 +11,7 @@ export default function Day02Content() {
     <>
       <section id="types" className="note-section">
         <h2>
-          <span className="sec-num">01</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <rect x="4" y="4" width="16" height="16" rx="2" />
-            <path d="M9 9h6v6H9z" />
-          </svg>
-          Numeric Types (<code>int</code> vs <code>float</code>) &amp; Type
+          <span className="sec-num">01</span> Numeric Types (<code>int</code> vs <code>float</code>) &amp; Type
           Casting
         </h2>
         <p>
@@ -120,12 +115,7 @@ print(alex == charles, alex is charles)  # True False`}
 
       <section id="arithmetic" className="note-section">
         <h2>
-          <span className="sec-num">02</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <line x1="5" y1="12" x2="19" y2="12" />
-          </svg>
-          Arithmetic Operators (<code>+</code>, <code>-</code>, <code>*</code>,{" "}
+          <span className="sec-num">02</span> Arithmetic Operators (<code>+</code>, <code>-</code>, <code>*</code>,{" "}
           <code>/</code>, <code>//</code>, <code>%</code>, <code>**</code>)
         </h2>
         <p>
@@ -325,12 +315,7 @@ print(alex == charles, alex is charles)  # True False`}
 
       <section id="rounding" className="note-section">
         <h2>
-          <span className="sec-num">03</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M9 12h6" />
-          </svg>
-          <code>round()</code> vs Money Formatting (<code>:.2f</code>)
+          <span className="sec-num">03</span> <code>round()</code> vs Money Formatting (<code>:.2f</code>)
         </h2>
         <p>
           Dividing numbers often produces long trailing decimals like{" "}
@@ -408,12 +393,7 @@ print(round(2.5), round(3.5))  # 2 4`}
 
       <section id="projects" className="note-section">
         <h2>
-          <span className="sec-num">04</span>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="m8 10 3 3-3 3m5 0h3" />
-          </svg>
-          Build 2 Scripts From Scratch
+          <span className="sec-num">04</span> Build 2 Scripts From Scratch
         </h2>
         <p>
           Build both calculators from scratch and test them with numbers,

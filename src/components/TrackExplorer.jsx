@@ -9,9 +9,6 @@ export function HomeInteractiveHub() {
     <>
       <div id="tracks" className="section-head">
         <h2>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M12 2 2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
-          </svg>
           <span>Tracks</span>
         </h2>
         <span className="section-count-pill">

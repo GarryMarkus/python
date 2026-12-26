@@ -1789,13 +1789,6 @@ body {
   margin: 0 0 0.9rem;
 }
 
-.lesson-reader-col .note-section h2 .ico {
-  width: 18px;
-  height: 18px;
-  color: var(--book-subtle);
-  align-self: center;
-}
-
 .lesson-reader-col .sec-num {
   font-family: var(--book-display);
   font-size: 1.05em;

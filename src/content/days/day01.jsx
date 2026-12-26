@@ -11,12 +11,7 @@ export default function Day01Content() {
     <>
       <section id="terminal" className="note-section">
         <h2>
-          <span className="sec-num">01</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <polyline points="4 17 10 11 4 5" />
-            <line x1="12" y1="19" x2="20" y2="19" />
-          </svg>
-          Terminal Basics
+          <span className="sec-num">01</span> Terminal Basics
         </h2>
         <p>
           When you open a <strong>terminal</strong> (PowerShell on Windows,
@@ -140,14 +135,7 @@ export default function Day01Content() {
 
       <section id="git" className="note-section">
         <h2>
-          <span className="sec-num">02</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <line x1="6" y1="3" x2="6" y2="15" />
-            <circle cx="18" cy="6" r="3" />
-            <circle cx="6" cy="18" r="3" />
-            <path d="M18 9a9 9 0 0 1-9 9" />
-          </svg>
-          Git &amp; GitHub (<code>init</code>, <code>add</code>,{" "}
+          <span className="sec-num">02</span> Git &amp; GitHub (<code>init</code>, <code>add</code>,{" "}
           <code>commit</code>, <code>push</code>, <code>.gitignore</code>)
         </h2>
         <p>
@@ -222,11 +210,7 @@ __pycache__/
 
       <section id="venv" className="note-section">
         <h2>
-          <span className="sec-num">03</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
-          </svg>
-          Virtual Environments (<code>python -m venv .venv</code>)
+          <span className="sec-num">03</span> Virtual Environments (<code>python -m venv .venv</code>)
         </h2>
         <p>
           As you build more projects, you will install third-party Python
@@ -285,12 +269,7 @@ deactivate`}
 
       <section id="python-basics" className="note-section">
         <h2>
-          <span className="sec-num">04</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <polyline points="16 18 22 12 16 6" />
-            <polyline points="8 6 2 12 8 18" />
-          </svg>
-          <code>print()</code>, Variables, <code>input()</code> &amp; f-strings
+          <span className="sec-num">04</span> <code>print()</code>, Variables, <code>input()</code> &amp; f-strings
         </h2>
         <p>These four core pieces let a Python script interact with a person:</p>
         <ul>
@@ -381,11 +360,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
 
       <section id="string-methods" className="note-section">
         <h2>
-          <span className="sec-num">05</span>
-          <svg className="ico" viewBox="0 0 24 24">
-            <path d="M4 7V4h16v3M9 20h6M12 4v16" />
-          </svg>
-          String Methods (<code>.strip()</code>, <code>.lower()</code>,{" "}
+          <span className="sec-num">05</span> String Methods (<code>.strip()</code>, <code>.lower()</code>,{" "}
           <code>.title()</code>, <code>.split()</code>)
         </h2>
         <p>
@@ -519,12 +494,7 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
 
       <section id="projects" className="note-section">
         <h2>
-          <span className="sec-num">06</span>
-          <svg className="ico" viewBox="0 0 24 24" aria-hidden="true">
-            <rect x="3" y="4" width="18" height="16" rx="2" />
-            <path d="m8 10 3 3-3 3m5 0h3" />
-          </svg>
-          Build 2 Scripts From Scratch
+          <span className="sec-num">06</span> Build 2 Scripts From Scratch
         </h2>
         <p>
           Create both files from scratch in your own editor and test them in the
