@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="python study hub logo">
   <style>
-    .body { fill: none; stroke: #1c1917; stroke-width: 3.8; stroke-linecap: square; stroke-linejoin: miter; }
-    .eye { fill: #1e3a8a; }
+    .stem { fill: #1c1917; }
+    .bowl { fill: #1e3a8a; }
     @media (prefers-color-scheme: dark) {
-      .body { stroke: #f7f3eb; }
-      .eye { fill: #60a5fa; }
+      .stem { fill: #f7f3eb; }
+      .bowl { fill: #60a5fa; }
     }
   </style>
-  <path class="body" d="M7.75 26.65 V10.85 L13.25 5.35 H20.45 L24.25 9.15 V14.85 L20.45 18.65 H13.25"/>
-  <rect class="eye" x="16.45" y="9.85" width="4.2" height="4.2"/>
+  <path class="stem" d="M13.5 5.4 C8.2 5.4 5.2 8.7 5.2 12.7 C5.2 16.6 8.1 19.6 13.0 19.6 L14.5 19.6 L14.5 25.0 C14.5 25.8 14.0 26.2 13.0 26.3 L13.0 27.3 L18.3 27.3 L18.3 26.3 C17.4 26.2 16.9 25.8 16.9 25.0 L16.9 7.6 L20.6 7.6 L20.6 25.0 C20.6 25.8 20.1 26.2 19.2 26.3 L19.2 27.3 L24.6 27.3 L24.6 26.3 C23.7 26.2 23.2 25.8 23.2 25.0 L23.2 7.6 C24.7 7.6 25.5 7.9 25.9 8.6 L26.8 8.3 L26.3 5.4 Z"/>
+  <path class="bowl" d="M14.5 7.6 L13.3 7.6 C10.2 7.6 8.4 9.7 8.4 12.6 C8.4 15.6 10.3 17.5 13.3 17.5 L14.5 17.5 Z"/>
 </svg>

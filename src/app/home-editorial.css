@@ -107,25 +107,26 @@ body:has(.sub-home) .site-pixel-backdrop {
 }
 
 .sub-home .brand-logo {
-  width: 21px;
-  height: 21px;
+  width: 22px;
+  height: 22px;
 }
 
-.sub-home .brand-logo-stroke {
-  stroke: var(--book-ink);
-  stroke-width: 3.8;
+.sub-home .brand-logo-stem {
+  fill: var(--book-ink);
+  transition: fill 0.16s ease;
 }
 
 .sub-home .brand-logo-guide {
   fill: var(--book-accent);
+  transition: fill 0.16s ease;
 }
 
 .sub-home .brand:hover {
   color: var(--book-ink);
 }
 
-.sub-home .brand:hover .brand-logo-stroke {
-  stroke: var(--book-accent);
+.sub-home .brand:hover .brand-logo-stem {
+  fill: var(--book-accent);
 }
 
 .book-nav {
