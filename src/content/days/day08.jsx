@@ -15,12 +15,12 @@ export default function Day08Content() {
         <h2><span className="sec-num">01</span> CSV Tables (<code>DictReader</code> &amp; <code>DictWriter</code>)</h2>
         <p>
           <strong>CSV</strong> (comma-separated values) stores rows of flat
-          tabular data like a lightweight spreadsheet. Splitting lines manually
-          with <code>.split(&quot;,&quot;)</code> breaks whenever a field itself
-          contains a comma (such as <code>&quot;Tea, Lemon&quot;</code>). Python&apos;s
-          built-in <code>csv</code> module handles quoting properly and lets you
-          access columns by header name via <code>DictReader</code> and{" "}
-          <code>DictWriter</code>.
+          data in columns, just like a simple spreadsheet. Splitting lines
+          manually with <code>.split(&quot;,&quot;)</code> breaks whenever a
+          cell itself contains a comma (such as <code>&quot;Tea, Lemon&quot;</code>).
+          Python&apos;s built-in <code>csv</code> module handles quotes cleanly
+          and lets you read columns by header name with <code>DictReader</code>{" "}
+          and <code>DictWriter</code>.
         </p>
         <CodeBlock
           title="Python · Safe CSV Write & Read (Always Pass newline='')"
@@ -66,7 +66,7 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
         <SectionFigure
           src="/images/ref-py4e-json-wire.png"
           alt="Diagram showing a Python dictionary serialized into JSON text and deserialized into another language's hash map."
-          caption="FIG 01 · JSON acts as a universal wire format: serialize a Python dict or list into text, save or send it, and deserialize it anywhere."
+          caption="FIG 01 · JSON lets different programming languages share data: turn a Python dict into text (serialize), send or save it, and read it back anywhere (deserialize)."
         />
         <div className="table-wrap">
           <table>
@@ -140,7 +140,6 @@ with open("items.csv", "r", newline="", encoding="utf-8") as file:
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-08/expense_tracker.py
-=== JSON Expense Helper (Day 8) ===
 Records: [{'id': 1, 'title': 'Coffee', 'amount': 4.5, 'category': 'food'}, ...]
 Total  : $29.49`}</div>
           <CodeReveal label="Try coding load_records() and add_expense() before revealing.">

@@ -38,7 +38,7 @@ pytest projects/day-09/test_helpers.py -v`}
         <div className="table-wrap">
           <table>
             <thead>
-              <tr><th>TDD Phase</th><th>What you do</th><th>Why it helps</th></tr>
+              <tr><th>Step</th><th>What you do</th><th>Why it helps</th></tr>
             </thead>
             <tbody>
               <tr><td><strong>Red</strong></td><td>Write a failing test first</td><td>Confirms the test really catches missing behavior</td></tr>
@@ -67,10 +67,10 @@ pytest projects/day-09/test_helpers.py -v`}
           Good tests check failure paths as carefully as happy paths.{" "}
           <code>with pytest.raises(ValueError):</code> confirms your helper
           raises the exact error you promised when given bad input. A{" "}
-          <strong>fixture</strong> is a reusable helper parameter injected by
-          pytest. The built-in <code>tmp_path</code> fixture gives each test a
-          fresh, disposable directory so file and JSON tests never touch your
-          real data.
+          <strong>fixture</strong> is simply a ready-made helper that pytest
+          hands to your test function automatically. The built-in{" "}
+          <code>tmp_path</code> fixture gives each test its own clean temporary
+          folder so file and JSON tests never touch your real data.
         </p>
         <CodeBlock
           title="Python · Testing Exceptions & Isolated File Writes"

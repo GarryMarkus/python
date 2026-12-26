@@ -32,12 +32,12 @@ export default function Day04Content() {
           caption="FIG 02 · A function without return always gives back None, which causes surprises when you try to do math on its result."
         />
         <div className="callout tip">
-          <strong>Avoid mutable default arguments</strong>
-          Never write <code>def add_item(item, bucket=[]):</code> because Python
-          creates that default list <strong>once</strong> when defining the
-          function, so every call shares the same list! Default to{" "}
-          <code>None</code> instead and create a fresh list inside the body:{" "}
-          <code>if bucket is None: bucket = []</code>.
+          <strong>Never use a list as a default argument</strong>
+          Never write <code>def add_item(item, bucket=[]):</code> because
+          Python creates that default list <strong>once</strong> when it first
+          reads the function, so every future call ends up sharing the same
+          list! Use <code>None</code> as the default instead, and create a fresh
+          list inside the body: <code>if bucket is None: bucket = []</code>.
         </div>
         <CodeBlock
           title="Python · Reusable Helper Composition (Month Length Example)"
@@ -72,7 +72,7 @@ print(days_in_month(2024, 2))  # 29`}
         <SectionFigure
           src="/images/python-scope-legb.svg"
           alt="Nested boxes showing Python's LEGB scope lookup order: Local, Enclosing, Global, and Built-in."
-          caption="FIG 03 · Define unchanging constants like DEFAULT_USD_TO_INR in UPPER_CASE at module level, and keep mutable variables local."
+          caption="FIG 03 · Define unchanging constants like DEFAULT_USD_TO_INR in UPPER_CASE at the top of the file, and keep changing variables inside functions."
         />
         <CodeBlock
           title="Python · Tracing LEGB Scope Lookup"
@@ -190,10 +190,10 @@ def usd_to_inr(amount: float, rate: float = DEFAULT_USD_TO_INR) -> float:
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-04/unit_currency_converter.py
-Choose (1) km->mi, (2) C->F, (3) USD->INR: 3
-Enter USD amount: 25
-Rate (Enter for 83.5):
-$25.00 USD = INR 2087.50`}</div>
+=== Unit & Currency Converter ===
+10 km   = 6.21 miles
+100 C   = 212.0 F
+$25 USD = INR 2087.5`}</div>
           <CodeReveal label="Try writing the typed helpers before revealing the code.">
             <ProjectCode file="day-04/unit_currency_converter.py" />
           </CodeReveal>

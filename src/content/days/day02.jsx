@@ -66,25 +66,28 @@ print(type(people), type(bill))     # <class 'int'> <class 'float'>`}
         />
 
         <p>
-          Each cloud holds a dictionary, a collection of keys and values.
-          Predict which labels share a cloud before running these comparisons.
+          In the picture above, each cloud represents one dictionary object in
+          memory. Run the small snippet below to see the difference between
+          checking whether two variables hold the <strong>same value</strong>{" "}
+          (<code>==</code>) and whether they point to the{" "}
+          <strong>exact same object</strong> (<code>is</code>).
         </p>
         <CodeBlock
-          title="Python · Same value or same object?"
+          title="Python · Same Value (==) vs Same Object (is)"
           code={`charles = {"name": "C.L.D.", "born": 1832}
 lewis = charles
 alex = charles.copy()
 
-print(lewis is charles)                  # True
-print(alex == charles, alex is charles)  # True False`}
+print(lewis is charles)                  # True (same object)
+print(alex == charles, alex is charles)  # True False (copy)`}
         />
         <p>
-          Use <code>==</code> to compare values and reserve <code>is</code> for
-          identity checks (most commonly singletons such as <code>None</code>).
-          An object&apos;s identity never changes once created. Try{" "}
-          <code>x = 3</code>, <code>y = x</code>, then <code>x = x + 1</code>.
-          Numbers are immutable, so only the label <code>x</code> moves to{" "}
-          <code>4</code>. What does <code>y</code> still point to?
+          As a beginner rule, always use <code>==</code> when comparing values
+          like numbers or text, and save <code>is</code> for checking{" "}
+          <code>None</code>. Once you create a number in Python, its value never
+          changes. If you run <code>x = 3</code>, <code>y = x</code>, and then{" "}
+          <code>x = x + 1</code>, only the label <code>x</code> moves to{" "}
+          <code>4</code>, so <code>y</code> still equals <code>3</code>.
         </p>
 
         <div className="callout warn">
@@ -151,9 +154,9 @@ print(alex == charles, alex is charles)  # True False`}
             <strong>
               <code>**</code> (Exponent / Power)
             </strong>{" "}
-            raises a number to a power (<code>2 ** 3 == 8</code>). Note: do not
-            use <code>^</code> for powers in Python; <code>^</code> means bitwise
-            XOR!
+            raises a number to a power (<code>2 ** 3 == 8</code>). Do not use{" "}
+            <code>^</code> for powers in Python, because <code>^</code> is a
+            completely different symbol reserved for bit math.
           </li>
         </ul>
 
@@ -275,29 +278,29 @@ print(alex == charles, alex is charles)  # True False`}
         </div>
 
         <div className="callout">
-          <strong>UNDER THE HOOD · Special Methods Behind Operators</strong>
-          Python maps every math symbol to an internal dunder method on numbers
-          (and any custom class you build later): <code>+</code> calls{" "}
-          <code>__add__</code>, <code>/</code> calls <code>__truediv__</code>,{" "}
-          <code>//</code> calls <code>__floordiv__</code>, <code>%</code> calls{" "}
-          <code>__mod__</code>, and <code>**</code> calls <code>__pow__</code>.
-          Python also follows standard PEMDAS order (<code>(...)</code> -&gt;{" "}
-          <code>**</code> -&gt; <code>* / // %</code> -&gt; <code>+ -</code>),
-          so use parentheses whenever you want math order to be unmistakable.
+          <strong>GOOD TO KNOW: Order of Operations &amp; Hidden Names</strong>
+          Python follows normal math order: parentheses first, then powers (
+          <code>**</code>), then multiplication and division (
+          <code>*</code>, <code>/</code>, <code>//</code>, <code>%</code>), and
+          finally addition and subtraction (<code>+</code>, <code>-</code>). Add
+          parentheses whenever you want the order to be obvious. Behind the
+          scenes, every symbol also connects to a named helper method such as{" "}
+          <code>__add__</code> or <code>__round__</code>, shown in the chart
+          below. You do not need to memorize those names today.
         </div>
 
         <SectionFigure
           src="/images/ref-operator-special-methods.png"
           alt="Reference table mapping Python operator categories and symbols such as +, -, *, /, //, %, **, divmod(), and round() to their special method names."
-          caption="FIG 04 · Find the Arithmetic row to see the exact dunder name behind each symbol, including __divmod__ and __round__."
+          caption="FIG 04 · Glance at the Arithmetic row to see the hidden method name behind each math symbol."
         />
 
         <ResourceRowsList
           heading="Study & Practice for Arithmetic"
           items={[
             {
-              badgeLabel: "Video",
-              badgeVariant: "video",
+              badgeLabel: "Docs",
+              badgeVariant: "article",
               title: "Python 3 Tutorial: Introduction (Numbers)",
               meta: "Official guide to int, float, arithmetic operators, and division",
               href: "https://docs.python.org/3/tutorial/introduction.html",
@@ -347,7 +350,7 @@ print(alex == charles, alex is charles)  # True False`}
         <SectionFigure
           src="/images/ref-price-formatting.png"
           alt="A sample rate displays as 0.2075 or 0.21. Its reciprocal displays as 4.82."
-          caption="FIG 05 · Follow the numbered examples. ① formats four decimal places, ② displays two, and ③ formats the inverse rate. The original brl stays unchanged."
+          caption="FIG 05 · Line 1 shows four decimal places, line 2 shows two, and line 3 formats the reverse rate. The original variable stays unchanged."
         />
 
         <CodeBlock
@@ -433,12 +436,9 @@ print(round(2.5), round(3.5))  # 2 4`}
           <CodeBlock
             title="Example Run · Expected Output"
             code={`Enter first number: 17
-Choose operator (+, -, *, /, //, %, **): //
+Operator (+, -, *, /, //, %, **): //
 Enter second number: 5
-
-------------------------------------
-17.0 // 5.0 = 3.0
-------------------------------------`}
+17.0 // 5.0 = 3.0`}
           />
           <SleekDrawer
             title="Reveal Reference Solution (Try Coding First!)"

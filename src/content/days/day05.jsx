@@ -32,14 +32,15 @@ export default function Day05Content() {
           caption="FIG 02 · continue skips the rest of the current turn and jumps right back to the top of the loop."
         />
         <p>
-          In the second example above, notice the <strong>sentinel pattern</strong>:
-          the loop keeps asking for input until the user types a special stop
-          word (<code>&quot;done&quot;</code>). Comments starting with{" "}
-          <code>&quot;#&quot;</code> trigger <code>continue</code>, skipping{" "}
-          <code>print(line)</code> without exiting the loop. Watch out for one
-          subtle edge case: calling <code>line[0]</code> on an empty string
-          raises <code>IndexError</code>, so in real scripts prefer{" "}
-          <code>line.startswith(&quot;#&quot;)</code>!
+          In the second example above, the loop keeps asking for input until the
+          user types a special stop word (<code>&quot;done&quot;</code>).
+          Programmers often call this stop word a <strong>sentinel</strong>.
+          Lines starting with <code>&quot;#&quot;</code> trigger{" "}
+          <code>continue</code>, which skips <code>print(line)</code> and goes
+          back to ask for the next line. Watch out for one subtle bug: calling{" "}
+          <code>line[0]</code> on an empty string raises <code>IndexError</code>,
+          so in real scripts write <code>line.startswith(&quot;#&quot;)</code>{" "}
+          instead.
         </p>
         <ResourceRowsList
           heading="Watch loops & lists explained"
@@ -101,7 +102,7 @@ print(url[8:-4])    # example              (middle domain name)`}
             <tbody>
               <tr><td><code>items.append(x)</code></td><td>Adds <code>x</code> to the end of the list</td><td><code>None</code> (in place)</td></tr>
               <tr><td><code>items.pop(i)</code></td><td>Removes item at index <code>i</code> (default last)</td><td>Removed item</td></tr>
-              <tr><td><code>items.sort(key=str.casefold)</code></td><td>Sorts ignoring letter case</td><td><code>None</code> (in place)</td></tr>
+              <tr><td><code>items.sort(key=str.lower)</code></td><td>Sorts ignoring letter case</td><td><code>None</code> (in place)</td></tr>
               <tr><td><code>enumerate(items, start=1)</code></td><td>Pairs each item with a 1-based counter</td><td><code>(num, item)</code> pairs</td></tr>
               <tr><td><code>[x for x in items if cond]</code></td><td>Builds a filtered or transformed list</td><td>New <code>list</code></td></tr>
             </tbody>
@@ -127,12 +128,12 @@ evens_comp = [n * n for n in nums if n % 2 == 0]
 print(evens_loop == evens_comp, evens_comp)  # True [4, 16, 36]`}
         />
         <div className="callout tip">
-          <strong>Watch out for list aliasing</strong>
+          <strong>Watch out: assigning a list does not copy it</strong>
           Writing <code>backup = items</code> does <strong>not</strong> make a
-          copy: both names point to the exact same list, so mutating{" "}
-          <code>backup</code> also mutates <code>items</code>. Call{" "}
-          <code>items.copy()</code> or slice <code>items[:]</code> when you need
-          an independent shallow copy.
+          separate copy. Both variable names point to the exact same list, so
+          changing <code>backup</code> also changes <code>items</code>. Call{" "}
+          <code>items.copy()</code> or slice <code>items[:]</code> whenever you
+          need your own independent copy.
         </div>
       </section>
 
@@ -195,7 +196,7 @@ You got 75 in 2 tries!`}</div>
             steps={[
               <>Trim extra spaces in <code>add_title</code>, reject blanks, and append to the list.</>,
               <>Remove an entry using <code>.pop(position - 1)</code> after validating bounds.</>,
-              <>Sort in place using <code>key=str.casefold</code> so uppercase and lowercase mix evenly.</>,
+              <>Sort the list in place using <code>key=str.lower</code> so capital and lowercase titles sort evenly.</>,
               <>Filter matches with a list comprehension and number output with <code>enumerate(items, start=1)</code>.</>,
             ]}
           />

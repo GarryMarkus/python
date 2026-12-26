@@ -52,7 +52,7 @@ export default function Dsa03Content() {
         <SectionFigure
           src="/images/ref-mit-hash-ops-table.png"
           alt="Comparison table contrasting static array, sorted array, direct access array, and hash table costs across container, static, dynamic, and order operations."
-          caption="FIG 03 · Hash tables trade ordering for speed: find, insert, and delete run in expected (e) amortized (a) O(1), while sorted order queries remain O(n)."
+          caption="FIG 03 · Hash tables trade ordering for speed: find, insert, and delete take expected (e) and amortized (a) O(1) time, while finding values in sorted order still takes O(n)."
         />
         <div className="callout tip">
           <strong>Why a list of pairs cannot match a dictionary</strong>

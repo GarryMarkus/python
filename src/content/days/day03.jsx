@@ -101,14 +101,15 @@ print(grade)  # A (stops at first match)`}
           values like <code>0</code>, <code>&quot;&quot;</code>, <code>[]</code>,
           and <code>None</code> as <code>False</code> inside an <code>if</code>{" "}
           statement. Add parentheses whenever you mix <code>and</code> and{" "}
-          <code>or</code> so readers never have to guess precedence.
+          <code>or</code> so readers never have to guess which rule runs first
+          (this order is called <strong>precedence</strong>).
         </p>
         <CodeBlock
           title="Python · Direct Boolean Return, Guard Pattern & Leap-Year Rule"
           code={`def is_even(n):
     return n % 2 == 0
 
-# Guard pattern (short-circuiting): if x == 0, Python skips y / x!
+# Safe check (short-circuit): if x == 0, Python skips y / x!
 x, y = 0, 10
 safe_check = x != 0 and (y / x) > 2
 
@@ -130,7 +131,7 @@ print(is_even(4), safe_check, is_leap)  # True False True`}
           </table>
         </div>
         <div className="callout tip">
-          <strong>Cleaner discrete matching with <code>match</code> / <code>case</code></strong>
+          <strong>Cleaner matching for exact choices with <code>match</code> / <code>case</code></strong>
           When checking one variable against several exact text choices (like
           menu options or day names), Python 3.10+ lets you use{" "}
           <code>match</code> with <code>case &quot;1&quot; | &quot;a&quot;:</code>{" "}

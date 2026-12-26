@@ -20,11 +20,12 @@ export default function Day01Content() {
           short commands instead of clicking.
         </p>
         <p>
-          Look at the first line in the terminal below. The shell displays
-          the <code>$</code> prompt. The user types <code>python3 ramanujan.py</code>.
-          The first word starts Python and the second names the script.
-          On Windows you might use <code>python</code> or <code>py</code> instead.
-          Check your current folder before running a script.
+          Look at the first line in the terminal below. The <code>$</code> sign
+          is just the prompt showing that the computer is waiting for a command.
+          The user types <code>python3 ramanujan.py</code>: the first word runs
+          Python, and the second word is the file name. On Windows you will
+          usually type <code>python</code> or <code>py</code> instead. Always
+          check that you are inside the right folder before running a script.
         </p>
 
         <SectionFigure
@@ -146,11 +147,13 @@ export default function Day01Content() {
           with short messages explaining what changed.
         </p>
         <p>
-          Follow one edit through the sketch. <code>git add .</code> stages
-          the current changes under your working folder. If you edit a file
-          again, stage it again to include that edit. <code>git commit</code>{" "}
-          records the staged snapshot locally. Once your branch has a remote
-          configured, <code>git push</code> sends the commits there.
+          Follow one saved change through the drawing.{" "}
+          <code>git add .</code> puts all of your modified files into a staging
+          area, which is like packing a box before sealing it. If you edit a
+          file again later, run <code>git add .</code> again so the new edit is
+          included too. <code>git commit</code> seals that snapshot inside the
+          history on your own laptop. After you connect a GitHub repository,{" "}
+          <code>git push</code> uploads your saved snapshots online.
         </p>
 
         <SectionFigure
@@ -169,10 +172,12 @@ git push                     # once the upstream branch is configured`}
         />
 
         <p>
-          Create <code>.gitignore</code> before staging files. Its patterns
-          keep untracked files such as <code>.env</code> and the local{" "}
-          <code>.venv/</code> directory out of ordinary staging. Adding a
-          pattern does not remove files that Git already tracks.
+          Create a <code>.gitignore</code> file before you run{" "}
+          <code>git add .</code>. It is simply a list of files and folders that
+          Git should skip, such as secret keys (<code>.env</code>) and your
+          local virtual environment (<code>.venv/</code>). Note that adding a
+          name to <code>.gitignore</code> only skips new files; it does not
+          remove files you already committed earlier.
         </p>
 
         <SleekDrawer title="Essential Python .gitignore Template" pill=".GITIGNORE">
@@ -219,11 +224,13 @@ __pycache__/
           break Project A.
         </p>
         <p>
-          Give each project its own <strong>virtual environment</strong>.
-          In the drawing, both folders contain a directory called <code>.venv</code>,
-          but their paths differ. Project A can keep version 1 of a package
-          while Project B uses version 2. Activating an environment puts its
-          Python first on your shell’s search path.
+          Give each project its own <strong>virtual environment</strong>, which
+          is just a private folder that holds Python packages for that one
+          project only. In the drawing below, both folders have a directory
+          named <code>.venv</code>, yet they stay completely separate. Project A
+          can keep version 1 of a package while Project B uses version 2. When
+          you activate an environment, your terminal uses that project&apos;s
+          private Python automatically.
         </p>
 
         <SectionFigure
@@ -370,10 +377,12 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
           accessed with a dot (<code>.</code>) right after the text.
         </p>
         <p>
-          Look at the middle layer of the sandwich. That is where you work
-          with a Python string (<code>str</code>). The terminal normally handles
-          decoding incoming bytes and encoding outgoing text. With{" "}
-          <code>raw = input("Name: ")</code> you already have text.
+          In the drawing below, notice the three layers like a sandwich. Your
+          computer stores raw data (bytes) on disk and sends raw data to your
+          screen, while your Python code works safely with readable text (a{" "}
+          <code>str</code>) in the middle. When you write{" "}
+          <code>raw = input(&quot;Name: &quot;)</code>, Python already hands
+          you clean text ready to edit.
         </p>
 
         <SectionFigure
@@ -383,11 +392,14 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
         />
 
         <p>
-          Try <code>raw = "  aDA lovelace  "</code>. Since strings are immutable,{" "}
-          <code>clean = raw.strip().title()</code> gives <code>"Ada Lovelace"</code>{" "}
-          and leaves <code>raw</code> unchanged. Check the return type before
-          chaining another method. <code>clean.split()</code> returns a list
-          of words, so calling <code>.title()</code> on that list would fail.
+          Try <code>raw = &quot;  aDA lovelace  &quot;</code>. Because strings
+          cannot be changed in place (they are <strong>immutable</strong>),{" "}
+          <code>clean = raw.strip().title()</code> creates a new string{" "}
+          <code>&quot;Ada Lovelace&quot;</code> and leaves <code>raw</code>{" "}
+          untouched. Always keep track of what type a method gives back before
+          adding another dot: <code>clean.split()</code> gives back a{" "}
+          <strong>list</strong> of words, so calling <code>.title()</code>{" "}
+          directly on that list would cause an error.
         </p>
 
         <div className="table-wrap">
@@ -458,15 +470,14 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
 
         <div className="callout">
           <strong>
-            UNDER THE HOOD · Native Unicode &amp; <code>len()</code>
+            GOOD TO KNOW: International Text &amp; <code>len()</code>
           </strong>
-          Every Python 3 <code>str</code> stores Unicode characters natively (not
-          raw bytes), so international names, accents (<code>&apos;café&apos;</code>), and
-          emojis work out of the box. And when you count characters or split
-          words with <code>len(words)</code>, <code>len()</code> is a built-in
-          function rather than a <code>.len()</code> method because Python reads
-          the stored length straight from the object&apos;s internal C header for
-          speed.
+          Python 3 strings support characters from every language out of the
+          box, including accents like <code>&apos;café&apos;</code> and emojis.
+          When you want to count letters in a word or items in a list, write{" "}
+          <code>len(words)</code>. It is a standalone built-in function (not{" "}
+          <code>words.len()</code>) because Python keeps that length count
+          ready behind the scenes so reading it is always instant.
         </div>
 
         <ResourceRowsList
@@ -534,20 +545,20 @@ print(f"Welcome, {name}! Have fun learning {topic}.")`}
           </ul>
           <CodeBlock
             title="Example Run · Expected Output"
-            code={`Enter your full name:   aLiCe   sMiTh
-What are you learning or doing (e.g. python beginner):  python beginner
+            code={`Enter your full name:   aLiCe sMiTh
+What are you learning or doing:  python beginner
 Enter your city:  pune
 Write a short one-line bio:  Learning Python and AI every day!
 
-----------------------------------------
-Name       : Alice  Smith
+------------------------------------
+Name       : Alice Smith
 First Name : Alice
 Handle     : @alice_smith
 Role       : Python Beginner
 Location   : Pune
 Bio        : Learning Python and AI every day!
 Bio Words  : 6
-----------------------------------------`}
+------------------------------------`}
           />
           <SleekDrawer
             title="Reveal Reference Solution (Try Coding First!)"
@@ -589,13 +600,13 @@ Bio Words  : 6
             title="Example Run · Expected Output"
             code={`What is your name?   rohan verma
 Time of day (morning / afternoon / evening):   MORNING
-What is one thing you are studying today?   Git and Python strings
+What are you studying today?   Git and Python strings
 
-============================================
+========================================
 Good morning, Rohan!
-Today's focus : Git and Python strings
-Quick tip     : Keep going, Rohan Verma. Small steps daily!
-============================================`}
+Today's focus: Git and Python strings
+Keep going, Rohan Verma. Small steps daily!
+========================================`}
           />
           <SleekDrawer
             title="Reveal Reference Solution (Try Coding First!)"

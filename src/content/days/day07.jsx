@@ -40,15 +40,15 @@ export default function Day07Content() {
           caption="FIG 01 · Keep try blocks narrow so except only catches the error you actually expect."
         />
         <div className="callout tip">
-          <strong>LBYL vs EAFP (the Pythonic habit)</strong>
-          <strong>LBYL</strong> (&ldquo;Look Before You Leap&rdquo;) checks
-          every condition upfront with nested <code>if</code> statements.{" "}
-          <strong>EAFP</strong> (&ldquo;Easier to Ask Forgiveness than
-          Permission&rdquo;) tries the operation directly and catches the
-          specific exception if it fails, avoiding race conditions when checking
-          files or parsing user input. Also order specific errors{" "}
-          <strong>before</strong> broader ones (for example,{" "}
-          <code>FileNotFoundError</code> before <code>OSError</code>).
+          <strong>Two styles: check first vs try and catch</strong>
+          Some programmers check every detail with <code>if</code> statements
+          before running an action (called <strong>LBYL</strong>, &ldquo;Look
+          Before You Leap&rdquo;). Python prefers trying the action directly and
+          catching the specific error if something goes wrong (called{" "}
+          <strong>EAFP</strong>, &ldquo;Easier to Ask Forgiveness than
+          Permission&rdquo;), because files can change right after you check
+          them. Always list narrower errors (like <code>FileNotFoundError</code>)
+          <strong>before</strong> broader ones (like <code>OSError</code>).
         </div>
         <CodeBlock
           title="Python · Reprompting Helper Pattern (get_int)"

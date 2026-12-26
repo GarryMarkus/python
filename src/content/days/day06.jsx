@@ -96,16 +96,16 @@ print(counts["s"], counts["o"])  # 2 2`}
           caption="FIG 03 · Unpacking assigns tuple items straight into readable variable names in one clean line."
         />
         <CodeBlock
-          title="Python · Swapping, Starred Unpacking & Unhashable Trap"
+          title="Python · Swapping Values, Unpacking & Unchangeable Keys"
           code={`a, b = 10, 20
-a, b = b, a              # swap with tuple packing/unpacking (20, 10)
+a, b = b, a                # swap two variables in one line (20, 10)
 
 head, *middle, tail = (1, 2, 3, 4, 5)
 print(head, middle, tail)  # 1 [2, 3, 4] 5
 
-# Keys and set elements must be hashable (immutable):
+# Dictionary keys and set items must not be changeable lists:
 # {[1, 2]: "bad"} -> TypeError: unhashable type: 'list'
-valid = {(1, 2): "grid cell"}  # tuples of immutables work!`}
+valid = {(1, 2): "grid cell"}  # tuples work safely!`}
         />
       </section>
 
@@ -138,14 +138,13 @@ valid = {(1, 2): "grid cell"}  # tuples of immutables work!`}
             verbs={["CLEAN", "COUNT", "RANK", "SET"]}
             title="Algorithm · Word-Frequency Analyzer"
             steps={[
-              <>Lowercase the text with <code>.casefold()</code>, split on whitespace, and keep only letters/digits.</>,
+              <>Lowercase the text with <code>.lower()</code>, split it into words, and keep only letters and digits.</>,
               <>Tally each word safely using <code>counts[word] = counts.get(word, 0) + 1</code>.</>,
-              <>Sort <code>counts.items()</code> with <code>key=lambda pair: (-pair[1], pair[0])</code>.</>,
+              <>Sort <code>counts.items()</code> with a small <code>sort_key(pair)</code> helper returning <code>(-freq, word)</code>.</>,
               <>Compare vocabulary sets using <code>|</code> (union) and <code>&amp;</code> (intersection).</>,
             ]}
           />
           <div className="terminal-preview"><span className="prompt">&gt;</span>{` python projects/day-06/word_frequency.py
-=== Word-Frequency Analyzer (Day 6) ===
 Unique: 8 | Total: 11
   code: 3
   fast: 2
