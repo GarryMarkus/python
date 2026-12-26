@@ -52,13 +52,32 @@ export const metadata = {
     title: "python-garrymarkus",
     description:
       "Structured visual study notes for Python, DSA, SQL, Backend, and AI/ML.",
+    images: [
+      {
+        url: assetUrl("/images/og-cover.png"),
+        width: 1200,
+        height: 630,
+        alt: "python-garrymarkus — Python & AI/ML Visual Study Notes",
+      },
+    ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "python-garrymarkus",
+    description:
+      "Structured visual study notes for Python, DSA, SQL, Backend, and AI/ML.",
+    images: [assetUrl("/images/og-cover.png")],
+  },
+  manifest: assetUrl("/manifest.webmanifest"),
   icons: {
     icon: [
+      { url: assetUrl("/favicon.ico"), sizes: "any" },
       { url: assetUrl("/images/logo-mark.svg"), type: "image/svg+xml" },
       { url: assetUrl("/images/logo-mark.png"), sizes: "180x180", type: "image/png" },
+      { url: assetUrl("/images/icon-512.png"), sizes: "512x512", type: "image/png" },
     ],
-    apple: [{ url: assetUrl("/images/logo-mark.png") }],
+    shortcut: [{ url: assetUrl("/favicon.ico") }],
+    apple: [{ url: assetUrl("/images/logo-mark.png"), sizes: "180x180" }],
   },
 };
 

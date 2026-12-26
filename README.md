@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/images/logo-mark.svg" alt="python study hub logo" width="44" height="44" />
+<img src="public/images/logo-mark.svg" alt="python study hub logo" width="56" height="56" />
 
 # Python & AI/ML Study Hub
 
