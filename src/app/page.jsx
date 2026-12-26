@@ -1,14 +1,10 @@
 import { SITE_URL, GITHUB_REPO_URL } from "@/data/site";
-import { DAYS, HUB_CMD_ITEMS, TRACKS } from "@/data/curriculum";
+import { DAYS, TRACKS } from "@/data/curriculum";
 import { EDITORIAL_PLATES } from "@/data/plates";
 import { assetUrl } from "@/lib/assets";
-import {
-  BrandMark,
-  CommandPaletteProvider,
-  CommandPaletteTrigger,
-} from "@/components/CommandPalette";
+import { BrandMark } from "@/components/CommandPalette";
 import { EditorialContinueButton } from "@/components/EditorialProgress";
-import { EditorialTopbar } from "@/components/EditorialTopbar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { EditorialReadingDesk } from "@/components/EditorialReadingDesk";
 import { EditorialArchive } from "@/components/EditorialArchive";
 import { SiteLink as Link } from "@/components/SiteLink";
@@ -57,58 +53,9 @@ export default function HomePage() {
 
   return (
     <div className="ed-page">
-      <CommandPaletteProvider
-        cmdPlaceholder="Search chapters, tracks, or concepts..."
-        cmdItems={HUB_CMD_ITEMS}
-      >
-        <EditorialTopbar>
-          <div className="book-topbar-inner">
-            <BrandMark />
+      <SiteHeader />
 
-            <nav className="book-nav" aria-label="Primary">
-              <a href="#tracks">Curriculum</a>
-              <a href="#recent">Recent</a>
-              <a href="#contents">Contents</a>
-              <Link href="/booklets/">Booklets</Link>
-              <a
-                href={`${GITHUB_REPO_URL}/tree/main/projects`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Scripts
-              </a>
-            </nav>
-
-            <div className="book-topbar-actions">
-              <CommandPaletteTrigger
-                label={<span className="book-search-label">Search</span>}
-                className="book-search-trigger"
-              />
-              <EditorialContinueButton
-                days={resumeItems}
-                label="Continue"
-                className="book-btn-ink"
-                showArrow={false}
-              />
-            </div>
-          </div>
-
-          <nav className="book-nav-mobile" aria-label="Sections">
-            <a href="#tracks">Curriculum</a>
-            <a href="#recent">Recent</a>
-            <a href="#contents">Contents</a>
-            <Link href="/booklets/">Booklets</Link>
-            <a
-              href={`${GITHUB_REPO_URL}/tree/main/projects`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Scripts
-            </a>
-          </nav>
-        </EditorialTopbar>
-
-        <main className="book-page-shell">
+      <main className="book-page-shell">
           <section className="book-hero" aria-label="Edition title">
             <p className="book-edition-label">Python · DSA · SQL · AI/ML</p>
             <h1 className="book-hero-title">Learn deeper. Build sharper.</h1>
@@ -307,7 +254,6 @@ export default function HomePage() {
           </div>
           <div className="book-horizon-stage" aria-hidden="true" />
         </main>
-      </CommandPaletteProvider>
     </div>
   );
 }

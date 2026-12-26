@@ -1,13 +1,7 @@
-import { DAYS, getTrackById, lessonCommands } from "@/data/curriculum";
-import { GITHUB_REPO_URL } from "@/data/site";
+import { DAYS, getTrackById } from "@/data/curriculum";
 import { assetUrl } from "@/lib/assets";
 import { SiteLink as Link } from "@/components/SiteLink";
-import {
-  BrandMark,
-  CommandPaletteProvider,
-  CommandPaletteTrigger,
-} from "@/components/CommandPalette";
-import { EditorialTopbar } from "@/components/EditorialTopbar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { SidebarCheckpoint } from "@/components/CheckpointMeter";
 import { SideOutline } from "@/components/SideOutline";
 import { InlineText } from "@/components/InlineText";
@@ -28,53 +22,9 @@ export function LessonShell({ day, pdfSizeBytes = null, children }) {
 
   return (
     <div className="ed-page">
-      <CommandPaletteProvider
-        cmdPlaceholder={day.cmdPlaceholder}
-        cmdItems={lessonCommands(day)}
-      >
-        <EditorialTopbar>
-          <div className="book-topbar-inner">
-            <BrandMark />
+      <SiteHeader />
 
-            <nav className="book-nav" aria-label="Primary">
-              <Link href="/">Home</Link>
-              <Link href={`/tracks/${day.track}/`}>{track.filterTabLabel.replace(/^\d+\s+/, "")}</Link>
-              <Link href="/booklets/">Booklets</Link>
-              <a
-                href={`${GITHUB_REPO_URL}/tree/main/projects`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Scripts
-              </a>
-            </nav>
-
-            <div className="book-topbar-actions">
-              <CommandPaletteTrigger
-                label={<span className="book-search-label">Jump</span>}
-                className="book-search-trigger"
-              />
-              {day.pagerNext ? (
-                <Link className="book-btn-ink" href={day.pagerNext.href}>
-                  Next
-                </Link>
-              ) : (
-                <Link className="book-btn-ink" href={`/tracks/${day.track}/`}>
-                  Roadmap
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <nav className="book-nav-mobile" aria-label="Navigation">
-            <Link href="/">Home</Link>
-            <Link href={`/tracks/${day.track}/`}>{track.numLabel}</Link>
-            <Link href="/booklets/">Booklets</Link>
-            <a href="#practice">Quiz</a>
-          </nav>
-        </EditorialTopbar>
-
-        <main className="book-page-shell is-wide">
+      <main className="book-page-shell is-wide">
           <section className="book-hero is-subpage" aria-label={day.pageTitle}>
             <p className="book-edition-label">
               {day.dayCode} · {track.filterTabLabel.replace(/^\d+\s+/, "")}
@@ -243,7 +193,6 @@ export function LessonShell({ day, pdfSizeBytes = null, children }) {
           </div>
           <div className="book-horizon-stage" aria-hidden="true" />
         </main>
-      </CommandPaletteProvider>
     </div>
   );
 }

@@ -1,12 +1,5 @@
-import { GITHUB_REPO_URL } from "@/data/site";
-import { HUB_CMD_ITEMS } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
-import {
-  BrandMark,
-  CommandPaletteProvider,
-  CommandPaletteTrigger,
-} from "@/components/CommandPalette";
-import { EditorialTopbar } from "@/components/EditorialTopbar";
+import { SiteHeader } from "@/components/SiteHeader";
 
 export const metadata = {
   title: "Page Not Found",
@@ -16,53 +9,9 @@ export const metadata = {
 export default function NotFound() {
   return (
     <div className="ed-page">
-      <CommandPaletteProvider
-        cmdPlaceholder="Search chapters, tracks, or concepts..."
-        cmdItems={HUB_CMD_ITEMS}
-      >
-        <EditorialTopbar>
-          <div className="book-topbar-inner">
-            <BrandMark />
+      <SiteHeader />
 
-            <nav className="book-nav" aria-label="Primary">
-              <Link href="/#tracks">Curriculum</Link>
-              <Link href="/#contents">Contents</Link>
-              <Link href="/booklets/">Booklets</Link>
-              <a
-                href={`${GITHUB_REPO_URL}/tree/main/projects`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Scripts
-              </a>
-            </nav>
-
-            <div className="book-topbar-actions">
-              <CommandPaletteTrigger
-                label={<span className="book-search-label">Search</span>}
-                className="book-search-trigger"
-              />
-              <Link className="book-btn-ink" href="/">
-                Home
-              </Link>
-            </div>
-          </div>
-
-          <nav className="book-nav-mobile" aria-label="Sections">
-            <Link href="/#tracks">Curriculum</Link>
-            <Link href="/#contents">Contents</Link>
-            <Link href="/booklets/">Booklets</Link>
-            <a
-              href={`${GITHUB_REPO_URL}/tree/main/projects`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Scripts
-            </a>
-          </nav>
-        </EditorialTopbar>
-
-        <main className="book-page-shell">
+      <main className="book-page-shell">
           <section className="errata-stage" aria-label="Page not found">
             <p className="book-edition-label">Errata · Missing Leaf</p>
             <p className="errata-numeral" aria-hidden="true">
@@ -103,7 +52,6 @@ export default function NotFound() {
 
           <div className="book-horizon-stage" aria-hidden="true" />
         </main>
-      </CommandPaletteProvider>
     </div>
   );
 }

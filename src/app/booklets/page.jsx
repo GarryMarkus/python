@@ -1,13 +1,6 @@
-import { pageMetadata, GITHUB_REPO_URL } from "@/data/site";
-import { HUB_CMD_ITEMS } from "@/data/curriculum";
+import { pageMetadata } from "@/data/site";
 import { getBookletGroups } from "@/lib/booklets";
-import { SiteLink as Link } from "@/components/SiteLink";
-import {
-  BrandMark,
-  CommandPaletteProvider,
-  CommandPaletteTrigger,
-} from "@/components/CommandPalette";
-import { EditorialTopbar } from "@/components/EditorialTopbar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { BookletsIndex } from "@/components/BookletsIndex";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -34,57 +27,9 @@ export default function BookletsPage() {
 
   return (
     <div className="ed-page">
-      <CommandPaletteProvider
-        cmdPlaceholder="Jump to any track, day, or topic (git, venv, round, modulo...)"
-        cmdItems={HUB_CMD_ITEMS}
-      >
-        <EditorialTopbar>
-          <div className="book-topbar-inner">
-            <BrandMark />
+      <SiteHeader />
 
-            <nav className="book-nav" aria-label="Primary">
-              <Link href="/#tracks">Curriculum</Link>
-              <Link href="/#contents">Contents</Link>
-              <Link href="/booklets/" aria-current="page">
-                Booklets
-              </Link>
-              <a
-                href={`${GITHUB_REPO_URL}/tree/main/projects`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Scripts
-              </a>
-            </nav>
-
-            <div className="book-topbar-actions">
-              <CommandPaletteTrigger
-                label={<span className="book-search-label">Search</span>}
-                className="book-search-trigger"
-              />
-              <Link className="book-btn-ink" href="/">
-                Home
-              </Link>
-            </div>
-          </div>
-
-          <nav className="book-nav-mobile" aria-label="Sections">
-            <Link href="/#tracks">Curriculum</Link>
-            <Link href="/#contents">Contents</Link>
-            <Link href="/booklets/" aria-current="page">
-              Booklets
-            </Link>
-            <a
-              href={`${GITHUB_REPO_URL}/tree/main/projects`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Scripts
-            </a>
-          </nav>
-        </EditorialTopbar>
-
-        <main className="book-page-shell">
+      <main className="book-page-shell">
           <section className="book-hero is-subpage" aria-label="Chapter index">
             <p className="book-edition-label">Printable Editions</p>
             <h1 className="book-hero-title">Chapter Index</h1>
@@ -113,7 +58,6 @@ export default function BookletsPage() {
           </div>
           <div className="book-horizon-stage" aria-hidden="true" />
         </main>
-      </CommandPaletteProvider>
     </div>
   );
 }

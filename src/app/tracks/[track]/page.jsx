@@ -2,12 +2,7 @@ import { pageMetadata } from "@/data/site";
 import { notFound } from "next/navigation";
 import { DAYS, TRACKS, getTrackById } from "@/data/curriculum";
 import { SiteLink as Link } from "@/components/SiteLink";
-import {
-  BrandMark,
-  CommandPaletteProvider,
-  CommandPaletteTrigger,
-} from "@/components/CommandPalette";
-import { EditorialTopbar } from "@/components/EditorialTopbar";
+import { SiteHeader } from "@/components/SiteHeader";
 import { TrackRoadmapView } from "@/components/TrackRoadmapView";
 import { SiteFooter } from "@/components/SiteFooter";
 
@@ -39,87 +34,13 @@ export default async function TrackPage({ params }) {
   const isLive = trackDays.length > 0;
   const cleanTitle = track.roadmapTitle.replace(/^\d+\s*·\s*/, "");
 
-  const cmdItems = [
-    { href: "/", tag: "Home", title: "Back to Study Hub" },
-    ...trackDays.map((day) => ({
-      href: `/days/${day.slug}/`,
-      tag: day.dayCode,
-      title: day.hubTitle,
-      keywords: day.keywords.join(" "),
-    })),
-    ...TRACKS.filter((t) => t.id !== track.id).map((other) => ({
-      href: `/tracks/${other.id}/`,
-      tag: other.numLabel,
-      title: other.moduleTitle,
-    })),
-    { href: "/booklets/", tag: "PDF Index", title: "Chapter Index" },
-  ];
-
   const firstDay = trackDays[0];
 
   return (
     <div className="ed-page">
-      <CommandPaletteProvider
-        cmdPlaceholder="Jump to any lesson or switch tracks..."
-        cmdItems={cmdItems}
-      >
-        <EditorialTopbar>
-          <div className="book-topbar-inner">
-            <BrandMark />
+      <SiteHeader />
 
-            <nav className="book-nav" aria-label="Primary">
-              <Link href="/">Home</Link>
-              <Link href="/tracks/python/" aria-current={track.id === "python" ? "page" : undefined}>
-                Python
-              </Link>
-              <Link href="/tracks/dsa/" aria-current={track.id === "dsa" ? "page" : undefined}>
-                DSA
-              </Link>
-              <Link href="/tracks/systems/" aria-current={track.id === "systems" ? "page" : undefined}>
-                SQL
-              </Link>
-              <Link href="/tracks/ai/" aria-current={track.id === "ai" ? "page" : undefined}>
-                AI
-              </Link>
-              <Link href="/booklets/">Booklets</Link>
-            </nav>
-
-            <div className="book-topbar-actions">
-              <CommandPaletteTrigger
-                label={<span className="book-search-label">Search</span>}
-                className="book-search-trigger"
-              />
-              {firstDay ? (
-                <Link className="book-btn-ink" href={`/days/${firstDay.slug}/`}>
-                  Start
-                </Link>
-              ) : (
-                <Link className="book-btn-ink" href="/tracks/python/">
-                  Part I
-                </Link>
-              )}
-            </div>
-          </div>
-
-          <nav className="book-nav-mobile" aria-label="Tracks">
-            <Link href="/">Home</Link>
-            <Link href="/tracks/python/" aria-current={track.id === "python" ? "page" : undefined}>
-              Python
-            </Link>
-            <Link href="/tracks/dsa/" aria-current={track.id === "dsa" ? "page" : undefined}>
-              DSA
-            </Link>
-            <Link href="/tracks/systems/" aria-current={track.id === "systems" ? "page" : undefined}>
-              SQL
-            </Link>
-            <Link href="/tracks/ai/" aria-current={track.id === "ai" ? "page" : undefined}>
-              AI
-            </Link>
-            <Link href="/booklets/">Booklets</Link>
-          </nav>
-        </EditorialTopbar>
-
-        <main className="book-page-shell">
+      <main className="book-page-shell">
           <section className="book-hero is-subpage" aria-label={cleanTitle}>
             <p className="book-edition-label">
               Part {ROMAN[trackIdx] ?? trackIdx + 1} · {isLive ? "Active" : "Queued"}
@@ -171,7 +92,6 @@ export default async function TrackPage({ params }) {
           </div>
           <div className="book-horizon-stage" aria-hidden="true" />
         </main>
-      </CommandPaletteProvider>
     </div>
   );
 }
